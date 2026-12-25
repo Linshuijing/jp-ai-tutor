@@ -36,5 +36,5 @@ npm start             # 或双击 启动网站.cmd：node --env-file=.env server
 ## 协作分工（简要）
 
 - **Codex（Orca 主会话，gpt-6.3-astra）**：需求、架构、讲解/判题/复习调度等核心逻辑、疑难问题、审查与验收；只跟它对接到人。
-- **OpenCode（bailian-token-plan/qwen3.8-flash）**：边界清楚的页面/组件、测试补齐、语料清洗与校验脚本等；由 Codex 通过 `opencode run --dir local-app -m bailian-token-plan/qwen3.8-flash` 直接派发并回验收。
+- **默认 Codex 直接开发**；只有机械、量大的活（批量数据脚本、逐文件清洗、重复性补测试）或上下文已满时，才由 Codex 临时叫 **OpenCode（bailian-token-plan/qwen3.8-flash）**，通过 `opencode run --dir local-app -m ...` 派发并回验收。平时不需要你操作 OpenCode。
 - 详细规则见 `AGENTS.md` 顶部一节。

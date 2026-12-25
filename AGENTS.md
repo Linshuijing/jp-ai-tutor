@@ -4,7 +4,7 @@
 
 - 仓库位置：`D:/project/jp-ai-tutor`；应用源码与运行环境在 `local-app/`（子目录，保留原相对路径）；本文档上文中所写的 `local-app/...` 路径均相对仓库根。项目最初位于 `D:/graduation/日语精读203/local-app`，原件保留未动，只作备份，不再在两处同时改。
 - 用户只与本项目的 Orca 主 Codex 聊天对接（模型 `gpt-6.3-astra`）。动手前先确认范围与验收；用户确认后才改代码。核心架构、判题/讲解/复习调度、数据契约、疑难 Bug 与跨模块集成由 Codex 自己写。
-- 简单、边界清楚、能用命令验收的任务交给 OpenCode：`C:/Users/28337/.local/bin/opencode.exe run --dir D:/project/jp-ai-tutor/local-app -m bailian-token-plan/qwen3.8-flash "<自包含任务说明>"`（默认百炼 Qwen3.8-Flash，不加 `--auto`）。任务说明写清目标、允许改动的文件、禁止项、验收命令、回报证据。Codex 收到输出后审 diff 并复跑关键验收。
+- **默认由 Codex 自己直接开发**，不强制派发。只有任务机械、量大（批量数据脚本、逐文件清洗、重复性补测试），或 Codex 上下文已经很满、需要把机械活挪出去时才交给 OpenCode：`C:/Users/28337/.local/bin/opencode.exe run --dir D:/project/jp-ai-tutor/local-app -m bailian-token-plan/qwen3.8-flash "<自包含任务说明>"`（默认百炼 Qwen3.8-Flash，不加 `--auto`）。任务说明写清目标、允许改动的文件、禁止项、验收命令、回报证据。Codex 收到输出后审 diff 并复跑关键验收。
 - 写代码时优先用独立 Git worktree 或先约定互不重叠的文件；不与其他项目（`D:/project/badminton-coach`、`D:/project/interactive-learning`）共享数据、数据库或端口。依赖装在各项目自己的 `local-app/node_modules`；`local-app/.env`、`local-app/.private/`、`*.sqlite3*`、`.qw-pages/`、`dist/`、`web/` 均被 `.gitignore` 忽略，禁止提交。
 - 本阶段**不部署、不改线上站点**：`AGENTS.md` 上文的 QwenWork Pages 域名、发布目录与工具说明是历史记录；未经用户明确同意，不运行发布/迁移/更新线上页面。部署相关旧笔记仍保留作参考。
 - 常用命令（在 `local-app/` 内）：`npm test`（先 build 再跑 21 个测试文件）、`npm run typecheck`、`npm run dev`、`npm start`；本地启动可直接双击 `启动网站.cmd`（等价于 `node --env-file=.env server.mjs`）。
