@@ -9,9 +9,10 @@
 
 ## 如何派活与验收
 
-1. 在本项目 Orca 主 Codex 聊天内用 `orca skills get orchestration` 核对当前版本；需回传的任务用 Orca worker，而不是新开不关联的普通聊天。目标、本地机器、输入输出、允许写入、禁止项、验收命令、回报证据都写进任务说明。
+1. 默认走已联调的方式：从本项目 Orca 主 Codex 聊天的 shell 调用 `C:/Users/28337/.local/bin/opencode.exe run --dir <本项目工作目录> -m bailian-token-plan/qwen3.8-flash "<任务说明>"`，等待命令回传，再由 Codex 验收。在任务说明里写目标、输入输出、允许改动范围、禁止项、验收命令、回报证据。不加 `--auto`，不跳过审批。
+   如果按需启用 Orca 自带编排，先用 `orca skills get orchestration` 查当前版本并验证会话身份；只有确认能派发并收到回传后才切换为 Orca worker。遇会话身份错误，不接管别的会话、不伪造身份。
 2. 纯只读任务可以使用当前 workspace；有写入的 worker 优先用独立 Git worktree。只给当前项目路径；不进另外两个项目，不共享未提交改动。必要接口先固化到双方可见的提交。工作区与 Git worktree 不是权限沙箱。
-3. worker 报 `worker_done`，附改动路径/提交、命令与结果、未解风险；主 Codex 检查 diff 并复跑关键验收再决定是否本地合入。权限请求交给用户，不自动批准；禁止自动 push、发布、付费、删除重要文件或发送私密数据。
+3. OpenCode 输出改动路径/提交、命令与结果、未解风险；用 Orca 原生 worker 时走 `worker_done`。主 Codex 检查 diff 并复跑关键验收再决定是否本地合入。权限请求交给用户，不自动批准；禁止自动 push、发布、付费、删除重要文件或发送私密数据。
 4. 各项目/写入 worktree 本地环境独立：按本项目锁文件建 `.venv` 或 `node_modules`，不共享数据库、`.env` 或开发服务端口。不更改其他 harness 的全局配置，不提交密钥、私人学习记录或原始视频。
 5. 本阶段只做本地原型，不部署，不使用 CodeBuddy/WorkBuddy。开工和进展以本仓库文档与 Git 为准，不依赖其他项目的聊天记录。
 
