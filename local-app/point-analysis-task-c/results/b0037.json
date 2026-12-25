@@ -1,0 +1,96 @@
+{
+  "batch": "b0037",
+  "results": [
+    {
+      "id": "203-2012-reading-03|body|b889",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "用来……的",
+          "reason": "前接动词基本形「溶かす」＋ための修饰名词「雪」，表用途目的",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-03|body|b1046",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了……",
+          "reason": "「ためには」前接动词基本形，后接必要条件「なければならず」，表目的",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-03|body|b653",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了……",
+          "reason": "「もつためには」前接动词基本形，后项为必要条件的「ねばなるまい」，表目的",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-01|body|b360",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了……",
+          "reason": "前接动词基本形「紛らす」，前后项主语一致，后项是习惯性行为，表目的",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b741",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "用于……的",
+          "reason": "「打つために使用される」前接动词基本形，修饰后续名词，表用途目的",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b945",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了……",
+          "reason": "前接名词「テニスの練習」＋の，后项为意志性动作「早く起きている」，表目的",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-01|body|b343",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "用来……的",
+          "reason": "「製作するための道具」前接动词基本形，修饰名词表用途",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

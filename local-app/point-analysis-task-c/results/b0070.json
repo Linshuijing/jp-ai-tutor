@@ -1,0 +1,109 @@
+{
+  "batch": "b0070",
+  "results": [
+    {
+      "id": "203-2024-reading-04|body|b193",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "开着（花）",
+          "reason": "咲く为瞬间动词，ている表开花后状态存续",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b239",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "栽着、种在",
+          "reason": "植わる为瞬间动词，ている表栽种后的状态",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b647",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（手）拿着",
+          "reason": "持つ表取得结果，ている表持有状态",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b1254",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "具有、带着",
+          "reason": "持つ＋ている表状态存续，非进行",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-01|body|b78",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在看（问题）",
+          "reason": "見る为持续动词，ていたのでは表假设进行",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-01|body|b109",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在看、看待",
+          "reason": "見る持续动词＋ている，表当前所持看法",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-01|body|b157",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "经常出现（的情况）",
+          "reason": "ある＋ている表反复出现，句末「よくある」承习惯",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-01|body|b616",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（一般）称为",
+          "reason": "言う＋ている表惯用称谓，非当下进行",
+          "confidence": 0.7
+        }
+      ]
+    }
+  ]
+}

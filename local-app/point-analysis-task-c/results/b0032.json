@@ -1,0 +1,109 @@
+{
+  "batch": "b0032",
+  "results": [
+    {
+      "id": "203-2026-reading-01|body|b1182",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的（为了……）",
+          "meaning": "为了保持健康",
+          "reason": "前接「健康を保つ」，后项「欠かせない」表达成该目的所需",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-01|body|b602",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的（为了……）",
+          "meaning": "为了那个目的",
+          "reason": "「そのためには」固定表为此目的，后项提出有效做法",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-02|body|b443",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的（为了……）",
+          "meaning": "为了充分活动生命",
+          "reason": "「ための」后接名词「条件」，前项为目的内容",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-03|body|b943",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的（为了……）",
+          "meaning": "为了获取知识",
+          "reason": "「ための手段」前接动词基本形，表获取知识这一目的",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-04|body|b362",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的（为了……）",
+          "meaning": "为了解决那些问题",
+          "reason": "「解決するために」后项为为此采取的行动",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-04|body|b824",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的（为了……）",
+          "meaning": "为了装各种东西",
+          "reason": "「入れるために使っていた」表箱子的用途目的",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-02|body|b316",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的（为了……）",
+          "meaning": "为了绝对不发生交通事故",
+          "reason": "「遭わないために」前接否定动词，后项为为此考虑的做法",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-03|body|b123",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的（为了……）",
+          "meaning": "为了把大量脑装进头盖骨",
+          "reason": "「入れるために」后项「クシャクシャにして収めている」表目的手段",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

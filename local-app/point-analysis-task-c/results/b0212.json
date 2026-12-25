@@ -1,0 +1,109 @@
+{
+  "batch": "b0212",
+  "results": [
+    {
+      "id": "203-2013-reading-02|body|b913",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果……的话",
+          "reason": "前接「汚れたりした」过去形，后项「困る」为假定结果的评价",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-04|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "万一……的话",
+          "reason": "「万一…なくなったら」＋后项意志性建议「移住すればよい」",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-04|body|b819",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "与事实相反",
+          "meaning": "如果（地球）……的话（实际并非如此）",
+          "reason": "「もし…小さかったとしたら」引出与现状相反的假想推测",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-01|body|b643",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "该怎样……才好",
+          "reason": "疑问词＋「たらいいか」，表如何做才好的假定条件",
+          "confidence": 0.68
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-01|body|b1010",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点",
+          "meaning": "或许、说不定",
+          "reason": "此处为副词「もしかしたら」，非「たら」条件形式",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-04|body|b484",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "一旦……的时候",
+          "reason": "「いざとなったら」接后项意志「しなくちゃ」，表假定条件",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-01|body|b670",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果那样想的话",
+          "reason": "前接「考え」的过去形，后项「間違いである」为假定评价",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-01|body|b823",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果说……的话",
+          "reason": "前接引用「と言ったら」，后项「選ぶか」为假定下的提问",
+          "confidence": 0.72
+        }
+      ]
+    }
+  ]
+}

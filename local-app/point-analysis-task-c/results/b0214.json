@@ -1,0 +1,109 @@
+{
+  "batch": "b0214",
+  "results": [
+    {
+      "id": "203-2026-reading-02|body|b242",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "极端事例",
+          "meaning": "即使是家人之间也",
+          "reason": "接名词「家族同士」，表同类中极端场合也如此",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-02|body|b285",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "极端事例",
+          "meaning": "即使只是……也",
+          "reason": "「だけでも」表最低限度也如此",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-02|body|b612",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "极端事例",
+          "meaning": "即使只是……也；哪怕一点也",
+          "reason": "「だけでも」「少しでも」均表最低限度也",
+          "confidence": 0.86
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-03|body|b528",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "极端事例",
+          "meaning": "即使在面试中也",
+          "reason": "接名词「面接」，举极端场合也成立",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-04|body|b1220",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "极端事例",
+          "meaning": "即使现在也；至今仍",
+          "reason": "「今でも」固定用法，表甚至现在也",
+          "confidence": 0.84
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-01|body|b59",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "极端事例",
+          "meaning": "即使小错误也",
+          "reason": "「たとえ」呼应，接「小さなミス」表极端事例",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-01|body|b638",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "极端事例",
+          "meaning": "哪怕一个也",
+          "reason": "「一つでも」表最低数量也",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-03|body|b67",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "全面肯定",
+          "meaning": "不管怎样都",
+          "reason": "疑问词「どんなふうに」与でも呼应，表无条件",
+          "confidence": 0.66
+        }
+      ]
+    }
+  ]
+}

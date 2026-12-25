@@ -1,0 +1,109 @@
+{
+  "batch": "b0237",
+  "results": [
+    {
+      "id": "203-2013-reading-04|body|b474",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果……的话",
+          "reason": "形容词「明るい」的假定形接「すぎる」，前项提出假定前提，后项导出结论",
+          "confidence": 0.78
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "从……来看（如果看的话）",
+          "reason": "动词「見る」假定形构成「～的に見れば」的惯用前提句，非恒常自然法则",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-01|body|b213",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果没有……的话",
+          "reason": "「なかったならば」与「に違いない」呼应，表与事实相反的反实假定",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-01|body|b604",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果……的话",
+          "reason": "「もし」呼应「感じるならば」，前项提出假定条件，后项「それは」承接结论",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-01|body|b767",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果不……的话",
+          "reason": "否定假定形「なければ」后续「駄目になってしまう」，表条件与结果",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-02|body|b468",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果……的话",
+          "reason": "「～ていれば」提出状态前提，「とればいいか」为同一形式用于疑问小句，都属于假定",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-02|body|b744",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果不……就不行",
+          "reason": "否定假定形构成「～なければならない」的惯用义务句式，词形上仍属假定",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-03|body|b343",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果不……的话",
+          "reason": "动词否定假定形「知らなければ」带出前提，后项「できない」为否定结果",
+          "confidence": 0.88
+        }
+      ]
+    }
+  ]
+}

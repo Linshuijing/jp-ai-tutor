@@ -1,0 +1,109 @@
+{
+  "batch": "b0127",
+  "results": [
+    {
+      "id": "203-2017-reading-01|body|b318",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "遗憾地忘记了",
+          "reason": "「忘れる」带消极结果，主语「みな」含对众人遗忘的惋惜",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-01|body|b814",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "遗憾地消失了",
+          "reason": "「もう」与「なくなる」搭配，表对事物消失的惋惜，非单纯完成",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-01|body|b840",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "遗憾地完全消失了",
+          "reason": "「ことごとく」＋「死に絶える」表消极结果，含惋惜语气",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-01|body|b1021",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "即刻被报道了",
+          "reason": "被动「報道される」＋てしまう，含对新闻立即曝光的不良评价",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-02|body|b505",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "不知不觉显老",
+          "reason": "「いつしか」「年齢よりふける」表非本意的消极结果，含懊悔",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b657",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "完成、完了",
+          "meaning": "彻底改变",
+          "reason": "「人生を変えてしまうような本」中修饰名词，表完全变化，无遗憾",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b888",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "最终只落得",
+          "reason": "「ただの…で終わる」为消极评价，含惋惜",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-01|body|b799",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "结果加上了",
+          "reason": "「手数料を載せる」为不应做的行为，含做了不该做的语气",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}

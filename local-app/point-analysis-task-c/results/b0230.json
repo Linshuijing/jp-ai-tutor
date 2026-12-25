@@ -1,0 +1,109 @@
+{
+  "batch": "b0230",
+  "results": [
+    {
+      "id": "203-2021-reading-01|body|b222",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果不…就不行，即必须",
+          "reason": "やら＋なければ＝ない的假定形，构成惯用なければいけない表必须",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-01|body|b283",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "必须做的（事）",
+          "reason": "やらなければいけない为ない假定形＋いけない的惯用，底层是假定条件",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-01|body|b393",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "只要…就…",
+          "reason": "さえ＋すれば构成充分条件句，前项为假定成立的条件",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-01|body|b617",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "不得不，必须",
+          "reason": "調べ＋なければならない为ない假定形惯用，表必须",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-01|body|b895",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "怎样做才好",
+          "reason": "どう＋すれば为动词假定形，构成疑问式假定条件",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-03|body|b253",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非假定形",
+          "meaning": "光靠这个的话",
+          "reason": "「では」是断定「で」＋は，并非ば假定形，不属本考点用法",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-01|body|b39",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "必须是…",
+          "reason": "で＋なければならない，ない假定形惯用，表必须",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-01|body|b543",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果具备…的话",
+          "reason": "具えて＋いれば为动词状态＋假定形，提出假定前提",
+          "confidence": 0.75
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{"batch":"b0050","results":[
+{"id":"203-2026-cloze-01|blank|q2","judgments":[
+{"slot":"self","usage":"4","label":"与比况呼应","meaning":"宛如（等这一刻似的）","reason":"「かのように」与まるで呼应，表比况","confidence":0.85}]},
+{"id":"203-2024-cloze-01|blank|q7","judgments":[
+{"slot":"self","usage":"other","label":"表频率（有时）","meaning":"偶尔（KY也有必要）","reason":"「たまには」表低频，不属本考点五类呼应","confidence":0.4}]},
+{"id":"203-2022-cloze-01|blank|q1","judgments":[
+{"slot":"self","usage":"5","label":"与假定呼应","meaning":"假定（就定温泉）","reason":"「かりに…と決めて」表假定前提","confidence":0.6}]},
+{"id":"203-2021-cloze-01|blank|q9","judgments":[
+{"slot":"self","usage":"1","label":"与否定呼应","meaning":"很少（留下痕迹）","reason":"「めったに＋ない」表频率极低的否定","confidence":0.55}]},
+{"id":"203-2017-cloze-01|blank|q9","judgments":[
+{"slot":"self","usage":"other","label":"表持续（一直）","meaning":"一直（怀有敌意）","reason":"「ずっと」表状态持续，不属本考点五类呼应","confidence":0.5}]},
+{"id":"203-2017-reading-04|blank|q36","judgments":[
+{"slot":"self","usage":"other","label":"接续词（非呼应副词）","meaning":"不过、话说","reason":"选项均为接续词，非呼应副词，不属本考点用法","confidence":0.4}]},
+{"id":"203-2015-cloze-01|blank|q10","judgments":[
+{"slot":"self","usage":"1","label":"与否定呼应","meaning":"很少（聚齐）","reason":"「めったに＋ない」表几乎不","confidence":0.85}]},
+{"id":"203-2014-cloze-01|blank|q11","judgments":[
+{"slot":"self","usage":"2","label":"与推测呼应","meaning":"一定（没能理解）","reason":"「きっと＋だろう」表推测呼应","confidence":0.85}]}]}

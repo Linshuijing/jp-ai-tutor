@@ -1,0 +1,109 @@
+{
+  "batch": "b0095",
+  "results": [
+    {
+      "id": "203-2015-reading-03|body|b677",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在跑",
+          "reason": "走る是持续动作动词，ている表示动作正在进行",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b709",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "手里提着、垂着",
+          "reason": "ぶら下げる是持续动作动词，ている表示该动作持续进行",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b786",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在走",
+          "reason": "歩く是持续动作动词，ている表示动作正在进行",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b841",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "沉默着",
+          "reason": "黙る是瞬间动词，ている表示变化后的状态",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b855",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "依然沉默着",
+          "reason": "黙る是瞬间动词，ている表示转变后持续的状态",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b913",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "血流出来了",
+          "reason": "出る是瞬间动词，ている表示出现后留下的状态",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b1014",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "低着头",
+          "reason": "項垂れる表示姿势变化，ていた表示变化后的状态",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-04|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "一直理解着、持有某种理解",
+          "reason": "理解する是变化动词，ていた表示已形成的状态",
+          "confidence": 0.5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0143",
+  "results": [
+    {
+      "id": "203-2019-reading-03|body|b878",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态逐渐变化",
+          "meaning": "逐渐变成（竞争场所）",
+          "reason": "変えていく表示教室逐步变为竞争场所，属状态推移",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-01|body|b273",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由近及远",
+          "meaning": "靠近、走近",
+          "reason": "近づいていく表示向树木方向移动，空间由近及远",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-01|body|b656",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由近及远",
+          "meaning": "返回（海中）、回去",
+          "reason": "帰っていく表离开当前场所向海中移动",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-02|body|b512",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由近及远",
+          "meaning": "拿走、带走",
+          "reason": "持っていく表示从说话人处带离，空间上由近及远",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-04|body|b951",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从现在到未来",
+          "meaning": "（随时间）不断消失",
+          "reason": "历史叙述中表示出现与消失随时间反复推进",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-01|body|b603",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从现在到未来",
+          "meaning": "（今后）不断被解雇",
+          "reason": "解雇されていく表示从当前起按顺序持续被解雇",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-01|body|b509",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从现在到未来",
+          "meaning": "不断积累下去",
+          "reason": "積み重ねていった表示过去某时起持续积累，动作延续",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-02|body|b714",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态逐渐变化",
+          "meaning": "不断增加",
+          "reason": "どんどんふえていく表示数量逐渐增加，状态变化",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

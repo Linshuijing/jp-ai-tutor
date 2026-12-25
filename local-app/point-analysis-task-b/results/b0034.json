@@ -1,0 +1,109 @@
+{
+  "batch": "b0034",
+  "results": [
+    {
+      "id": "203-2026-cloze-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "（当时）正在到处跑",
+          "reason": "走り回る为持续动作，ていた表过去进行",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2026-cloze-01|body|b136",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "一直等待着",
+          "reason": "待つ为持续动作，ていた表此前持续进行",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2026-cloze-01|body|b468",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（一直）放在冰箱里",
+          "reason": "入る为瞬间动词，ている表进入后的状态",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2026-cloze-01|body|b680",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经变成了常态",
+          "reason": "なる表变化，ている表变化后的结果状态",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2026-cloze-01|body|b750",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "处于开着冷气的状态",
+          "reason": "冷房する被动＋ている表制冷后的状态",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2026-cloze-01|body|b1184",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在警告",
+          "reason": "警告する为持续动作，ている表当前进行",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2026-translation-01|body|b53",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "单纯状态",
+          "meaning": "带有、附有（插图）",
+          "reason": "伴う为状态性动词，ている表持续状态，不属本考点用法",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2026-translation-01|body|b225",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "一直被分别研究",
+          "reason": "表示1970年代前长期反复进行的研究活动",
+          "confidence": 0.65
+        }
+      ]
+    }
+  ]
+}

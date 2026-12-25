@@ -1,0 +1,109 @@
+{
+  "batch": "b0215",
+  "results": [
+    {
+      "id": "203-2025-reading-03|body|b201",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "即使不…也",
+          "reason": "接否定て形「嵌り込まなくても」，前项为让步的极端假设，属即使……也",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-03|body|b392",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点",
+          "meaning": "离谱的、不像话的",
+          "reason": "「とんでもない」为独立形容词，非「でも」的副助词用法",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-03|body|b726",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "即使……也",
+          "reason": "接名词「日常生活」后，后项「見受けられる」表即使在此场合也成立",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-01|body|b400",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも全面肯定",
+          "meaning": "无论怎样都",
+          "reason": "「どういうふうに」为疑问词，后接でも表全面肯定",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b293",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "即使现在也",
+          "reason": "「今」这一时间名词后接でも，举极端时点表即使现在也",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b949",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "即使是同样的啤酒也",
+          "reason": "接名词「ビール」举出极端事例，与后项「異なる」构成让步",
+          "confidence": 0.78
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-03|body|b632",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点",
+          "meaning": "在人生中（最……）",
+          "reason": "此处为格助词「で」＋副詞「もっとも」，非「でも」形式",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-04|body|b544",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点",
+          "meaning": "可是、不过",
+          "reason": "句首作逆接接续词，非副助词「でも」的三种用法",
+          "confidence": 0.92
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{"batch":"b0057","results":[
+{"id":"203-2023-cloze-01|blank|q3","judgments":[
+{"slot":"self","usage":"2","label":"假定条件","meaning":"说到（五月病）的话","reason":"「となれば」提起话题性假定前提","confidence":0.6}]},
+{"id":"203-2022-cloze-01|blank|q4","judgments":[
+{"slot":"self","usage":"2","label":"假定条件","meaning":"如果（一直）在读的话","reason":"「読んでいれば」表假定，后项为不必出门","confidence":0.5}]},
+{"id":"203-2016-cloze-01|blank|q5","judgments":[
+{"slot":"self","usage":"2","label":"假定条件","meaning":"如果不换算（就……）","reason":"「せねば」＝せ＋ね＋ば，表假定条件","confidence":0.5}]},
+{"id":"203-2014-cloze-01|blank|q6","judgments":[
+{"slot":"self","usage":"1","label":"恒常条件","meaning":"只要沉默着（就……）","reason":"「黙っていれば」表习惯性反复条件","confidence":0.55}]},
+{"id":"203-2012-reading-04|blank|q38","judgments":[
+{"slot":"self","usage":"2","label":"假定条件","meaning":"如果（被发现）的话","reason":"「ならば」表假定，后项为推论","confidence":0.7}]},
+{"id":"203-2011-cloze-01|blank|q11","judgments":[
+{"slot":"self","usage":"2","label":"假定条件","meaning":"如果（说）的话","reason":"「とすれば」提示假定前提","confidence":0.6}]}]}

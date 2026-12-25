@@ -1,0 +1,109 @@
+{
+  "batch": "b0094",
+  "results": [
+    {
+      "id": "203-2015-reading-03|body|b55",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "拥有着（马车）",
+          "reason": "持つ＋ている表所有状态，非动作进行",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b231",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（孩子们）一直盯着、害怕着",
+          "reason": "目をつける／恐れる＋ている表心理状态持续，非动作进行",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b296",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "悬挂着（的现行犯）",
+          "reason": "ぶら下がる为瞬间性动词，＋ている表动作结果的状态",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b364",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在快步走",
+          "reason": "歩く为持续动作动词，＋ている表正在行走",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b391",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "闪闪发着光",
+          "reason": "光る为持续状态动词，＋ている表此刻正发光",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b500",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（已经）来了、待在这里",
+          "reason": "来る为移动瞬间动词，＋ている表来后所处的状态",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b576",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "一直挂着（来到此处）",
+          "reason": "ぶら下がる＋て来ている表状态的持续绵延，非瞬间进行",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b653",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正跑着",
+          "reason": "走る为持续动作动词，＋ている表正在跑动",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

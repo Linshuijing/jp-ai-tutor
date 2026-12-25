@@ -1,0 +1,109 @@
+{
+  "batch": "b0060",
+  "results": [
+    {
+      "id": "203-2019-reading-03|body|b783",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "连……都（极端事例）",
+          "meaning": "连是否在那里都不清楚",
+          "reason": "さえ接疑问小句「いるのか」，提示最低限度的极端事例",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b606",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "さえ～ば（只要……就）",
+          "meaning": "只要有尾巴的话",
+          "reason": "「ありさえしたら」为さえ＋假定形，构成只要～就的条件句",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-03|body|b556",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "连……都（极端事例）",
+          "meaning": "连大阪的小学都",
+          "reason": "さえ接名词「小学校で」并加も，举极端例",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b296",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点用法",
+          "meaning": "（句中无此形式）",
+          "reason": "「押さえる」中的さえ为词内音节，非提示助词，不属本考点用法",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b604",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "连……都（极端事例）",
+          "meaning": "甚至鞭打着马跑",
+          "reason": "さえ接て形「鞭打って」，提示极端动作事例",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-04|body|b988",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "连……都（极端事例）",
+          "meaning": "连小学生都",
+          "reason": "さえ接名词「小学生」并加にも，举极端例",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-01|body|b583",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "连……都（极端事例）",
+          "meaning": "甚至可以说是",
+          "reason": "さえ接「と」引出的引用小句，表极端评价",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-03|body|b717",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "连……都（极端事例）",
+          "meaning": "连自己国家都",
+          "reason": "さえ接名词「自分の国で」，举极端例",
+          "confidence": 0.92
+        }
+      ]
+    }
+  ]
+}

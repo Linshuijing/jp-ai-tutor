@@ -1,0 +1,109 @@
+{
+  "batch": "b0090",
+  "results": [
+    {
+      "id": "203-2013-cloze-01|body|b222",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "目的（为了……）",
+          "meaning": "为了不失去（热量）而……",
+          "reason": "「ように」后接「する」类意志性动作，表努力达成的目的",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2013-cloze-01|body|b542",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "目的（为了……）",
+          "meaning": "设法使体温不至于过高",
+          "reason": "「ようにしている」接意志性动作，表为达成状态而努力",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2013-cloze-01|body|b1025",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "像竖直立起一样地长着",
+          "reason": "后接「生えている」这一状态描写，表样子、样态",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2013-translation-01|body|b62",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "像歌德那样的天才",
+          "reason": "「ような」直接修饰名词「天才」，举出代表性实例",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2013-translation-01|body|b120",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文（正如……那样）",
+          "meaning": "那样的（整体形象）",
+          "reason": "「そのような」承接前文所述内容，指代前述样态",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2013-translation-01|body|b502",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "变化（ようになる）",
+          "meaning": "变得受到强烈谴责",
+          "reason": "「ように」后接「なった」，表状态、习惯的变化",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2013-translation-01|body|b567",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "几乎像义务一样",
+          "reason": "「のように」后接「考えられている」，表比况样态而非列举",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2013-translation-01|body|b749",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "类似默认共识的东西",
+          "reason": "「のようなもの」以比况方式说明性质，非列举同类实例",
+          "confidence": 0.7
+        }
+      ]
+    }
+  ]
+}

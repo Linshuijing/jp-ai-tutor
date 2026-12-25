@@ -1,0 +1,109 @@
+{
+  "batch": "b0080",
+  "results": [
+    {
+      "id": "203-2020-reading-04|body|b875",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "每隔三天去看望一次",
+          "reason": "「三日に一度ずつ」＋ている、表反复进行的习惯性动作",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正相对着、面对着",
+          "reason": "向かい合う为持续动词，ている表该状态持续进行",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-01|body|b267",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（愿望）怀着；被封闭着",
+          "reason": "閉ざされていた为被动态瞬间动词＋ている，表结果状态持续；願っている同为状态",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-01|body|b456",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（心灵）存活着、存在着",
+          "reason": "生きていた表持续存在的状态，非动作进行也不是习惯反复",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-01|body|b577",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经看透了",
+          "reason": "見抜く为瞬间动词，＋ている表动作完成后结果的持续",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-01|body|b861",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "连接着、相关联",
+          "reason": "つながる为变化·瞬间动词，＋ている表结果状态",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-02|body|b52",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（心理倾向）存在着",
+          "reason": "内在する＋ている，表某种状态的存在，非进行也不是反复",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-02|body|b438",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "一直意识到",
+          "reason": "意識する为持续动词，＋ている表心理活动持续进行，絶えず修饰",
+          "confidence": 0.5
+        }
+      ]
+    }
+  ]
+}

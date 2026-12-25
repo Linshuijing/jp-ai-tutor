@@ -1,0 +1,44 @@
+{
+  "batch": "b0011",
+  "results": [
+    {
+      "id": "203-2012-cloze-01|body|b802",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "说明断定",
+          "meaning": "也就是……、即……",
+          "reason": "「つまり～ということだ」用于说明断定，并非忠告，不属本考点用法",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b228",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……这件事（动作名词化）",
+          "reason": "接动词短语「物を作る」，使其名词化，后接「だけの」修饰名词",
+          "confidence": 0.78
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b371",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "解释归结",
+          "meaning": "也就是说……",
+          "reason": "「～ということだ」是句尾解释归结句式，非忠告，不属本考点用法",
+          "confidence": 0.5
+        }
+      ]
+    }
+  ]
+}

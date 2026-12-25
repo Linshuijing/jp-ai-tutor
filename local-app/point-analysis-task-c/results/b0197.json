@@ -1,0 +1,44 @@
+{
+  "batch": "b0197",
+  "results": [
+    {
+      "id": "203-2010-reading-04|body|b562",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "样态（看起来……）",
+          "meaning": "看起来精神、健康",
+          "reason": "接形容动词词干「元気」，表示外观判断",
+          "confidence": 0.98
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-04|body|b74",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "其他（指代）",
+          "meaning": "如此、这样",
+          "reason": "「そうである」指代前文内容，不属本考点用法",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-04|body|b586",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "其他（指代）",
+          "meaning": "不是那样",
+          "reason": "「そう」指代前文内容，不属本考点用法",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{"batch":"b0055","results":[
+{"id":"203-2021-cloze-01|blank|q9","judgments":[
+{"slot":"self","usage":"other","label":"非たら形式","meaning":"（选项为副词）","reason":"选项均为副词，须「めったに＋ない」，无たら","confidence":0.4}]},
+{"id":"203-2011-cloze-01|blank|q4","judgments":[
+{"slot":"self","usage":"1","label":"假定条件","meaning":"如果说（回答）的话","reason":"「としたら」提出假定前提，后项为陈述","confidence":0.7}]}]}

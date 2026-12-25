@@ -1,0 +1,109 @@
+{
+  "batch": "b0109",
+  "results": [
+    {
+      "id": "203-2026-cloze-01|body|b807",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果能调节",
+          "reason": "接可能形「合わせられれ」后，前项为假设成立的条件，后项为结论",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2026-translation-01|body|b542",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果可能的话",
+          "reason": "「できれば」为假定形惯用，表假设前提，非规律性反复",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2025-translation-01|body|b83",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "恒常条件",
+          "meaning": "只要具备…就",
+          "reason": "「さえ～ば」后续现在时一般性判断，主语泛指，表恒常条件",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2025-translation-01|body|b536",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "恒常条件",
+          "meaning": "如果只是…（就）",
+          "reason": "前项为状态性动作，主句以现在时「ありえない」表一般性判断",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2024-cloze-01|body|b787",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果在意的话",
+          "reason": "前接「もし」，假定形结句表假设前提，后项为推论",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2024-translation-01|body|b625",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果不意识到",
+          "reason": "否定假定形「なければ」后接消极结果，表假设条件",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2023-cloze-01|body|b615",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "从…来看",
+          "reason": "「から見れば」为固定框架，假定形在此表判断立场，非恒常",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2023-cloze-01|body|b846",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果有…迹象",
+          "reason": "前接「ようであれば」，假设某种状态成立，后项提出应对",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

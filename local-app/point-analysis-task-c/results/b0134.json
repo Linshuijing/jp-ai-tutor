@@ -1,0 +1,109 @@
+{
+  "batch": "b0134",
+  "results": [
+    {
+      "id": "203-2022-reading-01|body|b801",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "（怒气）涌上来",
+          "reason": "接心理状态动词「腹が立つ」，表示状态开始出现",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-02|body|b364",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "（纷纷）进到里面来",
+          "reason": "接「闖入する」等移动动词，方向朝说话人/室内",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b838",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从过去到现在",
+          "meaning": "（一路）走过来、历经至今",
+          "reason": "「辿ってきた」接过去延续动作，修饰名词表至今历程",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b1030",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "（逐渐）清晰起来",
+          "reason": "「はっきりしてくる」接状态性词，与「につれて」呼应表渐变",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-04|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从过去到现在",
+          "meaning": "（一直）生活过来",
+          "reason": "「長らく…生きてきた」表从过去持续到现在的经历",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-04|body|b639",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "去看（再回来）",
+          "reason": "「寄って…見てくる」表去往他处后回到原处，方向朝己",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-02|body|b643",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从过去到现在",
+          "meaning": "（从小）一直受到",
+          "reason": "「小さい時から」＋持续被动动作，表至今延续",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-02|body|b666",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从过去到现在",
+          "meaning": "（一直）被说至今",
+          "reason": "「言われ続けてきた」与「いつも」呼应，表持续到现在",
+          "confidence": 0.92
+        }
+      ]
+    }
+  ]
+}

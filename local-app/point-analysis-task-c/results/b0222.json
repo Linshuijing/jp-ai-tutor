@@ -1,0 +1,109 @@
+{
+  "batch": "b0222",
+  "results": [
+    {
+      "id": "203-2013-reading-01|body|b280",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点",
+          "meaning": "说到底、终究",
+          "reason": "「あくまでも」为副词整体，非「でも」的极端/举例/疑问词用法",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-02|body|b498",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "即使……也",
+          "meaning": "即使是在室内也",
+          "reason": "接名词「室内」＋でも，举出极端场所，后项仍成立",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-02|body|b578",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "即使……也",
+          "meaning": "即使在室内也",
+          "reason": "名词「室内」后接でも，提示极端场合，后项照常成立",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-02|body|b714",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "即使……也",
+          "meaning": "即使今天也",
+          "reason": "时间名词「今日」＋でも，举出极端时点，后项不变",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-03|body|b89",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "即使……也",
+          "meaning": "即使不愿意／讨厌也",
+          "reason": "イ形容词连用形及名词性词＋でも，举极端情况强调必须做",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-03|body|b856",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "即使……也",
+          "meaning": "不管怎么喝也不醉",
+          "reason": "「いくら…でも」表程度极端，后项否定随之成立",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-04|body|b120",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点",
+          "meaning": "不必、用不着",
+          "reason": "「までもなく」为まで的派生，表无须，非三类でも用法",
+          "confidence": 0.78
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-04|body|b474",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点",
+          "meaning": "永远、始终",
+          "reason": "「いつまでも」整体为副词，不是疑问词＋でも的全面肯定",
+          "confidence": 0.8
+        }
+      ]
+    }
+  ]
+}

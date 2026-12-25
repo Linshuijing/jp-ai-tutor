@@ -1,0 +1,109 @@
+{
+  "batch": "b0053",
+  "results": [
+    {
+      "id": "203-2019-reading-04|body|b763",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "仅仅、只",
+          "reason": "だけ接名词「先端」后，限定范围，表仅此部分露出",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-01|body|b126",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点",
+          "meaning": "多么、多大程度",
+          "reason": "どれだけ是疑问程度用法，不属限定「只」的考点用法",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-01|body|b273",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只是、只不过",
+          "reason": "だけ接在谓语「見えない」后，限定范围，表只不过看不见",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-01|body|b402",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只、仅",
+          "reason": "だけ接名词「形」后，与「残っている」搭配，限定只剩形状",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-03|body|b826",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只、仅",
+          "reason": "だけ接名词后加「にする」，表限定选择，非「だけに＝正因为」",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b217",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只、仅仅",
+          "reason": "だけ接「末端の方」后接助词を，限定动作对象范围",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b290",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点",
+          "meaning": "虽然……但是",
+          "reason": "だけども为逆接接续词，不属限定「だけ」的考点用法",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b1153",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "仅此、只这样",
+          "reason": "だけ接「それで」后，限定范围，表仅以此了事",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

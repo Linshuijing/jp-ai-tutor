@@ -1,0 +1,7 @@
+{"batch":"b0003","results":[
+{"id":"203-2014-cloze-01|usage|q13","judgments":[
+{"slot":"passage","usage":"3","label":"移动的起点、离开的场所","meaning":"离开日本这一起点","reason":"「離れる」的起点用を，不能用から替换","confidence":0.95},
+{"slot":"A","usage":"1","label":"他动词的动作对象","meaning":"把升学作为目标","reason":"「～を目標とする」中を引出对象内容","confidence":0.85},
+{"slot":"B","usage":"1","label":"他动词的动作对象","meaning":"把工作处理完的对象","reason":"「片付ける」为他动词，を表动作对象","confidence":0.9},
+{"slot":"C","usage":"1","label":"他动词的动作对象","meaning":"钱包被偷的对象","reason":"被动句中を仍表被作用的对象","confidence":0.85},
+{"slot":"D","usage":"3","label":"移动的起点、离开的场所","meaning":"离开东京站","reason":"「たつ」表离开，起点用を","confidence":0.95}]}]}

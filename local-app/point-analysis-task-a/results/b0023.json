@@ -1,0 +1,7 @@
+{"batch":"b0023","results":[
+{"id":"203-2015-cloze-01|usage|q16","judgments":[
+{"slot":"passage","usage":"2","label":"提出原因理由","meaning":"也有躺着的时候（作为理由之一）","reason":"「し」列举理由，为后项结论铺垫","confidence":0.85},
+{"slot":"A","usage":"1","label":"并列（又……又……）","meaning":"又便宜又好吃","reason":"「し」并列两个性质，无因果","confidence":0.95},
+{"slot":"B","usage":"2","label":"提出原因理由","meaning":"已经累了（所以到此为止）","reason":"「し」提出后项判断的理由","confidence":0.9},
+{"slot":"C","usage":"2","label":"提出原因理由","meaning":"奖金也拿到了（所以去旅行）","reason":"「し」列举促使决定的理由","confidence":0.85},
+{"slot":"D","usage":"2","label":"提出原因理由","meaning":"刚结婚（所以还不考虑孩子）","reason":"「し」提出判断的根据","confidence":0.85}]}]}

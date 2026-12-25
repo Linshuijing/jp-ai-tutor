@@ -1,0 +1,109 @@
+{
+  "batch": "b0175",
+  "results": [
+    {
+      "id": "203-2022-reading-03|body|b1030",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测（ようだ）",
+          "meaning": "似乎、好像矛盾",
+          "reason": "「矛盾する」后接「ようですが」，委婉断定，非比喻也非目的",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-04|body|b119",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "变化（ようになる）",
+          "meaning": "变得能够明白",
+          "reason": "「ように」直接后接「なる」，表状态变化",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-04|body|b295",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "像……那样的商人家庭",
+          "reason": "「ような」后接名词「商人の家」，举出代表性类型",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-04|body|b639",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "像……那样的人",
+          "reason": "「ような」修饰名词「人」，举例说明其属性",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-01|body|b784",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "方式（接尾）",
+          "meaning": "取决于心态、心态的摆法",
+          "reason": "「気の持ちよう」为复合名词，表做法方式，不属本考点用法",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-01|body|b895",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文（正如……那样）",
+          "meaning": "像这样，诸如上述",
+          "reason": "「といったように」总括前文列举内容，非修饰名词",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-02|body|b724",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "变化（ようになる）",
+          "meaning": "变得……起来",
+          "reason": "「ように」后接「なった」，表心理状态的变化",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-04|body|b559",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "方式（接尾）",
+          "meaning": "回答的方式、答法",
+          "reason": "「出しよう」为动词连用形＋よう，表做法，不属本考点用法",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

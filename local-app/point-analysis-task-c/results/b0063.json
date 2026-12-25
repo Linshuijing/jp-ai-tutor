@@ -1,0 +1,109 @@
+{
+  "batch": "b0063",
+  "results": [
+    {
+      "id": "203-2026-reading-01|body|b939",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "过着（健康的生活）",
+          "reason": "「生活を送る」＋ている，描述习惯性的生活状态",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-01|body|b1182",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "含有、装着",
+          "reason": "「入る」是瞬间动词，入っている表结果状态",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-02|body|b46",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "一直感受到",
+          "reason": "感觉动词「感じる」＋ている，表持续的心理状态",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-02|body|b140",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "一直感受到",
+          "reason": "「常に」＋感觉动词「感じている」，表持续状态",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-02|body|b878",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在随声附和",
+          "reason": "「うっている」接「間」，表动作正在进行",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-03|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "符合、相称的状态",
+          "reason": "「かなっている」是「かなう」＋ている，表结果状态",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-03|body|b153",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在厌恶、抗拒",
+          "reason": "感情动词「厭がる」＋ている，表当前持续状态",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-03|body|b459",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在看",
+          "reason": "「見る」＋ている，表面试中正在进行的动作",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

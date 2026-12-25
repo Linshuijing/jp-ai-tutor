@@ -1,0 +1,109 @@
+{
+  "batch": "b0056",
+  "results": [
+    {
+      "id": "203-2011-cloze-01|body|b1054",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在回答",
+          "reason": "「答えている」后续「暇がない」，是假定正在作答的持续动作，非结果状态",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2011-translation-01|body|b61",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "处于无聊的状态",
+          "reason": "「退屈する」为变化动词，ている表变化后的状态，作「暇はない」的定语",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2011-translation-01|body|b97",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "当时在工作",
+          "reason": "「働いていた」为过去持续体，后接「のが」表当时正在从事的动作",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2011-translation-01|body|b211",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "文中写道、陈述着",
+          "reason": "「述べる」为瞬间动词，ている表所述内容留存的状态；引用句尾常见",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2011-translation-01|body|b271",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被记载着",
+          "reason": "「記されている」为被动＋ている，表书写结果留存的状态，前接「には」",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2011-translation-01|body|b374",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "一贯打低分",
+          "reason": "「軒並み…つけている」表评点者反复一贯的做法，非眼前进行",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2011-translation-01|body|b476",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "从事（磨石地板的工作）",
+          "reason": "「仕事をしている」表职业性的长期反复活动，后接逆接「が」",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2011-translation-01|body|b555",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "熟知、深知",
+          "reason": "「知っている」为瞬间动词＋ている，表知识获得后的持续状态，前接「よく」",
+          "confidence": 0.8
+        }
+      ]
+    }
+  ]
+}

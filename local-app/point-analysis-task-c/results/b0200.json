@@ -1,0 +1,109 @@
+{
+  "batch": "b0200",
+  "results": [
+    {
+      "id": "203-2021-reading-04|body|b719",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "被动动作主体",
+          "meaning": "受惯性支配",
+          "reason": "后续为被动「支配される」，惯性是支配行为的发出者，作动作主体",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-04|body|b739",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "被动动作主体",
+          "meaning": "被祖先和过去支配",
+          "reason": "「支配されている」为被动，前接名词为支配主体",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-02|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "因……而异",
+          "meaning": "随四季变化强弱",
+          "reason": "后接「かえる」，前接「四季」，表示强弱随季节不同而变",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-04|body|b931",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "因……而异",
+          "meaning": "因人数不同角度不同",
+          "reason": "后项为「違う」，前接可变因素「人数」，表因之而异",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-02|body|b486",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "靠摩擦得到保证",
+          "reason": "前接无生命抽象名词「摩擦」后接被动「保証される」，表凭借的手段",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-01|body|b126",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "依据",
+          "meaning": "根据与人类接近的程度",
+          "reason": "前接「どれだけ近いか」这一判断基准，后项据此定顺位",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-02|body|b863",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示原因",
+          "meaning": "并非源于家庭学校的管教",
+          "reason": "「によるものではない」表出处由来，即产生该结果的原因",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b290",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "通过简单的动作",
+          "reason": "前接「動作」，后接被动「示される」，表示表现所借助的手段",
+          "confidence": 0.8
+        }
+      ]
+    }
+  ]
+}

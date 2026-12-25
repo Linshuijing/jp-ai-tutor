@@ -1,0 +1,109 @@
+{
+  "batch": "b0098",
+  "results": [
+    {
+      "id": "203-2013-cloze-01|body|b878",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "被动句中的动作主体",
+          "meaning": "由……（进行）",
+          "reason": "后接被动「行われる」，前为动作实体的名词「筋肉の活動」，属被动句主体",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2013-cloze-01|body|b1046",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "被动句中的动作主体",
+          "meaning": "由、被（毛发）",
+          "reason": "后项「つくられ」为被动，前项「毛」是构成空气层的施动者",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2012-cloze-01|body|b223",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示原因",
+          "meaning": "由于……",
+          "reason": "「により」前接「時間的、経済的事情」等事态名词，后项为既成的增減结果，表原因",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2012-translation-01|body|b39",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "被动句中的动作主体",
+          "meaning": "由（电视）",
+          "reason": "后接被动「与えられる」，前项「このテレビ」为给予动作的施动方",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2010-translation-01|body|b529",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示原因",
+          "meaning": "由于……",
+          "reason": "「ことによって」前为已然事态，后项「高くなった」为结果状态，表原因",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2010-translation-01|body|b576",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段（通过……、靠……）",
+          "meaning": "通过……",
+          "reason": "「ことによって」前为意志性动作，后项为有意的达成行为，表手段",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2009-translation-01|body|b387",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段（通过……、靠……）",
+          "meaning": "靠、借助……",
+          "reason": "前接名词「その花」「それ」，后项为借助该物达成目的的可能表达，表手段",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2009-translation-01|body|b504",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段（通过……、靠……）",
+          "meaning": "通过……",
+          "reason": "「ことによって」前为被动事态，后项「期し得る」为借此达成的结果，表手段",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}

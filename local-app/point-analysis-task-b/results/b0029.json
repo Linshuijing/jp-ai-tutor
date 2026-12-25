@@ -1,0 +1,109 @@
+{
+  "batch": "b0029",
+  "results": [
+    {
+      "id": "203-2017-translation-01|body|b155",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只有、仅仅",
+          "reason": "だけ＋が作主语，限定「実践性」这一项，与「すべてではありません」呼应",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2017-translation-01|body|b393",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "仅、只（此条件不够）",
+          "reason": "前句「というだけでは」接引用句节表仅此条件；后句だけでなく属用法3",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b72",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "唯独、只有",
+          "reason": "だけ＋が，限定「自分が新しく知ったこと」为唯一对象",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b292",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "相应的量",
+          "meaning": "相应的、那么些",
+          "reason": "それだけの＋名词表程度上的相应量，不属本考点限定用法",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2015-translation-01|body|b845",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "相应的程度",
+          "meaning": "相应地、那么",
+          "reason": "それだけ修饰「気を張って」表程度相应，不属本考点用法",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2014-cloze-01|body|b952",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接接续",
+          "meaning": "不过、虽然",
+          "reason": "だけれど为逆接接续词（のだ＋けれど），并非「だけ」限定用法",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2014-translation-01|body|b208",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "仅靠、只",
+          "reason": "だけでは接名词表仅此手段不够，属限定并用条件",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2014-translation-01|body|b1165",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "だけでなく（不仅）",
+          "meaning": "不仅……而且",
+          "reason": "だけでなく后接「小学校から…も」，构成并列累加",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

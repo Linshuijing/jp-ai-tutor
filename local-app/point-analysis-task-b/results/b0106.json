@@ -1,0 +1,109 @@
+{
+  "batch": "b0106",
+  "results": [
+    {
+      "id": "203-2018-translation-01|body|b36",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも全面肯定",
+          "meaning": "无论是谁、任何人",
+          "reason": "「誰でも」为疑问词加でも，表无例外地全部肯定",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2017-cloze-01|body|b410",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "表示举例",
+          "meaning": "中学也好、高中也好",
+          "reason": "「中学でも、高校でも」并列名词，举出代表性场合并列",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2017-translation-01|body|b707",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "表示举例",
+          "meaning": "理科也好文科也好",
+          "reason": "「理科系でも文科系でも」重复同一名词性成分，举同类事例",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2016-cloze-01|body|b311",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "表示举例",
+          "meaning": "也不是中秋（之类）",
+          "reason": "「中秋でもありません」接名词后与否定呼应，提示一例",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2015-translation-01|body|b238",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接接续词",
+          "meaning": "但是、不过",
+          "reason": "句首でも作连接词表转折，不属本考点用法",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2015-translation-01|body|b385",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも全面肯定",
+          "meaning": "多少都能、无论多少",
+          "reason": "「いくら」为疑问词，后续でも构成全面肯定",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2015-translation-01|body|b641",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも全面肯定",
+          "meaning": "无论怎样、不管怎么",
+          "reason": "「どう」为疑问词，接でも表任何情况都成立",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2015-translation-01|body|b770",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "即使是……也",
+          "reason": "前有「たとえ」呼应，举极端事例构成让步",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

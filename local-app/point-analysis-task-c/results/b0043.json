@@ -1,0 +1,70 @@
+{
+  "batch": "b0043",
+  "results": [
+    {
+      "id": "203-2017-reading-01|body|b358",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、光",
+          "meaning": "净是、光是",
+          "reason": "接名词「文章」＋である，限定范围并含消极评价，非刚完成",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b604",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点用法",
+          "meaning": "到了令人恼火的地步",
+          "reason": "「憎らしいばかりに」为程度＋原因用法，不属清单四项",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-04|body|b474",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、光",
+          "meaning": "光是、一味",
+          "reason": "接名词「時間」＋が，表限定且带消极语感，与后项「減る」对照",
+          "confidence": 0.87
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-01|body|b225",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "不仅……而且",
+          "meaning": "不仅……",
+          "reason": "「ばかりでなく」后接「～も」，构成递进，属ばかりか类",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-01|body|b499",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、光",
+          "meaning": "一味、只",
+          "reason": "接名词「心構え」＋を，前有「ただ」呼应，表消极限定",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

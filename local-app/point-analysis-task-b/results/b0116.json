@@ -1,0 +1,31 @@
+{
+  "batch": "b0116",
+  "results": [
+    {
+      "id": "203-2025-cloze-01|body|b139",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "打算",
+          "meaning": "并没有打算、没想",
+          "reason": "前接「した」连体形，后接否定「つもりはなかった」，表意图",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2012-cloze-01|body|b822",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与事实不符，以为……",
+          "meaning": "自认为（其实未必如此）",
+          "reason": "前接状态「している」，后接「つもりだった」表自认，非意图",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

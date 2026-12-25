@@ -1,0 +1,109 @@
+{
+  "batch": "b0010",
+  "results": [
+    {
+      "id": "203-2017-translation-01|body|b597",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……这件事、……这一情况",
+          "reason": "「という」＋こと＋「です」将前项命题名词化并作句尾判断，属指代事件",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2017-translation-01|body|b707",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……的事情",
+          "reason": "「同じことですが」「重要なことは…ことなのです」均为名词化指代前述事项",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2017-translation-01|body|b805",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……这一情况",
+          "reason": "「ということです」接在谓语句后，把整个命题名词化作判断",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b72",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……的事",
+          "reason": "「知ったこと」「大事なこと」均以こと名词化前项内容，受だけ／だ修饰",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b621",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……的事、程度的事",
+          "reason": "「その程度のこと」指代前述事态，属形式名词指事用法",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b1073",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……这件事",
+          "reason": "「…のは…測定することです」句尾名词化，指代前述行为事件",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b308",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……的事（去年冬天的事）",
+          "reason": "「話題が出たのは…冬のことだった」以こと承接前述事件并作判断",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2012-cloze-01|body|b592",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……的事",
+          "reason": "「…のことだったのである」句尾用こと指代前述事态，空位后接の＋こと",
+          "confidence": 0.7
+        }
+      ]
+    }
+  ]
+}

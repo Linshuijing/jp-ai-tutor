@@ -1,0 +1,109 @@
+{
+  "batch": "b0136",
+  "results": [
+    {
+      "id": "203-2019-reading-04|body|b558",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "去取来、拿来",
+          "reason": "もらってくる表示去别处取得后再返回，属空间移动方向",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-04|body|b1144",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "逐渐被切实感受到",
+          "reason": "被动态实感＋てくる，表示感受逐渐产生，非空间移动",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-01|body|b210",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "（感觉）渐渐产生",
+          "reason": "気がしてくる接心理感觉，表感觉逐步浮现",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-01|body|b656",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "（饵料）自己游进来",
+          "reason": "入ってくる表由外向内移动，朝基准点靠近",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-02|body|b443",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "捡回来",
+          "reason": "拾ってくる指捡起后带回此处，属空间方向用法",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-02|body|b672",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "去扔掉（再回来）",
+          "reason": "捨ててくる表到外面做完再返回的空间移动，非时间或变化",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-02|body|b725",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "（忘在车上）就回来了",
+          "reason": "置き忘れてくる表离开某处后返回的空间用法",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b705",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "渐渐腻烦起来",
+          "reason": "飽きてくる接心理状态，表状态开始出现并加剧",
+          "confidence": 0.88
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0187",
+  "results": [
+    {
+      "id": "203-2012-reading-03|body|b757",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像……这样的（用途类别）",
+          "reason": "「ような」直接修饰名词「用途別」，前举「乗用」「荷運び」为代表性例子",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-03|body|b966",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文",
+          "meaning": "这样的（指前文所述差异）",
+          "reason": "「このような」＋名词，指代上文已述的种种差异，非列举实例",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-04|body|b819",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "像月亮那样（小）",
+          "reason": "「のように」后接形容词「小さかった」，以月作比状其状态",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-01|body|b559",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测",
+          "meaning": "似乎、好像（没浮现印象）",
+          "reason": "「ようだ」结句，前接过去否定「湧かなかった」，为委婉推断",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-02|body|b811",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像……一样的东西",
+          "reason": "「ような」修饰名词「もの」，举出「美しい」这类代表情形",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-01|body|b736",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文",
+          "meaning": "正如刚才所说",
+          "reason": "「言うように」引接前文已述内容，属指示前文用法",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-01|body|b823",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "目的",
+          "meaning": "为了让人明白（而说明）",
+          "reason": "「ように」后接意志请求「説明しろ」，表达到成目的",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-01|body|b902",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文",
+          "meaning": "像那样（指前文所述情形）",
+          "reason": "「そのように」作状语回指上文所述方式，非比喻举例",
+          "confidence": 0.5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{"batch":"b0021","results":[
+{"id":"203-2018-cloze-01|usage|q13","judgments":[
+{"slot":"passage","usage":"3","label":"假定条件","meaning":"如果一直说这种话","reason":"「～ていると」表假定条件，后项为随之而来的结果","confidence":0.6},
+{"slot":"A","usage":"1","label":"恒常条件（一……就）","meaning":"减肥过度就会弄坏身体","reason":"「すると」表恒常、必然的归结","confidence":0.9},
+{"slot":"B","usage":"other","label":"并列、列举","meaning":"说与不说（结果相同）","reason":"「のと」为格助词的并列用法，不属接续助词と","confidence":0.7},
+{"slot":"C","usage":"4","label":"确定条件（一……原来）","meaning":"一上飞机（发现表弟坐在旁边）","reason":"「と」表确定条件，引出发现的场面","confidence":0.9},
+{"slot":"D","usage":"other","label":"引用内容","meaning":"她哭着说（朋友去世了）","reason":"「と」提示引用内容，属格助词用法","confidence":0.85}]}]}

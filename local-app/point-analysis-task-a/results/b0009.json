@@ -1,0 +1,7 @@
+{"batch":"b0009","results":[
+{"id":"203-2017-cloze-01|usage|q17","judgments":[
+{"slot":"passage","usage":"2","label":"原因、理由（因为……）","meaning":"因为能看得见","reason":"「ため」前接普通形，引出后项的原因","confidence":0.55},
+{"slot":"A","usage":"2","label":"原因、理由（因为……）","meaning":"因为夏天热（而畅销）","reason":"「た形＋ため」后项为既成事实，表原因","confidence":0.9},
+{"slot":"B","usage":"2","label":"原因、理由（因为……）","meaning":"因为台风要来","reason":"「基本形＋ため」引出事态的原因","confidence":0.85},
+{"slot":"C","usage":"2","label":"原因、理由（因为……）","meaning":"因为生活富裕了","reason":"「ために」后接变化事实，表原因","confidence":0.85},
+{"slot":"D","usage":"1","label":"目的（为了……）","meaning":"为了留学（而攒钱）","reason":"后项为意志性动作，表目的","confidence":0.95}]}]}

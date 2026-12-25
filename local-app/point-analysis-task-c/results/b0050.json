@@ -1,0 +1,109 @@
+{
+  "batch": "b0050",
+  "results": [
+    {
+      "id": "203-2025-reading-01|body|b681",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只有……（并非只有）",
+          "reason": "だけ＋が＋否定谓语，限定范围并否定其唯一性",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-01|body|b812",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只是、仅是",
+          "reason": "名词「かけ声」＋だけ＋であって，限定为仅此而已",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-03|body|b830",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "仅靠、只用",
+          "reason": "名词＋だけ＋で，表示仅凭某种手段",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b193",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只、仅",
+          "reason": "数量词「一つ」＋だけ，限定数量",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b413",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "这种程度量",
+          "meaning": "这么多的",
+          "reason": "これ＋だけ＋の＋名词表程度量，不属限定、だけあって、だけでなく",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b994",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "仅仅、只是",
+          "reason": "「ただ」呼应＋だけ＋の＋こと，限定为仅此一事",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b1254",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "光是、仅仅",
+          "reason": "动词た形＋だけで，表示仅做此动作即足够",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-01|body|b347",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只、单独",
+          "reason": "名词＋だけ＋を＋取る，限定对象为单个词语",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

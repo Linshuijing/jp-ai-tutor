@@ -1,0 +1,109 @@
+{
+  "batch": "b0105",
+  "results": [
+    {
+      "id": "203-2012-reading-04|body|b950",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "（正）显示出、表明着",
+          "reason": "示す是持续动词，接ている表示该作用正在持续进行",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-01|body|b66",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "每月（都）给",
+          "reason": "与「毎月」呼应，表示反复出现的习惯性行为",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-01|body|b103",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（变得）不同了",
+          "reason": "違う是状态性动词，ている表示变化后存续的状态，并非正在进行的动作",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-01|body|b230",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（平时）用钱买",
+          "reason": "描述孩子日常一贯的做法，属于习惯性反复",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-01|body|b491",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（已经）拥有好几个",
+          "reason": "持つ表示获得后的状态，ている表示这一结果状态的存续",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-01|body|b643",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "每月（固定）领取",
+          "reason": "「一ケ月…もらう」表示按月反复领取，属于习惯性反复",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-01|body|b789",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（一直）由我买",
+          "reason": "陈述一贯由自己承担购买，属于习惯性行为",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-01|body|b850",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "（正）象征着、体现着",
+          "reason": "象徴する是持续动词，接ている表示这一作用持续成立",
+          "confidence": 0.5
+        }
+      ]
+    }
+  ]
+}

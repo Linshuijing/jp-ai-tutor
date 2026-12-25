@@ -1,0 +1,3921 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-13T14:12:07.003Z",
+  "note": "考研日语 203 真题客观题参考答案（2011—2026）。字母与选项由公开解析资料逐题核对，按题号切分；仅供学习自检，非官方发布。",
+  "years": {
+    "2011": {
+      "year": 2011,
+      "meta": {
+        "confidence": "high",
+        "sources": [
+          "scripts/cloze/out/2011.source.txt",
+          "百度文库 2011 年考研日语真题答案"
+        ],
+        "readingLetters": "DBCCBDADBACBAADBDCCB"
+      },
+      "answers": {
+        "203-2011-cloze-01:1": {
+          "articleId": "203-2011-cloze-01",
+          "number": 1,
+          "letter": "B",
+          "option": "も"
+        },
+        "203-2011-cloze-01:2": {
+          "articleId": "203-2011-cloze-01",
+          "number": 2,
+          "letter": "C",
+          "option": "を"
+        },
+        "203-2011-cloze-01:3": {
+          "articleId": "203-2011-cloze-01",
+          "number": 3,
+          "letter": "A",
+          "option": "くれない"
+        },
+        "203-2011-cloze-01:4": {
+          "articleId": "203-2011-cloze-01",
+          "number": 4,
+          "letter": "A",
+          "option": "としても"
+        },
+        "203-2011-cloze-01:5": {
+          "articleId": "203-2011-cloze-01",
+          "number": 5,
+          "letter": "D",
+          "option": "ために"
+        },
+        "203-2011-cloze-01:6": {
+          "articleId": "203-2011-cloze-01",
+          "number": 6,
+          "letter": "A",
+          "option": "ただ"
+        },
+        "203-2011-cloze-01:7": {
+          "articleId": "203-2011-cloze-01",
+          "number": 7,
+          "letter": "B",
+          "option": "ぶり"
+        },
+        "203-2011-cloze-01:8": {
+          "articleId": "203-2011-cloze-01",
+          "number": 8,
+          "letter": "C",
+          "option": "かぎり"
+        },
+        "203-2011-cloze-01:9": {
+          "articleId": "203-2011-cloze-01",
+          "number": 9,
+          "letter": "D",
+          "option": "もはや"
+        },
+        "203-2011-cloze-01:10": {
+          "articleId": "203-2011-cloze-01",
+          "number": 10,
+          "letter": "C",
+          "option": "どうやら"
+        },
+        "203-2011-cloze-01:11": {
+          "articleId": "203-2011-cloze-01",
+          "number": 11,
+          "letter": "B",
+          "option": "とすれば"
+        },
+        "203-2011-cloze-01:12": {
+          "articleId": "203-2011-cloze-01",
+          "number": 12,
+          "letter": "D",
+          "option": "はず"
+        },
+        "203-2011-cloze-01:13": {
+          "articleId": "203-2011-cloze-01",
+          "number": 13,
+          "letter": "C",
+          "option": "彼女は5キロほども体重が増えた。"
+        },
+        "203-2011-cloze-01:14": {
+          "articleId": "203-2011-cloze-01",
+          "number": 14,
+          "letter": "A",
+          "option": "長江デルタに分布している水路の長さは世界一とのことだ。"
+        },
+        "203-2011-cloze-01:15": {
+          "articleId": "203-2011-cloze-01",
+          "number": 15,
+          "letter": "B",
+          "option": "アルバイトをしながら卒業までがんばった。"
+        },
+        "203-2011-cloze-01:16": {
+          "articleId": "203-2011-cloze-01",
+          "number": 16,
+          "letter": "B",
+          "option": "おじいさまからそのようにおっしゃられて困った。"
+        },
+        "203-2011-cloze-01:17": {
+          "articleId": "203-2011-cloze-01",
+          "number": 17,
+          "letter": "A",
+          "option": "田中さんは黒ぶちのメガネをかけている。"
+        },
+        "203-2011-cloze-01:18": {
+          "articleId": "203-2011-cloze-01",
+          "number": 18,
+          "letter": "D",
+          "option": "竹が茂った庭に、金魚のいる池がある。"
+        },
+        "203-2011-cloze-01:19": {
+          "articleId": "203-2011-cloze-01",
+          "number": 19,
+          "letter": "D",
+          "option": "そっちょく"
+        },
+        "203-2011-cloze-01:20": {
+          "articleId": "203-2011-cloze-01",
+          "number": 20,
+          "letter": "A",
+          "option": "むごん"
+        }
+      }
+    },
+    "2012": {
+      "year": 2012,
+      "meta": {
+        "confidence": "medium",
+        "sources": [
+          "百度文库 2012 年日语参考答案"
+        ],
+        "note": "原站 21—25 写作 CDDAAA（6 字母），系多打一个 A，按 CDDAA 录入。"
+      },
+      "answers": {
+        "203-2012-cloze-01:1": {
+          "articleId": "203-2012-cloze-01",
+          "number": 1,
+          "letter": "B",
+          "option": "たんなる"
+        },
+        "203-2012-cloze-01:2": {
+          "articleId": "203-2012-cloze-01",
+          "number": 2,
+          "letter": "D",
+          "option": "で"
+        },
+        "203-2012-cloze-01:3": {
+          "articleId": "203-2012-cloze-01",
+          "number": 3,
+          "letter": "A",
+          "option": "と"
+        },
+        "203-2012-cloze-01:4": {
+          "articleId": "203-2012-cloze-01",
+          "number": 4,
+          "letter": "D",
+          "option": "ばかりに"
+        },
+        "203-2012-cloze-01:5": {
+          "articleId": "203-2012-cloze-01",
+          "number": 5,
+          "letter": "B",
+          "option": "ところが"
+        },
+        "203-2012-cloze-01:6": {
+          "articleId": "203-2012-cloze-01",
+          "number": 6,
+          "letter": "C",
+          "option": "は"
+        },
+        "203-2012-cloze-01:7": {
+          "articleId": "203-2012-cloze-01",
+          "number": 7,
+          "letter": "D",
+          "option": "まで"
+        },
+        "203-2012-cloze-01:8": {
+          "articleId": "203-2012-cloze-01",
+          "number": 8,
+          "letter": "C",
+          "option": "そのもの"
+        },
+        "203-2012-cloze-01:9": {
+          "articleId": "203-2012-cloze-01",
+          "number": 9,
+          "letter": "B",
+          "option": "さて"
+        },
+        "203-2012-cloze-01:10": {
+          "articleId": "203-2012-cloze-01",
+          "number": 10,
+          "letter": "D",
+          "option": "さらに"
+        },
+        "203-2012-cloze-01:11": {
+          "articleId": "203-2012-cloze-01",
+          "number": 11,
+          "letter": "B",
+          "option": "では"
+        },
+        "203-2012-cloze-01:12": {
+          "articleId": "203-2012-cloze-01",
+          "number": 12,
+          "letter": "D",
+          "option": "といえば"
+        },
+        "203-2012-cloze-01:13": {
+          "articleId": "203-2012-cloze-01",
+          "number": 13,
+          "letter": "A",
+          "option": "不注意"
+        },
+        "203-2012-cloze-01:14": {
+          "articleId": "203-2012-cloze-01",
+          "number": 14,
+          "letter": "A",
+          "option": "今日は、忙しいときに、客に来られて何もできなかった。"
+        },
+        "203-2012-cloze-01:15": {
+          "articleId": "203-2012-cloze-01",
+          "number": 15,
+          "letter": "B",
+          "option": "昨日からの大雪は、一夜明けた今も依然として降り続いている。"
+        },
+        "203-2012-cloze-01:16": {
+          "articleId": "203-2012-cloze-01",
+          "number": 16,
+          "letter": "B",
+          "option": "私も参加するつもりだったのだが、都合で行けなくなりました。"
+        },
+        "203-2012-cloze-01:17": {
+          "articleId": "203-2012-cloze-01",
+          "number": 17,
+          "letter": "D",
+          "option": "埃が多いので、窓はしっかり閉めてください。"
+        },
+        "203-2012-cloze-01:18": {
+          "articleId": "203-2012-cloze-01",
+          "number": 18,
+          "letter": "A",
+          "option": "ケンカするはずがない。"
+        },
+        "203-2012-cloze-01:19": {
+          "articleId": "203-2012-cloze-01",
+          "number": 19,
+          "letter": "C",
+          "option": "すき"
+        },
+        "203-2012-cloze-01:20": {
+          "articleId": "203-2012-cloze-01",
+          "number": 20,
+          "letter": "D",
+          "option": "みげん"
+        },
+        "203-2012-reading-01:21": {
+          "articleId": "203-2012-reading-01",
+          "number": 21,
+          "letter": "C",
+          "option": "多様な森林"
+        },
+        "203-2012-reading-01:22": {
+          "articleId": "203-2012-reading-01",
+          "number": 22,
+          "letter": "D",
+          "option": "巨大な生命体からの恩恵"
+        },
+        "203-2012-reading-01:23": {
+          "articleId": "203-2012-reading-01",
+          "number": 23,
+          "letter": "D",
+          "option": "森は建築材を得るための偏った生産の場となってしまい、生き物が生きにくくなってしまっているから"
+        },
+        "203-2012-reading-01:24": {
+          "articleId": "203-2012-reading-01",
+          "number": 24,
+          "letter": "A",
+          "option": "日本の森林が減少しているだけでなく、国立公園内での人工林が多くなりつつあるということを嘆いている。"
+        },
+        "203-2012-reading-01:25": {
+          "articleId": "203-2012-reading-01",
+          "number": 25,
+          "letter": "A",
+          "option": "都会生活を続けていると、人工的な自然を見るのが好きになってしまうから"
+        },
+        "203-2012-reading-02:26": {
+          "articleId": "203-2012-reading-02",
+          "number": 26,
+          "letter": "C",
+          "option": "気づくように"
+        },
+        "203-2012-reading-02:27": {
+          "articleId": "203-2012-reading-02",
+          "number": 27,
+          "letter": "B",
+          "option": "人生のわかれ道で、自分で選択した道を急いでいるとき"
+        },
+        "203-2012-reading-02:28": {
+          "articleId": "203-2012-reading-02",
+          "number": 28,
+          "letter": "A",
+          "option": "だから"
+        },
+        "203-2012-reading-02:29": {
+          "articleId": "203-2012-reading-02",
+          "number": 29,
+          "letter": "C",
+          "option": "普通、自分では原因が分からず、恨みたくても恨む対象がないから"
+        },
+        "203-2012-reading-02:30": {
+          "articleId": "203-2012-reading-02",
+          "number": 30,
+          "letter": "A",
+          "option": "慎重に考えるのはいいが、うろうろしないことがもっとも大事である。"
+        },
+        "203-2012-reading-03:31": {
+          "articleId": "203-2012-reading-03",
+          "number": 31,
+          "letter": "B",
+          "option": "自分は悪くないのに先に謝ってしまうこと"
+        },
+        "203-2012-reading-03:32": {
+          "articleId": "203-2012-reading-03",
+          "number": 32,
+          "letter": "A",
+          "option": "どの国も自分の国のことなら知っているようだが、実はそうではない。"
+        },
+        "203-2012-reading-03:33": {
+          "articleId": "203-2012-reading-03",
+          "number": 33,
+          "letter": "D",
+          "option": "日本語の「ブリ」とアラビア語の「ラクダ」"
+        },
+        "203-2012-reading-03:34": {
+          "articleId": "203-2012-reading-03",
+          "number": 34,
+          "letter": "A",
+          "option": "ある民族で当然と思えることでも、他民族では理解できないこともある。"
+        },
+        "203-2012-reading-03:35": {
+          "articleId": "203-2012-reading-03",
+          "number": 35,
+          "letter": "B",
+          "option": "生活と文化"
+        },
+        "203-2012-reading-04:36": {
+          "articleId": "203-2012-reading-04",
+          "number": 36,
+          "letter": "A",
+          "option": "地球が汚れてきて住めなくなってきているという説"
+        },
+        "203-2012-reading-04:37": {
+          "articleId": "203-2012-reading-04",
+          "number": 37,
+          "letter": "A",
+          "option": "人間が住める天体に移住するのは現在の人間の能力では不可能だから"
+        },
+        "203-2012-reading-04:38": {
+          "articleId": "203-2012-reading-04",
+          "number": 38,
+          "letter": "C",
+          "option": "見つかったときに"
+        },
+        "203-2012-reading-04:39": {
+          "articleId": "203-2012-reading-04",
+          "number": 39,
+          "letter": "D",
+          "option": "植物が大気中の炭酸ガスを吸収し酸素を放出するという光合成を行っているので、地球上の大気には適度の酸素が含まれていること"
+        },
+        "203-2012-reading-04:40": {
+          "articleId": "203-2012-reading-04",
+          "number": 40,
+          "letter": "D",
+          "option": "地球の汚れがいっそう激しくなる可能性があるので、他の天体へ人間が移り住めるようにするため、宇宙科学の発達を急ぐ必要がある。"
+        }
+      }
+    },
+    "2013": {
+      "year": 2013,
+      "meta": {
+        "confidence": "medium",
+        "sources": [
+          "book118 2013年考研日语真题答案.pdf"
+        ],
+        "note": "同源文档后半 OCR 混乱；速查表清晰，Q1=C（まで）与原文「−数十度まで下がり」吻合。"
+      },
+      "answers": {
+        "203-2013-cloze-01:1": {
+          "articleId": "203-2013-cloze-01",
+          "number": 1,
+          "letter": "C",
+          "option": "まで"
+        },
+        "203-2013-cloze-01:2": {
+          "articleId": "203-2013-cloze-01",
+          "number": 2,
+          "letter": "A",
+          "option": "ほう"
+        },
+        "203-2013-cloze-01:3": {
+          "articleId": "203-2013-cloze-01",
+          "number": 3,
+          "letter": "D",
+          "option": "ていく"
+        },
+        "203-2013-cloze-01:4": {
+          "articleId": "203-2013-cloze-01",
+          "number": 4,
+          "letter": "B",
+          "option": "であっても"
+        },
+        "203-2013-cloze-01:5": {
+          "articleId": "203-2013-cloze-01",
+          "number": 5,
+          "letter": "B",
+          "option": "に"
+        },
+        "203-2013-cloze-01:6": {
+          "articleId": "203-2013-cloze-01",
+          "number": 6,
+          "letter": "D",
+          "option": "のは"
+        },
+        "203-2013-cloze-01:7": {
+          "articleId": "203-2013-cloze-01",
+          "number": 7,
+          "letter": "C",
+          "option": "を"
+        },
+        "203-2013-cloze-01:8": {
+          "articleId": "203-2013-cloze-01",
+          "number": 8,
+          "letter": "B",
+          "option": "のを"
+        },
+        "203-2013-cloze-01:9": {
+          "articleId": "203-2013-cloze-01",
+          "number": 9,
+          "letter": "D",
+          "option": "して"
+        },
+        "203-2013-cloze-01:10": {
+          "articleId": "203-2013-cloze-01",
+          "number": 10,
+          "letter": "A",
+          "option": "から"
+        },
+        "203-2013-cloze-01:11": {
+          "articleId": "203-2013-cloze-01",
+          "number": 11,
+          "letter": "B",
+          "option": "どうみても"
+        },
+        "203-2013-cloze-01:12": {
+          "articleId": "203-2013-cloze-01",
+          "number": 12,
+          "letter": "C",
+          "option": "につれて"
+        },
+        "203-2013-cloze-01:13": {
+          "articleId": "203-2013-cloze-01",
+          "number": 13,
+          "letter": "C",
+          "option": "ようになっている"
+        },
+        "203-2013-cloze-01:14": {
+          "articleId": "203-2013-cloze-01",
+          "number": 14,
+          "letter": "D",
+          "option": "この時間では、地下鉄も座るところもないくらい混んでいる。"
+        },
+        "203-2013-cloze-01:15": {
+          "articleId": "203-2013-cloze-01",
+          "number": 15,
+          "letter": "C",
+          "option": "彼はタクシーの運転手をしているそうです。"
+        },
+        "203-2013-cloze-01:16": {
+          "articleId": "203-2013-cloze-01",
+          "number": 16,
+          "letter": "A",
+          "option": "観光地は有名であるほど混んでいる。"
+        },
+        "203-2013-cloze-01:17": {
+          "articleId": "203-2013-cloze-01",
+          "number": 17,
+          "letter": "D",
+          "option": "この商品は子供向きに開発されたものだと聞いています。"
+        },
+        "203-2013-cloze-01:18": {
+          "articleId": "203-2013-cloze-01",
+          "number": 18,
+          "letter": "A",
+          "option": "この体育館は世界的有名な建築家によって設計されたそうです。"
+        },
+        "203-2013-cloze-01:19": {
+          "articleId": "203-2013-cloze-01",
+          "number": 19,
+          "letter": "D",
+          "option": "きんにく"
+        },
+        "203-2013-cloze-01:20": {
+          "articleId": "203-2013-cloze-01",
+          "number": 20,
+          "letter": "B",
+          "option": "てき"
+        },
+        "203-2013-reading-01:21": {
+          "articleId": "203-2013-reading-01",
+          "number": 21,
+          "letter": "B",
+          "option": "事実は科学の中に存在すること"
+        },
+        "203-2013-reading-01:22": {
+          "articleId": "203-2013-reading-01",
+          "number": 22,
+          "letter": "A",
+          "option": "「CO2増加による」ということは断定できないから"
+        },
+        "203-2013-reading-01:23": {
+          "articleId": "203-2013-reading-01",
+          "number": 23,
+          "letter": "C",
+          "option": "推論を事実として、採用しようとするから"
+        },
+        "203-2013-reading-01:24": {
+          "articleId": "203-2013-reading-01",
+          "number": 24,
+          "letter": "D",
+          "option": "「事実」とされていることは真理とは限らないこと"
+        },
+        "203-2013-reading-01:25": {
+          "articleId": "203-2013-reading-01",
+          "number": 25,
+          "letter": "A",
+          "option": "科学的推論と事実を区別しなければならない。"
+        },
+        "203-2013-reading-02:26": {
+          "articleId": "203-2013-reading-02",
+          "number": 26,
+          "letter": "A",
+          "option": "使う時の便利さ"
+        },
+        "203-2013-reading-02:27": {
+          "articleId": "203-2013-reading-02",
+          "number": 27,
+          "letter": "A",
+          "option": "足で操作しても壊れにくいように頑丈にできているから"
+        },
+        "203-2013-reading-02:28": {
+          "articleId": "203-2013-reading-02",
+          "number": 28,
+          "letter": "C",
+          "option": "室内の床は室外の地面の延長にあると考えられているから"
+        },
+        "203-2013-reading-02:29": {
+          "articleId": "203-2013-reading-02",
+          "number": 29,
+          "letter": "D",
+          "option": "腰より下で、誤って蹴っ飛ばしても構わないものしか存在しない場所"
+        },
+        "203-2013-reading-02:30": {
+          "articleId": "203-2013-reading-02",
+          "number": 30,
+          "letter": "D",
+          "option": "床は地面とは別感覚の平面で、そこに壊れやすいものや汚れやすいものでも置いていいと考えている。"
+        },
+        "203-2013-reading-03:31": {
+          "articleId": "203-2013-reading-03",
+          "number": 31,
+          "letter": "C",
+          "option": "好きでない人と一緒にいるときなどは気分が晴れないものである。"
+        },
+        "203-2013-reading-03:32": {
+          "articleId": "203-2013-reading-03",
+          "number": 32,
+          "letter": "A",
+          "option": "好きなことには積極的に近づき、嫌いなことは極力避けようとすること"
+        },
+        "203-2013-reading-03:33": {
+          "articleId": "203-2013-reading-03",
+          "number": 33,
+          "letter": "B",
+          "option": "嫌いなことをさせられて、つらそうな様子"
+        },
+        "203-2013-reading-03:34": {
+          "articleId": "203-2013-reading-03",
+          "number": 34,
+          "letter": "B",
+          "option": "その人が好きでなく、気が重くなり、話題も見つからないから"
+        },
+        "203-2013-reading-03:35": {
+          "articleId": "203-2013-reading-03",
+          "number": 35,
+          "letter": "B",
+          "option": "子どもの頃から、できることなら、好きなことだけに関与して生きていきたい。"
+        },
+        "203-2013-reading-04:36": {
+          "articleId": "203-2013-reading-04",
+          "number": 36,
+          "letter": "D",
+          "option": "誰にも邪魔をされることなく考えるという意味"
+        },
+        "203-2013-reading-04:37": {
+          "articleId": "203-2013-reading-04",
+          "number": 37,
+          "letter": "C",
+          "option": "人間は心の中の何かと調整するために暗闇が必要だということ"
+        },
+        "203-2013-reading-04:38": {
+          "articleId": "203-2013-reading-04",
+          "number": 38,
+          "letter": "D",
+          "option": "心が悪なるものに陥ってしまうおそれがあるから"
+        },
+        "203-2013-reading-04:39": {
+          "articleId": "203-2013-reading-04",
+          "number": 39,
+          "letter": "C",
+          "option": "同じ月を眺めているものが自分の他にもいるから"
+        },
+        "203-2013-reading-04:40": {
+          "articleId": "203-2013-reading-04",
+          "number": 40,
+          "letter": "D",
+          "option": "月を心の支えとしている国"
+        }
+      }
+    },
+    "2014": {
+      "year": 2014,
+      "meta": {
+        "confidence": "medium",
+        "sources": [
+          "微信公众号「真题天天练」2014 年真题参考答案",
+          "docin 2014 年真题及解析"
+        ]
+      },
+      "answers": {
+        "203-2014-cloze-01:1": {
+          "articleId": "203-2014-cloze-01",
+          "number": 1,
+          "letter": "C",
+          "option": "珍しく"
+        },
+        "203-2014-cloze-01:2": {
+          "articleId": "203-2014-cloze-01",
+          "number": 2,
+          "letter": "A",
+          "option": "に"
+        },
+        "203-2014-cloze-01:3": {
+          "articleId": "203-2014-cloze-01",
+          "number": 3,
+          "letter": "A",
+          "option": "なんと"
+        },
+        "203-2014-cloze-01:4": {
+          "articleId": "203-2014-cloze-01",
+          "number": 4,
+          "letter": "D",
+          "option": "ハンドル"
+        },
+        "203-2014-cloze-01:5": {
+          "articleId": "203-2014-cloze-01",
+          "number": 5,
+          "letter": "A",
+          "option": "いちいち"
+        },
+        "203-2014-cloze-01:6": {
+          "articleId": "203-2014-cloze-01",
+          "number": 6,
+          "letter": "C",
+          "option": "黙っていても"
+        },
+        "203-2014-cloze-01:7": {
+          "articleId": "203-2014-cloze-01",
+          "number": 7,
+          "letter": "B",
+          "option": "には"
+        },
+        "203-2014-cloze-01:8": {
+          "articleId": "203-2014-cloze-01",
+          "number": 8,
+          "letter": "B",
+          "option": "気がついた"
+        },
+        "203-2014-cloze-01:9": {
+          "articleId": "203-2014-cloze-01",
+          "number": 9,
+          "letter": "D",
+          "option": "感覚"
+        },
+        "203-2014-cloze-01:10": {
+          "articleId": "203-2014-cloze-01",
+          "number": 10,
+          "letter": "C",
+          "option": "によって"
+        },
+        "203-2014-cloze-01:11": {
+          "articleId": "203-2014-cloze-01",
+          "number": 11,
+          "letter": "A",
+          "option": "きっと"
+        },
+        "203-2014-cloze-01:12": {
+          "articleId": "203-2014-cloze-01",
+          "number": 12,
+          "letter": "B",
+          "option": "思いがけない事で大変驚く様子"
+        },
+        "203-2014-cloze-01:13": {
+          "articleId": "203-2014-cloze-01",
+          "number": 13,
+          "letter": "D",
+          "option": "先生は夕方の新幹線で東京駅をたって大阪へ向かった。"
+        },
+        "203-2014-cloze-01:14": {
+          "articleId": "203-2014-cloze-01",
+          "number": 14,
+          "letter": "D",
+          "option": "放送局のアナウンサーでもその字の読み方をよく間違える。"
+        },
+        "203-2014-cloze-01:15": {
+          "articleId": "203-2014-cloze-01",
+          "number": 15,
+          "letter": "C",
+          "option": "経済の発展は政治の影響を受けやすいとよく言われる。"
+        },
+        "203-2014-cloze-01:16": {
+          "articleId": "203-2014-cloze-01",
+          "number": 16,
+          "letter": "B",
+          "option": "タバコを吸いながら運転することは禁止されている。"
+        },
+        "203-2014-cloze-01:17": {
+          "articleId": "203-2014-cloze-01",
+          "number": 17,
+          "letter": "A",
+          "option": "見かける"
+        },
+        "203-2014-cloze-01:18": {
+          "articleId": "203-2014-cloze-01",
+          "number": 18,
+          "letter": "C",
+          "option": "あのとき病院に行ったら、手遅れにならなかっただろう。"
+        },
+        "203-2014-cloze-01:19": {
+          "articleId": "203-2014-cloze-01",
+          "number": 19,
+          "letter": "D",
+          "option": "てきおう"
+        },
+        "203-2014-cloze-01:20": {
+          "articleId": "203-2014-cloze-01",
+          "number": 20,
+          "letter": "B",
+          "option": "ひざ"
+        },
+        "203-2014-reading-01:21": {
+          "articleId": "203-2014-reading-01",
+          "number": 21,
+          "letter": "D",
+          "option": "表面的な強さを周りの人に誇示せず、自分の弱さを直視できる人"
+        },
+        "203-2014-reading-01:22": {
+          "articleId": "203-2014-reading-01",
+          "number": 22,
+          "letter": "C",
+          "option": "たとえば"
+        },
+        "203-2014-reading-01:23": {
+          "articleId": "203-2014-reading-01",
+          "number": 23,
+          "letter": "D",
+          "option": "それは心の本質的な弱さをかくすための偽りの強さそのものである。"
+        },
+        "203-2014-reading-01:24": {
+          "articleId": "203-2014-reading-01",
+          "number": 24,
+          "letter": "C",
+          "option": "本当は弱いところがあるのに、人の前で強い自分を演じ続けていたから"
+        },
+        "203-2014-reading-01:25": {
+          "articleId": "203-2014-reading-01",
+          "number": 25,
+          "letter": "B",
+          "option": "強い人間でも何かに失望して恼んている時、気弱さを感じることがある。"
+        },
+        "203-2014-reading-02:26": {
+          "articleId": "203-2014-reading-02",
+          "number": 26,
+          "letter": "A",
+          "option": "祭りは日本人の心のふるさとだと言われるほど大事なものだから"
+        },
+        "203-2014-reading-02:27": {
+          "articleId": "203-2014-reading-02",
+          "number": 27,
+          "letter": "A",
+          "option": "ところが"
+        },
+        "203-2014-reading-02:28": {
+          "articleId": "203-2014-reading-02",
+          "number": 28,
+          "letter": "B",
+          "option": "住民の地域や社会に对する関心を高め、その不満解消が実現できること"
+        },
+        "203-2014-reading-02:29": {
+          "articleId": "203-2014-reading-02",
+          "number": 29,
+          "letter": "B",
+          "option": "祭りの本来持つべきなつかしい匂いなどがほとんど感じられないから"
+        },
+        "203-2014-reading-02:30": {
+          "articleId": "203-2014-reading-02",
+          "number": 30,
+          "letter": "C",
+          "option": "スポーツ祭典は祭りとしての心理的な意味があるから若者に喜ばれるのである。"
+        },
+        "203-2014-reading-03:31": {
+          "articleId": "203-2014-reading-03",
+          "number": 31,
+          "letter": "A",
+          "option": "既存の制度"
+        },
+        "203-2014-reading-03:32": {
+          "articleId": "203-2014-reading-03",
+          "number": 32,
+          "letter": "B",
+          "option": "幸福は人間と自然を区別するものである。"
+        },
+        "203-2014-reading-03:33": {
+          "articleId": "203-2014-reading-03",
+          "number": 33,
+          "letter": "C",
+          "option": "すなわち"
+        },
+        "203-2014-reading-03:34": {
+          "articleId": "203-2014-reading-03",
+          "number": 34,
+          "letter": "B",
+          "option": "文明がテクノロジーへと転質し、文化の中身も変わったから"
+        },
+        "203-2014-reading-03:35": {
+          "articleId": "203-2014-reading-03",
+          "number": 35,
+          "letter": "A",
+          "option": "機械文明が発達している今日では、幸福の実体が揺さぶられている。"
+        },
+        "203-2014-reading-04:36": {
+          "articleId": "203-2014-reading-04",
+          "number": 36,
+          "letter": "B",
+          "option": "日常生活からの刺激に対して反応する意欲と情熱を失っている。"
+        },
+        "203-2014-reading-04:37": {
+          "articleId": "203-2014-reading-04",
+          "number": 37,
+          "letter": "C",
+          "option": "每日することが一杯あってたいへん忙しいが、充実感をまったく感じられない。"
+        },
+        "203-2014-reading-04:38": {
+          "articleId": "203-2014-reading-04",
+          "number": 38,
+          "letter": "A",
+          "option": "「自分からする」ことが非常に不足しているから"
+        },
+        "203-2014-reading-04:39": {
+          "articleId": "203-2014-reading-04",
+          "number": 39,
+          "letter": "D",
+          "option": "実体験などを通じて生きている実感を自分に持たせること"
+        },
+        "203-2014-reading-04:40": {
+          "articleId": "203-2014-reading-04",
+          "number": 40,
+          "letter": "C",
+          "option": "退屈な日常の世界から脱出して重みのある実在の世界を求めるのが大切だ。"
+        }
+      }
+    },
+    "2015": {
+      "year": 2015,
+      "meta": {
+        "confidence": "medium",
+        "sources": [
+          "book118 2015年考研日语答案.pdf",
+          "百度文库 2015年考研日语答案"
+        ],
+        "note": "原页为表格，按 1—5/6—10 及阅读第 1—4 篇列读取。"
+      },
+      "answers": {
+        "203-2015-cloze-01:1": {
+          "articleId": "203-2015-cloze-01",
+          "number": 1,
+          "letter": "D",
+          "option": "で"
+        },
+        "203-2015-cloze-01:2": {
+          "articleId": "203-2015-cloze-01",
+          "number": 2,
+          "letter": "C",
+          "option": "マフラー"
+        },
+        "203-2015-cloze-01:3": {
+          "articleId": "203-2015-cloze-01",
+          "number": 3,
+          "letter": "C",
+          "option": "もらう"
+        },
+        "203-2015-cloze-01:4": {
+          "articleId": "203-2015-cloze-01",
+          "number": 4,
+          "letter": "D",
+          "option": "にしたがって"
+        },
+        "203-2015-cloze-01:5": {
+          "articleId": "203-2015-cloze-01",
+          "number": 5,
+          "letter": "A",
+          "option": "かいて"
+        },
+        "203-2015-cloze-01:6": {
+          "articleId": "203-2015-cloze-01",
+          "number": 6,
+          "letter": "B",
+          "option": "に"
+        },
+        "203-2015-cloze-01:7": {
+          "articleId": "203-2015-cloze-01",
+          "number": 7,
+          "letter": "C",
+          "option": "すら"
+        },
+        "203-2015-cloze-01:8": {
+          "articleId": "203-2015-cloze-01",
+          "number": 8,
+          "letter": "B",
+          "option": "まで"
+        },
+        "203-2015-cloze-01:9": {
+          "articleId": "203-2015-cloze-01",
+          "number": 9,
+          "letter": "A",
+          "option": "頭を打った"
+        },
+        "203-2015-cloze-01:10": {
+          "articleId": "203-2015-cloze-01",
+          "number": 10,
+          "letter": "D",
+          "option": "めったに"
+        },
+        "203-2015-cloze-01:11": {
+          "articleId": "203-2015-cloze-01",
+          "number": 11,
+          "letter": "A",
+          "option": "そっと"
+        },
+        "203-2015-cloze-01:12": {
+          "articleId": "203-2015-cloze-01",
+          "number": 12,
+          "letter": "A",
+          "option": "誰かがいるように感じた。"
+        },
+        "203-2015-cloze-01:13": {
+          "articleId": "203-2015-cloze-01",
+          "number": 13,
+          "letter": "D",
+          "option": "これはクラスのことだから、みんなで一緒にやりましょう。"
+        },
+        "203-2015-cloze-01:14": {
+          "articleId": "203-2015-cloze-01",
+          "number": 14,
+          "letter": "B",
+          "option": "よく調べた結果、私が間違っていることが分かった。"
+        },
+        "203-2015-cloze-01:15": {
+          "articleId": "203-2015-cloze-01",
+          "number": 15,
+          "letter": "B",
+          "option": "いよいよ夕方が始まるころ"
+        },
+        "203-2015-cloze-01:16": {
+          "articleId": "203-2015-cloze-01",
+          "number": 16,
+          "letter": "A",
+          "option": "この店の寿司は安いし、おいしい。"
+        },
+        "203-2015-cloze-01:17": {
+          "articleId": "203-2015-cloze-01",
+          "number": 17,
+          "letter": "B",
+          "option": "成人の日、家族から祝福されながら過ごしました。"
+        },
+        "203-2015-cloze-01:18": {
+          "articleId": "203-2015-cloze-01",
+          "number": 18,
+          "letter": "D",
+          "option": "駅前で2 時間も待たされている彼は、まるで銅像のようになっています。"
+        },
+        "203-2015-cloze-01:19": {
+          "articleId": "203-2015-cloze-01",
+          "number": 19,
+          "letter": "C",
+          "option": "やど"
+        },
+        "203-2015-cloze-01:20": {
+          "articleId": "203-2015-cloze-01",
+          "number": 20,
+          "letter": "C",
+          "option": "つつ"
+        },
+        "203-2015-reading-01:21": {
+          "articleId": "203-2015-reading-01",
+          "number": 21,
+          "letter": "B",
+          "option": "若い日の自分の純真な姿に誇らしい気持ちが感じられるから"
+        },
+        "203-2015-reading-01:22": {
+          "articleId": "203-2015-reading-01",
+          "number": 22,
+          "letter": "A",
+          "option": "第三段落の内容を受けて説明している。"
+        },
+        "203-2015-reading-01:23": {
+          "articleId": "203-2015-reading-01",
+          "number": 23,
+          "letter": "C",
+          "option": "私たちの能力"
+        },
+        "203-2015-reading-01:24": {
+          "articleId": "203-2015-reading-01",
+          "number": 24,
+          "letter": "B",
+          "option": "青春時代に自分の力量を出し切らなかったから"
+        },
+        "203-2015-reading-01:25": {
+          "articleId": "203-2015-reading-01",
+          "number": 25,
+          "letter": "C",
+          "option": "若気のあやまちは、半ば後悔半ば誇らしい気持ちで回想されるものである。"
+        },
+        "203-2015-reading-02:26": {
+          "articleId": "203-2015-reading-02",
+          "number": 26,
+          "letter": "A",
+          "option": "長い間使わなかったナイフを久しぶりに手に取ったから"
+        },
+        "203-2015-reading-02:27": {
+          "articleId": "203-2015-reading-02",
+          "number": 27,
+          "letter": "B",
+          "option": "用具は機能のみを重視するのに対し、道具は機能だけでなく、使い続けることに意味がある。"
+        },
+        "203-2015-reading-02:28": {
+          "articleId": "203-2015-reading-02",
+          "number": 28,
+          "letter": "B",
+          "option": "職人さんが私の姿を追うように見送っていたこと"
+        },
+        "203-2015-reading-02:29": {
+          "articleId": "203-2015-reading-02",
+          "number": 29,
+          "letter": "B",
+          "option": "使用者に合わせて発条時計の調整を図ろうとする職人魂と、クオーツ時計の無機的な刻み方の冷たさ"
+        },
+        "203-2015-reading-02:30": {
+          "articleId": "203-2015-reading-02",
+          "number": 30,
+          "letter": "A",
+          "option": "若者には若者の、熟年者には熟年者の満ち足りた人生を送ることのできる可能性があること"
+        },
+        "203-2015-reading-03:31": {
+          "articleId": "203-2015-reading-03",
+          "number": 31,
+          "letter": "A",
+          "option": "愛馬の負担を必要以上に増やそうとしないから"
+        },
+        "203-2015-reading-03:32": {
+          "articleId": "203-2015-reading-03",
+          "number": 32,
+          "letter": "D",
+          "option": "ところが"
+        },
+        "203-2015-reading-03:33": {
+          "articleId": "203-2015-reading-03",
+          "number": 33,
+          "letter": "A",
+          "option": "何度もぶら下がった少女を捕まえられないので腹が立ったから"
+        },
+        "203-2015-reading-03:34": {
+          "articleId": "203-2015-reading-03",
+          "number": 34,
+          "letter": "C",
+          "option": "足から血を出しても追いかけてくる少女に感心同情し、また心配した気持ち"
+        },
+        "203-2015-reading-03:35": {
+          "articleId": "203-2015-reading-03",
+          "number": 35,
+          "letter": "B",
+          "option": "少女は馬車の後ろにぶら下がっている街道の子供たちと違い、港まで行くために馬車を追いかけている。"
+        },
+        "203-2015-reading-04:36": {
+          "articleId": "203-2015-reading-04",
+          "number": 36,
+          "letter": "D",
+          "option": "自分が正確だと思っていた地球の形についての認識が間違っていたから"
+        },
+        "203-2015-reading-04:37": {
+          "articleId": "203-2015-reading-04",
+          "number": 37,
+          "letter": "C",
+          "option": "地球の形をみかんの形として理解するのは、学問的で正確だと確信していた。"
+        },
+        "203-2015-reading-04:38": {
+          "articleId": "203-2015-reading-04",
+          "number": 38,
+          "letter": "D",
+          "option": "この文章はその啓蒙の意味が今でも全く変わっていないから"
+        },
+        "203-2015-reading-04:39": {
+          "articleId": "203-2015-reading-04",
+          "number": 39,
+          "letter": "D",
+          "option": "すなわち"
+        },
+        "203-2015-reading-04:40": {
+          "articleId": "203-2015-reading-04",
+          "number": 40,
+          "letter": "C",
+          "option": "学問的に正確な知識が普及しても、人々がそれを間違って受け取り、対象の本質などを誤解する危険がある。"
+        }
+      }
+    },
+    "2016": {
+      "year": 2016,
+      "meta": {
+        "confidence": "high",
+        "sources": [
+          "中公考研 2016全国硕士研究生统考日语答案",
+          "第二来源交叉一致"
+        ]
+      },
+      "answers": {
+        "203-2016-cloze-01:1": {
+          "articleId": "203-2016-cloze-01",
+          "number": 1,
+          "letter": "B",
+          "option": "まだ"
+        },
+        "203-2016-cloze-01:2": {
+          "articleId": "203-2016-cloze-01",
+          "number": 2,
+          "letter": "C",
+          "option": "を"
+        },
+        "203-2016-cloze-01:3": {
+          "articleId": "203-2016-cloze-01",
+          "number": 3,
+          "letter": "B",
+          "option": "せる"
+        },
+        "203-2016-cloze-01:4": {
+          "articleId": "203-2016-cloze-01",
+          "number": 4,
+          "letter": "A",
+          "option": "変わる"
+        },
+        "203-2016-cloze-01:5": {
+          "articleId": "203-2016-cloze-01",
+          "number": 5,
+          "letter": "D",
+          "option": "せずに"
+        },
+        "203-2016-cloze-01:6": {
+          "articleId": "203-2016-cloze-01",
+          "number": 6,
+          "letter": "A",
+          "option": "このように"
+        },
+        "203-2016-cloze-01:7": {
+          "articleId": "203-2016-cloze-01",
+          "number": 7,
+          "letter": "C",
+          "option": "も"
+        },
+        "203-2016-cloze-01:8": {
+          "articleId": "203-2016-cloze-01",
+          "number": 8,
+          "letter": "C",
+          "option": "だけ"
+        },
+        "203-2016-cloze-01:9": {
+          "articleId": "203-2016-cloze-01",
+          "number": 9,
+          "letter": "A",
+          "option": "として"
+        },
+        "203-2016-cloze-01:10": {
+          "articleId": "203-2016-cloze-01",
+          "number": 10,
+          "letter": "B",
+          "option": "少なくとも"
+        },
+        "203-2016-cloze-01:11": {
+          "articleId": "203-2016-cloze-01",
+          "number": 11,
+          "letter": "D",
+          "option": "では"
+        },
+        "203-2016-cloze-01:12": {
+          "articleId": "203-2016-cloze-01",
+          "number": 12,
+          "letter": "A",
+          "option": "用事のある人は来なくてもいい。"
+        },
+        "203-2016-cloze-01:13": {
+          "articleId": "203-2016-cloze-01",
+          "number": 13,
+          "letter": "B",
+          "option": "緊張して、意見が言い出せない。"
+        },
+        "203-2016-cloze-01:14": {
+          "articleId": "203-2016-cloze-01",
+          "number": 14,
+          "letter": "C",
+          "option": "分からなくて困った。そこで、先生に尋ねた。"
+        },
+        "203-2016-cloze-01:15": {
+          "articleId": "203-2016-cloze-01",
+          "number": 15,
+          "letter": "D",
+          "option": "彼がよく人を助けるように私もよくお年寄りに席を譲る。"
+        },
+        "203-2016-cloze-01:16": {
+          "articleId": "203-2016-cloze-01",
+          "number": 16,
+          "letter": "C",
+          "option": "展示会は来る 5 月に開かれる予定だ。"
+        },
+        "203-2016-cloze-01:17": {
+          "articleId": "203-2016-cloze-01",
+          "number": 17,
+          "letter": "C",
+          "option": "季節の実感との一致を図る。"
+        },
+        "203-2016-cloze-01:18": {
+          "articleId": "203-2016-cloze-01",
+          "number": 18,
+          "letter": "B",
+          "option": "うわさが学校中に広まっている。"
+        },
+        "203-2016-cloze-01:19": {
+          "articleId": "203-2016-cloze-01",
+          "number": 19,
+          "letter": "B",
+          "option": "ひづけ"
+        },
+        "203-2016-cloze-01:20": {
+          "articleId": "203-2016-cloze-01",
+          "number": 20,
+          "letter": "A",
+          "option": "つゆ"
+        },
+        "203-2016-reading-01:21": {
+          "articleId": "203-2016-reading-01",
+          "number": 21,
+          "letter": "B",
+          "option": "歩くリズムから会社の業績が予測できると思うから"
+        },
+        "203-2016-reading-01:22": {
+          "articleId": "203-2016-reading-01",
+          "number": 22,
+          "letter": "C",
+          "option": "任務が達成できなければ、給料が出なかったりすること"
+        },
+        "203-2016-reading-01:23": {
+          "articleId": "203-2016-reading-01",
+          "number": 23,
+          "letter": "B",
+          "option": "成績の悪い社員を笑って、みんなではずかしめようとしている。"
+        },
+        "203-2016-reading-01:24": {
+          "articleId": "203-2016-reading-01",
+          "number": 24,
+          "letter": "A",
+          "option": "客を客とも思わない、軽視したから"
+        },
+        "203-2016-reading-01:25": {
+          "articleId": "203-2016-reading-01",
+          "number": 25,
+          "letter": "B",
+          "option": "ノルマ達成に翻弄される会社がほんとうに活気ある会社といえるであろうか。"
+        },
+        "203-2016-reading-02:26": {
+          "articleId": "203-2016-reading-02",
+          "number": 26,
+          "letter": "A",
+          "option": "吟味に吟味された言葉"
+        },
+        "203-2016-reading-02:27": {
+          "articleId": "203-2016-reading-02",
+          "number": 27,
+          "letter": "B",
+          "option": "祖母と別れるときの光の挨拶のこと"
+        },
+        "203-2016-reading-02:28": {
+          "articleId": "203-2016-reading-02",
+          "number": 28,
+          "letter": "D",
+          "option": "元気を出して、しっかり生きてください"
+        },
+        "203-2016-reading-02:29": {
+          "articleId": "203-2016-reading-02",
+          "number": 29,
+          "letter": "B",
+          "option": "光のことばにある種の力づけを感じたから"
+        },
+        "203-2016-reading-02:30": {
+          "articleId": "203-2016-reading-02",
+          "number": 30,
+          "letter": "D",
+          "option": "死がおとずれるとき。"
+        },
+        "203-2016-reading-03:31": {
+          "articleId": "203-2016-reading-03",
+          "number": 31,
+          "letter": "D",
+          "option": "関東弁を標準語·共通語と言っても、一方言であることには変わりがない。"
+        },
+        "203-2016-reading-03:32": {
+          "articleId": "203-2016-reading-03",
+          "number": 32,
+          "letter": "B",
+          "option": "標準語らしきもの"
+        },
+        "203-2016-reading-03:33": {
+          "articleId": "203-2016-reading-03",
+          "number": 33,
+          "letter": "C",
+          "option": "標準語を話そうとすることで一生懸命になっているから"
+        },
+        "203-2016-reading-03:34": {
+          "articleId": "203-2016-reading-03",
+          "number": 34,
+          "letter": "C",
+          "option": "躍動する心の動きを全く表現できぬほど"
+        },
+        "203-2016-reading-03:35": {
+          "articleId": "203-2016-reading-03",
+          "number": 35,
+          "letter": "A",
+          "option": "標準語を大阪の子供に強いるのは愚かなことだ。"
+        },
+        "203-2016-reading-04:36": {
+          "articleId": "203-2016-reading-04",
+          "number": 36,
+          "letter": "A",
+          "option": "一方"
+        },
+        "203-2016-reading-04:37": {
+          "articleId": "203-2016-reading-04",
+          "number": 37,
+          "letter": "A",
+          "option": "時間"
+        },
+        "203-2016-reading-04:38": {
+          "articleId": "203-2016-reading-04",
+          "number": 38,
+          "letter": "D",
+          "option": "自分の書いたものに再び目を通したり、見直したりすること"
+        },
+        "203-2016-reading-04:39": {
+          "articleId": "203-2016-reading-04",
+          "number": 39,
+          "letter": "A",
+          "option": "多くの人が共有できるように本として整理し、出版したもの"
+        },
+        "203-2016-reading-04:40": {
+          "articleId": "203-2016-reading-04",
+          "number": 40,
+          "letter": "A",
+          "option": "現代社会が成り立つ土台となる。"
+        }
+      }
+    },
+    "2017": {
+      "year": 2017,
+      "meta": {
+        "confidence": "high",
+        "sources": [
+          "过级鸭 guojiya.cn/exam/nej_203_2017 逐题答案",
+          "book118 2017年考研日语203解析.pdf"
+        ]
+      },
+      "answers": {
+        "203-2017-cloze-01:1": {
+          "articleId": "203-2017-cloze-01",
+          "number": 1,
+          "letter": "B",
+          "option": "を"
+        },
+        "203-2017-cloze-01:2": {
+          "articleId": "203-2017-cloze-01",
+          "number": 2,
+          "letter": "A",
+          "option": "思わず"
+        },
+        "203-2017-cloze-01:3": {
+          "articleId": "203-2017-cloze-01",
+          "number": 3,
+          "letter": "B",
+          "option": "対する"
+        },
+        "203-2017-cloze-01:4": {
+          "articleId": "203-2017-cloze-01",
+          "number": 4,
+          "letter": "D",
+          "option": "ことに"
+        },
+        "203-2017-cloze-01:5": {
+          "articleId": "203-2017-cloze-01",
+          "number": 5,
+          "letter": "A",
+          "option": "スター"
+        },
+        "203-2017-cloze-01:6": {
+          "articleId": "203-2017-cloze-01",
+          "number": 6,
+          "letter": "C",
+          "option": "なんで"
+        },
+        "203-2017-cloze-01:7": {
+          "articleId": "203-2017-cloze-01",
+          "number": 7,
+          "letter": "B",
+          "option": "には"
+        },
+        "203-2017-cloze-01:8": {
+          "articleId": "203-2017-cloze-01",
+          "number": 8,
+          "letter": "D",
+          "option": "について"
+        },
+        "203-2017-cloze-01:9": {
+          "articleId": "203-2017-cloze-01",
+          "number": 9,
+          "letter": "C",
+          "option": "ずっと"
+        },
+        "203-2017-cloze-01:10": {
+          "articleId": "203-2017-cloze-01",
+          "number": 10,
+          "letter": "A",
+          "option": "てきた"
+        },
+        "203-2017-cloze-01:11": {
+          "articleId": "203-2017-cloze-01",
+          "number": 11,
+          "letter": "D",
+          "option": "てもらった"
+        },
+        "203-2017-cloze-01:12": {
+          "articleId": "203-2017-cloze-01",
+          "number": 12,
+          "letter": "C",
+          "option": "こと"
+        },
+        "203-2017-cloze-01:13": {
+          "articleId": "203-2017-cloze-01",
+          "number": 13,
+          "letter": "D",
+          "option": "車を運転しながら、電話をかけるのは危ないことだ。"
+        },
+        "203-2017-cloze-01:14": {
+          "articleId": "203-2017-cloze-01",
+          "number": 14,
+          "letter": "B",
+          "option": "もう 10時だから、どこのデパートも閉まっていると思う。"
+        },
+        "203-2017-cloze-01:15": {
+          "articleId": "203-2017-cloze-01",
+          "number": 15,
+          "letter": "A",
+          "option": "わたしは夜型で、そんなに早くは起きられませんよ。"
+        },
+        "203-2017-cloze-01:16": {
+          "articleId": "203-2017-cloze-01",
+          "number": 16,
+          "letter": "A",
+          "option": "北京のような大都会で、住宅問題に悩んでいる若者が多い。"
+        },
+        "203-2017-cloze-01:17": {
+          "articleId": "203-2017-cloze-01",
+          "number": 17,
+          "letter": "D",
+          "option": "留学するために、一生懸命に働いてお金をためている。"
+        },
+        "203-2017-cloze-01:18": {
+          "articleId": "203-2017-cloze-01",
+          "number": 18,
+          "letter": "C",
+          "option": "この諺の意味は時間を大切にしなければならないということだ。"
+        },
+        "203-2017-cloze-01:19": {
+          "articleId": "203-2017-cloze-01",
+          "number": 19,
+          "letter": "B",
+          "option": "はあく"
+        },
+        "203-2017-cloze-01:20": {
+          "articleId": "203-2017-cloze-01",
+          "number": 20,
+          "letter": "C",
+          "option": "け"
+        },
+        "203-2017-reading-01:21": {
+          "articleId": "203-2017-reading-01",
+          "number": 21,
+          "letter": "C",
+          "option": "新聞の内容はどれもこれも大体同じで変化がほとんど見られないから"
+        },
+        "203-2017-reading-01:22": {
+          "articleId": "203-2017-reading-01",
+          "number": 22,
+          "letter": "B",
+          "option": "さて"
+        },
+        "203-2017-reading-01:23": {
+          "articleId": "203-2017-reading-01",
+          "number": 23,
+          "letter": "A",
+          "option": "字数の少ないコラムが当時の毎日新聞を支えていたこと"
+        },
+        "203-2017-reading-01:24": {
+          "articleId": "203-2017-reading-01",
+          "number": 24,
+          "letter": "C",
+          "option": "ニュースを即刻に報道する面において新聞はテレビには勝てないから"
+        },
+        "203-2017-reading-01:25": {
+          "articleId": "203-2017-reading-01",
+          "number": 25,
+          "letter": "A",
+          "option": "現在の新聞をつくる人たちは自分が文章で生きていることを完全に忘れた。"
+        },
+        "203-2017-reading-02:26": {
+          "articleId": "203-2017-reading-02",
+          "number": 26,
+          "letter": "B",
+          "option": "タイプのような実用的なもの"
+        },
+        "203-2017-reading-02:27": {
+          "articleId": "203-2017-reading-02",
+          "number": 27,
+          "letter": "A",
+          "option": "いつも他人に注目されて模倣されていることをよく知っているから"
+        },
+        "203-2017-reading-02:28": {
+          "articleId": "203-2017-reading-02",
+          "number": 28,
+          "letter": "D",
+          "option": "学生はふけて落ち着いているけれども若さを失っていない先生が好きだから"
+        },
+        "203-2017-reading-02:29": {
+          "articleId": "203-2017-reading-02",
+          "number": 29,
+          "letter": "D",
+          "option": "願わないことであるが、父の死から考えさせられることがたくさんあったから"
+        },
+        "203-2017-reading-02:30": {
+          "articleId": "203-2017-reading-02",
+          "number": 30,
+          "letter": "C",
+          "option": "人の一生にあった先生の中で、願わないで教えを頂いた先生もいる。"
+        },
+        "203-2017-reading-03:31": {
+          "articleId": "203-2017-reading-03",
+          "number": 31,
+          "letter": "B",
+          "option": "ソ連人は欲しい物にあったら、いつでも買えるように買い物袋を持ち歩くこと"
+        },
+        "203-2017-reading-03:32": {
+          "articleId": "203-2017-reading-03",
+          "number": 32,
+          "letter": "D",
+          "option": "そとでの買い物のときも品物は袋に入って渡されるような便利な暮らし"
+        },
+        "203-2017-reading-03:33": {
+          "articleId": "203-2017-reading-03",
+          "number": 33,
+          "letter": "A",
+          "option": "何に出会うか"
+        },
+        "203-2017-reading-03:34": {
+          "articleId": "203-2017-reading-03",
+          "number": 34,
+          "letter": "A",
+          "option": "私たちの目の前に現れた自分の心が強く求めているもの"
+        },
+        "203-2017-reading-03:35": {
+          "articleId": "203-2017-reading-03",
+          "number": 35,
+          "letter": "C",
+          "option": "私達は精神的食糧になる何かを自ら取り入れようとする心構えを持つべきだ。"
+        },
+        "203-2017-reading-04:36": {
+          "articleId": "203-2017-reading-04",
+          "number": 36,
+          "letter": "C",
+          "option": "いっぽう"
+        },
+        "203-2017-reading-04:37": {
+          "articleId": "203-2017-reading-04",
+          "number": 37,
+          "letter": "C",
+          "option": "権威のある、患者に哀れな一面を示さない存在であるべきだ。"
+        },
+        "203-2017-reading-04:38": {
+          "articleId": "203-2017-reading-04",
+          "number": 38,
+          "letter": "B",
+          "option": "医者にビジネスに携わるための便利さを提供せねばならないから"
+        },
+        "203-2017-reading-04:39": {
+          "articleId": "203-2017-reading-04",
+          "number": 39,
+          "letter": "D",
+          "option": "医者は健康に良くないとわかっても、同じ姿勢で座りつづけざるを得ないから"
+        },
+        "203-2017-reading-04:40": {
+          "articleId": "203-2017-reading-04",
+          "number": 40,
+          "letter": "D",
+          "option": "医者の診療用の肘付きのいすは、安楽という大切な役割を果たしていない。"
+        }
+      }
+    },
+    "2018": {
+      "year": 2018,
+      "meta": {
+        "confidence": "high",
+        "sources": [
+          "过级鸭 guojiya.cn/exam/nej_203_2018 逐题答案",
+          "book118 考研日语真题2018年.docx",
+          "沪江网校 Q25 勘误"
+        ]
+      },
+      "answers": {
+        "203-2018-cloze-01:1": {
+          "articleId": "203-2018-cloze-01",
+          "number": 1,
+          "letter": "B",
+          "option": "が"
+        },
+        "203-2018-cloze-01:2": {
+          "articleId": "203-2018-cloze-01",
+          "number": 2,
+          "letter": "A",
+          "option": "どうも"
+        },
+        "203-2018-cloze-01:3": {
+          "articleId": "203-2018-cloze-01",
+          "number": 3,
+          "letter": "D",
+          "option": "連想して"
+        },
+        "203-2018-cloze-01:4": {
+          "articleId": "203-2018-cloze-01",
+          "number": 4,
+          "letter": "A",
+          "option": "結局は"
+        },
+        "203-2018-cloze-01:5": {
+          "articleId": "203-2018-cloze-01",
+          "number": 5,
+          "letter": "B",
+          "option": "それには"
+        },
+        "203-2018-cloze-01:6": {
+          "articleId": "203-2018-cloze-01",
+          "number": 6,
+          "letter": "C",
+          "option": "ていく"
+        },
+        "203-2018-cloze-01:7": {
+          "articleId": "203-2018-cloze-01",
+          "number": 7,
+          "letter": "A",
+          "option": "まず"
+        },
+        "203-2018-cloze-01:8": {
+          "articleId": "203-2018-cloze-01",
+          "number": 8,
+          "letter": "D",
+          "option": "身につける"
+        },
+        "203-2018-cloze-01:9": {
+          "articleId": "203-2018-cloze-01",
+          "number": 9,
+          "letter": "B",
+          "option": "決まっている"
+        },
+        "203-2018-cloze-01:10": {
+          "articleId": "203-2018-cloze-01",
+          "number": 10,
+          "letter": "C",
+          "option": "ずいぶん"
+        },
+        "203-2018-cloze-01:11": {
+          "articleId": "203-2018-cloze-01",
+          "number": 11,
+          "letter": "C",
+          "option": "に"
+        },
+        "203-2018-cloze-01:12": {
+          "articleId": "203-2018-cloze-01",
+          "number": 12,
+          "letter": "B",
+          "option": "にとっては"
+        },
+        "203-2018-cloze-01:13": {
+          "articleId": "203-2018-cloze-01",
+          "number": 13,
+          "letter": "A",
+          "option": "ダイエットをしすぎると、体をこわしてしまうよ。"
+        },
+        "203-2018-cloze-01:14": {
+          "articleId": "203-2018-cloze-01",
+          "number": 14,
+          "letter": "D",
+          "option": "宿題は来週出しなさい、もっとも早くできた人は明日出してもかまわない。"
+        },
+        "203-2018-cloze-01:15": {
+          "articleId": "203-2018-cloze-01",
+          "number": 15,
+          "letter": "B",
+          "option": "はまる可能性がある。"
+        },
+        "203-2018-cloze-01:16": {
+          "articleId": "203-2018-cloze-01",
+          "number": 16,
+          "letter": "D",
+          "option": "あと 5 分ぐらい待ってて、この手紙を書いてしまうから。"
+        },
+        "203-2018-cloze-01:17": {
+          "articleId": "203-2018-cloze-01",
+          "number": 17,
+          "letter": "C",
+          "option": "友達と国立美術館に行ったら、元の彼女にばったり会った。"
+        },
+        "203-2018-cloze-01:18": {
+          "articleId": "203-2018-cloze-01",
+          "number": 18,
+          "letter": "B",
+          "option": "辛い経験をした。"
+        },
+        "203-2018-cloze-01:19": {
+          "articleId": "203-2018-cloze-01",
+          "number": 19,
+          "letter": "A",
+          "option": "かた"
+        },
+        "203-2018-cloze-01:20": {
+          "articleId": "203-2018-cloze-01",
+          "number": 20,
+          "letter": "D",
+          "option": "さいじょう"
+        },
+        "203-2018-reading-01:21": {
+          "articleId": "203-2018-reading-01",
+          "number": 21,
+          "letter": "A",
+          "option": "動物は形態が人間に近ければ近いほど優秀だと思い込んでいたから"
+        },
+        "203-2018-reading-01:22": {
+          "articleId": "203-2018-reading-01",
+          "number": 22,
+          "letter": "C",
+          "option": "木に施そうとする動作による木のさまざまな反応"
+        },
+        "203-2018-reading-01:23": {
+          "articleId": "203-2018-reading-01",
+          "number": 23,
+          "letter": "A",
+          "option": "だから"
+        },
+        "203-2018-reading-01:24": {
+          "articleId": "203-2018-reading-01",
+          "number": 24,
+          "letter": "B",
+          "option": "人間は自己中心的だけでなく、攻撃性もある生き物だから"
+        },
+        "203-2018-reading-01:25": {
+          "articleId": "203-2018-reading-01",
+          "number": 25,
+          "letter": "A",
+          "option": "人類は努力したからこそ地球上の生物間の競争に勝ったのである。"
+        },
+        "203-2018-reading-02:26": {
+          "articleId": "203-2018-reading-02",
+          "number": 26,
+          "letter": "A",
+          "option": "石垣の下の道を通って駅のある繁華街のほうへ行くことができないから"
+        },
+        "203-2018-reading-02:27": {
+          "articleId": "203-2018-reading-02",
+          "number": 27,
+          "letter": "D",
+          "option": "自分がゴミを落とさなくても溝の掃除の責任を負わねばならないこと"
+        },
+        "203-2018-reading-02:28": {
+          "articleId": "203-2018-reading-02",
+          "number": 28,
+          "letter": "B",
+          "option": "ゴミとして捨てられたテレビを自分で処理しなくても済んだから"
+        },
+        "203-2018-reading-02:29": {
+          "articleId": "203-2018-reading-02",
+          "number": 29,
+          "letter": "D",
+          "option": "道徳や礼儀は学問と違って、学校や家庭の教育で躾けられるものではないから"
+        },
+        "203-2018-reading-02:30": {
+          "articleId": "203-2018-reading-02",
+          "number": 30,
+          "letter": "C",
+          "option": "家庭で厳しく躾けられた人でも公衆道徳に反するようなことをすることがある。"
+        },
+        "203-2018-reading-03:31": {
+          "articleId": "203-2018-reading-03",
+          "number": 31,
+          "letter": "D",
+          "option": "日本は過ぎ去って行く年を重視するが、欧米は新年を迎えることを重視する。"
+        },
+        "203-2018-reading-03:32": {
+          "articleId": "203-2018-reading-03",
+          "number": 32,
+          "letter": "A",
+          "option": "紅白歌合戦に出場できなかった女歌手が、人気回復に写真集を出すこと"
+        },
+        "203-2018-reading-03:33": {
+          "articleId": "203-2018-reading-03",
+          "number": 33,
+          "letter": "C",
+          "option": "欧米人のカードに、クリスマスと新年とのお祝いの言葉が一度に書かれること"
+        },
+        "203-2018-reading-03:34": {
+          "articleId": "203-2018-reading-03",
+          "number": 34,
+          "letter": "C",
+          "option": "年末の行事より新年を祝う行事をもっと熱心に行ってほしい。"
+        },
+        "203-2018-reading-03:35": {
+          "articleId": "203-2018-reading-03",
+          "number": 35,
+          "letter": "B",
+          "option": "過ぎ去って行く年に重点を置いている日本はもっと新年に期待をかけるべきだ。"
+        },
+        "203-2018-reading-04:36": {
+          "articleId": "203-2018-reading-04",
+          "number": 36,
+          "letter": "C",
+          "option": "怠けているような、愛想がいいような複雑な気持ち"
+        },
+        "203-2018-reading-04:37": {
+          "articleId": "203-2018-reading-04",
+          "number": 37,
+          "letter": "C",
+          "option": "尻尾を微かに振ること"
+        },
+        "203-2018-reading-04:38": {
+          "articleId": "203-2018-reading-04",
+          "number": 38,
+          "letter": "D",
+          "option": "人に煩わされず創作に専念していたい反面、無愛想に応対するわけにもいかないと思うようになったから"
+        },
+        "203-2018-reading-04:39": {
+          "articleId": "203-2018-reading-04",
+          "number": 39,
+          "letter": "B",
+          "option": "失礼だと気がつき努力はしているが、なかなか効果が見られない時"
+        },
+        "203-2018-reading-04:40": {
+          "articleId": "203-2018-reading-04",
+          "number": 40,
+          "letter": "D",
+          "option": "猫の動作を借りて、筆者の内心の思いをありのままに伝えようとしている点"
+        }
+      }
+    },
+    "2019": {
+      "year": 2019,
+      "meta": {
+        "confidence": "high",
+        "sources": [
+          "book118 2019年全国硕士研究生入学统一考试日语试题(参考答案)"
+        ]
+      },
+      "answers": {
+        "203-2019-cloze-01:1": {
+          "articleId": "203-2019-cloze-01",
+          "number": 1,
+          "letter": "C",
+          "option": "に"
+        },
+        "203-2019-cloze-01:2": {
+          "articleId": "203-2019-cloze-01",
+          "number": 2,
+          "letter": "D",
+          "option": "てもらう"
+        },
+        "203-2019-cloze-01:3": {
+          "articleId": "203-2019-cloze-01",
+          "number": 3,
+          "letter": "B",
+          "option": "により"
+        },
+        "203-2019-cloze-01:4": {
+          "articleId": "203-2019-cloze-01",
+          "number": 4,
+          "letter": "A",
+          "option": "には"
+        },
+        "203-2019-cloze-01:5": {
+          "articleId": "203-2019-cloze-01",
+          "number": 5,
+          "letter": "C",
+          "option": "に応じて"
+        },
+        "203-2019-cloze-01:6": {
+          "articleId": "203-2019-cloze-01",
+          "number": 6,
+          "letter": "D",
+          "option": "ケース"
+        },
+        "203-2019-cloze-01:7": {
+          "articleId": "203-2019-cloze-01",
+          "number": 7,
+          "letter": "D",
+          "option": "にもかかわらず"
+        },
+        "203-2019-cloze-01:8": {
+          "articleId": "203-2019-cloze-01",
+          "number": 8,
+          "letter": "B",
+          "option": "ために"
+        },
+        "203-2019-cloze-01:9": {
+          "articleId": "203-2019-cloze-01",
+          "number": 9,
+          "letter": "A",
+          "option": "あたかも"
+        },
+        "203-2019-cloze-01:10": {
+          "articleId": "203-2019-cloze-01",
+          "number": 10,
+          "letter": "B",
+          "option": "だけで"
+        },
+        "203-2019-cloze-01:11": {
+          "articleId": "203-2019-cloze-01",
+          "number": 11,
+          "letter": "A",
+          "option": "医者としては、禁煙の忠告をしないわけにはいかない。"
+        },
+        "203-2019-cloze-01:12": {
+          "articleId": "203-2019-cloze-01",
+          "number": 12,
+          "letter": "B",
+          "option": "先週、大使館で春節の映画鑑賞会があった。"
+        },
+        "203-2019-cloze-01:13": {
+          "articleId": "203-2019-cloze-01",
+          "number": 13,
+          "letter": "C",
+          "option": "タバコが体に悪いと知っていながら、なかなかやめられない。"
+        },
+        "203-2019-cloze-01:14": {
+          "articleId": "203-2019-cloze-01",
+          "number": 14,
+          "letter": "C",
+          "option": "連日遅くまで残業をしていたので、すっかり疲れてしまった。"
+        },
+        "203-2019-cloze-01:15": {
+          "articleId": "203-2019-cloze-01",
+          "number": 15,
+          "letter": "B",
+          "option": "家があんなに近いのにいつも遅刻なんて許せないね。"
+        },
+        "203-2019-cloze-01:16": {
+          "articleId": "203-2019-cloze-01",
+          "number": 16,
+          "letter": "D",
+          "option": "指定して話さなければならない。"
+        },
+        "203-2019-cloze-01:17": {
+          "articleId": "203-2019-cloze-01",
+          "number": 17,
+          "letter": "A",
+          "option": "逮捕される可能性がある。"
+        },
+        "203-2019-cloze-01:18": {
+          "articleId": "203-2019-cloze-01",
+          "number": 18,
+          "letter": "A",
+          "option": "任意なら断ります。"
+        },
+        "203-2019-cloze-01:19": {
+          "articleId": "203-2019-cloze-01",
+          "number": 19,
+          "letter": "B",
+          "option": "しゅうしゅう"
+        },
+        "203-2019-cloze-01:20": {
+          "articleId": "203-2019-cloze-01",
+          "number": 20,
+          "letter": "D",
+          "option": "よそお"
+        },
+        "203-2019-reading-01:21": {
+          "articleId": "203-2019-reading-01",
+          "number": 21,
+          "letter": "D",
+          "option": "自主的に"
+        },
+        "203-2019-reading-01:22": {
+          "articleId": "203-2019-reading-01",
+          "number": 22,
+          "letter": "B",
+          "option": "建て前の言葉から民衆を理解するということ"
+        },
+        "203-2019-reading-01:23": {
+          "articleId": "203-2019-reading-01",
+          "number": 23,
+          "letter": "A",
+          "option": "民衆のもつ実態認識"
+        },
+        "203-2019-reading-01:24": {
+          "articleId": "203-2019-reading-01",
+          "number": 24,
+          "letter": "D",
+          "option": "世間話は実態認識ではあるが、民話ほど奥深い世界とつながるものではない。"
+        },
+        "203-2019-reading-01:25": {
+          "articleId": "203-2019-reading-01",
+          "number": 25,
+          "letter": "C",
+          "option": "民話は民衆の心とつながりその本来の姿が伝えられるものである。"
+        },
+        "203-2019-reading-02:26": {
+          "articleId": "203-2019-reading-02",
+          "number": 26,
+          "letter": "C",
+          "option": "人間はコイの流れに逆らって泳ぐ勇ましさに感銘を受けているから"
+        },
+        "203-2019-reading-02:27": {
+          "articleId": "203-2019-reading-02",
+          "number": 27,
+          "letter": "C",
+          "option": "生物としての自然の本能と違う習性"
+        },
+        "203-2019-reading-02:28": {
+          "articleId": "203-2019-reading-02",
+          "number": 28,
+          "letter": "B",
+          "option": "環境に順応せずに生きていく中には真の人間らしさがあるから"
+        },
+        "203-2019-reading-02:29": {
+          "articleId": "203-2019-reading-02",
+          "number": 29,
+          "letter": "D",
+          "option": "ところが"
+        },
+        "203-2019-reading-02:30": {
+          "articleId": "203-2019-reading-02",
+          "number": 30,
+          "letter": "D",
+          "option": "人間は自然や周りの環境に抵抗するときに快感を感じるのである。"
+        },
+        "203-2019-reading-03:31": {
+          "articleId": "203-2019-reading-03",
+          "number": 31,
+          "letter": "C",
+          "option": "いたずらな子が監督の真似をすること"
+        },
+        "203-2019-reading-03:32": {
+          "articleId": "203-2019-reading-03",
+          "number": 32,
+          "letter": "A",
+          "option": "後ろにいる監督の視線"
+        },
+        "203-2019-reading-03:33": {
+          "articleId": "203-2019-reading-03",
+          "number": 33,
+          "letter": "A",
+          "option": "決まった休み時間がないこと"
+        },
+        "203-2019-reading-03:34": {
+          "articleId": "203-2019-reading-03",
+          "number": 34,
+          "letter": "D",
+          "option": "自主的に競争し合う仕組みができて、生徒たちが自分自身の監督の役割を果たすようになっている。"
+        },
+        "203-2019-reading-03:35": {
+          "articleId": "203-2019-reading-03",
+          "number": 35,
+          "letter": "C",
+          "option": "自主的相互競争の仕組みの構成ができるかどうかは、監督の教室での位置によって決められるものだ。"
+        },
+        "203-2019-reading-04:36": {
+          "articleId": "203-2019-reading-04",
+          "number": 36,
+          "letter": "D",
+          "option": "桜色に染まった糸で織った着物にあるピンク色"
+        },
+        "203-2019-reading-04:37": {
+          "articleId": "203-2019-reading-04",
+          "number": 37,
+          "letter": "D",
+          "option": "桜の木全体で懸命に最上のピンク色になろうとしている姿に感心したから"
+        },
+        "203-2019-reading-04:38": {
+          "articleId": "203-2019-reading-04",
+          "number": 38,
+          "letter": "C",
+          "option": "しかし"
+        },
+        "203-2019-reading-04:39": {
+          "articleId": "203-2019-reading-04",
+          "number": 39,
+          "letter": "B",
+          "option": "ささやかな一語一語でも人間全体を反映していること"
+        },
+        "203-2019-reading-04:40": {
+          "articleId": "203-2019-reading-04",
+          "number": 40,
+          "letter": "C",
+          "option": "志村さんが着物を染めるのに使う桜色の取り出し方を教えてくれた。"
+        }
+      }
+    },
+    "2020": {
+      "year": 2020,
+      "meta": {
+        "confidence": "high",
+        "sources": [
+          "book118 2020年全国硕士研究生入学统一考试日语试题(参考答案)"
+        ]
+      },
+      "answers": {
+        "203-2020-cloze-01:1": {
+          "articleId": "203-2020-cloze-01",
+          "number": 1,
+          "letter": "C",
+          "option": "なんか"
+        },
+        "203-2020-cloze-01:2": {
+          "articleId": "203-2020-cloze-01",
+          "number": 2,
+          "letter": "B",
+          "option": "いったい"
+        },
+        "203-2020-cloze-01:3": {
+          "articleId": "203-2020-cloze-01",
+          "number": 3,
+          "letter": "A",
+          "option": "苦しんでいる"
+        },
+        "203-2020-cloze-01:4": {
+          "articleId": "203-2020-cloze-01",
+          "number": 4,
+          "letter": "D",
+          "option": "どんなに"
+        },
+        "203-2020-cloze-01:5": {
+          "articleId": "203-2020-cloze-01",
+          "number": 5,
+          "letter": "B",
+          "option": "に"
+        },
+        "203-2020-cloze-01:6": {
+          "articleId": "203-2020-cloze-01",
+          "number": 6,
+          "letter": "A",
+          "option": "必ずしも"
+        },
+        "203-2020-cloze-01:7": {
+          "articleId": "203-2020-cloze-01",
+          "number": 7,
+          "letter": "B",
+          "option": "めいめい"
+        },
+        "203-2020-cloze-01:8": {
+          "articleId": "203-2020-cloze-01",
+          "number": 8,
+          "letter": "C",
+          "option": "で"
+        },
+        "203-2020-cloze-01:9": {
+          "articleId": "203-2020-cloze-01",
+          "number": 9,
+          "letter": "C",
+          "option": "くれる"
+        },
+        "203-2020-cloze-01:10": {
+          "articleId": "203-2020-cloze-01",
+          "number": 10,
+          "letter": "A",
+          "option": "こと"
+        },
+        "203-2020-cloze-01:11": {
+          "articleId": "203-2020-cloze-01",
+          "number": 11,
+          "letter": "B",
+          "option": "まで"
+        },
+        "203-2020-cloze-01:12": {
+          "articleId": "203-2020-cloze-01",
+          "number": 12,
+          "letter": "D",
+          "option": "考慮に入れないで"
+        },
+        "203-2020-cloze-01:13": {
+          "articleId": "203-2020-cloze-01",
+          "number": 13,
+          "letter": "A",
+          "option": "酔っ払って、馬鹿なことを言ってしまったと後悔している。"
+        },
+        "203-2020-cloze-01:14": {
+          "articleId": "203-2020-cloze-01",
+          "number": 14,
+          "letter": "A",
+          "option": "電話をしながら運転するのは危険だ。"
+        },
+        "203-2020-cloze-01:15": {
+          "articleId": "203-2020-cloze-01",
+          "number": 15,
+          "letter": "C",
+          "option": "佐々木さんは決して君が思っているような悪い人ではない。"
+        },
+        "203-2020-cloze-01:16": {
+          "articleId": "203-2020-cloze-01",
+          "number": 16,
+          "letter": "B",
+          "option": "電子辞書が好きな人もいればそうでない人もいる。"
+        },
+        "203-2020-cloze-01:17": {
+          "articleId": "203-2020-cloze-01",
+          "number": 17,
+          "letter": "A",
+          "option": "電池なら 100 円ショップでも買えますよ。"
+        },
+        "203-2020-cloze-01:18": {
+          "articleId": "203-2020-cloze-01",
+          "number": 18,
+          "letter": "D",
+          "option": "郵便物が向こうに届いたら知らせてください。"
+        },
+        "203-2020-cloze-01:19": {
+          "articleId": "203-2020-cloze-01",
+          "number": 19,
+          "letter": "B",
+          "option": "せつじつ"
+        },
+        "203-2020-cloze-01:20": {
+          "articleId": "203-2020-cloze-01",
+          "number": 20,
+          "letter": "D",
+          "option": "きょうりょく"
+        },
+        "203-2020-reading-01:21": {
+          "articleId": "203-2020-reading-01",
+          "number": 21,
+          "letter": "B",
+          "option": "コレア語を話す人と日本語を話す人は共通する心性を有すること"
+        },
+        "203-2020-reading-01:22": {
+          "articleId": "203-2020-reading-01",
+          "number": 22,
+          "letter": "A",
+          "option": "まして"
+        },
+        "203-2020-reading-01:23": {
+          "articleId": "203-2020-reading-01",
+          "number": 23,
+          "letter": "C",
+          "option": "どの言語も伝達媒体として機能しており、使いやすさとは関係がないから"
+        },
+        "203-2020-reading-01:24": {
+          "articleId": "203-2020-reading-01",
+          "number": 24,
+          "letter": "D",
+          "option": "日本語が歴史の中で変化しても各時代の言語運用効率には変わりがないこと"
+        },
+        "203-2020-reading-01:25": {
+          "articleId": "203-2020-reading-01",
+          "number": 25,
+          "letter": "B",
+          "option": "どの言語も運用効率において同じで、それぞれ社会に適応しないものはない。"
+        },
+        "203-2020-reading-02:26": {
+          "articleId": "203-2020-reading-02",
+          "number": 26,
+          "letter": "A",
+          "option": "四季の移り変わり"
+        },
+        "203-2020-reading-02:27": {
+          "articleId": "203-2020-reading-02",
+          "number": 27,
+          "letter": "B",
+          "option": "自然と対応する内面のリズムに沿って生きること"
+        },
+        "203-2020-reading-02:28": {
+          "articleId": "203-2020-reading-02",
+          "number": 28,
+          "letter": "B",
+          "option": "自然の美"
+        },
+        "203-2020-reading-02:29": {
+          "articleId": "203-2020-reading-02",
+          "number": 29,
+          "letter": "A",
+          "option": "昔の人間は自分を自然の一分子と考え、近代人は自分と自然を異質の物として区別してきた。"
+        },
+        "203-2020-reading-02:30": {
+          "articleId": "203-2020-reading-02",
+          "number": 30,
+          "letter": "B",
+          "option": "四季の変化と人生との関係"
+        },
+        "203-2020-reading-03:31": {
+          "articleId": "203-2020-reading-03",
+          "number": 31,
+          "letter": "D",
+          "option": "病院のような場所"
+        },
+        "203-2020-reading-03:32": {
+          "articleId": "203-2020-reading-03",
+          "number": 32,
+          "letter": "A",
+          "option": "生老病死はもともと人間の自然の姿であり、特別なことではないはずだから"
+        },
+        "203-2020-reading-03:33": {
+          "articleId": "203-2020-reading-03",
+          "number": 33,
+          "letter": "C",
+          "option": "将来のことも考えずにやめてしまうこと"
+        },
+        "203-2020-reading-03:34": {
+          "articleId": "203-2020-reading-03",
+          "number": 34,
+          "letter": "D",
+          "option": "医者はひとの死をよく見るが、自分の死が非現実的だと思っていること"
+        },
+        "203-2020-reading-03:35": {
+          "articleId": "203-2020-reading-03",
+          "number": 35,
+          "letter": "B",
+          "option": "生老病死を嫌なものとせず、逃れない自然的なものだと自覚することが大切だ。"
+        },
+        "203-2020-reading-04:36": {
+          "articleId": "203-2020-reading-04",
+          "number": 36,
+          "letter": "C",
+          "option": "その日の入院生活のすべてを詳しく家族に伝えるものである。"
+        },
+        "203-2020-reading-04:37": {
+          "articleId": "203-2020-reading-04",
+          "number": 37,
+          "letter": "A",
+          "option": "母"
+        },
+        "203-2020-reading-04:38": {
+          "articleId": "203-2020-reading-04",
+          "number": 38,
+          "letter": "D",
+          "option": "ほんとうにもう来ないでおくれよ。"
+        },
+        "203-2020-reading-04:39": {
+          "articleId": "203-2020-reading-04",
+          "number": 39,
+          "letter": "D",
+          "option": "母はいつも姉弟たちをエレベーターまで送って礼儀正しくお礼を言う。"
+        },
+        "203-2020-reading-04:40": {
+          "articleId": "203-2020-reading-04",
+          "number": 40,
+          "letter": "C",
+          "option": "子供たちに心配をかけまいとして、明るく気強く振舞おうとしているところ"
+        }
+      }
+    },
+    "2021": {
+      "year": 2021,
+      "meta": {
+        "confidence": "high",
+        "sources": [
+          "book118 2021年参考答案",
+          "同源逐题解析交叉一致"
+        ]
+      },
+      "answers": {
+        "203-2021-cloze-01:1": {
+          "articleId": "203-2021-cloze-01",
+          "number": 1,
+          "letter": "A",
+          "option": "気がしていた"
+        },
+        "203-2021-cloze-01:2": {
+          "articleId": "203-2021-cloze-01",
+          "number": 2,
+          "letter": "B",
+          "option": "見せる"
+        },
+        "203-2021-cloze-01:3": {
+          "articleId": "203-2021-cloze-01",
+          "number": 3,
+          "letter": "A",
+          "option": "増してくる"
+        },
+        "203-2021-cloze-01:4": {
+          "articleId": "203-2021-cloze-01",
+          "number": 4,
+          "letter": "C",
+          "option": "いきいきした"
+        },
+        "203-2021-cloze-01:5": {
+          "articleId": "203-2021-cloze-01",
+          "number": 5,
+          "letter": "C",
+          "option": "が"
+        },
+        "203-2021-cloze-01:6": {
+          "articleId": "203-2021-cloze-01",
+          "number": 6,
+          "letter": "B",
+          "option": "に"
+        },
+        "203-2021-cloze-01:7": {
+          "articleId": "203-2021-cloze-01",
+          "number": 7,
+          "letter": "D",
+          "option": "こと"
+        },
+        "203-2021-cloze-01:8": {
+          "articleId": "203-2021-cloze-01",
+          "number": 8,
+          "letter": "D",
+          "option": "つくした"
+        },
+        "203-2021-cloze-01:9": {
+          "articleId": "203-2021-cloze-01",
+          "number": 9,
+          "letter": "A",
+          "option": "めったに"
+        },
+        "203-2021-cloze-01:10": {
+          "articleId": "203-2021-cloze-01",
+          "number": 10,
+          "letter": "C",
+          "option": "のみ"
+        },
+        "203-2021-cloze-01:11": {
+          "articleId": "203-2021-cloze-01",
+          "number": 11,
+          "letter": "D",
+          "option": "あらゆる"
+        },
+        "203-2021-cloze-01:12": {
+          "articleId": "203-2021-cloze-01",
+          "number": 12,
+          "letter": "B",
+          "option": "とともに"
+        },
+        "203-2021-cloze-01:13": {
+          "articleId": "203-2021-cloze-01",
+          "number": 13,
+          "letter": "C",
+          "option": "果たして彼女が来るだろうかと、男が不安に入口のところを眺めている。"
+        },
+        "203-2021-cloze-01:14": {
+          "articleId": "203-2021-cloze-01",
+          "number": 14,
+          "letter": "B",
+          "option": "今朝公園へ散歩に行ったら、きみに似た人に出会ったよ。"
+        },
+        "203-2021-cloze-01:15": {
+          "articleId": "203-2021-cloze-01",
+          "number": 15,
+          "letter": "D",
+          "option": "この映画を見ていると、ふるさとの小学校のことが思い出される。"
+        },
+        "203-2021-cloze-01:16": {
+          "articleId": "203-2021-cloze-01",
+          "number": 16,
+          "letter": "D",
+          "option": "もうすぐ期末試験だから、今のところのんびりと遊ん。ではいられない"
+        },
+        "203-2021-cloze-01:17": {
+          "articleId": "203-2021-cloze-01",
+          "number": 17,
+          "letter": "A",
+          "option": "成功の見込みがなさそうなので、それを止めることにしたのです。"
+        },
+        "203-2021-cloze-01:18": {
+          "articleId": "203-2021-cloze-01",
+          "number": 18,
+          "letter": "A",
+          "option": "晴れた日に屋上に上がれば富士山がはっきり見えます。"
+        },
+        "203-2021-cloze-01:19": {
+          "articleId": "203-2021-cloze-01",
+          "number": 19,
+          "letter": "B",
+          "option": "しめ"
+        },
+        "203-2021-cloze-01:20": {
+          "articleId": "203-2021-cloze-01",
+          "number": 20,
+          "letter": "C",
+          "option": "しょくぶつ"
+        },
+        "203-2021-reading-01:21": {
+          "articleId": "203-2021-reading-01",
+          "number": 21,
+          "letter": "C",
+          "option": "自分で自分の生き方を決めたい。"
+        },
+        "203-2021-reading-01:22": {
+          "articleId": "203-2021-reading-01",
+          "number": 22,
+          "letter": "B",
+          "option": "基礎学力をつけること"
+        },
+        "203-2021-reading-01:23": {
+          "articleId": "203-2021-reading-01",
+          "number": 23,
+          "letter": "A",
+          "option": "目標を立てて、計画的に勉強を進めること"
+        },
+        "203-2021-reading-01:24": {
+          "articleId": "203-2021-reading-01",
+          "number": 24,
+          "letter": "C",
+          "option": "勉強を楽しいものと思う姿勢をもっているかどうか。"
+        },
+        "203-2021-reading-01:25": {
+          "articleId": "203-2021-reading-01",
+          "number": 25,
+          "letter": "B",
+          "option": "目標意識を持ち、主体的に勉強すべきだ。"
+        },
+        "203-2021-reading-02:26": {
+          "articleId": "203-2021-reading-02",
+          "number": 26,
+          "letter": "B",
+          "option": "掃除のお手伝いが先生に発見されたら叱られるおそれがあるから"
+        },
+        "203-2021-reading-02:27": {
+          "articleId": "203-2021-reading-02",
+          "number": 27,
+          "letter": "C",
+          "option": "叱られるか叱られないかと関係なく、やるべきことをやればいいということ"
+        },
+        "203-2021-reading-02:28": {
+          "articleId": "203-2021-reading-02",
+          "number": 28,
+          "letter": "B",
+          "option": "今までは自分の意志ではなく、他人の評価ばかりを気にして行動してきたこと"
+        },
+        "203-2021-reading-02:29": {
+          "articleId": "203-2021-reading-02",
+          "number": 29,
+          "letter": "D",
+          "option": "健太の考えとやり方に対する賛同の気持ち"
+        },
+        "203-2021-reading-02:30": {
+          "articleId": "203-2021-reading-02",
+          "number": 30,
+          "letter": "C",
+          "option": "健太は学校に遅れたくないが、病気の母親の世話がもっと大切だと思っている。"
+        },
+        "203-2021-reading-03:31": {
+          "articleId": "203-2021-reading-03",
+          "number": 31,
+          "letter": "B",
+          "option": "行って"
+        },
+        "203-2021-reading-03:32": {
+          "articleId": "203-2021-reading-03",
+          "number": 32,
+          "letter": "C",
+          "option": "外国の価値観"
+        },
+        "203-2021-reading-03:33": {
+          "articleId": "203-2021-reading-03",
+          "number": 33,
+          "letter": "A",
+          "option": "心が通い合うこと"
+        },
+        "203-2021-reading-03:34": {
+          "articleId": "203-2021-reading-03",
+          "number": 34,
+          "letter": "D",
+          "option": "世界の人々の共通した考えや精神を見つけること"
+        },
+        "203-2021-reading-03:35": {
+          "articleId": "203-2021-reading-03",
+          "number": 35,
+          "letter": "B",
+          "option": "心やマナーのグローバルスタンダードを築くこと"
+        },
+        "203-2021-reading-04:36": {
+          "articleId": "203-2021-reading-04",
+          "number": 36,
+          "letter": "C",
+          "option": "「馬鹿は言わなきゃ分からない」のような表現"
+        },
+        "203-2021-reading-04:37": {
+          "articleId": "203-2021-reading-04",
+          "number": 37,
+          "letter": "A",
+          "option": "「はい」と答えられても文脈によって意味が違う場合もたびたびあるから"
+        },
+        "203-2021-reading-04:38": {
+          "articleId": "203-2021-reading-04",
+          "number": 38,
+          "letter": "A",
+          "option": "実際の言葉という仮面より、身体言語のほうが日本人の真意を伝えているから"
+        },
+        "203-2021-reading-04:39": {
+          "articleId": "203-2021-reading-04",
+          "number": 39,
+          "letter": "D",
+          "option": "日本文化は世俗的な事柄の変化を受け入れているが、保守的な性格もある。"
+        },
+        "203-2021-reading-04:40": {
+          "articleId": "203-2021-reading-04",
+          "number": 40,
+          "letter": "C",
+          "option": "場合によって「はい」と答えても、実際に否定的な立場に立つこともある。"
+        }
+      }
+    },
+    "2022": {
+      "year": 2022,
+      "meta": {
+        "confidence": "high",
+        "sources": [
+          "book118 2022年参考答案",
+          "考后教师回忆版交叉一致"
+        ]
+      },
+      "answers": {
+        "203-2022-cloze-01:1": {
+          "articleId": "203-2022-cloze-01",
+          "number": 1,
+          "letter": "B",
+          "option": "かりに"
+        },
+        "203-2022-cloze-01:2": {
+          "articleId": "203-2022-cloze-01",
+          "number": 2,
+          "letter": "C",
+          "option": "は"
+        },
+        "203-2022-cloze-01:3": {
+          "articleId": "203-2022-cloze-01",
+          "number": 3,
+          "letter": "D",
+          "option": "はず"
+        },
+        "203-2022-cloze-01:4": {
+          "articleId": "203-2022-cloze-01",
+          "number": 4,
+          "letter": "B",
+          "option": "いれば"
+        },
+        "203-2022-cloze-01:5": {
+          "articleId": "203-2022-cloze-01",
+          "number": 5,
+          "letter": "C",
+          "option": "によって"
+        },
+        "203-2022-cloze-01:6": {
+          "articleId": "203-2022-cloze-01",
+          "number": 6,
+          "letter": "B",
+          "option": "調べた"
+        },
+        "203-2022-cloze-01:7": {
+          "articleId": "203-2022-cloze-01",
+          "number": 7,
+          "letter": "D",
+          "option": "にとって"
+        },
+        "203-2022-cloze-01:8": {
+          "articleId": "203-2022-cloze-01",
+          "number": 8,
+          "letter": "A",
+          "option": "で"
+        },
+        "203-2022-cloze-01:9": {
+          "articleId": "203-2022-cloze-01",
+          "number": 9,
+          "letter": "A",
+          "option": "かねる"
+        },
+        "203-2022-cloze-01:10": {
+          "articleId": "203-2022-cloze-01",
+          "number": 10,
+          "letter": "D",
+          "option": "耳"
+        },
+        "203-2022-cloze-01:11": {
+          "articleId": "203-2022-cloze-01",
+          "number": 11,
+          "letter": "C",
+          "option": "こと"
+        },
+        "203-2022-cloze-01:12": {
+          "articleId": "203-2022-cloze-01",
+          "number": 12,
+          "letter": "A",
+          "option": "ミス"
+        },
+        "203-2022-cloze-01:13": {
+          "articleId": "203-2022-cloze-01",
+          "number": 13,
+          "letter": "A",
+          "option": "どんなに節約をしたところで、毎月赤字だ。"
+        },
+        "203-2022-cloze-01:14": {
+          "articleId": "203-2022-cloze-01",
+          "number": 14,
+          "letter": "A",
+          "option": "飛行機は晴れ渡った空を飛んでいる。"
+        },
+        "203-2022-cloze-01:15": {
+          "articleId": "203-2022-cloze-01",
+          "number": 15,
+          "letter": "C",
+          "option": "ある事をしたい気になる。"
+        },
+        "203-2022-cloze-01:16": {
+          "articleId": "203-2022-cloze-01",
+          "number": 16,
+          "letter": "D",
+          "option": "予算が余ったから、おいしいものでも食べようか。"
+        },
+        "203-2022-cloze-01:17": {
+          "articleId": "203-2022-cloze-01",
+          "number": 17,
+          "letter": "B",
+          "option": "S サイズで結構です。"
+        },
+        "203-2022-cloze-01:18": {
+          "articleId": "203-2022-cloze-01",
+          "number": 18,
+          "letter": "C",
+          "option": "あとで片付けるから、そのままで大丈夫だよ。"
+        },
+        "203-2022-cloze-01:19": {
+          "articleId": "203-2022-cloze-01",
+          "number": 19,
+          "letter": "D",
+          "option": "しょうさい"
+        },
+        "203-2022-cloze-01:20": {
+          "articleId": "203-2022-cloze-01",
+          "number": 20,
+          "letter": "C",
+          "option": "な"
+        },
+        "203-2022-reading-01:21": {
+          "articleId": "203-2022-reading-01",
+          "number": 21,
+          "letter": "C",
+          "option": "仲人のような依頼は、対面で頼んだほうが礼儀正しいから"
+        },
+        "203-2022-reading-01:22": {
+          "articleId": "203-2022-reading-01",
+          "number": 22,
+          "letter": "D",
+          "option": "形ばかりの礼儀作法などがなくても用が足りるから"
+        },
+        "203-2022-reading-01:23": {
+          "articleId": "203-2022-reading-01",
+          "number": 23,
+          "letter": "D",
+          "option": "締切日までにできるか否かわからない時は原稿を引き受けないこと"
+        },
+        "203-2022-reading-01:24": {
+          "articleId": "203-2022-reading-01",
+          "number": 24,
+          "letter": "C",
+          "option": "手紙のほうが形式的な礼儀作法を略してもよいし、断りもしやすいから"
+        },
+        "203-2022-reading-01:25": {
+          "articleId": "203-2022-reading-01",
+          "number": 25,
+          "letter": "A",
+          "option": "電話でものを頼むとき、直接に用件を言ってもらいたい。"
+        },
+        "203-2022-reading-02:26": {
+          "articleId": "203-2022-reading-02",
+          "number": 26,
+          "letter": "A",
+          "option": "多用途に部屋のスペースが活用できた。"
+        },
+        "203-2022-reading-02:27": {
+          "articleId": "203-2022-reading-02",
+          "number": 27,
+          "letter": "A",
+          "option": "使わない時にはしまっておく方法"
+        },
+        "203-2022-reading-02:28": {
+          "articleId": "203-2022-reading-02",
+          "number": 28,
+          "letter": "C",
+          "option": "家具を独立の「応接間」に集中管理した。"
+        },
+        "203-2022-reading-02:29": {
+          "articleId": "203-2022-reading-02",
+          "number": 29,
+          "letter": "D",
+          "option": "洋式の応接間"
+        },
+        "203-2022-reading-02:30": {
+          "articleId": "203-2022-reading-02",
+          "number": 30,
+          "letter": "A",
+          "option": "和室と洋室を分離して扱うのは日本人の知恵だ。"
+        },
+        "203-2022-reading-03:31": {
+          "articleId": "203-2022-reading-03",
+          "number": 31,
+          "letter": "B",
+          "option": "当時の写真に撮られたものが現代と違った性格を持っていること"
+        },
+        "203-2022-reading-03:32": {
+          "articleId": "203-2022-reading-03",
+          "number": 32,
+          "letter": "A",
+          "option": "現代人の生活が世界を通じて一つのものになりつつあるから"
+        },
+        "203-2022-reading-03:33": {
+          "articleId": "203-2022-reading-03",
+          "number": 33,
+          "letter": "C",
+          "option": "しかし"
+        },
+        "203-2022-reading-03:34": {
+          "articleId": "203-2022-reading-03",
+          "number": 34,
+          "letter": "B",
+          "option": "外国との行き来が多くなり、付き合いが深まれば深まるほど、自分たちの民族としての自覚も自然に高まるほかはない。"
+        },
+        "203-2022-reading-03:35": {
+          "articleId": "203-2022-reading-03",
+          "number": 35,
+          "letter": "B",
+          "option": "昔も今もレンズの被写体に対する無遠慮なリアリズムは変わっていない。"
+        },
+        "203-2022-reading-04:36": {
+          "articleId": "203-2022-reading-04",
+          "number": 36,
+          "letter": "D",
+          "option": "人前で自慢話をするものではないと、父からよく言われていたから"
+        },
+        "203-2022-reading-04:37": {
+          "articleId": "203-2022-reading-04",
+          "number": 37,
+          "letter": "D",
+          "option": "父親に反発の気持ちもあったが、父親のことに注目もしていたから"
+        },
+        "203-2022-reading-04:38": {
+          "articleId": "203-2022-reading-04",
+          "number": 38,
+          "letter": "B",
+          "option": "自分がいいと思っている掛け軸が息子にも褒められたから"
+        },
+        "203-2022-reading-04:39": {
+          "articleId": "203-2022-reading-04",
+          "number": 39,
+          "letter": "A",
+          "option": "少しでも余裕があると、博物館に行くほど絵や字が大好きな人だった。"
+        },
+        "203-2022-reading-04:40": {
+          "articleId": "203-2022-reading-04",
+          "number": 40,
+          "letter": "D",
+          "option": "「私」は教えられたとおりに番頭を連れて新年の挨拶をした。"
+        }
+      }
+    },
+    "2023": {
+      "year": 2023,
+      "meta": {
+        "confidence": "medium",
+        "sources": [
+          "oya365 23年考研公共课203日语真题及答案"
+        ]
+      },
+      "answers": {
+        "203-2023-cloze-01:1": {
+          "articleId": "203-2023-cloze-01",
+          "number": 1,
+          "letter": "D",
+          "option": "で"
+        },
+        "203-2023-cloze-01:2": {
+          "articleId": "203-2023-cloze-01",
+          "number": 2,
+          "letter": "A",
+          "option": "のが"
+        },
+        "203-2023-cloze-01:3": {
+          "articleId": "203-2023-cloze-01",
+          "number": 3,
+          "letter": "A",
+          "option": "といえば"
+        },
+        "203-2023-cloze-01:4": {
+          "articleId": "203-2023-cloze-01",
+          "number": 4,
+          "letter": "B",
+          "option": "どうも"
+        },
+        "203-2023-cloze-01:5": {
+          "articleId": "203-2023-cloze-01",
+          "number": 5,
+          "letter": "C",
+          "option": "までは"
+        },
+        "203-2023-cloze-01:6": {
+          "articleId": "203-2023-cloze-01",
+          "number": 6,
+          "letter": "D",
+          "option": "ノイローゼ"
+        },
+        "203-2023-cloze-01:7": {
+          "articleId": "203-2023-cloze-01",
+          "number": 7,
+          "letter": "B",
+          "option": "だけで"
+        },
+        "203-2023-cloze-01:8": {
+          "articleId": "203-2023-cloze-01",
+          "number": 8,
+          "letter": "A",
+          "option": "かかりやすい"
+        },
+        "203-2023-cloze-01:9": {
+          "articleId": "203-2023-cloze-01",
+          "number": 9,
+          "letter": "C",
+          "option": "が"
+        },
+        "203-2023-cloze-01:10": {
+          "articleId": "203-2023-cloze-01",
+          "number": 10,
+          "letter": "C",
+          "option": "無口"
+        },
+        "203-2023-cloze-01:11": {
+          "articleId": "203-2023-cloze-01",
+          "number": 11,
+          "letter": "D",
+          "option": "もらい"
+        },
+        "203-2023-cloze-01:12": {
+          "articleId": "203-2023-cloze-01",
+          "number": 12,
+          "letter": "B",
+          "option": "ぐらい"
+        },
+        "203-2023-cloze-01:13": {
+          "articleId": "203-2023-cloze-01",
+          "number": 13,
+          "letter": "C",
+          "option": "新婚夫婦は仲人に手をとられて退場した。"
+        },
+        "203-2023-cloze-01:14": {
+          "articleId": "203-2023-cloze-01",
+          "number": 14,
+          "letter": "A",
+          "option": "彼は暗いところに独り座って何か考えごとをしているようだ。"
+        },
+        "203-2023-cloze-01:15": {
+          "articleId": "203-2023-cloze-01",
+          "number": 15,
+          "letter": "B",
+          "option": "上海万博の入場者は 7000 万を超えたという。"
+        },
+        "203-2023-cloze-01:16": {
+          "articleId": "203-2023-cloze-01",
+          "number": 16,
+          "letter": "C",
+          "option": "食い違い"
+        },
+        "203-2023-cloze-01:17": {
+          "articleId": "203-2023-cloze-01",
+          "number": 17,
+          "letter": "D",
+          "option": "父は朝から、二階の書斎で論文を書いている。"
+        },
+        "203-2023-cloze-01:18": {
+          "articleId": "203-2023-cloze-01",
+          "number": 18,
+          "letter": "A",
+          "option": "立派な文章を書くには、何よりもまず正しい考え方を持つことだ。"
+        },
+        "203-2023-cloze-01:19": {
+          "articleId": "203-2023-cloze-01",
+          "number": 19,
+          "letter": "A",
+          "option": "かお"
+        },
+        "203-2023-cloze-01:20": {
+          "articleId": "203-2023-cloze-01",
+          "number": 20,
+          "letter": "D",
+          "option": "いっき"
+        },
+        "203-2023-reading-01:21": {
+          "articleId": "203-2023-reading-01",
+          "number": 21,
+          "letter": "C",
+          "option": "双方がお互いに各自の立場や主張などを固執して言い張って争うこと"
+        },
+        "203-2023-reading-01:22": {
+          "articleId": "203-2023-reading-01",
+          "number": 22,
+          "letter": "A",
+          "option": "また"
+        },
+        "203-2023-reading-01:23": {
+          "articleId": "203-2023-reading-01",
+          "number": 23,
+          "letter": "B",
+          "option": "相手が直接的に言葉にあらわしていない内容などもよく理解すること"
+        },
+        "203-2023-reading-01:24": {
+          "articleId": "203-2023-reading-01",
+          "number": 24,
+          "letter": "C",
+          "option": "自分の体験などに基づき、人の話や意見を批判的に考えること"
+        },
+        "203-2023-reading-01:25": {
+          "articleId": "203-2023-reading-01",
+          "number": 25,
+          "letter": "C",
+          "option": "相手の真意を掴むと共に、主体性のある批判的精神を持つことが必要である。"
+        },
+        "203-2023-reading-02:26": {
+          "articleId": "203-2023-reading-02",
+          "number": 26,
+          "letter": "C",
+          "option": "物不足で大変であったが、家族と一緒に何かをする喜びを感じることができた。"
+        },
+        "203-2023-reading-02:27": {
+          "articleId": "203-2023-reading-02",
+          "number": 27,
+          "letter": "D",
+          "option": "物が豊富になったが、家族と一緒に楽しむ時間が少なくなった食事"
+        },
+        "203-2023-reading-02:28": {
+          "articleId": "203-2023-reading-02",
+          "number": 28,
+          "letter": "A",
+          "option": "心から離れた物は、なにもかも貨幣で価値づけられるということ"
+        },
+        "203-2023-reading-02:29": {
+          "articleId": "203-2023-reading-02",
+          "number": 29,
+          "letter": "B",
+          "option": "何事も値段で物を見れば、すべてつまらないものになってしまうこと"
+        },
+        "203-2023-reading-02:30": {
+          "articleId": "203-2023-reading-02",
+          "number": 30,
+          "letter": "C",
+          "option": "豊かになっても、つねに「もったいない」という感覚を忘れるべきではない。"
+        },
+        "203-2023-reading-03:31": {
+          "articleId": "203-2023-reading-03",
+          "number": 31,
+          "letter": "C",
+          "option": "病人の世話が病院でなされ、出産や死の瞬間も家庭の外へと去ったこと"
+        },
+        "203-2023-reading-03:32": {
+          "articleId": "203-2023-reading-03",
+          "number": 32,
+          "letter": "A",
+          "option": "今では自分の家で赤ちゃんを産むようなことがほとんどなくなったから"
+        },
+        "203-2023-reading-03:33": {
+          "articleId": "203-2023-reading-03",
+          "number": 33,
+          "letter": "B",
+          "option": "自分で自分の身体を管理する能力が薄れてしまっていること"
+        },
+        "203-2023-reading-03:34": {
+          "articleId": "203-2023-reading-03",
+          "number": 34,
+          "letter": "A",
+          "option": "調理は人間が自然界と自分自身を認識する数少ない行為の一つである。"
+        },
+        "203-2023-reading-03:35": {
+          "articleId": "203-2023-reading-03",
+          "number": 35,
+          "letter": "D",
+          "option": "調理過程の変化が人間の心理に及ぼす影響は軽視すべきではない。"
+        },
+        "203-2023-reading-04:36": {
+          "articleId": "203-2023-reading-04",
+          "number": 36,
+          "letter": "B",
+          "option": "すれ違うケーブルカーに遮られていて見えなかった視界が開けたということ"
+        },
+        "203-2023-reading-04:37": {
+          "articleId": "203-2023-reading-04",
+          "number": 37,
+          "letter": "C",
+          "option": "山頂に到着して解放された気持ち"
+        },
+        "203-2023-reading-04:38": {
+          "articleId": "203-2023-reading-04",
+          "number": 38,
+          "letter": "B",
+          "option": "自分は高い所が苦手なので、足がどうしても思うように動かないから"
+        },
+        "203-2023-reading-04:39": {
+          "articleId": "203-2023-reading-04",
+          "number": 39,
+          "letter": "A",
+          "option": "弟がわざわざ作ってくれた箸なので大切にしたいという気持ち"
+        },
+        "203-2023-reading-04:40": {
+          "articleId": "203-2023-reading-04",
+          "number": 40,
+          "letter": "A",
+          "option": "祖母は不器用な人であるが、祖父はたいへん器用な人だ。"
+        }
+      }
+    },
+    "2024": {
+      "year": 2024,
+      "meta": {
+        "confidence": "high",
+        "sources": [
+          "新世界教育 2024年考研日语203参考答案",
+          "今日头条 2024年考研日语203真题+答案"
+        ],
+        "note": "新世界版本漏列 Q31，按今日头条版本补 B，其余三家一致。"
+      },
+      "answers": {
+        "203-2024-cloze-01:1": {
+          "articleId": "203-2024-cloze-01",
+          "number": 1,
+          "letter": "C",
+          "option": "に"
+        },
+        "203-2024-cloze-01:2": {
+          "articleId": "203-2024-cloze-01",
+          "number": 2,
+          "letter": "A",
+          "option": "とは"
+        },
+        "203-2024-cloze-01:3": {
+          "articleId": "203-2024-cloze-01",
+          "number": 3,
+          "letter": "B",
+          "option": "てきた"
+        },
+        "203-2024-cloze-01:4": {
+          "articleId": "203-2024-cloze-01",
+          "number": 4,
+          "letter": "C",
+          "option": "に"
+        },
+        "203-2024-cloze-01:5": {
+          "articleId": "203-2024-cloze-01",
+          "number": 5,
+          "letter": "D",
+          "option": "読んでいない"
+        },
+        "203-2024-cloze-01:6": {
+          "articleId": "203-2024-cloze-01",
+          "number": 6,
+          "letter": "A",
+          "option": "それほど"
+        },
+        "203-2024-cloze-01:7": {
+          "articleId": "203-2024-cloze-01",
+          "number": 7,
+          "letter": "B",
+          "option": "たまには"
+        },
+        "203-2024-cloze-01:8": {
+          "articleId": "203-2024-cloze-01",
+          "number": 8,
+          "letter": "B",
+          "option": "から"
+        },
+        "203-2024-cloze-01:9": {
+          "articleId": "203-2024-cloze-01",
+          "number": 9,
+          "letter": "C",
+          "option": "セミナー"
+        },
+        "203-2024-cloze-01:10": {
+          "articleId": "203-2024-cloze-01",
+          "number": 10,
+          "letter": "D",
+          "option": "べき"
+        },
+        "203-2024-cloze-01:11": {
+          "articleId": "203-2024-cloze-01",
+          "number": 11,
+          "letter": "D",
+          "option": "円滑な"
+        },
+        "203-2024-cloze-01:12": {
+          "articleId": "203-2024-cloze-01",
+          "number": 12,
+          "letter": "B",
+          "option": "実は"
+        },
+        "203-2024-cloze-01:13": {
+          "articleId": "203-2024-cloze-01",
+          "number": 13,
+          "letter": "A",
+          "option": "「空気」のことだけを心配する学生達"
+        },
+        "203-2024-cloze-01:14": {
+          "articleId": "203-2024-cloze-01",
+          "number": 14,
+          "letter": "B",
+          "option": "会場に行った一人もいなかった。"
+        },
+        "203-2024-cloze-01:15": {
+          "articleId": "203-2024-cloze-01",
+          "number": 15,
+          "letter": "C",
+          "option": "明日、母と買い物に行きます。"
+        },
+        "203-2024-cloze-01:16": {
+          "articleId": "203-2024-cloze-01",
+          "number": 16,
+          "letter": "D",
+          "option": "自分の家族だけにかえって失礼なことを言ってしまった。"
+        },
+        "203-2024-cloze-01:17": {
+          "articleId": "203-2024-cloze-01",
+          "number": 17,
+          "letter": "A",
+          "option": "よく頑張ったので父にほめられた。"
+        },
+        "203-2024-cloze-01:18": {
+          "articleId": "203-2024-cloze-01",
+          "number": 18,
+          "letter": "C",
+          "option": "こんな石ならそのへんにいくらでも転がっている。"
+        },
+        "203-2024-cloze-01:19": {
+          "articleId": "203-2024-cloze-01",
+          "number": 19,
+          "letter": "A",
+          "option": "さほう"
+        },
+        "203-2024-cloze-01:20": {
+          "articleId": "203-2024-cloze-01",
+          "number": 20,
+          "letter": "C",
+          "option": "うやま"
+        },
+        "203-2024-reading-01:21": {
+          "articleId": "203-2024-reading-01",
+          "number": 21,
+          "letter": "C",
+          "option": "「和敬清寂」"
+        },
+        "203-2024-reading-01:22": {
+          "articleId": "203-2024-reading-01",
+          "number": 22,
+          "letter": "D",
+          "option": "遊興性の高い闘茶や豪華な茶道具を使う茶会の流行"
+        },
+        "203-2024-reading-01:23": {
+          "articleId": "203-2024-reading-01",
+          "number": 23,
+          "letter": "A",
+          "option": "「わび茶」の「わび」"
+        },
+        "203-2024-reading-01:24": {
+          "articleId": "203-2024-reading-01",
+          "number": 24,
+          "letter": "D",
+          "option": "茶人は茶室で心を通わせる「和」の世界を実現させようとした。"
+        },
+        "203-2024-reading-01:25": {
+          "articleId": "203-2024-reading-01",
+          "number": 25,
+          "letter": "C",
+          "option": "「わび茶」の精神性"
+        },
+        "203-2024-reading-02:26": {
+          "articleId": "203-2024-reading-02",
+          "number": 26,
+          "letter": "A",
+          "option": "最悪の事態を想定し、それに備えること"
+        },
+        "203-2024-reading-02:27": {
+          "articleId": "203-2024-reading-02",
+          "number": 27,
+          "letter": "B",
+          "option": "すべての状況で最悪を想定していたら、身動きができなくなるから"
+        },
+        "203-2024-reading-02:28": {
+          "articleId": "203-2024-reading-02",
+          "number": 28,
+          "letter": "A",
+          "option": "公的な防災対策の場合は、「境界確率」を低く設定して対処すべきだ。"
+        },
+        "203-2024-reading-02:29": {
+          "articleId": "203-2024-reading-02",
+          "number": 29,
+          "letter": "A",
+          "option": "過剩な心配性とはまったく逆のタイプの人"
+        },
+        "203-2024-reading-02:30": {
+          "articleId": "203-2024-reading-02",
+          "number": 30,
+          "letter": "C",
+          "option": "確率の小さい危険にどの程度で備えるかは、正しい判断力が必要だ。"
+        },
+        "203-2024-reading-03:31": {
+          "articleId": "203-2024-reading-03",
+          "number": 31,
+          "letter": "B",
+          "option": "科学的基準の作成は難しいばかりか、その測定も殆んど無意味だから"
+        },
+        "203-2024-reading-03:32": {
+          "articleId": "203-2024-reading-03",
+          "number": 32,
+          "letter": "D",
+          "option": "測定値の優れているものは、実際の状況と違うことが多いから"
+        },
+        "203-2024-reading-03:33": {
+          "articleId": "203-2024-reading-03",
+          "number": 33,
+          "letter": "B",
+          "option": "人間は何かの能力で優れている場合、他に不足する所がよくある。"
+        },
+        "203-2024-reading-03:34": {
+          "articleId": "203-2024-reading-03",
+          "number": 34,
+          "letter": "C",
+          "option": "100 ケタの数字を瞬時に覚えられる、記憶力の優れた人は実際にいる。"
+        },
+        "203-2024-reading-03:35": {
+          "articleId": "203-2024-reading-03",
+          "number": 35,
+          "letter": "D",
+          "option": "頭がいいかどうかは、多面的に捉える必要がある。"
+        },
+        "203-2024-reading-04:36": {
+          "articleId": "203-2024-reading-04",
+          "number": 36,
+          "letter": "A",
+          "option": "朝顔の花がみごとなものだったから"
+        },
+        "203-2024-reading-04:37": {
+          "articleId": "203-2024-reading-04",
+          "number": 37,
+          "letter": "B",
+          "option": "自分の持ってきた朝顔の鉢があまりにも貧相だったから"
+        },
+        "203-2024-reading-04:38": {
+          "articleId": "203-2024-reading-04",
+          "number": 38,
+          "letter": "A",
+          "option": "婆さんの使者としての自分の立場をわかってほしい気持ち"
+        },
+        "203-2024-reading-04:39": {
+          "articleId": "203-2024-reading-04",
+          "number": 39,
+          "letter": "D",
+          "option": "洪作は自分の顔が赤くなっていくのを感じたから"
+        },
+        "203-2024-reading-04:40": {
+          "articleId": "203-2024-reading-04",
+          "number": 40,
+          "letter": "C",
+          "option": "怒り"
+        }
+      }
+    },
+    "2025": {
+      "year": 2025,
+      "meta": {
+        "confidence": "high",
+        "sources": [
+          "中国考研网 2025考研公外日语真题答案解析(1-40) 逐题选项文字"
+        ]
+      },
+      "answers": {
+        "203-2025-cloze-01:1": {
+          "articleId": "203-2025-cloze-01",
+          "number": 1,
+          "letter": "A",
+          "option": "いくらか"
+        },
+        "203-2025-cloze-01:2": {
+          "articleId": "203-2025-cloze-01",
+          "number": 2,
+          "letter": "B",
+          "option": "ものか"
+        },
+        "203-2025-cloze-01:3": {
+          "articleId": "203-2025-cloze-01",
+          "number": 3,
+          "letter": "D",
+          "option": "で"
+        },
+        "203-2025-cloze-01:4": {
+          "articleId": "203-2025-cloze-01",
+          "number": 4,
+          "letter": "A",
+          "option": "から"
+        },
+        "203-2025-cloze-01:5": {
+          "articleId": "203-2025-cloze-01",
+          "number": 5,
+          "letter": "D",
+          "option": "を"
+        },
+        "203-2025-cloze-01:6": {
+          "articleId": "203-2025-cloze-01",
+          "number": 6,
+          "letter": "A",
+          "option": "声を立てた"
+        },
+        "203-2025-cloze-01:7": {
+          "articleId": "203-2025-cloze-01",
+          "number": 7,
+          "letter": "A",
+          "option": "この"
+        },
+        "203-2025-cloze-01:8": {
+          "articleId": "203-2025-cloze-01",
+          "number": 8,
+          "letter": "C",
+          "option": "てきた"
+        },
+        "203-2025-cloze-01:9": {
+          "articleId": "203-2025-cloze-01",
+          "number": 9,
+          "letter": "B",
+          "option": "かすかに"
+        },
+        "203-2025-cloze-01:10": {
+          "articleId": "203-2025-cloze-01",
+          "number": 10,
+          "letter": "C",
+          "option": "ぴんと"
+        },
+        "203-2025-cloze-01:11": {
+          "articleId": "203-2025-cloze-01",
+          "number": 11,
+          "letter": "D",
+          "option": "カーブ"
+        },
+        "203-2025-cloze-01:12": {
+          "articleId": "203-2025-cloze-01",
+          "number": 12,
+          "letter": "C",
+          "option": "上がった"
+        },
+        "203-2025-cloze-01:13": {
+          "articleId": "203-2025-cloze-01",
+          "number": 13,
+          "letter": "C",
+          "option": "いいプレゼントをもらったようにうれしかった。"
+        },
+        "203-2025-cloze-01:14": {
+          "articleId": "203-2025-cloze-01",
+          "number": 14,
+          "letter": "B",
+          "option": "愉快ではない。"
+        },
+        "203-2025-cloze-01:15": {
+          "articleId": "203-2025-cloze-01",
+          "number": 15,
+          "letter": "C",
+          "option": "体が丈夫な人でも病気にかかることがある。"
+        },
+        "203-2025-cloze-01:16": {
+          "articleId": "203-2025-cloze-01",
+          "number": 16,
+          "letter": "D",
+          "option": "始発に乗るには 4 時に起きなくてはならない。"
+        },
+        "203-2025-cloze-01:17": {
+          "articleId": "203-2025-cloze-01",
+          "number": 17,
+          "letter": "D",
+          "option": "頂上を目の前にしながら、やむをえず引き返した。"
+        },
+        "203-2025-cloze-01:18": {
+          "articleId": "203-2025-cloze-01",
+          "number": 18,
+          "letter": "B",
+          "option": "人間は努力することによって成長するのだ。"
+        },
+        "203-2025-cloze-01:19": {
+          "articleId": "203-2025-cloze-01",
+          "number": 19,
+          "letter": "A",
+          "option": "ねっちゅう"
+        },
+        "203-2025-cloze-01:20": {
+          "articleId": "203-2025-cloze-01",
+          "number": 20,
+          "letter": "D",
+          "option": "うたが"
+        },
+        "203-2025-reading-01:21": {
+          "articleId": "203-2025-reading-01",
+          "number": 21,
+          "letter": "A",
+          "option": "ミス"
+        },
+        "203-2025-reading-01:22": {
+          "articleId": "203-2025-reading-01",
+          "number": 22,
+          "letter": "C",
+          "option": "責任を負う人さえいれば、なにも追究しないということ"
+        },
+        "203-2025-reading-01:23": {
+          "articleId": "203-2025-reading-01",
+          "number": 23,
+          "letter": "D",
+          "option": "失敗に至るまでの一つ一つの要因"
+        },
+        "203-2025-reading-01:24": {
+          "articleId": "203-2025-reading-01",
+          "number": 24,
+          "letter": "A",
+          "option": "これに対して"
+        },
+        "203-2025-reading-01:25": {
+          "articleId": "203-2025-reading-01",
+          "number": 25,
+          "letter": "B",
+          "option": "失敗の原因や背景を、一つずつ調べて対策を立てること"
+        },
+        "203-2025-reading-02:26": {
+          "articleId": "203-2025-reading-02",
+          "number": 26,
+          "letter": "A",
+          "option": "成熟してから死ぬまでの時間"
+        },
+        "203-2025-reading-02:27": {
+          "articleId": "203-2025-reading-02",
+          "number": 27,
+          "letter": "C",
+          "option": "ネズミの生き方がまったく無視されているから"
+        },
+        "203-2025-reading-02:28": {
+          "articleId": "203-2025-reading-02",
+          "number": 28,
+          "letter": "D",
+          "option": "ウスバキチョウは、卵から成虫になるまで三年もかかること"
+        },
+        "203-2025-reading-02:29": {
+          "articleId": "203-2025-reading-02",
+          "number": 29,
+          "letter": "B",
+          "option": "十全な生が生きられることと長く生きること"
+        },
+        "203-2025-reading-02:30": {
+          "articleId": "203-2025-reading-02",
+          "number": 30,
+          "letter": "C",
+          "option": "寿命と生き方"
+        },
+        "203-2025-reading-03:31": {
+          "articleId": "203-2025-reading-03",
+          "number": 31,
+          "letter": "C",
+          "option": "書物からはどんな学び方も可能であって、学習者の態度如何にかかっている。"
+        },
+        "203-2025-reading-03:32": {
+          "articleId": "203-2025-reading-03",
+          "number": 32,
+          "letter": "D",
+          "option": "学ぶ気持ちさえあれば、どんな勉強でも自由にすることができる。"
+        },
+        "203-2025-reading-03:33": {
+          "articleId": "203-2025-reading-03",
+          "number": 33,
+          "letter": "B",
+          "option": "自分で本を読んでいるほうが、ノートを読み上げる先生の授業よりはるかに役に立つと思う気持ち"
+        },
+        "203-2025-reading-03:34": {
+          "articleId": "203-2025-reading-03",
+          "number": 34,
+          "letter": "D",
+          "option": "一般的にいう大学を出た人たち"
+        },
+        "203-2025-reading-03:35": {
+          "articleId": "203-2025-reading-03",
+          "number": 35,
+          "letter": "A",
+          "option": "役に立たない授業をするより、学生に自分で本を読ませたほうが効果的だ。"
+        },
+        "203-2025-reading-04:36": {
+          "articleId": "203-2025-reading-04",
+          "number": 36,
+          "letter": "C",
+          "option": "スニタさんの返事が初めて耳にすることであったから"
+        },
+        "203-2025-reading-04:37": {
+          "articleId": "203-2025-reading-04",
+          "number": 37,
+          "letter": "D",
+          "option": "箱に入れるべきものがとくに見つからないから"
+        },
+        "203-2025-reading-04:38": {
+          "articleId": "203-2025-reading-04",
+          "number": 38,
+          "letter": "B",
+          "option": "ネパールと日本の社会状況や、環境などが異なっているから"
+        },
+        "203-2025-reading-04:39": {
+          "articleId": "203-2025-reading-04",
+          "number": 39,
+          "letter": "A",
+          "option": "ネパールでは、生活の道具や残った食べ物もリサイクルする。"
+        },
+        "203-2025-reading-04:40": {
+          "articleId": "203-2025-reading-04",
+          "number": 40,
+          "letter": "A",
+          "option": "自然を守るということは、環境を汚さないということだけでなく、自分たちの生活様式を見直す必要がある。"
+        }
+      }
+    },
+    "2026": {
+      "year": 2026,
+      "meta": {
+        "confidence": "high",
+        "sources": [
+          "微信公众号 2026 年 203 日语逐题解析答案串",
+          "sjds.net 2026 年第 3 篇第 5 题解析"
+        ],
+        "note": "答案串 Q1=D Q2=C Q3=D Q9=C Q10=B Q19=D Q20=D Q35=B，与已知八个校验点全部吻合。"
+      },
+      "answers": {
+        "203-2026-cloze-01:1": {
+          "articleId": "203-2026-cloze-01",
+          "number": 1,
+          "letter": "D",
+          "option": "を"
+        },
+        "203-2026-cloze-01:2": {
+          "articleId": "203-2026-cloze-01",
+          "number": 2,
+          "letter": "C",
+          "option": "まるで"
+        },
+        "203-2026-cloze-01:3": {
+          "articleId": "203-2026-cloze-01",
+          "number": 3,
+          "letter": "D",
+          "option": "ぐらい"
+        },
+        "203-2026-cloze-01:4": {
+          "articleId": "203-2026-cloze-01",
+          "number": 4,
+          "letter": "A",
+          "option": "流した"
+        },
+        "203-2026-cloze-01:5": {
+          "articleId": "203-2026-cloze-01",
+          "number": 5,
+          "letter": "D",
+          "option": "ストーブ"
+        },
+        "203-2026-cloze-01:6": {
+          "articleId": "203-2026-cloze-01",
+          "number": 6,
+          "letter": "B",
+          "option": "過ごせる"
+        },
+        "203-2026-cloze-01:7": {
+          "articleId": "203-2026-cloze-01",
+          "number": 7,
+          "letter": "A",
+          "option": "ようだ"
+        },
+        "203-2026-cloze-01:8": {
+          "articleId": "203-2026-cloze-01",
+          "number": 8,
+          "letter": "D",
+          "option": "では"
+        },
+        "203-2026-cloze-01:9": {
+          "articleId": "203-2026-cloze-01",
+          "number": 9,
+          "letter": "C",
+          "option": "調子"
+        },
+        "203-2026-cloze-01:10": {
+          "articleId": "203-2026-cloze-01",
+          "number": 10,
+          "letter": "B",
+          "option": "とくに"
+        },
+        "203-2026-cloze-01:11": {
+          "articleId": "203-2026-cloze-01",
+          "number": 11,
+          "letter": "A",
+          "option": "手に入れた"
+        },
+        "203-2026-cloze-01:12": {
+          "articleId": "203-2026-cloze-01",
+          "number": 12,
+          "letter": "B",
+          "option": "それほど"
+        },
+        "203-2026-cloze-01:13": {
+          "articleId": "203-2026-cloze-01",
+          "number": 13,
+          "letter": "B",
+          "option": "音楽を聴きながら勉強するのはよくない。"
+        },
+        "203-2026-cloze-01:14": {
+          "articleId": "203-2026-cloze-01",
+          "number": 14,
+          "letter": "C",
+          "option": "小学校時代、兄弟げんかをしてよく母に叱られたものだ。"
+        },
+        "203-2026-cloze-01:15": {
+          "articleId": "203-2026-cloze-01",
+          "number": 15,
+          "letter": "C",
+          "option": "外に干してあった洗濯物はもう乾いている。"
+        },
+        "203-2026-cloze-01:16": {
+          "articleId": "203-2026-cloze-01",
+          "number": 16,
+          "letter": "B",
+          "option": "久しぶりに先生に褒められて、嬉しかった。"
+        },
+        "203-2026-cloze-01:17": {
+          "articleId": "203-2026-cloze-01",
+          "number": 17,
+          "letter": "C",
+          "option": "雨後の湿った空気を胸一杯吸って、気分がよくなってきた。"
+        },
+        "203-2026-cloze-01:18": {
+          "articleId": "203-2026-cloze-01",
+          "number": 18,
+          "letter": "C",
+          "option": "この映画の素晴らしい物語に感動させられた。"
+        },
+        "203-2026-cloze-01:19": {
+          "articleId": "203-2026-cloze-01",
+          "number": 19,
+          "letter": "D",
+          "option": "ゆかた"
+        },
+        "203-2026-cloze-01:20": {
+          "articleId": "203-2026-cloze-01",
+          "number": 20,
+          "letter": "D",
+          "option": "のが"
+        },
+        "203-2026-reading-01:21": {
+          "articleId": "203-2026-reading-01",
+          "number": 21,
+          "letter": "D",
+          "option": "年齢を重ねると、人体が癌細胞を処理しきれなくなってしまうこと"
+        },
+        "203-2026-reading-01:22": {
+          "articleId": "203-2026-reading-01",
+          "number": 22,
+          "letter": "B",
+          "option": "野菜と果物の癌予防の効果が確認されていないから"
+        },
+        "203-2026-reading-01:23": {
+          "articleId": "203-2026-reading-01",
+          "number": 23,
+          "letter": "A",
+          "option": "野菜と果物は心臓病や脳卒中の予防効果があるから"
+        },
+        "203-2026-reading-01:24": {
+          "articleId": "203-2026-reading-01",
+          "number": 24,
+          "letter": "C",
+          "option": "運動や禁煙、節酒といった健康的な生活を送れば癌にかからない。"
+        },
+        "203-2026-reading-01:25": {
+          "articleId": "203-2026-reading-01",
+          "number": 25,
+          "letter": "D",
+          "option": "野菜や果物で癌を防げる?"
+        },
+        "203-2026-reading-02:26": {
+          "articleId": "203-2026-reading-02",
+          "number": 26,
+          "letter": "C",
+          "option": "夫が妻の辞書を使う時「ちょっと借りるよ」と言う。"
+        },
+        "203-2026-reading-02:27": {
+          "articleId": "203-2026-reading-02",
+          "number": 27,
+          "letter": "C",
+          "option": "日本人は人間関係のバランスが崩れないように配慮する意識が常にあるから"
+        },
+        "203-2026-reading-02:28": {
+          "articleId": "203-2026-reading-02",
+          "number": 28,
+          "letter": "D",
+          "option": "中国人は日本人のような「自分の領域」「相手の領域」意職を有しないから"
+        },
+        "203-2026-reading-02:29": {
+          "articleId": "203-2026-reading-02",
+          "number": 29,
+          "letter": "A",
+          "option": "相手に対して、会話のときに頻繁にあいづちをうつこと"
+        },
+        "203-2026-reading-02:30": {
+          "articleId": "203-2026-reading-02",
+          "number": 30,
+          "letter": "D",
+          "option": "日本人は「相手の領域」に入る際に「ことわり—承諾」の手続きを踏む。"
+        },
+        "203-2026-reading-03:31": {
+          "articleId": "203-2026-reading-03",
+          "number": 31,
+          "letter": "B",
+          "option": "自然的な反応に従うか、社会的な規範に従うかの判定"
+        },
+        "203-2026-reading-03:32": {
+          "articleId": "203-2026-reading-03",
+          "number": 32,
+          "letter": "C",
+          "option": "受験生の体のこなし"
+        },
+        "203-2026-reading-03:33": {
+          "articleId": "203-2026-reading-03",
+          "number": 33,
+          "letter": "C",
+          "option": "受験者を見たときに「一緒に仕事をしたい」と、心の中で合格が決まったから"
+        },
+        "203-2026-reading-03:34": {
+          "articleId": "203-2026-reading-03",
+          "number": 34,
+          "letter": "B",
+          "option": "人を見たときの自分の中で起きた反応を見極める能力"
+        },
+        "203-2026-reading-03:35": {
+          "articleId": "203-2026-reading-03",
+          "number": 35,
+          "letter": "B",
+          "option": "面接官は不採用者に対して、合格の人よりも丁寧に対応することがある。"
+        },
+        "203-2026-reading-04:36": {
+          "articleId": "203-2026-reading-04",
+          "number": 36,
+          "letter": "B",
+          "option": "期待と不安とが入り混じったような複雑な気持ち"
+        },
+        "203-2026-reading-04:37": {
+          "articleId": "203-2026-reading-04",
+          "number": 37,
+          "letter": "C",
+          "option": "娘がすでに家族関係を絶たれた実家には帰りにくいだろうと思う気持ち"
+        },
+        "203-2026-reading-04:38": {
+          "articleId": "203-2026-reading-04",
+          "number": 38,
+          "letter": "A",
+          "option": "思いがけない父親のお祝いに感動したから"
+        },
+        "203-2026-reading-04:39": {
+          "articleId": "203-2026-reading-04",
+          "number": 39,
+          "letter": "C",
+          "option": "父への感謝とともに、自分の人生を力いっぱい生きていこうとする気持ち"
+        },
+        "203-2026-reading-04:40": {
+          "articleId": "203-2026-reading-04",
+          "number": 40,
+          "letter": "D",
+          "option": "結婚に際して家族関係を絶たれたが、父への思いは今も忘れることができない。"
+        }
+      }
+    }
+  },
+  "totalQuestions": 620
+}

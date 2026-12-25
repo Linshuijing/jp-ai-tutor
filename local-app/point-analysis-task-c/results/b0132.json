@@ -1,0 +1,109 @@
+{
+  "batch": "b0132",
+  "results": [
+    {
+      "id": "203-2026-reading-04|body|b1081",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "（从信封里）出来",
+          "reason": "助词「から」表示起点，动作朝说话人一侧出现，属于空间上的移动",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-01|body|b681",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "逐渐变得明白起来",
+          "reason": "前接「明らかになる」，表示判断逐步显现、状态开始出现",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-04|body|b457",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "（把箱子）拿来",
+          "reason": "「持ってくる」表示向说话人处移动，属于空间方向的移动",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-04|body|b573",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从过去到现在",
+          "meaning": "一直（靠回收）生活过来",
+          "reason": "「昔から」提示时间起点，表示持续至今",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b647",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "（渐渐）显得寒酸起来",
+          "reason": "前接「見える」表示感知性状态，后面是「急に」带来的变化，说明这种感觉开始出现",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b343",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "（在山里）采来",
+          "reason": "「山で取ってくる」表示从远处取回，属于空间上朝说话人一侧移动",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b1090",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "渐渐变得令人担忧",
+          "reason": "前接「危うくなる」，表示状态开始向某方向变化",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-03|body|b142",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "（逐渐）多了起来",
+          "reason": "前接「増える」，表示人数增加这一变化开始出现、持续",
+          "confidence": 0.82
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0099",
+  "results": [
+    {
+      "id": "203-2013-reading-01|body|b170",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在推进（讨论）",
+          "reason": "他动词「進める」＋ている，主语官公庁持续进行该动作",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-01|body|b233",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正持续上升",
+          "reason": "「年々」＋变化动词「上昇する」＋ている，表持续进行中的变化",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-01|body|b324",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在上升（的变化）",
+          "reason": "与「昔から直線的に」呼应，强调上升这一变化持续进行",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-01|body|b501",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（写）成……的样子",
+          "reason": "「となっていた」引用内容，表已成立状态的存续，非进行动作",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-01|body|b620",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "（科学家中）正认定着",
+          "reason": "「認める」＋ています，表八成人现在持续持有的认定状态",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-01|body|b767",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（推论）是错的",
+          "reason": "「間違っていた」过去形ている，表当时已存的错误状态而非进行",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-01|body|b818",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "具有（某种性质）",
+          "reason": "「持っている」表性质、状态的持续持有，非动作进行",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-01|body|b919",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（气温）已经升高",
+          "reason": "变化动词「上がる」＋ている，表变化实现后的结果状态",
+          "confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

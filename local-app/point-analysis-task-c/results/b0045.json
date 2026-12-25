@@ -1,0 +1,109 @@
+{
+  "batch": "b0045",
+  "results": [
+    {
+      "id": "203-2022-reading-01|body|b541",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "程度副词",
+          "meaning": "相当、颇",
+          "reason": "よほど是程度副词，修饰后面的形容词谓语，不属于比较否定、约数或越……越句式",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b350",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度（ほど～ない）",
+          "meaning": "达到……的程度",
+          "reason": "前接「かつてない」，构成「かつてないほど」，表示程度之甚；并非比较否定句式，但属于程度义",
+          "confidence": 0.52
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-03|body|b1105",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "程度副词",
+          "meaning": "远比……、更加",
+          "reason": "よほど作副词，修饰「重要な」，表示程度高，不构成比较否定或约数用法",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-04|body|b617",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度（ほど～ない）",
+          "meaning": "到了……的程度",
+          "reason": "前接形容词「くどい」，表示达到某种程度，属于程度义，不是约数或比例句",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-01|body|b474",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "指示程度副词",
+          "meaning": "那么、那种程度",
+          "reason": "それほど是指示程度副词，修饰谓语；不属比较否定、约数或越……越",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-01|body|b656",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "大约",
+          "meaning": "大约、左右",
+          "reason": "前接数量词「5千万年」，构成约数表达；同一句后半的「いいほど」另表程度",
+          "confidence": 0.68
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-03|body|b211",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度（ほど～ない）",
+          "meaning": "达到……的地步",
+          "reason": "前接动词连体形「出す」，表示程度之甚，后接「らしい」表传闻",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b705",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "程度副词",
+          "meaning": "相当、很",
+          "reason": "よほど作副词，修饰「気の合った」，表程度高，不属比较、约数或比例用法",
+          "confidence": 0.7
+        }
+      ]
+    }
+  ]
+}

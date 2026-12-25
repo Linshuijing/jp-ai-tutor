@@ -1,0 +1,42 @@
+{
+  "name": "qw-pages-dynamic-starter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build && node scripts/prepare-publish.mjs",
+    "preview": "vite preview --host 0.0.0.0",
+    "start": "node server.mjs",
+    "typecheck": "tsc --noEmit",
+    "lexicon": "node scripts/lexicon/build.mjs",
+    "underline:extract": "node scripts/underline/extract.mjs",
+    "underline:derive": "node scripts/underline/derive.mjs",
+    "underline:apply": "node scripts/underline/apply.mjs",
+    "test": "npm run build && node --test tests/study.test.mjs tests/accounts.test.mjs tests/jlpt.test.mjs tests/quiz-context.test.mjs tests/points.test.mjs tests/qbank.test.mjs tests/occurrences.test.mjs tests/lexicon.test.mjs tests/chat-focus.test.mjs tests/chat-prompt.test.mjs tests/point-analysis.test.mjs tests/note-stats.test.mjs tests/note-merge.test.mjs tests/note-extract.test.mjs tests/learning-merge.test.mjs tests/note-quiz.test.mjs tests/compound-verbs.test.mjs tests/qrcode.test.mjs tests/handoff.test.mjs tests/api.test.mjs tests/runtime.test.mjs",
+    "points:export": "node scripts/point-analyses/export.mjs",
+    "points:import": "node scripts/point-analyses/import.mjs",
+    "points:batch": "node scripts/point-analyses/run-batch.mjs"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "5.2.0",
+    "diff": "9.0.0",
+    "kuromoji": "^0.1.2",
+    "pdfjs-dist": "4.10.38",
+    "ts-fsrs": "5.4.2",
+    "typescript": "5.8.3",
+    "vite": "7.3.6"
+  },
+  "overrides": {
+    "electron-to-chromium": "1.5.395"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "batch": "b0144",
+  "results": [
+    {
+      "id": "203-2013-reading-01|body|b445",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从现在到未来",
+          "meaning": "今后持续地进行",
+          "reason": "接动词「手を入れ」て形，表面向未来的持续动作",
+          "confidence": 0.78
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-04|body|b545",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态逐渐变化",
+          "meaning": "逐渐疲惫下去",
+          "reason": "「次第に」修饰，て形+いく表状态渐进变化",
+          "confidence": 0.92
+        }
+      ]
+    }
+  ]
+}

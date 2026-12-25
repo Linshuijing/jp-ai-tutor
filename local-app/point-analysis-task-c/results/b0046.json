@@ -1,0 +1,109 @@
+{
+  "batch": "b0046",
+  "results": [
+    {
+      "id": "203-2017-reading-02|body|b937",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "大约",
+          "meaning": "大约、……左右",
+          "reason": "「十年」这一数量词后接ほど，表示约数",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-01|body|b87",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "并非本考点",
+          "meaning": "的确、原来如此",
+          "reason": "「なるほど」是独立副词，并非形式名词「ほど」，也不是本考点用法",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-03|body|b656",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度",
+          "meaning": "到……的程度",
+          "reason": "动词「表現できぬ」的连体形后接ほど，再修饰「粗雑なもの」，表示达到某种程度",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-01|body|b409",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度",
+          "meaning": "到了……的地步",
+          "reason": "「言えない」的连体形后接ほど，表程度，并非比较句",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-01|body|b756",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度（ほど～ない）",
+          "meaning": "没有比……更……的",
+          "reason": "「Aほど～ない」句式，此处表示最高级比较",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b559",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "并非本考点",
+          "meaning": "刚才、先前",
+          "reason": "「さきほど」是表示时间的词，并非形式名词「ほど」",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b653",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "并非本考点",
+          "meaning": "的确、原来如此",
+          "reason": "「なるほど」是独立副词，并非本考点形式名词「ほど」",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b87",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度",
+          "meaning": "到……的程度",
+          "reason": "「ておく」的连体形后接「ほどの」修饰名词，表示达到某种程度",
+          "confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

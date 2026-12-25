@@ -1,0 +1,109 @@
+{
+  "batch": "b0173",
+  "results": [
+    {
+      "id": "203-2023-reading-03|body|b369",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测",
+          "meaning": "似乎、让人觉得",
+          "reason": "「ように思われる」接在完整陈述之后，是委婉推断句尾",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-03|body|b670",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "像喷涌出来的那样",
+          "reason": "「ような」前为动词连体形修饰「泣き声」，是比拟声音的样态",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-03|body|b859",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文",
+          "meaning": "同样地、如同前述",
+          "reason": "「同じように」复指前文所述情形，并非举例或比喻",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-04|body|b1045",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "像是困倦的、恍惚的",
+          "reason": "「ような」后接「気分」，以「眠たい」比拟那种心境",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-01|body|b187",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像……这样的人",
+          "reason": "「というような」后接名词「方」，举学者为代表例",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-01|body|b768",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文",
+          "meaning": "这样的",
+          "reason": "「このような」＋名词，指代前文所述那类「ちょっと」",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-02|body|b147",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "方式疑问",
+          "meaning": "无论怎样、如何",
+          "reason": "疑问词「どの」＋ように表方式，不属本考点用法",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-02|body|b281",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "像被子那样",
+          "reason": "「ように」接在名词「布団」后，比拟收纳方式",
+          "confidence": 0.7
+        }
+      ]
+    }
+  ]
+}

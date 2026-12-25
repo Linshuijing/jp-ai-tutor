@@ -1,0 +1,109 @@
+{
+  "batch": "b0072",
+  "results": [
+    {
+      "id": "203-2023-reading-03|body|b516",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "（过去）一直被进行着",
+          "reason": "なす为他动词持续动作，ていた表过去某时期持续进行的动作，非瞬间结果",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-03|body|b1083",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在逐渐消失",
+          "reason": "消えかける为持续变化动词，ている表示变化正在进行中",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-04|body|b98",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在走的时候",
+          "reason": "歩く为持续性动作动词，ている＋と表正在进行的动作",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-04|body|b361",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "（当时）一直表明着",
+          "reason": "物語る为持续状态动词，ていた表过去持续呈现的状态",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-04|body|b464",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "忘记放进去了（结果残留）",
+          "reason": "忘れる为瞬间动词，ていた表动作完成后结果状态的残留",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-04|body|b655",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在仰望的",
+          "reason": "見上げる为持续动作，ている修饰名词表正在进行的动作",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-01|body|b494",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经完成了",
+          "reason": "できる为瞬间动词，ている表完成后的结果状态；いつも为副词修饰",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-02|body|b783",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "具有（性质）",
+          "reason": "持つ表取得，ている表持有的结果状态，即性质持续存在",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}

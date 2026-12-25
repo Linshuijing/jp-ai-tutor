@@ -1,0 +1,109 @@
+{
+  "batch": "b0207",
+  "results": [
+    {
+      "id": "203-2026-reading-04|body|b309",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "契机",
+          "meaning": "一这么想，就……",
+          "reason": "前项「思ったら」为已实现动作，后项「おかしくなった」以之为契机出现变化，句尾为た",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-02|body|b615",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果……的话",
+          "reason": "前接「なくなった」过去形，句首「もしも」提示假定，句末问号表设问",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-02|body|b644",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果……的话",
+          "reason": "接「大病した」＋たら，句末问号，与前文并列列举假设情形",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-02|body|b661",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果……的话",
+          "reason": "接「倒壊した」，句末问号，列举假定情况而非已发生事实",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-02|body|b698",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果一直……的话",
+          "reason": "「想定していたら」接持续形，后项「なれません」为假定下的否定推论",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-03|body|b447",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果按……来衡量的话",
+          "reason": "「測っていったら」接动词持续形，后项以「わけではない」作假定下的判断",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点",
+          "meaning": "带来、招致（动词もたらす）",
+          "reason": "此处为动词「もたらす」的连体形，非たら条件形，不属本考点用法",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-01|body|b353",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点",
+          "meaning": "似乎不好（らしい推量）",
+          "reason": "「いけなかった」＋推量助动词「らしい」，其中「たら」非条件形",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{"batch":"b0022","results":[
+{"id":"203-2021-cloze-01|usage|q18","judgments":[
+{"slot":"passage","usage":"2","label":"假定条件","meaning":"只要这个机会过去","reason":"「さえ～ば」表假定条件","confidence":0.85},
+{"slot":"A","usage":"1","label":"恒常条件","meaning":"上屋顶就能看见富士山","reason":"「ば」表恒常、必然的结果","confidence":0.9},
+{"slot":"B","usage":"other","label":"并列（～も～ば～も）","meaning":"菜好，餐具也漂亮","reason":"「も～ば～も」表并列，不属本考点两种用法","confidence":0.8},
+{"slot":"C","usage":"other","label":"并列（～も～ば～も）","meaning":"会太极，做菜也拿手","reason":"并列列举两种性质，不属本考点用法","confidence":0.8},
+{"slot":"D","usage":"other","label":"越……越（ば～ほど）","meaning":"越爬空气越稀薄","reason":"「ば～ほど」表程度递增，不属本考点两种用法","confidence":0.75}]},
+{"id":"203-2020-cloze-01|usage|q16","judgments":[
+{"slot":"passage","usage":"other","label":"并列否定（～も～ば）","meaning":"既不是空想也不是梦想","reason":"「も～ば～もない」表并列否定，不属本考点用法","confidence":0.8},
+{"slot":"A","usage":"2","label":"假定条件","meaning":"如果方便的话","reason":"「ければ」表假定条件","confidence":0.95},
+{"slot":"B","usage":"other","label":"并列（～も～ば～も）","meaning":"有人喜欢有人不喜欢","reason":"并列两种情形，不属本考点用法","confidence":0.8},
+{"slot":"C","usage":"other","label":"越……越（ば～ほど）","meaning":"越想越不明白","reason":"「ば～ほど」表程度递增","confidence":0.75},
+{"slot":"D","usage":"2","label":"假定条件","meaning":"如果一直注意（就不会出事）","reason":"「ていれば」表反事实的假定","confidence":0.6}]}]}

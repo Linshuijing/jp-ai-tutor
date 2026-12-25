@@ -1,0 +1,18 @@
+{
+  "batch": "b0147",
+  "results": [
+    {
+      "id": "203-2016-reading-03|body|b86",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "我请别人做",
+          "meaning": "（别人）硬塞给我，令人困扰",
+          "reason": "接动词连用形＋てもらって，后接困る表不情愿；非谦让形ていただく",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}

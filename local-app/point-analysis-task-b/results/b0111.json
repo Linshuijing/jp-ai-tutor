@@ -1,0 +1,109 @@
+{
+  "batch": "b0111",
+  "results": [
+    {
+      "id": "203-2021-translation-01|body|b705",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "必须、不得不（义务）",
+          "reason": "未然形＋なければならない固定句型，由假定条件凝固而来，表义务，不表恒常",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2021-translation-01|body|b889",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "必须、不得不（义务）",
+          "reason": "利用しなければならない，同样是未然形＋なければならない的固定义务句型",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2021-translation-01|body|b1103",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "必须、不得不（义务）",
+          "reason": "考えなければならない，接未然形，属なければならない固定句型，表义务",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2020-cloze-01|body|b578",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "不得不（被迫的义务）",
+          "reason": "過ごされなければならない，被动＋なければならない固定句型，表被迫义务",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2020-cloze-01|body|b673",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "必须是、应当是",
+          "reason": "のでなければならない仍由なければならない凝固而成，表义务而非恒常",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2020-cloze-01|body|b812",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "既不是……也不是……",
+          "reason": "でもなければ＋でもない并列否定，属提示性的假定条件，非恒常",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2020-cloze-01|body|b861",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "必须、不得不（义务）",
+          "reason": "してゆかなければならない，接未然形，なければならない固定句型表义务",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2020-translation-01|body|b188",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果……的话",
+          "reason": "だとすれば前接断定助动词だ，后项为判断句，典型假定条件",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0020",
+  "results": [
+    {
+      "id": "203-2026-cloze-01|body|b1184",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "就这样；当前状态不变",
+          "reason": "「このままの＋名詞」表示状态保持原样",
+          "confidence": 0.96
+        }
+      ]
+    },
+    {
+      "id": "203-2025-cloze-01|body|b290",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "其他",
+          "meaning": "无法判定（句中未见该形式）",
+          "reason": "句中没有「まま」，无法归入本考点用法",
+          "confidence": 0.3
+        }
+      ]
+    },
+    {
+      "id": "203-2022-cloze-01|body|b697",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "随心、按照",
+          "meaning": "随心所欲地",
+          "reason": "「気の向くままに」为动词辞书形＋ままに，表随心",
+          "confidence": 0.97
+        }
+      ]
+    },
+    {
+      "id": "203-2021-translation-01|body|b373",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "就那样；保持原状",
+          "reason": "「そのままでは」表示维持原状的条件",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2021-translation-01|body|b889",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "保持……的状态",
+          "reason": "「そなえた＋まま」为た形＋まま，表状态持续",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2020-translation-01|body|b119",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "保持过去的样子",
+          "reason": "「昔の＋まま」为名词＋のまま，表状态未变",
+          "confidence": 0.96
+        }
+      ]
+    },
+    {
+      "id": "203-2019-cloze-01|body|b655",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "就那样；直接",
+          "reason": "「そのまま＋動詞」表示不改变状态就……",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2019-translation-01|body|b22",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "就这样下去",
+          "reason": "「このまま＋でいく」表示状态持续不变",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

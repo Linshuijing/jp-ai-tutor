@@ -1,0 +1,11 @@
+{"batch":"b0056","results":[
+{"id":"203-2025-cloze-01|blank|q1","judgments":[
+{"slot":"self","usage":"3","label":"疑问词＋でも","meaning":"无论多少（都会……）","reason":"「いくらでも」疑问词＋でも，表无限量","confidence":0.5}]},
+{"id":"203-2024-cloze-01|blank|q6","judgments":[
+{"slot":"self","usage":"other","label":"逆接接续（非本考点）","meaning":"即便如此","reason":"「それでも」为逆接接续词，不属本考点三用法","confidence":0.6}]},
+{"id":"203-2023-cloze-01|blank|q5","judgments":[
+{"slot":"self","usage":"1","label":"列举极端事例","meaning":"即便是（从前）","reason":"「ひと昔前でも」举极端事例，与后文今昔对照","confidence":0.45}]},
+{"id":"203-2018-cloze-01|blank|q5","judgments":[
+{"slot":"self","usage":"other","label":"接续词（非本考点）","meaning":"那么、那就","reason":"「それでは」为接续词，非本考点用法","confidence":0.55}]},
+{"id":"203-2016-cloze-01|blank|q11","judgments":[
+{"slot":"self","usage":"1","label":"列举极端事例","meaning":"即便在（旧历）","reason":"「旧暦でも」可解为例外事例，但此空需では","confidence":0.45}]}]}

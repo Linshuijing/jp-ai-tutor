@@ -1,0 +1,31 @@
+{
+  "batch": "b0070",
+  "results": [
+    {
+      "id": "203-2012-cloze-01|body|b304",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "（数量）增加起来、逐渐增多",
+          "reason": "接动词「増える」て形，表数量开始呈现增长态势，属状态出现",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b676",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从过去到现在",
+          "meaning": "一直用到如今",
+          "reason": "「長い間にわたって」＋持续动词「使い続ける」，表由过去延续至今",
+          "confidence": 0.92
+        }
+      ]
+    }
+  ]
+}

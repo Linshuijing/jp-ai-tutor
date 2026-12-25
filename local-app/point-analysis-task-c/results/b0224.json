@@ -1,0 +1,109 @@
+{
+  "batch": "b0224",
+  "results": [
+    {
+      "id": "203-2011-reading-01|body|b419",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも",
+          "meaning": "什么都……（全面肯定）",
+          "reason": "「何でも」为疑问词加でも，后接肯定「いい」，表全面肯定",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-02|body|b609",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも",
+          "meaning": "没什么特别的",
+          "reason": "「何でもない」由疑问词何加でも与否定构成，属同一派生，表全面否定",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-02|body|b664",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも",
+          "meaning": "没什么特别",
+          "reason": "「何でもない」修饰名词，疑问词何与でも连用后接否定",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-02|body|b751",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも",
+          "meaning": "不值一提的",
+          "reason": "同样为「何でもない」连体修饰，疑问词加でも的否定式",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-02|body|b811",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも",
+          "meaning": "没什么了不起的",
+          "reason": "「何でもない」作连体修饰，疑问词何后接でも表全面（否定）",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-02|body|b871",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも",
+          "meaning": "任何时候都",
+          "reason": "「いつでも」是疑问词いつ加でも，后接肯定，表全面肯定",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-04|body|b906",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "极端事例",
+          "meaning": "哪怕只是一瞬间",
+          "reason": "「つかの間でも」接名词短语，举极小量事例表让步，后项为肯定结果",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-01|body|b449",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "举例",
+          "meaning": "比如……时",
+          "reason": "「のでも」接在准体助词之后，列举一种场合作为例子，非极端事例",
+          "confidence": 0.5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0071",
+  "results": [
+    {
+      "id": "203-2023-reading-02|body|b45",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（非难）被包含着",
+          "reason": "被动「こめられる」＋ている，表已然动作所留状态，非进行中",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b204",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（总是）加以判断",
+          "reason": "「そのときの文脈に応じて」修饰，述一般性反复行为，非某刻进行",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b390",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "具有（丰富内容）",
+          "reason": "「もっている」表持有的持续状态，非动作进行",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b445",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（当时）处于不足状态",
+          "reason": "状态性动词「不足する」＋ていた，表过去持续状态，且接「から」表原因",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b682",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正压迫着",
+          "reason": "「現状」所指当下持续成立的进行状态，动作仍在继续",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b724",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正操纵着",
+          "reason": "与「むしろ」呼应述当下持续进行的动作，非结果残留",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b983",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "具有（自家味道）",
+          "reason": "「味をもっている」表持有的状态，非一时动作进行",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-03|body|b116",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（怪事）发生着",
+          "reason": "瞬间动词「起こる」＋ている，表已发生之事的结果状态延续",
+          "confidence": 0.7
+        }
+      ]
+    }
+  ]
+}

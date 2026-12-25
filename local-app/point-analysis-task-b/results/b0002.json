@@ -1,0 +1,109 @@
+{
+  "batch": "b0002",
+  "results": [
+    {
+      "id": "203-2019-cloze-01|body|b413",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "逆接（～ながらも）",
+          "meaning": "虽然说是……却……",
+          "reason": "「言いながら」前后为「任意」与「强制」相反关系，属逆接",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2018-cloze-01|body|b110",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "逆接（～ながらも）",
+          "meaning": "尽管……却……",
+          "reason": "「ありながら」后项与「思い入れがあり」形成转折，属逆接",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2018-translation-01|body|b413",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "保持原样",
+          "meaning": "在暗地里、暗中",
+          "reason": "名词「陰」＋ながら，表示以该状态进行，属保持原样",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2017-cloze-01|body|b137",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边这样想一边……",
+          "reason": "「考えながら作った」前后动作主语一致，同时进行",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2017-cloze-01|body|b873",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边听……一边……",
+          "reason": "「聞きながら」后接「胸に落ちた」，同一主体同时进行",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b872",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边看电视一边……",
+          "reason": "「見ながら編み物をしている」同一主语同时进行两个动作",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2014-cloze-01|body|b658",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边游泳一边……",
+          "reason": "「泳ぎながら考えている」同一主体同时进行",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2014-translation-01|body|b1090",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边考虑一边……",
+          "reason": "「考えながら選択していく」同一主体同时进行",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

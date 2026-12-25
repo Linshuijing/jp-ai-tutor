@@ -1,0 +1,109 @@
+{
+  "batch": "b0209",
+  "results": [
+    {
+      "id": "203-2021-reading-04|body|b448",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点",
+          "meaning": "也许、说不定",
+          "reason": "「もしかしたら」为副词，与「たら」条件用法无关",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-01|body|b39",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果……是事实的话",
+          "reason": "「であるとしたら」前接判断句，设定假定前提",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-01|body|b485",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果有的话",
+          "reason": "「あったら」接名词句后，表假设存在，后项为劝告",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-01|body|b706",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果有的话",
+          "reason": "「あるとしたら」表示假定前提，后项承接判断",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-03|body|b749",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果辞职的话",
+          "reason": "「やめたら」接动词过去形，假设将来情况，后项为疑问内容",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-01|body|b400",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果想要……的话",
+          "reason": "「しようとしたら」前接意志形＋とする，表假定条件",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-02|body|b349",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果变得不抵抗的话",
+          "reason": "「もし……なくなったら」有「もし」呼应，明显为假定条件",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-03|body|b711",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点",
+          "meaning": "也许、说不定",
+          "reason": "「もしかしたら」为副词，非「たら」条件形式",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

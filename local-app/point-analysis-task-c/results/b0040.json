@@ -1,0 +1,109 @@
+{
+  "batch": "b0040",
+  "results": [
+    {
+      "id": "203-2015-reading-02|body|b815",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "就那样、原样",
+          "reason": "「そのまま」作副词性成分，表示维持前面所述状态不变",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-01|body|b471",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "随心、按照",
+          "meaning": "随心所欲地",
+          "reason": "「思うままに」接动词连体形＋ままに，表示顺从心意",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-01|body|b731",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "就那样（掩盖着）",
+          "reason": "「したまま」是过去式「た」＋まま，修饰后项，表示状态持续",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-02|body|b196",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "就那样站着",
+          "reason": "「立ったまま」是动词「た」形＋まま，表示保持站立状态",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-01|body|b806",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "照这样下去",
+          "reason": "「このままでは」指代当前状态延续，属指示词＋まま",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-01|body|b963",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "在未……的状态下",
+          "reason": "「ないまま」是否定形＋まま，表示前一状态未变就进入后项",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-04|body|b350",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "就那样、原样",
+          "reason": "「そのままで」指人保持受惊僵住的状态不变",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-02|body|b185",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "就这样、照此",
+          "reason": "「このまま」后接变化动词，表状态维持不变地发展",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

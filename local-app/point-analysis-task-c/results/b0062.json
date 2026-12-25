@@ -1,0 +1,109 @@
+{
+  "batch": "b0062",
+  "results": [
+    {
+      "id": "203-2026-reading-01|body|b83",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被发现（结果状态）",
+          "reason": "発見する为瞬间动词，被动态て形＋いる表结果状态",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-01|body|b182",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经出现（呈状态）",
+          "reason": "出てくる＋てきている，表报告已出现并持续的状态",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-01|body|b232",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在调查",
+          "reason": "调べる为持续动词，て形＋いる表动作正在进行",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-01|body|b313",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "得出结论",
+          "reason": "結論する瞬间动词＋ている，表已得出结论的状态",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-01|body|b364",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "一直吃（习惯）",
+          "reason": "食べていた过去持续，指以往日常摄取习惯",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-01|body|b416",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已发表（状态）",
+          "reason": "発表する瞬间动词＋ている，表发表结果留存",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-01|body|b541",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "由……构成",
+          "reason": "構成する被动态＋ている表构成的状态",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-01|body|b577",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在生成",
+          "reason": "生まれる为持续反复的生成，ている表正在不断产生",
+          "confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

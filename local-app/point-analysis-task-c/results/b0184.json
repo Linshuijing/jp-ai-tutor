@@ -1,0 +1,109 @@
+{
+  "batch": "b0184",
+  "results": [
+    {
+      "id": "203-2015-reading-04|body|b858",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "方式（动作方法）",
+          "meaning": "取决于如何接收、理解",
+          "reason": "前接动词连用形「受け取り」构成「～よう」，表示方法、方式，不属本考点用法",
+          "confidence": 0.78
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-01|body|b9",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "像……一样",
+          "reason": "有「まるで」呼应，且后接「ようである」表状态，整体是比较喻",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-01|body|b782",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文（正如……那样）",
+          "meaning": "这样的（如前所述）",
+          "reason": "「そのような」后接名词，指代上文所述的那一类人，并非举具体实例",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-02|body|b557",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文（正如……那样）",
+          "meaning": "这样的（如前所述）",
+          "reason": "「このような」作连体修饰，回指前文提到的「現代の祭り」这一类",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-03|body|b155",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文（正如……那样）",
+          "meaning": "这样的（如前所述）",
+          "reason": "「このような」修饰名词，指代上文出现的乐观论类型，非举例",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-03|body|b588",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "像……那样的人",
+          "reason": "「名词＋の＋ような＋人」结构，举卢梭为代表性例子",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-03|body|b797",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文（正如……那样）",
+          "meaning": "那样的（如前所述）",
+          "reason": "「そのような」＋名词，回指上文所述事态，属指示而非举例",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-04|body|b28",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "（被设计成）……的样子",
+          "reason": "「ように」后接状态性被动「仕組まれている」，表样态，非目的或变化",
+          "confidence": 0.5
+        }
+      ]
+    }
+  ]
+}

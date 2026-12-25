@@ -1,0 +1,109 @@
+{
+  "batch": "b0082",
+  "results": [
+    {
+      "id": "203-2025-cloze-01|body|b107",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "像叮嘱自己一样地",
+          "reason": "「ように」后接「思い続ける」表样子状态，属比况",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2025-cloze-01|body|b366",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "像大污渍一样的东西",
+          "reason": "「ような」后接名词「もの」，把所见比作污渍",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2025-cloze-01|body|b631",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "仿佛……似的",
+          "reason": "「かのように」结句，表比况样态，非目的非变化",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2025-translation-01|body|b243",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "同样地",
+          "reason": "「と同じように」后接形容词表样态比较",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2025-translation-01|body|b536",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "诸如……之类的事",
+          "reason": "「というようなこと」总括前文内容作例示",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2024-cloze-01|body|b25",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "方式疑问",
+          "meaning": "如何、怎样",
+          "reason": "「どのように」表方式疑问，不属本考点用法",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2024-cloze-01|body|b141",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "方式疑问",
+          "meaning": "怎样地",
+          "reason": "「どのように」作疑问方式副词，不属本考点用法",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2024-translation-01|body|b54",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "变化（ようになる）",
+          "meaning": "变得能看到了",
+          "reason": "「ように」直接后接「なる」，表状态变化",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

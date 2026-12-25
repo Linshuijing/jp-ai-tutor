@@ -1,0 +1,109 @@
+{
+  "batch": "b0220",
+  "results": [
+    {
+      "id": "203-2017-reading-02|body|b793",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接接续词",
+          "meaning": "但是、不过",
+          "reason": "句首作逆接接续词，不属本考点三类用法",
+          "confidence": 0.98
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b1079",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "固定否定",
+          "meaning": "并非……",
+          "reason": "「わけでもない」为固定否定表达，非本考点用法",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b1094",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "固定否定",
+          "meaning": "并非……",
+          "reason": "「わけでもない」为固定否定表达，非本考点用法",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-01|body|b880",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接接续词",
+          "meaning": "但是、不过",
+          "reason": "句首作逆接接续词，不属本考点三类用法",
+          "confidence": 0.97
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b179",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "极端事例",
+          "meaning": "即使在那场合也",
+          "reason": "接名词「その場」，表即使在该场合也，属极端事例",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b871",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "极端事例",
+          "meaning": "即使在乡下村庄也",
+          "reason": "接名词「田舎の村」，表即使在乡下也，极端事例",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-04|body|b177",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも",
+          "meaning": "无论多少次",
+          "reason": "接疑问词「何回」，表无论多少次都，全面肯定",
+          "confidence": 0.98
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-01|body|b509",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "极端事例",
+          "meaning": "哪怕一点点也",
+          "reason": "前有「たとえ」，接「少しずつ」，表哪怕一点也，极端事例",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

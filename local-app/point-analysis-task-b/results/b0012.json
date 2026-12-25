@@ -1,0 +1,109 @@
+{
+  "batch": "b0012",
+  "results": [
+    {
+      "id": "203-2024-translation-01|body|b131",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接接续词",
+          "meaning": "然而、可是",
+          "reason": "「ところが」作句首接续词表逆接，非形式名词「ところ」的用法",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2024-translation-01|body|b884",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接接续词",
+          "meaning": "然而、可是",
+          "reason": "句首「ところが」为逆接接续词，不属本考点形式名词用法",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2023-cloze-01|body|b93",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接接续词",
+          "meaning": "然而、可是",
+          "reason": "句首「ところが」表逆接；「どころではなく」亦非本清单用法",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2022-cloze-01|body|b203",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接条件",
+          "meaning": "即使……也（不）",
+          "reason": "「たところで」为逆接条件句式，不属本考点用法；句中另有「本当のところ」表部分点，指代不明",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2021-cloze-01|body|b293",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示具体场所",
+          "meaning": "……的地方",
+          "reason": "「崩している所に足を止めて」中「所」前接动作连体修饰，指具体地点",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2021-translation-01|body|b746",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示具体场所",
+          "meaning": "地方、土地",
+          "reason": "「ところでは」前接「雑草も生えぬ」修饰，指某处土地",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2019-cloze-01|body|b734",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "表示时间、场合",
+          "meaning": "……之际、时候",
+          "reason": "接「拘留の」后须表时间场合，但搭配生硬、上下文不足，把握低",
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "id": "203-2019-translation-01|body|b583",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "部分、点",
+          "meaning": "这一点",
+          "reason": "「ここのところを原点に」中「を」后接「原点に考える」，指论述的某一点",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}

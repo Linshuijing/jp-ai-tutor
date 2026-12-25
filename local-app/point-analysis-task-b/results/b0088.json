@@ -1,0 +1,109 @@
+{
+  "batch": "b0088",
+  "results": [
+    {
+      "id": "203-2018-translation-01|body|b739",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测（ようだ）",
+          "meaning": "似乎、好像",
+          "reason": "句末「ようである」表委婉推断，非比喻或目的",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2017-cloze-01|body|b312",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "像下面这样的",
+          "reason": "「ような」直接修饰名词「話」，引出后续内容作例示",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2017-translation-01|body|b290",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "像……那样的",
+          "reason": "「ような」后接名词「仕方」，以从句内容限定方式",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2017-translation-01|body|b489",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "像……那样的",
+          "reason": "「ような」修饰「仕方」，表示具备前项内容的方式",
+          "confidence": 0.78
+        }
+      ]
+    },
+    {
+      "id": "203-2017-translation-01|body|b597",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "其他",
+          "meaning": "怎样的；何种",
+          "reason": "「どのような」表种类疑问，不属本考点用法",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2017-translation-01|body|b910",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "像……一样",
+          "reason": "「ような」修饰「もの」，以「地平」作比喻对象",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2016-cloze-01|body|b468",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "像……一样",
+          "reason": "「名月のように」后接动作，以中秋月作类比",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "像……一样",
+          "reason": "「ような感じ」以做梦状态作比喻性描述",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

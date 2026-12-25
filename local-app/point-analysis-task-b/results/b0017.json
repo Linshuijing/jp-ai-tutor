@@ -1,0 +1,109 @@
+{
+  "batch": "b0017",
+  "results": [
+    {
+      "id": "203-2026-cloze-01|body|b989",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了躲避寒冬酷暑",
+          "reason": "「逃れるために」后接意志性发明行为，表目的",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2026-cloze-01|body|b1104",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了实现现在这样的生活",
+          "reason": "「実現するためだった」表行为目的，非既成原因",
+          "confidence": 0.86
+        }
+      ]
+    },
+    {
+      "id": "203-2025-translation-01|body|b386",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了能看见球",
+          "reason": "「見えてくるためには」表达到目的所需条件",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2025-translation-01|body|b681",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "只为看而看",
+          "reason": "「見るために見る」前后同一动词，强调纯粹目的",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2025-translation-01|body|b780",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了知道时间",
+          "reason": "「知るためです」说明看钟的目的，后项非既成事实",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2023-translation-01|body|b646",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了到达金矿",
+          "reason": "「達するためには」接必须动作，表目的条件",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2022-cloze-01|body|b332",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了慎重起见",
+          "reason": "固定说法「念のために」表行为目的，非原因",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2022-cloze-01|body|b929",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "原因",
+          "meaning": "因此、因为那个",
+          "reason": "「それがために」承前引出原因，后项为既成结果",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

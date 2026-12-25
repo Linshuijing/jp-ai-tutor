@@ -1,0 +1,109 @@
+{
+  "batch": "b0125",
+  "results": [
+    {
+      "id": "203-2024-reading-02|body|b531",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "变得无法动弹，含负面结果",
+          "reason": "接否定可能形「できなくなる」，表说话人不希望的后果",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-02|body|b764",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "萎缩了、结果什么也做不成了",
+          "reason": "接「萎縮する」「できなくなる」等消极变化，句末带评价",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b689",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "完全丧失了（心情），含懊悔",
+          "reason": "「失う」为不利事态，与「すっかり」呼应，含懊悔",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b628",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "（结果）变成了……，含担忧",
+          "reason": "接「～になって」表不理想结果，后接推量「ではなかろうか」",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b896",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "（全都）变成灰色了，含贬义",
+          "reason": "接「灰色になる」表不希望的结局，并非单纯动作完了",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b1004",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "（人）变成了味盲，含讽刺",
+          "reason": "接名词判断句「～になる」，表负面评价结果",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-03|body|b670",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "已经听不到了，含惋惜",
+          "reason": "「なくなる」表丧失，前接「～ことはなく」类，含惋惜",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-01|body|b731",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "（差距）就会拉开，含不理想语气",
+          "reason": "「差がつく」为不期望的结果，句尾「てしまいます」表遗憾",
+          "confidence": 0.65
+        }
+      ]
+    }
+  ]
+}

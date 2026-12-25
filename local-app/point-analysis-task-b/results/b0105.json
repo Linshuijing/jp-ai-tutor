@@ -1,0 +1,109 @@
+{
+  "batch": "b0105",
+  "results": [
+    {
+      "id": "203-2019-cloze-01|body|b707",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも全面肯定",
+          "meaning": "随时、任何时候都",
+          "reason": "「いつ」＋でも，与可能表达呼应，表无条件全面肯定",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2019-cloze-01|body|b1109",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "哪怕只是……也",
+          "reason": "「だけ」＋でも，举出程度最轻的事例，后项出乎意料",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2019-translation-01|body|b583",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも全面肯定",
+          "meaning": "什么都、任何事物都",
+          "reason": "「何でもかんでも」为「何」＋でも的叠用，表全面肯定",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2019-translation-01|body|b712",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点（まで＋も）",
+          "meaning": "连我都被……",
+          "reason": "此处是「まで」＋も，非「でも」，不属本考点用法",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2018-cloze-01|body|b446",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点（誰でもない）",
+          "meaning": "不是别人，正是自己",
+          "reason": "「誰でもない」与否定呼应，并非全面肯定，不属本考点用法",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2018-cloze-01|body|b487",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接接续词",
+          "meaning": "尽管如此",
+          "reason": "「それでも」为句首逆接接续词，非形式名词「でも」用法",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2018-cloze-01|body|b530",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点（誰でもない）",
+          "meaning": "不是别人，正是自己",
+          "reason": "「誰でもない」接否定，表「非他人」，非全面肯定",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2018-translation-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも全面肯定",
+          "meaning": "无论是谁、任何人",
+          "reason": "「誰」＋でも作主语，后接肯定谓语，表任何人无一例外",
+          "confidence": 0.92
+        }
+      ]
+    }
+  ]
+}

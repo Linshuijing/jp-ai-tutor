@@ -1,0 +1,109 @@
+{
+  "batch": "b0013",
+  "results": [
+    {
+      "id": "203-2026-reading-02|body|b745",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "（不）会做……这回事",
+          "reason": "前接言う的连体形，こと承接动作事件，「ことはない」在此否定事实，非「不必」",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-03|body|b166",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……的事",
+          "reason": "前接「譲れない」等连体修饰，こと指代可让或不可让的事项",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-02|body|b149",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "给饵这件事",
+          "reason": "「それは…ことだ」为判断句，こと把动词短语名词化指事，非劝告的ことだ",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-04|body|b416",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……这件事、……的内容",
+          "reason": "前接引用的句节「…のですか」，ということ承接所述内容",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-04|body|b988",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "做……这件事",
+          "reason": "「ようにする」连体形后接こと，后为「ことはできない」，名词化动作，非不必",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-02|body|b98",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "事情、事项",
+          "reason": "「このことは」作主题，「正しいことです」作谓语，こと指代前述事项",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-02|body|b522",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "（好的）事情",
+          "reason": "前接形容词连体形「よい」，こと作形式名词指事，句尾为断定",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-02|body|b1138",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "经历过……这回事",
+          "reason": "「経験した」连体形＋ことはない，表经验否定，こと名词化事件，非「不必」",
+          "confidence": 0.75
+        }
+      ]
+    }
+  ]
+}

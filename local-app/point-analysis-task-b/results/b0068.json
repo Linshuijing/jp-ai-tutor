@@ -1,0 +1,109 @@
+{
+  "batch": "b0068",
+  "results": [
+    {
+      "id": "203-2022-translation-01|body|b545",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从过去到现在",
+          "meaning": "一直被（推给现场）",
+          "reason": "「されてきた」接持续动作，指从过去延续到现在的状态，非空间移动",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2021-translation-01|body|b614",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从过去到现在",
+          "meaning": "（祖祖辈辈）一直……下来",
+          "reason": "「してきた」「培ってきた」修饰土地，表从过去延续至今的积累",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2021-translation-01|body|b1040",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "变得（不再储留）起来",
+          "reason": "「なくなってくる」接否定变化，表状态逐渐出现",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2019-translation-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "（问题）开始被关注起来",
+          "reason": "「急に」修饰，被动动作开始显现，属新状态出现",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2019-translation-01|body|b185",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "（状况）开始显现出来",
+          "reason": "「状況が出てきた」表此前没有的状况开始出现",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2019-translation-01|body|b261",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从过去到现在",
+          "meaning": "一直（做）到现在",
+          "reason": "「一貫して」提示持续，てきた表从过去延续至今",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2019-translation-01|body|b857",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "（到这里）来了",
+          "reason": "「そこへやってきた」表朝说话人所在地的移动，属空间趋近",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2018-translation-01|body|b739",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "逐渐（变得）僵化起来",
+          "reason": "「硬化してきて」接状态形容词性变化，表程度逐渐加深",
+          "confidence": 0.88
+        }
+      ]
+    }
+  ]
+}

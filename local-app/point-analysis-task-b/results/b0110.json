@@ -1,0 +1,109 @@
+{
+  "batch": "b0110",
+  "results": [
+    {
+      "id": "203-2023-translation-01|body|b338",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果不做的话",
+          "reason": "否定形しなければ＋が，前接动作，后项为不能实现的结果，属否定假定",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2023-translation-01|body|b646",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "必须……（否定假定表义务）",
+          "reason": "打ち砕かなければならない为固定句式，源于否定假定带出义务",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2022-cloze-01|body|b203",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果不亲自去（就无从明白）",
+          "reason": "なければ后续否定「はない」，前项为未实现条件",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2022-cloze-01|body|b283",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果能够明白的话",
+          "reason": "もしも…ようならば，句首仮定副词呼应，明示假定",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2022-cloze-01|body|b488",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "恒常条件",
+          "meaning": "只要这样做（一般地）",
+          "reason": "こうすれば后接一般性结论，非个别假设，属恒常条件",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2022-translation-01|body|b341",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果假设有问题的话",
+          "reason": "とすれば前接过去形た，表假定性前提，后项为推测",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2022-translation-01|body|b545",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "固定惯用",
+          "meaning": "从学校现场的立场来看",
+          "reason": "にしてみれば为惯用表达表立场，不属假定・恒常条件考点",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2021-cloze-01|body|b724",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "只要那个机会一过",
+          "reason": "さえ…ば呼应，前接动词假定形，提出唯一条件",
+          "confidence": 0.65
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0113",
+  "results": [
+    {
+      "id": "203-2016-translation-01|body|b550",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果变成那样的话",
+          "reason": "「なればなるほど」是假定形构成的递进条件句，表示假定前提",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b940",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "义务句型",
+          "meaning": "必须自由操控",
+          "reason": "「なければなりません」是表示义务的惯用句，不表示假定或恒常条件",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b1044",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果不是那样的话",
+          "reason": "「そうでなければ」是「ない」的假定形，承接前文提出反面的假定条件",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2015-translation-01|body|b194",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "恒常条件",
+          "meaning": "只要一直动着",
+          "reason": "「ていれば」后接「ない」，表示状态持续时的一般性结果",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2015-translation-01|body|b770",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果是……的选择的话",
+          "reason": "「であれば」接在名词后，用假定形提出条件",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2014-translation-01|body|b802",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "义务句型",
+          "meaning": "必须是……",
+          "reason": "「でなければならない」是表示义务的惯用句，不表示假定或恒常条件",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2013-cloze-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "恒常条件",
+          "meaning": "也有……也有……",
+          "reason": "「も～あれば～も」是并列列举，属于一般条件描述",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2013-cloze-01|body|b222",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "义务句型",
+          "meaning": "必须不失掉",
+          "reason": "「しなければならない」是表示义务的惯用句，不表示假定或恒常条件",
+          "confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

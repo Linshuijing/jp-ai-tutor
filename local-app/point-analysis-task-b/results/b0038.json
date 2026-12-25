@@ -1,0 +1,109 @@
+{
+  "batch": "b0038",
+  "results": [
+    {
+      "id": "203-2024-translation-01|body|b373",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "定期去、上（教室）",
+          "reason": "「通う」是持续动词，此处指定期参加的习惯，不是某一时正在进行",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2024-translation-01|body|b445",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被运营着、处于运营状态",
+          "reason": "被动「運営されている」描述教室当前由志愿者运营的状态",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2024-translation-01|body|b487",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "参与着、有关联",
+          "reason": "「関わっている」表示已参与并持续的状态，非临时进行",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2024-translation-01|body|b692",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "与孩子接触、参与其中",
+          "reason": "「関わっている」修饰人，表示处于与孩子接触的角色状态",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2024-translation-01|body|b884",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（无意中）形成了",
+          "reason": "「成立させてしまっている」表示使图式成立后的结果状态",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2024-translation-01|body|b955",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被迫着",
+          "reason": "被动「強いられている」表示持续承受强制的结果状态",
+          "confidence": 0.68
+        }
+      ]
+    },
+    {
+      "id": "203-2023-cloze-01|body|b408",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "正在发生、已出现",
+          "reason": "「発生する」是瞬间动词，＋ている表示发生后的状态或事态存在",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2023-cloze-01|body|b471",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "屡次发生、频繁出现",
+          "reason": "「多く発生している」含频率义，表反复发生",
+          "confidence": 0.72
+        }
+      ]
+    }
+  ]
+}

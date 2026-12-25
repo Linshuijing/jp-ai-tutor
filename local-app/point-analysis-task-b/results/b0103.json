@@ -1,0 +1,109 @@
+{
+  "batch": "b0103",
+  "results": [
+    {
+      "id": "203-2025-cloze-01|body|b631",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "表示举例",
+          "meaning": "之类的、什么的",
+          "reason": "「用」是名词，后接「でもあるかのように」，表示不确定的举例，而不是极端事例",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2025-translation-01|body|b83",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋全面肯定",
+          "meaning": "无论谁都能",
+          "reason": "「だれ」是疑问词，后接「にでも」，构成全面肯定",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2025-translation-01|body|b440",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "表示举例",
+          "meaning": "画家也好、音乐家也好",
+          "reason": "两个同类名词用「でも」并列，用来举出该职业为例，并非极端事例",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2024-cloze-01|body|b328",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "断定并列（也是）",
+          "meaning": "也是……",
+          "reason": "「である」＋も表兼有，为断定句并列，不属本考点用法",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2024-cloze-01|body|b482",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "断定并列（也是）",
+          "meaning": "也是……",
+          "reason": "「思える」＋「でもある」，是断定＋も，不属本考点用法",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2023-translation-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋全面肯定",
+          "meaning": "无论哪里都",
+          "reason": "「どこ」是疑问词，后接「にでも」，构成全面肯定",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2022-cloze-01|body|b395",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "表示举例",
+          "meaning": "掷个骰子之类",
+          "reason": "「賽」是名词，后接「でも投げる」，表示随便举一例",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2022-cloze-01|body|b488",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "即使许多人……也",
+          "reason": "空位接「多くの人々」这一名词，按极端事例理解，但语义略生硬，上下文不足",
+          "confidence": 0.45
+        }
+      ]
+    }
+  ]
+}

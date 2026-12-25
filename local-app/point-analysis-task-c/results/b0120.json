@@ -1,0 +1,109 @@
+{
+  "batch": "b0120",
+  "results": [
+    {
+      "id": "203-2017-reading-01|body|b769",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着重新读一遍",
+          "reason": "动词「読み返す」て形＋みる，表示试做该动作",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b19",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着想了想",
+          "reason": "「考える」て形＋みた＋ことがある，表曾经试做",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b80",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着思索一下",
+          "reason": "「思案する」て形＋みると，表示试做后引出结果",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-03|body|b50",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着换个说法",
+          "reason": "「言い換える」て形＋みた，动作带有试做性质",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-04|body|b928",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着思考一下",
+          "reason": "「考える」て形＋みると，表示试做该动作",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b334",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着想一想",
+          "reason": "「考える」て形＋みれば，属试做惯用表达",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b923",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着眺望一下",
+          "reason": "「眺める」て形＋みる，后接「必要かもしれない」仍表试做",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b340",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着跳下去",
+          "reason": "「飛び下りる」て形＋みた，叙述试做某动作",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

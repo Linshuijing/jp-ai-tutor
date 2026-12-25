@@ -1,0 +1,109 @@
+{
+  "batch": "b0047",
+  "results": [
+    {
+      "id": "203-2016-translation-01|body|b160",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经忘了（的状态）",
+          "reason": "「忘れる」是瞬间动词，～ている表示遗忘后结果状态的留存",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b207",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "一直背对着（的状态）",
+          "reason": "「背を向けている」是持续存在的状态，不是正在进行的动作",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b353",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "缺乏（某种状态）",
+          "reason": "「欠ける」表状态，～ている描述持续缺乏的状态",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b389",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "敷衍了事地对付着",
+          "reason": "句子是对一类人的一般性论述，～ている表习惯性做法",
+          "confidence": 0.4
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b857",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "处于焦躁状态",
+          "reason": "「いらいらする」为心理变化动词，～ている表变化后的状态",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正做着（梦）",
+          "reason": "「夢を見る」是持续动作，～ている表当时正在进行",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b48",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "一直有……的感觉",
+          "reason": "「感じがしていた」表过去某段时间持续存在的状态",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b258",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "当时正出着汗",
+          "reason": "「汗をかく」为持续动作，～ていた表那时正在进行",
+          "confidence": 0.5
+        }
+      ]
+    }
+  ]
+}

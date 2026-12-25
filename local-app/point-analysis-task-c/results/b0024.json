@@ -1,0 +1,109 @@
+{
+  "batch": "b0024",
+  "results": [
+    {
+      "id": "203-2014-reading-01|body|b687",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接接续词",
+          "meaning": "然而、可是",
+          "reason": "句首「ところが」作接续词表逆接转折，不属形式名词ところ的用法",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-03|body|b749",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接接续词",
+          "meaning": "然而、可是",
+          "reason": "位于句首后接完整分句，为逆接接续词，非本考点形式名词用法",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-04|body|b875",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接条件",
+          "meaning": "即使……也",
+          "reason": "前接「た」形「した」构成「たところが」表逆接假定，不属清单所列用法",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-01|body|b211",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接接续词",
+          "meaning": "然而、可是",
+          "reason": "句首独立使用，连接前后句表转折，非形式名词ところ",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-01|body|b818",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "部分、点、特征",
+          "meaning": "……之处、方面",
+          "reason": "前接「持っている」连体修饰，句末「ところである」指性质所在之点",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-02|body|b45",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示具体场所",
+          "meaning": "地方、位置",
+          "reason": "前接「あるはずの」连体修饰，后接助词「に」表存在位置",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-02|body|b137",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接接续词",
+          "meaning": "然而、可是",
+          "reason": "句首「ところが」引出与前文相反内容，属接续词，非本考点用法",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-02|body|b62",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "表示时间、场合",
+          "meaning": "在……的时候／场合",
+          "reason": "前接「べき」连体形，后接「を」「で」，指本应如此的场合",
+          "confidence": 0.75
+        }
+      ]
+    }
+  ]
+}

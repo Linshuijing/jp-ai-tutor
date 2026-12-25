@@ -1,0 +1,57 @@
+{
+  "batch": "b0020",
+  "results": [
+    {
+      "id": "203-2011-reading-03|body|b264",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "（想到）……这件事",
+          "reason": "前接连体形「思い浮かべる」，把动作名词化为事件，后接だろう表推量",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-04|body|b484",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点用法",
+          "meaning": "不知会怎样（感叹）",
+          "reason": "「どうなることか」为疑问词＋こと＋か的感叹句式，非清单四种用法",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-04|body|b906",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点用法",
+          "meaning": "想必……吧（感叹）",
+          "reason": "「たことだろう」为句尾感叹/推量句式，非名词化指代或ことだ等用法",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-03|body|b255",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……这件事",
+          "reason": "前接「頼らない」连体形，与「という」结合使前项从句名词化",
+          "confidence": 0.65
+        }
+      ]
+    }
+  ]
+}

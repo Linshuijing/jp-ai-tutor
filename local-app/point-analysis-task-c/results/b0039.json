@@ -1,0 +1,109 @@
+{
+  "batch": "b0039",
+  "results": [
+    {
+      "id": "203-2019-reading-02|body|b749",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "就那样、原样",
+          "reason": "「そのまま」作副词性成分，前无动词过去式，表不加改变地原样接受",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-03|body|b231",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "随心、按照",
+          "meaning": "随心所欲地",
+          "reason": "「気まま」为形容动词词干＋まま，构成「気ままに」作状语表随心",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-03|body|b1126",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "随心、按照",
+          "meaning": "按照自己的心意",
+          "reason": "「思うままに」后接动词「行使」，表按所想随意行使",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-03|body|b533",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "就那样、原样",
+          "reason": "「そのまま」后接「入る」，指装饰保持原样不变地进入新年",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b843",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "随心、按照",
+          "meaning": "随心所欲的",
+          "reason": "「勝手気ままな」为形容动词＋な修饰名词「空想」，表任意随性",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b1009",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "原样、赤裸裸地",
+          "reason": "「剥き出しのまま」为名词＋のまま，表状态不加修饰地保持",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b785",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "随心、按照",
+          "meaning": "按照（声音的）原样",
+          "reason": "「名词＋のままに」后接「思い出す」，表依照原样、如其所是",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b559",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "就那样站着",
+          "reason": "「立った＋まま」动词过去式连体形，表站立姿态不变地持续",
+          "confidence": 0.92
+        }
+      ]
+    }
+  ]
+}

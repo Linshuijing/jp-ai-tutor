@@ -1,0 +1,109 @@
+{
+  "batch": "b0093",
+  "results": [
+    {
+      "id": "203-2015-reading-01|body|b509",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "一直认为、始终觉得",
+          "reason": "「と思っている」表持续持有的想法，属状态的习惯性持续",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b175",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "支撑着（日常生活）",
+          "reason": "「支えている」修饰名词，表日常持续起作用的状态",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b253",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "一直感到（魅力）",
+          "reason": "「感じている」表持续持有的心理状态，非瞬间动作",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b334",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "变成了（用具）的状态",
+          "reason": "「なってしまっている」为变化结果的持续状态",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b457",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（现在）使用着的",
+          "reason": "「使っている」表当前持续的使用状态，含习惯性",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b1089",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "共存着的状态",
+          "reason": "「共存している」为状态动词持续，表结果状态",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（五个人）睡着的样子",
+          "reason": "「居眠りしていた」表入睡后状态的持续，非进行",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b39",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "一直深爱着",
+          "reason": "「愛している」表持续的心理状态、习惯性情感",
+          "confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

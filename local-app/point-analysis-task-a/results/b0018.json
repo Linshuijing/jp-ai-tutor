@@ -1,0 +1,13 @@
+{"batch":"b0018","results":[
+{"id":"203-2025-cloze-01|usage|q18","judgments":[
+{"slot":"passage","usage":"3","label":"手段（通过……、靠……）","meaning":"通过振翅（的方式）","reason":"「ことによって」表手段、方法","confidence":0.9},
+{"slot":"A","usage":"5","label":"情况（因……而异）","meaning":"因场合而改变说法","reason":"「場面によって」与变化呼应，表因情况而异","confidence":0.9},
+{"slot":"B","usage":"3","label":"手段（通过……、靠……）","meaning":"通过努力成长","reason":"「ことによって」表手段，与原文同","confidence":0.9},
+{"slot":"C","usage":"5","label":"情况（因……而异）","meaning":"因人而异","reason":"「人によって違う」表因主体而异","confidence":0.95},
+{"slot":"D","usage":"2","label":"被动句中的动作主体","meaning":"被警官逮捕","reason":"被动句中に代わる动作主体","confidence":0.9}]},
+{"id":"203-2013-cloze-01|usage|q18","judgments":[
+{"slot":"passage","usage":"1","label":"表示原因","meaning":"由于……（的原因）","reason":"原文仅给出形式本身，无接续信息，按最中性用法暂判","confidence":0.3},
+{"slot":"A","usage":"2","label":"被动句中的动作主体","meaning":"由建筑家设计","reason":"被动句中引出动作主体","confidence":0.95},
+{"slot":"B","usage":"1","label":"表示原因","meaning":"因说话方式而伤害","reason":"名词＋によって表原因","confidence":0.85},
+{"slot":"C","usage":"4","label":"依据（根据……）","meaning":"根据天气决定","reason":"「によって決める」表判断依据","confidence":0.9},
+{"slot":"D","usage":"5","label":"情况（因……而异）","meaning":"因人而想法不同","reason":"「人によって違う」表因主体而异","confidence":0.95}]}]}

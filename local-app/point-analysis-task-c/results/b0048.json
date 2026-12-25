@@ -1,0 +1,96 @@
+{
+  "batch": "b0048",
+  "results": [
+    {
+      "id": "203-2010-reading-03|body|b281",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度（ほど～ない）",
+          "meaning": "（没有）那么、到那种程度",
+          "reason": "「それほど」后接否定性谓语，表程度，属于ほど～ない型",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-03|body|b609",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度（ほど～ない）",
+          "meaning": "那么、到那种程度",
+          "reason": "「それほど」修饰形容词连用形，与句末「追究しない」呼应，表程度",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-03|body|b694",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度（ほど～ない）",
+          "meaning": "（不像……）那样",
+          "reason": "「信じていたほど」后接「には」和否定谓语，构成ほど～ない的比较",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b539",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度（ほど～ない）",
+          "meaning": "那么、到那种程度",
+          "reason": "「それほど」后接「ようではない」的否定判断，表程度",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b1021",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "越……越……（ば～ほど）",
+          "meaning": "越……越……",
+          "reason": "「入れれば入れるほど」以假定形和同一动词重复，构成ば～ほど句式",
+          "confidence": 0.97
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-02|body|b1092",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度（ほど～ない）",
+          "meaning": "无论多么、何等",
+          "reason": "「どれほど」表程度，后接「であろうとも」让步，非比较否定，按程度用法处理",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-04|body|b322",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度（ほど～ない）",
+          "meaning": "（达不到）……的程度",
+          "reason": "「ほどの」修饰名词，后接「持ち合わせない」，表程度并含否定",
+          "confidence": 0.65
+        }
+      ]
+    }
+  ]
+}

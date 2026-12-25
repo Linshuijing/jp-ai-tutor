@@ -1,0 +1,109 @@
+{
+  "batch": "b0076",
+  "results": [
+    {
+      "id": "203-2021-reading-02|body|b996",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（已经）确信着",
+          "reason": "「確信する」为达成性动词，ている表达成后状态持续，非此刻正在确信",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-03|body|b396",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经固定下来、扎下根",
+          "reason": "「定着する」为瞬间变化动词，ている表变化结果留存的状态",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-03|body|b538",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（方向）朝着",
+          "reason": "「向く」为瞬间动词，ている表朝向这一结果状态的持续",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-04|body|b103",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（阴影）投着、笼罩着",
+          "reason": "「影が差す」表光线变化，ている指变化后呈现的状态",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-04|body|b132",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "表示着、体现着",
+          "reason": "「表す」为持续动词，て形后接いる表该动作／作用持续进行",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-04|body|b336",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "基于、立足于",
+          "reason": "「基づく」为持续状态动词，中顿形「基づいており」表状态持续",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-04|body|b372",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "（人）参与着的",
+          "reason": "「かかわる」为持续动词，ている修饰名词表持续中的状态",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-04|body|b559",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "已经在受苦、费力",
+          "reason": "「苦労する」为持续动词，「すでに」＋ている表已然的持续",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}

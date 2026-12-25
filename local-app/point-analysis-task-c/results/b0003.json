@@ -1,0 +1,109 @@
+{
+  "batch": "b0003",
+  "results": [
+    {
+      "id": "203-2016-reading-01|body|b104",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "逆接",
+          "meaning": "然而、尽管",
+          "reason": "接在「しかし」后构成固定逆接接续词，前后为转折关系",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-01|body|b56",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边感到……一边……",
+          "reason": "动词ます形去ます＋ながら，与后项「告白する」同一主语，两动作并行",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b457",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "保持原样",
+          "meaning": "一如往昔的",
+          "reason": "名词「昔」＋ながら＋の修饰名词，表示保持原有状态",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b559",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边穿过……一边走",
+          "reason": "动词ます形去ます＋ながら，与「歩いて」同为主语的动作，同时进行",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b391",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边喘气一边……",
+          "reason": "接动词ます形去ます，与后项状态句主语一致，动作并行",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b677",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边甩动一边跑",
+          "reason": "「振り乱し」＋ながら与「走っている」同一主语，同时进行",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-04|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "逆接",
+          "meaning": "虽然不好意思",
+          "reason": "名词「こと」＋ながら，前后为让步转折，属ながらも型逆接",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-04|body|b775",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边重读一边……",
+          "reason": "动词ます形去ます＋ながら，与「思う」同一主语，两动作并行",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

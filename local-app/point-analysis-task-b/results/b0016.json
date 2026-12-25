@@ -1,0 +1,83 @@
+{
+  "batch": "b0016",
+  "results": [
+    {
+      "id": "203-2026-cloze-01|body|b807",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "わけにはいかない（不能）",
+          "meaning": "不能那样做",
+          "reason": "「そんな」指前文的理想状态，后接「わけにはいかない」，表示因情理不能那样做",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2024-translation-01|body|b251",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "わけだ（当然、怪不得）",
+          "meaning": "（所以）才会来、理应如此",
+          "reason": "前项假设是原因，后项用「わけです」推出理所当然的结论",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2018-cloze-01|body|b690",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "わけではない（并非）",
+          "meaning": "并不是那样",
+          "reason": "「…と、わけではない」与并列条件的铺垫呼应，构成部分否定",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2017-translation-01|body|b155",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "わけだ（当然、怪不得）",
+          "meaning": "也就是说、自然就",
+          "reason": "「ことができるわけで」承接前因说明理所当然的结果",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2017-translation-01|body|b872",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "わけではない（并非）",
+          "meaning": "并不是说存在",
+          "reason": "「存在しているわけではない」前接「など」，是全面否定式部分否定",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2012-cloze-01|body|b1141",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "わけにはいかない（不能）",
+          "meaning": "不能跟房产中介吵架",
+          "reason": "「ケンカしているわけにはいかない」因情理、立场而不能做，后接「ので」说明",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

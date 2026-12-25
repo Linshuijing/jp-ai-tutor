@@ -1,0 +1,109 @@
+{
+  "batch": "b0097",
+  "results": [
+    {
+      "id": "203-2014-reading-02|body|b735",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在走上衰退之路",
+          "reason": "「たどる」为持续动词，ている表该过程正在持续",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-02|body|b1015",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "具有（心理意义）",
+          "reason": "「持つ」表获得后的持续状态，ている为结果状态",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-03|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（矛盾）正在产生、已出现",
+          "reason": "「発生する」为瞬间动词，ている表变化后的结果状态",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-03|body|b181",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "潜藏着",
+          "reason": "「潜在する」表状态，ている描述持续存在的结果状态",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-03|body|b316",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在剧烈动摇",
+          "reason": "「揺さぶる」为持续动作动词，ている表动作正在进行",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-03|body|b749",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经达到（危险地步）",
+          "reason": "「至る」表到达，に至っている强调已达成的结果状态",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-04|body|b28",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被设计（安排）成",
+          "reason": "「仕組む」为瞬间动词的被动形，ている表结果状态",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-04|body|b188",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（心）处于无聊状态",
+          "reason": "「退屈する」表状态变化，ている表变化后的持续状态",
+          "confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "batch": "b0019",
+  "results": [
+    {
+      "id": "203-2014-translation-01|body|b165",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的（为了……）",
+          "meaning": "为了摆脱这种闭塞状况",
+          "reason": "前接动词基本形「脱出する」，后项「提案したい」为意志性动作，主语一致，表目的",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2013-cloze-01|body|b222",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的（为了……）",
+          "meaning": "为了在寒冷处保持体温恒定",
+          "reason": "「ためには」前接动词基本形「保つ」，后项为「しなければならない」义务性意志表达，表目的",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2012-translation-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "原因、理由（因为……）",
+          "meaning": "因为电视（的影响）",
+          "reason": "前接名词「テレビ」＋の，后项「奪われている」为已发生的被动事实，非意志句，表原因",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2012-translation-01|body|b96",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "原因、理由（因为……）",
+          "meaning": "因为电视而（时间被夺）",
+          "reason": "前接名词「テレビ」＋の，「読書の時間が奪われる」为被动态既成事实，表原因",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2010-translation-01|body|b36",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的（为了……）",
+          "meaning": "为了标示（供给者是谁）",
+          "reason": "前接动词基本形「示す」，后项「識別する」为动作，表目的",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2010-translation-01|body|b428",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的（为了……）",
+          "meaning": "用于广告宣传的（费用）",
+          "reason": "「ための」前接名词「広告宣伝」，连体修饰表用途目的",
+          "confidence": 0.88
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0168",
+  "results": [
+    {
+      "id": "203-2026-reading-01|body|b83",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "像……那样（具有同样作用）",
+          "reason": "「のように」后接动词句「持つ」，表类比，非列举名词",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-01|body|b738",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "变化（ようになる）",
+          "meaning": "变得会……、逐渐……",
+          "reason": "「ように」直接后接「なる」，表状态变化",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-01|body|b854",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测（ようだ）",
+          "meaning": "似乎、好像",
+          "reason": "「ようだ」结句，与「どうやら」呼应表委婉推断",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-01|body|b1055",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "像……一样的",
+          "reason": "「ような」后接名词「働き」，举出同类事物作修饰",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-02|body|b322",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "像……这样",
+          "reason": "「のように」前并列引号内具体词语，列举同类实例",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-02|body|b384",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "目的（为了……）",
+          "meaning": "为了不至于……",
+          "reason": "「ないように」后接意志性动作「手続きを踏む」，表目的",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-02|body|b441",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "像……那样",
+          "reason": "「のように」后接动词句「ことわる」，以日本人作类比对象",
+          "confidence": 0.68
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-02|body|b542",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文（正如……那样）",
+          "meaning": "那样的（指前文所述）",
+          "reason": "「そのような」＋名词，回指上文所述感覚",
+          "confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

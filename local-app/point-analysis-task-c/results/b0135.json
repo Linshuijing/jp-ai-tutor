@@ -1,0 +1,109 @@
+{
+  "batch": "b0135",
+  "results": [
+    {
+      "id": "203-2021-reading-03|body|b176",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "吸收后回到（本国）来",
+          "reason": "接「帰る」并含回到说话人一方之意，表由远处向此处移动",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-03|body|b586",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "（标准）产生出来",
+          "reason": "接「生まれる」这一表示出现的动词，表新状态开始产生",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-04|body|b677",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "（从面具下）显现出来",
+          "reason": "前接「から」表来源，视线由彼处向说话人一侧移来",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-03|body|b394",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从过去到现在",
+          "meaning": "一直延续至今",
+          "reason": "接「続く」并带「何千年何万年も」表时段，强调持续到现在",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-04|body|b192",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "（时间）变得短起来",
+          "reason": "接形容词「短い」的く形＋なる，表变化开始出现",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-04|body|b476",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "（事先）带来（的）",
+          "reason": "「持ってくる」作连体修饰，表物品由别处移到此处",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-04|body|b875",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "（一路）送到这里来",
+          "reason": "「送ってくる」表送行动作朝向说话人一方，属空间趋近",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-01|body|b317",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从过去到现在",
+          "meaning": "（逐渐）形成至今",
+          "reason": "接「慣習化する」，表从过去延续到现在并形成现状的过程",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}

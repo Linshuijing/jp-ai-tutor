@@ -1,0 +1,96 @@
+{
+  "batch": "b0021",
+  "results": [
+    {
+      "id": "203-2019-translation-01|body|b383",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "就这样、照现状",
+          "reason": "「このままで」后接「いく」，指状态不加改变地持续",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2017-cloze-01|body|b614",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "保持愤然的状态",
+          "reason": "形容词/助动词「た」＋まま，表状态延续去进行后项",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2016-cloze-01|body|b85",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "就那样、原样",
+          "reason": "「そのまま」作副词性成分，表不改变原状",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2016-cloze-01|body|b843",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "原封不动地",
+          "reason": "「そのまま」修饰后项名词短语，表照原样",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2015-translation-01|body|b194",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "まま（に）（随心、按照）",
+          "meaning": "依照、随着",
+          "reason": "动词辞书形＋「ままに」，表顺从被导引的动作行事",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2015-translation-01|body|b641",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "原样、照旧",
+          "reason": "「そのまま」＋动词「受け入れ」，表不作改变地接受",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b177",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "始终处于无言状态",
+          "reason": "名词＋「のまま」，表状态持续不变地进行后项",
+          "confidence": 0.92
+        }
+      ]
+    }
+  ]
+}

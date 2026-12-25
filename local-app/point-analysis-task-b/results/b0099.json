@@ -1,0 +1,109 @@
+{
+  "batch": "b0099",
+  "results": [
+    {
+      "id": "203-2025-cloze-01|body|b290",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果怎么做才好",
+          "reason": "「どうしたら」表假定，后接推量「よかろう」，非发现契机",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2024-cloze-01|body|b607",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果在那种场合提问",
+          "reason": "「したら」接动作，后项为一般评价推断，属假定条件",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2024-cloze-01|body|b826",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果处在对方立场",
+          "reason": "「であったら」接名词性立场，后项为想象，表假定",
+          "confidence": 0.86
+        }
+      ]
+    },
+    {
+      "id": "203-2023-cloze-01|body|b759",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果呈现……状态",
+          "reason": "「ようであったら」接推测，后项要求注意，表假定",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2023-cloze-01|body|b902",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果被说成……",
+          "reason": "「いわれたら」接被动过去形，后项为判断，表假定",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2023-cloze-01|body|b952",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非考点用法",
+          "meaning": "并非条件たら",
+          "reason": "「あたらせ」中的字串，不属本考点用法",
+          "confidence": 0.98
+        }
+      ]
+    },
+    {
+      "id": "203-2021-translation-01|body|b1103",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非考点用法",
+          "meaning": "并非条件たら",
+          "reason": "「もたらす」中的字串，不属本考点用法",
+          "confidence": 0.99
+        }
+      ]
+    },
+    {
+      "id": "203-2020-cloze-01|body|b308",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果……的话",
+          "reason": "「としたら」接「のだ」，后项为推论，表假定条件",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

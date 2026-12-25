@@ -1,0 +1,109 @@
+{
+  "batch": "b0196",
+  "results": [
+    {
+      "id": "203-2011-reading-01|body|b491",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "样态（看起来……）",
+          "meaning": "看起来不感兴趣的",
+          "reason": "形容词「ない」变词干「なさ」＋そうな修饰名词，表外观判断",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-02|body|b195",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "样态（看起来……）",
+          "meaning": "看上去很幸福的",
+          "reason": "形容动词词干「幸福」＋そうに＋动词，表外观样态",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-03|body|b308",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "很可能（会要……）",
+          "meaning": "似乎可以说",
+          "reason": "动词「言える」去る接そうだ，依状况推断可能性",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-03|body|b422",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "指代前文",
+          "meaning": "那样、是那样吗",
+          "reason": "「そう」为指示副词，指代前文内容，不属本考点用法",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-04|body|b306",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "迹象（眼看就要……）",
+          "meaning": "眼看就要被迁怒的",
+          "reason": "被动动词「され」去る＋そうな，表迹象即将发生",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-02|body|b208",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "指代前文",
+          "meaning": "单词也是这样",
+          "reason": "「そう」代指前述情况，非样态也非传闻，不属本考点用法",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b384",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "样态（看起来……）",
+          "meaning": "显得很麻烦地",
+          "reason": "形容词「面倒くさい」词干＋そうに修饰动词，表外观",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b504",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "样态（看起来……）",
+          "meaning": "看起来很有精神",
+          "reason": "形容动词词干「元気」＋そうだ，接续为词干，表样态",
+          "confidence": 0.93
+        }
+      ]
+    }
+  ]
+}

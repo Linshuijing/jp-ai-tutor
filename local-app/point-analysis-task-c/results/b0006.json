@@ -1,0 +1,109 @@
+{
+  "batch": "b0006",
+  "results": [
+    {
+      "id": "203-2026-reading-03|body|b594",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "指代前面所说的“基准”这一内容",
+          "reason": "「というものです」承接前文具体内容，作名词性指代，并非表达感慨",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-02|body|b184",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "指给予充足饵料的那些个体",
+          "reason": "「与えたもの」后接「の」构成名词修饰，指代具体对象，并非逆接",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-03|body|b325",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "那样的东西",
+          "reason": "「そんな」直接修饰「もの」，指代前文的具体事物，后接「の」",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b253",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "指代“不合适”这一情形的东西",
+          "reason": "「もののように思える」中「もの」是形式名词，指代前面所述情形",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-03|body|b794",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "自己的东西、所有物",
+          "reason": "「自分のもの」后接「ではない」，指代所属物",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-01|body|b892",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "本质感慨",
+          "meaning": "电话这东西本来就烦人",
+          "reason": "「うるさいものだから」是形容词接「ものだ」，表达本质上的感慨",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-02|body|b281",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "指代前文那些笨重的东西",
+          "reason": "「かさばったものであって」承接「それら」，指代具体物品",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b233",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "名词＋そのもの",
+          "meaning": "对象自身的性格",
+          "reason": "「名詞＋そのもの」表示“本身”，不属本考点四义",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

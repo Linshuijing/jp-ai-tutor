@@ -1,0 +1,9 @@
+{"batch":"b0042","results":[
+{"id":"203-2025-cloze-01|blank|q8","judgments":[
+{"slot":"self","usage":"1","label":"预先做好（准备）","meaning":"预先（降下）","reason":"自动词「落ちる」接ておく不成句，此处宜为てきた","confidence":0.2}]},
+{"id":"203-2021-cloze-01|blank|q3","judgments":[
+{"slot":"self","usage":"1","label":"预先做好（准备）","meaning":"事先让（色泽）增加","reason":"「増す＋ておく」表预先处置；句意不自然","confidence":0.3}]},
+{"id":"203-2020-reading-04|blank|q38","judgments":[
+{"slot":"self","usage":"other","label":"表示请求（ておくれ）","meaning":"请（暂时别来）","reason":"「～ないでおくれ」为请求表达，不属本考点两种用法","confidence":0.5}]},
+{"id":"203-2017-cloze-01|blank|q10","judgments":[
+{"slot":"self","usage":"1","label":"预先做好（准备）","meaning":"预先涌起","reason":"「沸く＋ておく」不成句，此处宜为てきた","confidence":0.2}]}]}

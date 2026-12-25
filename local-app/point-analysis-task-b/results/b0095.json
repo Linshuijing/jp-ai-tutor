@@ -1,0 +1,83 @@
+{
+  "batch": "b0095",
+  "results": [
+    {
+      "id": "203-2015-cloze-01|body|b915",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "样态（看起来……）",
+          "meaning": "看起来想说",
+          "reason": "「言いたい」的词干「言いた」＋そうに，表示从外观推测",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2015-translation-01|body|b256",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "指示代词",
+          "meaning": "那样、如此",
+          "reason": "「そうではない」中的そう指代前文内容，不是样态或传闻",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2014-cloze-01|body|b702",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "感叹词",
+          "meaning": "对了、是啊",
+          "reason": "句首「そうだ」用于唤起话题或表示想起，不属本考点用法",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2010-translation-01|body|b647",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "指示代词＋なる",
+          "meaning": "如果那样的话",
+          "reason": "「そうなれば」中そう指代前文，なれば是なる的条件形，不属本考点",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2009-translation-01|body|b199",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "样态（看起来……）",
+          "meaning": "似乎可以、看起来妥当",
+          "reason": "形容词「よい」词干「よさ」＋そう，表示样态推测",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2009-translation-01|body|b832",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "指示代词＋なる",
+          "meaning": "如果那样的话",
+          "reason": "「そうなれば」中そう指代前文，なれば是なる的条件形，不属本考点",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

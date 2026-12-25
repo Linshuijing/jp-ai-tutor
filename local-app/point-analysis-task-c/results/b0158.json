@@ -1,0 +1,109 @@
+{
+  "batch": "b0158",
+  "results": [
+    {
+      "id": "203-2017-reading-03|body|b188",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与推测呼应",
+          "meaning": "也许、可能",
+          "reason": "句末为「かもしれない」，表推测，属推测呼应槽",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b213",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与推测呼应",
+          "meaning": "也许、可能",
+          "reason": "句末「かもしれない」表不确定推测，与推测呼应",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b224",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与推测呼应",
+          "meaning": "也许、可能",
+          "reason": "句末「かもしれない」为推测语气，属推测呼应",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b372",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与推测呼应",
+          "meaning": "说不定、也许",
+          "reason": "「もしかしたら」后省推测句，属推测呼应副词",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b483",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "与假定呼应",
+          "meaning": "即使…也",
+          "reason": "「たとえ」与「としても」逆接假定呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b620",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "与比况呼应",
+          "meaning": "简直像…一样",
+          "reason": "「まるで」与「のように」比况呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b657",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与推测呼应",
+          "meaning": "说不定、也许",
+          "reason": "「もしかしたら」与句末「かもしれない」推测呼应",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b711",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与推测呼应",
+          "meaning": "也许、可能",
+          "reason": "无副词，句末「かもしれない」表推测，按推测呼应判",
+          "confidence": 0.5
+        }
+      ]
+    }
+  ]
+}

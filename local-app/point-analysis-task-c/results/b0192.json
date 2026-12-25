@@ -1,0 +1,109 @@
+{
+  "batch": "b0192",
+  "results": [
+    {
+      "id": "203-2026-reading-03|body|b528",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "指示「如此」",
+          "meaning": "（情况）也是这样",
+          "reason": "そう指代前文内容＋だ，非样态或传闻用法",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-04|body|b126",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "样态（看起来……）",
+          "meaning": "看起来靠不住",
+          "reason": "形容词「頼りない」词干＋そうな修饰足どり",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b628",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "指示「如此」",
+          "meaning": "那样的话",
+          "reason": "そう＋なる条件形，指代前文，非样态传闻",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-04|body|b98",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "迹象（眼看就要……）",
+          "meaning": "眼看就要踩空",
+          "reason": "动词ます形去ます＋そうになる，表即将发生",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-04|body|b865",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "很可能（会要……）",
+          "meaning": "可能会伤到手指",
+          "reason": "接动词ます形去ます，据粗糙状况推测可能伤手，不表迫近",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-04|body|b990",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "样态（看起来……）",
+          "meaning": "看起来满足地",
+          "reason": "形容动词「満足」词干＋そうに修饰言う",
+          "confidence": 0.96
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-02|body|b347",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "指示「如此」",
+          "meaning": "也是这样",
+          "reason": "そう＋だ指代前文，非样态或传闻",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-01|body|b731",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "指示「如此」",
+          "meaning": "不是那样",
+          "reason": "そうでない指代前文情况，非样态传闻",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

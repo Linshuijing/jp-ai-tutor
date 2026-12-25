@@ -1,0 +1,109 @@
+{
+  "batch": "b0155",
+  "results": [
+    {
+      "id": "203-2021-reading-04|body|b811",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "与比况呼应",
+          "meaning": "简直像……一样",
+          "reason": "「まるで」与「ように」前后呼应，构成比况",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-01|body|b122",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "与假定呼应",
+          "meaning": "如果、假如",
+          "reason": "「もし」与句末假定条件「なら」呼应",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-01|body|b1038",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "无呼应副词",
+          "meaning": "既没有进步也没有退步",
+          "reason": "句中是「も～も」并列，并非清单里的呼应副词，不属本考点用法",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-02|body|b380",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非清单比况",
+          "meaning": "说起来、可以说",
+          "reason": "「いわば」后接名词作解释性说法，不接「ようだ」，也不在清单内",
+          "confidence": 0.42
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-02|body|b859",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "与否定呼应",
+          "meaning": "绝不、一点也不",
+          "reason": "「決して」后接否定「ではない」，属否定呼应",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-02|body|b958",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与推测呼应",
+          "meaning": "一定、肯定",
+          "reason": "「きっと」表推断语气，虽无「だろう」，仍属推测呼应",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-04|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "与比况呼应",
+          "meaning": "简直像……一样",
+          "reason": "「まるで」与名词谓语「お祭り騒ぎであった」搭配，表比况",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-02|body|b52",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "无呼应副词",
+          "meaning": "像……一样的",
+          "reason": "句中是「ような」作名词修饰，无清单所列呼应副词，不属本考点用法",
+          "confidence": 0.4
+        }
+      ]
+    }
+  ]
+}

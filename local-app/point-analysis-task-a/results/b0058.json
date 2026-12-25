@@ -1,0 +1,5 @@
+{"batch":"b0058","results":[
+{"id":"203-2022-cloze-01|blank|q11","judgments":[
+{"slot":"self","usage":"2","label":"与事实不符，以为……","meaning":"自以为（也体验过）","reason":"「つもりになる」表与实际不符的自我以为","confidence":0.5}]},
+{"id":"203-2013-cloze-01|blank|q2","judgments":[
+{"slot":"self","usage":"other","label":"不成立（需ほう）","meaning":"此处不能使用","reason":"「もののつもりが」不成立，此空需ほう","confidence":0.35}]}]}

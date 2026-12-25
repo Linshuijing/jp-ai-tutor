@@ -1,0 +1,109 @@
+{
+  "batch": "b0179",
+  "results": [
+    {
+      "id": "203-2019-reading-04|body|b956",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文",
+          "meaning": "像这样、如前所述",
+          "reason": "このように修饰后续谓语，指代前文所述的方式",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-01|body|b402",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "像盲鱼那样",
+          "reason": "ように后接状态描述，用具体鱼种比拟该种类的样子",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-02|body|b365",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像是特意来扔的那类东西",
+          "reason": "ような直接修饰名词もの，举出代表性例子",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-02|body|b863",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文",
+          "meaning": "正如大家所想的那样",
+          "reason": "ように承接「そう思っている」的既有共识，引出后文",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-03|body|b669",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测",
+          "meaning": "似乎、让人觉得",
+          "reason": "ように思える为委婉推断的固定搭配",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文",
+          "meaning": "正如大家所知",
+          "reason": "ように前接知っている表公认前提，非比喻非目的",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b290",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像是说着……那样的",
+          "reason": "ような并列修饰気持ち，举出几种心态作例",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b705",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像久别重逢那样的场合",
+          "reason": "ような后接名词場合，举出代表性情形",
+          "confidence": 0.7
+        }
+      ]
+    }
+  ]
+}

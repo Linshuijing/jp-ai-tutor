@@ -1,0 +1,109 @@
+{
+  "batch": "b0189",
+  "results": [
+    {
+      "id": "203-2010-reading-03|body|b571",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文",
+          "meaning": "这样的（指前文所述情形）",
+          "reason": "「このような」＋名词，回指前文已述的表现差异类型，非比喻",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-03|body|b1017",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "变化",
+          "meaning": "变得能够……",
+          "reason": "「ように」后接「なる」，表能力或状态的变化",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b154",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文",
+          "meaning": "这样的（指前文所述之事）",
+          "reason": "「このような」＋こと，回指上文内容，非举例或比喻",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b200",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "努力做到",
+          "meaning": "设法做到不……",
+          "reason": "「～ないようにする」表主观努力，不属本考点用法",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b341",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "像……一样的人",
+          "reason": "「名词＋のような＋人」，把省能源者比作样本，表比喻",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b446",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像……那样的（一类人）",
+          "reason": "「ような」＋名词「人」，举出该类人为例",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b539",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测",
+          "meaning": "似乎并不……",
+          "reason": "「ようではない」为「ようだ」的否定，表委婉推断",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b578",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文",
+          "meaning": "这样的（指前文所述那类人）",
+          "reason": "「このような」＋人たち，回指前文描述的类型，非比喻",
+          "confidence": 0.5
+        }
+      ]
+    }
+  ]
+}

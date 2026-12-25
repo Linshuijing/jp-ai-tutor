@@ -1,0 +1,96 @@
+{
+  "batch": "b0033",
+  "results": [
+    {
+      "id": "203-2026-cloze-01|body|b1184",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "连……都（极端事例）",
+          "meaning": "连维持现在的生活都困难",
+          "reason": "「のさえ」后接「困難になる」，举极端事例表程度之甚",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2025-translation-01|body|b83",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "さえ～ば（只要……就）",
+          "meaning": "只要拥有健康的眼耳",
+          "reason": "「持ってさえいれば」为て形＋さえ＋ば条件句，属只要条件",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2021-cloze-01|body|b724",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "さえ～ば（只要……就）",
+          "meaning": "只要那个时机过去",
+          "reason": "名词「機会」＋さえ＋「過ぎれば」构成条件句",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2020-cloze-01|body|b308",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "连……都（极端事例）",
+          "meaning": "连相对的事都算不上",
+          "reason": "「でさえない」否定中举极端事例，非条件句",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2018-cloze-01|body|b949",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "さえ～ば（只要……就）",
+          "meaning": "只要保持像中学生就行",
+          "reason": "「ありさえすれば」为动词连用形＋さえ＋すれば条件",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b258",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "连……都（极端事例）",
+          "meaning": "连汗都冒出来了",
+          "reason": "名词「汗」＋さえ＋动词「いた」，举极端事例",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2009-translation-01|body|b708",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "さえ～ば（只要……就）",
+          "meaning": "只要有人继承",
+          "reason": "「継ぐ人さえあれば」名词＋さえ＋あれば条件句",
+          "confidence": 0.93
+        }
+      ]
+    }
+  ]
+}

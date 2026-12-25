@@ -1,0 +1,109 @@
+{
+  "batch": "b0048",
+  "results": [
+    {
+      "id": "203-2015-cloze-01|body|b357",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经忘了、忘掉了（状态）",
+          "reason": "忘れる是瞬间动词，て形＋いる表动作完成后残留的状态",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b437",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（当时）屡次说、一再地说",
+          "reason": "しきりに表多次重复，言っていた指过去反复的行为",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b537",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（花）开着、开着花",
+          "reason": "咲かせる的使役结果持续，ていた描述已开成花的状态",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b598",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "记得、记着",
+          "reason": "覚える是瞬间动词，て＋いる表记忆留存的状态",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b641",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "眼看就要开始、正欲开始",
+          "reason": "接在「～ようとする」后，表即将发生变化的状态正在持续",
+          "confidence": 0.4
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b689",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（被）放着、装着（的状态）",
+          "reason": "載る是瞬间动词，載っていた表放置结果的状态；与「たり」并列",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b731",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "趴在那里睡着",
+          "reason": "寝ている与「突っ伏して」相连，描述正在趴睡的姿态，属进行中的动作",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b823",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经离开（家）、搬出去了",
+          "reason": "出る是瞬间动词，家を出ている表离家后留下的结果状态",
+          "confidence": 0.75
+        }
+      ]
+    }
+  ]
+}

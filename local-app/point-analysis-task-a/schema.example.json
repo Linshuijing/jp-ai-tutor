@@ -1,0 +1,18 @@
+{
+  "batch": "b0001",
+  "results": [
+    {
+      "id": "203-2011-cloze-01|usage|q13",
+      "judgments": [
+        {
+          "slot": "passage",
+          "usage": "2",
+          "label": "大约",
+          "meaning": "大约、上下",
+          "reason": "「二十種類ほど」接数量，表约数",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

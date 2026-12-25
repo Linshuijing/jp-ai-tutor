@@ -1,0 +1,109 @@
+{
+  "batch": "b0019",
+  "results": [
+    {
+      "id": "203-2015-reading-02|body|b815",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……之事（把动作名词化）",
+          "reason": "「果たすこと」「使うこと自体」前接动词连体形，将动作名词化指事",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b1128",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……这回事（内容）",
+          "reason": "「あるということです」前接句节，把前面所述内容名词化",
+          "confidence": 0.78
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-01|body|b294",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……的事、含义",
+          "reason": "「どういうこと」疑问词后，形式名词指称事态内容",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-04|body|b236",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……这回事",
+          "reason": "名词＋「のことだ」，指称前述某种心情这一事态",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-04|body|b335",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……的事",
+          "reason": "形容词连体形＋「ことだ」，形式名词指代事态",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-02|body|b175",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "不必",
+          "meaning": "不必、用不着",
+          "reason": "动词连体形＋「ことはない」，否定必要性",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-02|body|b727",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……的事",
+          "reason": "「つまらないことだ」连体形接こと，形式名词指代事态",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-04|body|b892",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "ことになる（变化）",
+          "meaning": "变成……、形成……局面",
+          "reason": "「注がれることになった」为ことになる句型表事态变化，不属本考点用法",
+          "confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

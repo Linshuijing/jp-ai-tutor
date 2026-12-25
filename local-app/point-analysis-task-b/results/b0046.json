@@ -1,0 +1,109 @@
+{
+  "batch": "b0046",
+  "results": [
+    {
+      "id": "203-2017-translation-01|body|b290",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被记述着的（状态）",
+          "reason": "被动「されている」接「のでなければならない」，表持续结果状态",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2017-translation-01|body|b872",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "存在着（的状态）",
+          "reason": "存在动词＋ている，后接「わけではない」表状态存续",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2016-cloze-01|body|b33",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "仍然存续、活着的",
+          "reason": "「生きている」修饰名词，表状态持续而非动作进行",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2016-cloze-01|body|b359",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（每年）都在换算",
+          "reason": "「毎年」等反复性语境加「換算しています」表习惯性动作",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2016-cloze-01|body|b558",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（每年）一直举行着",
+          "reason": "「現在…行われています」叙述现行惯例做法，非一次性进行",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2016-cloze-01|body|b641",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（每年）在举行",
+          "reason": "叙述祭典每年定日举行的惯例，属反复性动作",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2016-cloze-01|body|b771",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（一直）在庆祝",
+          "reason": "主语为群体、叙述现时惯例性行为，非某一刻进行",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2016-cloze-01|body|b886",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（每年）都在举行",
+          "reason": "「行っていますから」叙述惯例性实行，属反复性动作",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}

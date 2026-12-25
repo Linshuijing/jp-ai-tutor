@@ -1,0 +1,109 @@
+{
+  "batch": "b0171",
+  "results": [
+    {
+      "id": "203-2024-reading-02|body|b764",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "像这样的、这种",
+          "reason": "「ような」直接修饰名词「心配性」，指代前文所述那类心态类型",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-02|body|b863",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测（ようだ）",
+          "meaning": "似乎、好像",
+          "reason": "「ようだ」結句承接「多い」，对客观情况作委婉推断",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-03|body|b493",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "像……那样的",
+          "reason": "「ような」后接名词「タイプ」，举出该类人为例作修饰",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-03|body|b776",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测（ようだ）",
+          "meaning": "似乎、好像",
+          "reason": "「同じようです」句尾判断，表委婉推测",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-03|body|b830",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "像……那样的",
+          "reason": "「というような」修饰名词「芸当」，举出代表性事例",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "7",
+          "label": "愿望、请求、劝告",
+          "meaning": "被吩咐去……",
+          "reason": "「ように」后接「言われた」，表示传达的委托、命令内容",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b193",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "像……一样的",
+          "reason": "「ような」修饰「藍色」，借「眼の覚める」作比况描写",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b253",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测（ようだ）",
+          "meaning": "总觉得似乎……",
+          "reason": "「のように思えた」是委婉推断的固定搭配",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

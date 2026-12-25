@@ -1,0 +1,109 @@
+{
+  "batch": "b0098",
+  "results": [
+    {
+      "id": "203-2014-reading-04|body|b345",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经厌倦了",
+          "reason": "「あきる」表达到厌倦这一状态，ている表结果状态存续",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-04|body|b411",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "活着的（状态）",
+          "reason": "「生きる」表生命状态的持续，并非具体动作进行或反复",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-04|body|b512",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在前进",
+          "reason": "「進んでいる」后接「とき」，表动作正在进行；同句另有结果状态用法",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-04|body|b1085",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "取决于、落在……身上",
+          "reason": "「かかる」为瞬间性动词，ている表依赖关系的存续状态",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-04|body|b1098",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "相对而立、相互面对",
+          "reason": "「向かい合う」表面对面的状态，ている表该状态的存续",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "一直相信着",
+          "reason": "心理动词「信じる」的持续态，表示信念状态持续；非瞬间结果",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-01|body|b64",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "相信着",
+          "reason": "与上文相同的心理动词持续态，表信念持续；非反复习惯",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-01|body|b113",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "一直被（普遍地）说",
+          "reason": "「言われている」表社会上反复、惯常的说法，非具体某次动作",
+          "confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

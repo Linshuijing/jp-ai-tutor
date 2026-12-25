@@ -1,0 +1,31 @@
+{
+  "batch": "b0115",
+  "results": [
+    {
+      "id": "203-2009-translation-01|body|b708",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "只要有……就……（必要条件）",
+          "reason": "さえ＋ば构成必要条件句，后项为说话人一般性论断，非自然规律反复",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2009-translation-01|body|b832",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果那样的话",
+          "reason": "「もし」呼应＋动词假定形ば，提出假定前提引出后项",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

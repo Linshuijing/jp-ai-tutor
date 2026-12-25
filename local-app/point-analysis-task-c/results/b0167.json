@@ -1,0 +1,83 @@
+{
+  "batch": "b0167",
+  "results": [
+    {
+      "id": "203-2014-reading-04|body|b98",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "気がつく（注意到）",
+          "meaning": "察觉、注意到",
+          "reason": "「気づく」是「気がつく」的动词形，接「てみると」表察觉",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-04|body|b236",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "気がつく（注意到）",
+          "meaning": "没有察觉到",
+          "reason": "「気づかない」否定形接「ような」修饰忙しさ，表未察觉",
+          "confidence": 0.87
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-03|body|b794",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "気がつく（注意到）",
+          "meaning": "会注意到",
+          "reason": "「～ことに気がつく」典型搭配，に前为察觉对象",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-02|body|b175",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "気がつく（注意到）",
+          "meaning": "未曾注意到",
+          "reason": "「気づかなかった」过去否定，接「に」表未察觉对象",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-02|body|b751",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "気がつく（注意到）",
+          "meaning": "注意到、意识到",
+          "reason": "「気づいている」持续态，与「はずである」呼应表应当已察觉",
+          "confidence": 0.86
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b288",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "気を遣う（费心、顾及）",
+          "meaning": "费心、顾及对方",
+          "reason": "「気を使う」用「を」格，与「相手のこと」搭配表顾及",
+          "confidence": 0.93
+        }
+      ]
+    }
+  ]
+}

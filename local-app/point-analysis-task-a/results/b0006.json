@@ -1,0 +1,7 @@
+{"batch":"b0006","results":[
+{"id":"203-2026-cloze-01|usage|q14","judgments":[
+{"slot":"passage","usage":"4","label":"回忆过去（たものだ）","meaning":"过去总是觉得不可思议","reason":"「た形＋ものだった」表对过去的回忆感慨","confidence":0.9},
+{"slot":"A","usage":"2","label":"本来就该（本质）","meaning":"人上了年纪体力就会衰退","reason":"一般真理、本性用「ものだ」","confidence":0.85},
+{"slot":"B","usage":"3","label":"表示感慨","meaning":"真是愉快啊","reason":"句尾「ものだ」表单纯感叹","confidence":0.8},
+{"slot":"C","usage":"4","label":"回忆过去（たものだ）","meaning":"小时候常被母亲训斥","reason":"「た形＋ものだ」表过去反复的回忆","confidence":0.9},
+{"slot":"D","usage":"other","label":"表愿望","meaning":"能不能飞起来呢","reason":"「～ないものか」表希望实现，不属本考点四种用法","confidence":0.6}]}]}

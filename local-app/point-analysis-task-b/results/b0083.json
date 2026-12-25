@@ -1,0 +1,109 @@
+{
+  "batch": "b0083",
+  "results": [
+    {
+      "id": "203-2024-translation-01|body|b100",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "那样的、像……那样的",
+          "reason": "「ような」直接修饰名词「日本語教室」，举出代表性例子",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2024-translation-01|body|b131",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "变化（ようになる）",
+          "meaning": "变得……起来",
+          "reason": "「ように」后接「なると」，表示状态变化",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2023-cloze-01|body|b149",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测（ようだ）",
+          "meaning": "好像、似乎",
+          "reason": "「ようで」中顿、「ようだ」结句，均为委婉推断",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2023-cloze-01|body|b759",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测（ようだ）",
+          "meaning": "似乎、好像",
+          "reason": "「ようであったら」承前叙述观察到的样子，表推测",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2023-cloze-01|body|b846",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测（ようだ）",
+          "meaning": "似乎、好像",
+          "reason": "「ようであれば」接在叙述症状的动词后，表推测条件",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2023-translation-01|body|b151",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文（正如……那样）",
+          "meaning": "像这样、如前所述",
+          "reason": "「このように」指代前文所述方式，属指示前文",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2023-translation-01|body|b219",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "像……那样的",
+          "reason": "「ような」修饰「もの」，举「空気」为代表性例子",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2022-cloze-01|body|b35",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "像……那样（列举）",
+          "reason": "「といったように」列举海浜、温泉等例示，非推测",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}

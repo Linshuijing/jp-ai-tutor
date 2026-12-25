@@ -1,0 +1,109 @@
+{
+  "batch": "b0146",
+  "results": [
+    {
+      "id": "203-2026-reading-03|body|b796",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "ていただく（谦让）",
+          "meaning": "请您继续使用",
+          "reason": "「ご愛用いただく」为ご＋名词＋いただく谦让句式",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-04|body|b362",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "ていただく（谦让）",
+          "meaning": "承蒙（别人）教",
+          "reason": "动词て形＋いただく，动作主体省略，谦让表达",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-01|body|b644",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "我请别人做",
+          "meaning": "（我）让他们回去",
+          "reason": "「帰ってもらう」前接他动词て形，主语为请求方",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-01|body|b37",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "我请别人做",
+          "meaning": "请（别人）提高自己的学力",
+          "reason": "「アップさせてもらう」前接使役て形，表请他人为自己做",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-01|body|b879",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "我请别人做",
+          "meaning": "请（老师们）写专栏",
+          "reason": "「頼んで…書いてもらう」明确请求方与动作主体",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-02|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "我请别人做",
+          "meaning": "请（老师）教",
+          "reason": "「先生に…教えてもらう」，に提示动作主体",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-02|body|b793",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "我请别人做",
+          "meaning": "得到（别人）教",
+          "reason": "「教えてもらう」前接て形，表受益地接受他人行为",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-02|body|b815",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "我请别人做",
+          "meaning": "得到（师）教",
+          "reason": "「教えてもらった」连体修饰「師」，表受益接受",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

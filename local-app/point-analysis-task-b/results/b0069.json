@@ -1,0 +1,109 @@
+{
+  "batch": "b0069",
+  "results": [
+    {
+      "id": "203-2015-cloze-01|body|b234",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "逐渐习惯起来",
+          "reason": "接「慣れる」连用形，表示状态逐步形成，非空间移动",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b258",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "渐渐清醒过来",
+          "reason": "「次第に」呼应，接「目が覚める」表状态渐次出现",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b357",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "买来（带到这里）",
+          "reason": "「買ってきて」后接「庭に植える」，动作朝说话人一方移动",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b1116",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从过去到现在",
+          "meaning": "一直以来对待",
+          "reason": "「昔は」起句，动作持续到现在，「てきた」表时间延续",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2015-translation-01|body|b770",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "关系到自己身上来",
+          "reason": "「かかわる」接「てくる」，表抽象关系朝自身方向延伸",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2014-cloze-01|body|b274",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "回到日本来",
+          "reason": "「戻る」为移动动词，方向朝说话人所在地",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2014-cloze-01|body|b587",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "爬出来（朝这边）",
+          "reason": "「墓から這い出す」为移动动作，朝说话人方向",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2014-cloze-01|body|b746",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "（记忆）浮现起来",
+          "reason": "「よみがえる」表记忆浮现这一状态的出现",
+          "confidence": 0.75
+        }
+      ]
+    }
+  ]
+}

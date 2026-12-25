@@ -1,0 +1,83 @@
+{
+  "batch": "b0206",
+  "results": [
+    {
+      "id": "203-2009-reading-01|body|b842",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "通过、借助（画图）",
+          "reason": "前接名词「画図」，后项为说明事物的行为，表凭借的方式",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-03|body|b183",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示原因",
+          "meaning": "由此、因此",
+          "reason": "「これ」指代前文事态，后项为其导致的结果状态，非工具性手段",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-03|body|b255",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "借助文字的",
+          "reason": "连体形「による」修饰名词，前项「文字」是传达所凭借的媒介",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-03|body|b317",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "依据",
+          "meaning": "根据、取决于",
+          "reason": "前接「教育程度」，后项受容差异以其为标准被区分，非施动者",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-03|body|b500",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示原因",
+          "meaning": "由此、因此",
+          "reason": "「これ」指代前文事态，后项被动「突き崩された」是其结果，非具体工具",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-03|body|b574",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "通过、依靠",
+          "reason": "前接「目次の組み立て…など」等编排方式，后项为可实现的动作，表凭借",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

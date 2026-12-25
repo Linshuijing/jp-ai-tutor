@@ -1,0 +1,7 @@
+{"batch":"b0011","results":[
+{"id":"203-2024-cloze-01|usage|q16","judgments":[
+{"slot":"passage","usage":"other","label":"正因为（だけに）","meaning":"正因为是切中要害的提问","reason":"「だけに」＝正因为，属だけ的派生用法，不属本考点三种用法","confidence":0.8},
+{"slot":"A","usage":"1","label":"只、仅仅","meaning":"只对她的发表有兴趣","reason":"「名词＋だけに」限定对象","confidence":0.85},
+{"slot":"B","usage":"1","label":"只、仅仅","meaning":"只想集中在比赛上","reason":"「だけに」限定范围","confidence":0.8},
+{"slot":"C","usage":"1","label":"只、仅仅","meaning":"并非只对长辈使用","reason":"「だけ」限定，与「わけではない」呼应","confidence":0.85},
+{"slot":"D","usage":"other","label":"正因为（だけに）","meaning":"正因为是家人反而失礼","reason":"「だけに」＝正因为，表因果的强调","confidence":0.8}]}]}

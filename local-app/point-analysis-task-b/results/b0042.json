@@ -1,0 +1,109 @@
+{
+  "batch": "b0042",
+  "results": [
+    {
+      "id": "203-2020-cloze-01|body|b215",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（与……）相联系着的",
+          "reason": "結びつく以ている形修饰名词，表已成立的连接状态，非动作进行",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2020-cloze-01|body|b395",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "（我）一直认为的",
+          "reason": "思う为持续动词，ている表想法持续持有的进行状态",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2020-translation-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在逐渐消失",
+          "reason": "「だんだんと」提示变化正在进行，て形いる表过程持续",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2020-translation-01|body|b50",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经变得（只能……）",
+          "reason": "「～ようになっている」表变化完成后留下的状态",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2020-translation-01|body|b119",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（仍）留存着的",
+          "reason": "残る为瞬间动词，ている表动作结果留存的状态",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2020-translation-01|body|b214",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（当时）已成为……的",
+          "reason": "なる的ている过去式，表变化后的状态持续，修饰名词",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2020-translation-01|body|b358",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（被）做成……的",
+          "reason": "「～にしている」表人为改变后形成的状态，非正在做",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2020-translation-01|body|b434",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "也成了（吉祥物）",
+          "reason": "「～にもなっている」表变化结果的状态存续至今",
+          "confidence": 0.7
+        }
+      ]
+    }
+  ]
+}

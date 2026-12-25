@@ -1,0 +1,109 @@
+{
+  "batch": "b0180",
+  "results": [
+    {
+      "id": "203-2017-reading-01|body|b1105",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "让人想读的那类专栏",
+          "reason": "「ような」直接修饰名词「コラム」，举出代表性类型",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-02|body|b474",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像被人模仿而丢脸这类事",
+          "reason": "「ような」后接名词「こと」，举出代表性事例",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-02|body|b505",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "变化",
+          "meaning": "变得会选择素净的东西",
+          "reason": "「ように」后接「なる」，表习惯、状态的变化",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-02|body|b692",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "目的",
+          "meaning": "为了不让活力断绝而留心",
+          "reason": "「ように」后接意志动词「心がけ」，表目的",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b538",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测",
+          "meaning": "总觉得好像忘记了什么",
+          "reason": "「ような気がする」是委婉推断，非比喻",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b620",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "就像苏联人出门时那样",
+          "reason": "前有「まるで」，「のように」作比况状语修饰后句",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b657",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像能洗涤心灵那样的音乐",
+          "reason": "「ような」修饰名词「音楽」「本」，举出代表性例子",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b711",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像能改变想法那样的电影",
+          "reason": "「ような」后接名词「映画」「人」，举出代表性例子",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

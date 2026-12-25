@@ -1,0 +1,5 @@
+{"batch":"b0039","results":[
+{"id":"203-2016-cloze-01|blank|q8","judgments":[
+{"slot":"self","usage":"1","label":"连……都（极端事例）","meaning":"连日本都（在庆祝）","reason":"举极端事例；「さえが」接续不顺，此处宜为だけ","confidence":0.45}]},
+{"id":"203-2013-cloze-01|blank|q1","judgments":[
+{"slot":"self","usage":"1","label":"连……都（极端事例）","meaning":"甚至下降数十度","reason":"举极端程度；「さえ下がり」接续不顺，此处宜为まで","confidence":0.4}]}]}

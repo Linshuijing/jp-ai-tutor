@@ -1,0 +1,109 @@
+{
+  "batch": "b0170",
+  "results": [
+    {
+      "id": "203-2025-reading-02|body|b826",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "可以说是……那样的（法则）",
+          "reason": "ような直接修饰名词「法則」，举出「一定といえる」作代表性内容",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-03|body|b373",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像是……那样的记忆",
+          "reason": "ような后接名词「記憶」，把前面所述行为作为记忆内容举出",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-04|body|b926",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测",
+          "meaning": "觉得（像是）……",
+          "reason": "ように＋思う，是委婉推断的固定搭配",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-04|body|b988",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点",
+          "meaning": "同样地、照样",
+          "reason": "「同じようにする」表方式比况，非比喻、目的等清单用法",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-01|body|b204",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文",
+          "meaning": "那样的（流行）",
+          "reason": "そのような修饰名词，指代前文所述的那种流行",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-01|body|b439",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像……之类",
+          "reason": "「というような」后接名词，列举前面几个词作例子",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-01|body|b551",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "变化",
+          "meaning": "变得……了",
+          "reason": "ように后接なる，表状态、性质的变化",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-01|body|b704",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文",
+          "meaning": "这样的（美意识）",
+          "reason": "このような修饰名词，回指上文所述的美意识",
+          "confidence": 0.5
+        }
+      ]
+    }
+  ]
+}

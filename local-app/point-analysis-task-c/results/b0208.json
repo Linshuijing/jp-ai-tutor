@@ -1,0 +1,109 @@
+{
+  "batch": "b0208",
+  "results": [
+    {
+      "id": "203-2022-reading-01|body|b409",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非考点用法",
+          "meaning": "（此处并非たら条件形）",
+          "reason": "「たりしたらしい」为たり并列＋推量らしい，非たら假定",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-01|body|b838",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "说一下就好（表建议）",
+          "reason": "たら＋よい构成劝告句式，前项为假定动作",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-02|body|b783",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非考点用法",
+          "meaning": "胡乱、过多地",
+          "reason": "「やたらに」是副词，含たら字面非条件形",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-01|body|b661",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非考点用法",
+          "meaning": "带来、产生",
+          "reason": "「もたらす」为动词，含たら并非假定形",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-02|body|b66",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果被发现的话",
+          "reason": "动词被动态过去形＋たら，后项为推量疑问，表假定",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-02|body|b226",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "万一被老师发现",
+          "reason": "見つかる过去形＋たら，后接だろう，属假定条件",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-02|body|b281",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "要是被发现就要挨骂",
+          "reason": "分かる过去形＋たら，后项为意志性结果，表假定",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-02|body|b897",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非考点用法",
+          "meaning": "那么、于是（接续词）",
+          "reason": "句首「したら」为口语接续词，相当于それでは",
+          "confidence": 0.8
+        }
+      ]
+    }
+  ]
+}

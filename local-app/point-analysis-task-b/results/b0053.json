@@ -1,0 +1,109 @@
+{
+  "batch": "b0053",
+  "results": [
+    {
+      "id": "203-2012-cloze-01|body|b422",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被以……为前提而构成着",
+          "reason": "なす的被动形＋ている，表被动动作结果所留下的状态",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2012-cloze-01|body|b505",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（那些年）辗转搬来搬去",
+          "reason": "転々とする表反复移动，与「20代、30代は」的时段搭配表反复",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2012-cloze-01|body|b552",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "一直认为",
+          "reason": "思う为状态性动词，ていた表过去持续下来的心理状态",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2012-cloze-01|body|b822",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "过着（普通人一样的）生活",
+          "reason": "生活する表日常生活的持续方式，非某一时点的具体动作",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2012-cloze-01|body|b878",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "还活着",
+          "reason": "生きる为瞬间动词，ている表动作实现后存续的状态",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2012-cloze-01|body|b972",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "整天沉迷于赌博",
+          "reason": "明け暮れる表日复一日的持续状态，修饰人时含反复习惯",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2012-cloze-01|body|b1106",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "是错的",
+          "reason": "間違う的ている形固定表错误状态，非动作进行",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2012-cloze-01|body|b1141",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正与（房产中介）争吵",
+          "reason": "ケンカする为持续动作动词，ている在此表处于争吵状态",
+          "confidence": 0.5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{"batch":"b0010","results":[
+{"id":"203-2013-cloze-01|usage|q16","judgments":[
+{"slot":"passage","usage":"3","label":"越……越……（ば～ほど）","meaning":"越接近球形（越…）","reason":"「～に近いほど」与变化呼应，表程度递增","confidence":0.6},
+{"slot":"A","usage":"3","label":"越……越……（ば～ほど）","meaning":"越有名越拥挤","reason":"「であるほど」与后项变化呼应","confidence":0.9},
+{"slot":"B","usage":"2","label":"大约","meaning":"大约五年","reason":"数量词＋ほど表约数","confidence":0.95},
+{"slot":"C","usage":"1","label":"程度（ほど～ない）","meaning":"讨厌到不想见","reason":"「～ほど」表达到某种程度","confidence":0.85},
+{"slot":"D","usage":"1","label":"程度（ほど～ない）","meaning":"没有比秋天更好的季节","reason":"「ほど～ない」表比较的程度","confidence":0.9}]},
+{"id":"203-2011-cloze-01|usage|q13","judgments":[
+{"slot":"passage","usage":"2","label":"大约","meaning":"大约二十种","reason":"数量词＋ほど表约数","confidence":0.95},
+{"slot":"A","usage":"1","label":"程度（ほど～ない）","meaning":"真伪的程度","reason":"名词用法，指某事的程度","confidence":0.7},
+{"slot":"B","usage":"1","label":"程度（ほど～ない）","meaning":"玩笑也该有分寸","reason":"「ほどがある」表限度、程度","confidence":0.8},
+{"slot":"C","usage":"2","label":"大约","meaning":"大约五公斤","reason":"数量词＋ほども表约数","confidence":0.9},
+{"slot":"D","usage":"3","label":"越……越……（ば～ほど）","meaning":"越有钱越吝啬","reason":"「なるほど」表程度递增","confidence":0.95}]}]}

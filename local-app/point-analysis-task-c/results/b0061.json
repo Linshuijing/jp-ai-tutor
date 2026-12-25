@@ -1,0 +1,57 @@
+{
+  "batch": "b0061",
+  "results": [
+    {
+      "id": "203-2010-reading-01|body|b902",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "连……都（极端事例）",
+          "meaning": "连仅仅一样东西都（无法传达）",
+          "reason": "「名词＋でさえ」后接否定「できない」，并举出极端的例子，符合极端事例用法",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-02|body|b578",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "さえ～ば（只要……就）",
+          "meaning": "只要移动技术出色就……",
+          "reason": "「名词＋さえ」后接假定形「優れていれば」，构成「さえ～ば」条件句",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b1021",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点用法",
+          "meaning": "（该句未出现「さえ」）",
+          "reason": "目标形式「さえ」未出现在此句中，无法归入清单用法",
+          "confidence": 0.4
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b1141",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "连……都（极端事例）",
+          "meaning": "甚至有（这种情况）",
+          "reason": "「名词＋さえ＋ある」提出极端事例，表示连这种事都存在",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

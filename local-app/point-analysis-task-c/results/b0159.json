@@ -1,0 +1,109 @@
+{
+  "batch": "b0159",
+  "results": [
+    {
+      "id": "203-2017-reading-03|body|b757",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非呼应副词",
+          "meaning": "句中没有呼应副词",
+          "reason": "句末为かもしれない，连体「ような」修饰名词，均非清单内呼应副词，不属本考点用法",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-04|body|b100",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非呼应副词",
+          "meaning": "句中无呼应副词，あるいは表选择",
+          "reason": "あるいは表选择并列，非清单内呼应副词，不属本考点用法",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-04|body|b464",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "与否定呼应",
+          "meaning": "一点也不、丝毫不",
+          "reason": "少しも后接否定「ではない」，构成与否定呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-01|body|b629",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非呼应副词",
+          "meaning": "句末表推测，无呼应副词",
+          "reason": "句末用かもしれない，前面无清单内副词，不属本考点用法",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非呼应副词",
+          "meaning": "心から为程度副词，非本考点",
+          "reason": "心から修饰「おもしろく」，不在清单内，不属本考点用法",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b19",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非呼应副词",
+          "meaning": "どういう为连体疑问词，无数词呼应",
+          "reason": "どういう是连体词，改めて等非清单呼应副词，不属本考点用法",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b80",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非呼应副词",
+          "meaning": "心から等为普通副词，非本考点",
+          "reason": "心から、正直に均为普通副词，无清单内呼应副词，不属本考点用法",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b179",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非呼应副词",
+          "meaning": "ような表比喻，但无呼应副词",
+          "reason": "ような前无まるで、あたかも等副词，非比况呼应，不属本考点用法",
+          "confidence": 0.5
+        }
+      ]
+    }
+  ]
+}

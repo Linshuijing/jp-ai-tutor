@@ -1,0 +1,109 @@
+{
+  "batch": "b0044",
+  "results": [
+    {
+      "id": "203-2026-reading-01|body|b854",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度（ほど～ない）",
+          "meaning": "没有比这更……的",
+          "reason": "「これほど＋有り難い話はない」构成ほど～ない句式，表最高程度",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-03|body|b978",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "越……越……",
+          "meaning": "质量越高的公司越……",
+          "reason": "名词接ほど后接随程度递增的叙述，虽无ば但同属越…越",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-04|body|b95",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "大约",
+          "meaning": "大约、上下",
+          "reason": "接数量词「一時間」，表约数",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-04|body|b629",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度",
+          "meaning": "达到……的程度",
+          "reason": "前接动词连体形，表达到某种程度，句中无比较否定",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-04|body|b1108",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度",
+          "meaning": "到了……的地步",
+          "reason": "「聞き取れぬほどだった」前接动词否定形，表程度结果",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-03|body|b943",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "相当、颇",
+          "meaning": "相当、颇",
+          "reason": "「よほど」为副词，修饰形容词，不属本考点形式名词用法",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b193",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "果然、的确",
+          "meaning": "的确、果然",
+          "reason": "「なるほど」为感叹副词，非程度形式名词用法",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b293",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度",
+          "meaning": "到了……的程度",
+          "reason": "「忘れられないほどである」前接动词否定形，表程度",
+          "confidence": 0.5
+        }
+      ]
+    }
+  ]
+}

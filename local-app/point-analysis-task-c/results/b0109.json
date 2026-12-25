@@ -1,0 +1,109 @@
+{
+  "batch": "b0109",
+  "results": [
+    {
+      "id": "203-2010-reading-02|body|b982",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "具有、带有（僵硬感）",
+          "reason": "「もっている」接抽象名词宾语，表持有状态而非动作进行",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-03|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（过去）是开业医生",
+          "reason": "「開業医をしていた」表身份职业的持续状态，非动作进行",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-03|body|b694",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "（过去）一直相信着",
+          "reason": "「信じる」为持续动词，ていた表过去持续的进行状态",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-03|body|b826",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（平时）一直在计算",
+          "reason": "前文「常に吟味され」提示一般性反复，ている表习惯性行为",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-03|body|b925",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被推测出来（的状态）",
+          "reason": "被动「推測される」＋ている表动作结果的留存状态",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-03|body|b965",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "一直发挥着（作用）",
+          "reason": "「果たしている」接「今でも」，表作用持续进行而非结果留存",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b37",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "坐着（的状态）",
+          "reason": "「すわる」为瞬间动词，ている表动作结果的状态",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b94",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在做、一直做着",
+          "reason": "「している」「使っている」接动作性宾语，表同时进行的持续动作",
+          "confidence": 0.7
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0193",
+  "results": [
+    {
+      "id": "203-2021-reading-02|body|b1042",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "应答语",
+          "meaning": "是啊、对呀",
+          "reason": "句首独立作应答，非接词干表样态，也非接简体句表传闻",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-03|body|b319",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "指代前文",
+          "meaning": "是这样、就是那样",
+          "reason": "そう代指前文内容作谓语，非样态也非传闻",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-04|body|b336",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "肯定应答",
+          "meaning": "是的、是这样的",
+          "reason": "「そうです」为肯定应答固定说法，属指示代用，非本考点",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-03|body|b181",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "指代前文",
+          "meaning": "变成那样",
+          "reason": "そう＋なる，そう代指前述情况，非样态「そうだ」",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-03|body|b686",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "传闻（据说……）",
+          "meaning": "听说……",
+          "reason": "前接「おやめになる」普通形句，句尾そうだ表传闻",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-03|body|b1126",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "指代前文",
+          "meaning": "那样、如此",
+          "reason": "そう＋である代指前述状态，非样态或传闻用法",
+          "confidence": 0.87
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "传闻（据说……）",
+          "meaning": "据说……",
+          "reason": "前接「優秀なのだ」简体判断句，句尾そうだ表传闻",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-02|body|b512",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "传闻（据说……）",
+          "meaning": "据说……",
+          "reason": "「騒いでいた」简体过去形＋そうだ，且与「話によれば」呼应表传闻",
+          "confidence": 0.94
+        }
+      ]
+    }
+  ]
+}

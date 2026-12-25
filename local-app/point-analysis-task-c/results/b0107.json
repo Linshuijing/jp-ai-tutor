@@ -1,0 +1,109 @@
+{
+  "batch": "b0107",
+  "results": [
+    {
+      "id": "203-2011-reading-03|body|b872",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "连接着、关联着",
+          "reason": "つながる为变化结果动词，ている表连接状态",
+          "confidence": 0.83
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-04|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "处于悠闲、宁静的状态",
+          "reason": "「のんびりとしていた」描述车内状态，非进行动作",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-04|body|b265",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "正感到愤慨",
+          "reason": "感情动词「憤慨する」＋ている表持续心理状态",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-04|body|b412",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在大声嚷嚷",
+          "reason": "「わめく」是持续动作动词，ていた表过去进行",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-04|body|b518",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "有着严峻的表情",
+          "reason": "「顔つきをしている」表外貌状态，非动作进行",
+          "confidence": 0.87
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-04|body|b751",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "反复点着头",
+          "reason": "「いちいち」表示逐一反复，ていた表过去反复动作",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-04|body|b811",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "一直在说",
+          "reason": "「言い続ける」＋ていた表过去持续进行",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-01|body|b327",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "所想的、持有的想法",
+          "reason": "心理动词「思う」＋ている表持续状态",
+          "confidence": 0.8
+        }
+      ]
+    }
+  ]
+}

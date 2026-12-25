@@ -1,0 +1,109 @@
+{
+  "batch": "b0064",
+  "results": [
+    {
+      "id": "203-2026-reading-03|body|b485",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在看（考生）",
+          "reason": "「見る」为持续动词，ている在此表示该动作正在进行；外层同形结构亦同",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-03|body|b504",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（内部）正在产生的反应",
+          "reason": "「起きる」为瞬间动词，起きている表示变化发生后状态的持续",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-03|body|b528",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（日常）从事面试工作的",
+          "reason": "修饰「編集者たち」，指其职务上反复进行的活动，非某一时刻正在进行",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-03|body|b643",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "一起共事着的（自己）",
+          "reason": "「仕事をする」为持续动作，ている表示该状态持续进行，作「自分」的修饰",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-03|body|b796",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "无对应形式",
+          "meaning": "（句中无ている形式）",
+          "reason": "「持って」「去って」均为て形接续，「決まった」为过去式，无ている，不属本考点",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-03|body|b978",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（作为一种做法）被普遍实行",
+          "reason": "「～ということが行なわれている」述一般性惯行做法，非特定时刻正在进行",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-03|body|b1049",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（心里）正在产生的反应",
+          "reason": "「起きる」为瞬间动词，起きている表示已发生的反应状态持续",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-04|body|b201",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在走着",
+          "reason": "「歩く」为持续动词，ている＋と表示正在进行的动作中触发后项",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

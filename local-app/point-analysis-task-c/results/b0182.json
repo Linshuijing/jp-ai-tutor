@@ -1,0 +1,109 @@
+{
+  "batch": "b0182",
+  "results": [
+    {
+      "id": "203-2016-reading-03|body|b354",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "像……一样地（听起来）",
+          "reason": "「ように」后接感觉动词「聞こえる」，表样态比况，非目的非变化",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-03|body|b761",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "变化",
+          "meaning": "变得能够……",
+          "reason": "「ように」直接后接「なる」，表能力状态的变化",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-03|body|b795",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "变化",
+          "meaning": "不会变得能……",
+          "reason": "「ようにはならない」即「ようになる」的否定，表状态变化",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-04|body|b22",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "什么样的（性质限定）",
+          "reason": "「どのような」＋名词，限定性质种类，近例示用法",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-01|body|b56",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "（令人）像……一样的",
+          "reason": "「ような」＋名词「仕事」，以「呆れかえる」比况程度",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-01|body|b237",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像……那样的（回忆）",
+          "reason": "「このような／ような」＋名词，举出该类回忆作例示",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-01|body|b625",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "像是……一样的（错觉）",
+          "reason": "「ような」＋名词「錯覚」，把错觉比作有无限可能的样子",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b334",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测",
+          "meaning": "似乎、好像",
+          "reason": "句尾「ようです」接在完整叙述后，表委婉推断",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

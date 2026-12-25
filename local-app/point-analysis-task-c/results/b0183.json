@@ -1,0 +1,109 @@
+{
+  "batch": "b0183",
+  "results": [
+    {
+      "id": "203-2015-reading-02|body|b559",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "像是追着我的身影似的",
+          "reason": "「ように」后接「立ったまま見送る」状态描写，摹状非目的",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b923",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "像各站停车那样",
+          "reason": "「のように」后接动作句，比拟行为方式，非接名词举例",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b21",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "像追赶着大海一般",
+          "reason": "「かのように」直接修饰「走った」，典型的比况摹状",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b296",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "像猴子一样",
+          "reason": "「のように」后接「ぶら下がっている」状态，比拟而非举例",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b391",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "像刻划似地（喘气）",
+          "reason": "「ように」修饰「息をする」的样子，摹状比喻",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-04|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "像橘子那样的形状",
+          "reason": "「ような」直接修饰名词「形」，举出代表性实例",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-04|body|b143",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "和我一样",
+          "reason": "「と同じように」表类比，后接动作，非指示前文语言内容",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-04|body|b575",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "令人头晕目眩般的",
+          "reason": "「ような」修饰名词但为比况性修饰（惯用表达），非列举实例",
+          "confidence": 0.7
+        }
+      ]
+    }
+  ]
+}

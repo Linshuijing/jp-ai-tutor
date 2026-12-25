@@ -1,0 +1,109 @@
+{
+  "batch": "b0210",
+  "results": [
+    {
+      "id": "203-2018-reading-01|body|b210",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果……的话",
+          "reason": "前接动词「聞かせる」的た形，后项为「～たり…た」的举例性叙述，表假设条件",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-01|body|b772",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "与事实相反",
+          "meaning": "如果（当时）……的话（实际并非如此）",
+          "reason": "「もし」＋过去「ていたら」，后项「栄えなかっただろう」为反事实推量",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-01|body|b851",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "假如……的话",
+          "reason": "前接「主張する」た形表假定，后项「言い返すことができません」为假设下的结果",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-02|body|b443",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "契机（一……原来）",
+          "meaning": "……之后（发现）",
+          "reason": "「抛っておいたら」后项为「なくなっていた」既成发现，前项为经过的契机",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b477",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "与事实相反",
+          "meaning": "要是……就好了（实际没有）",
+          "reason": "「あったらなあ」结尾呼应愿望，事实是自己没有尾巴，属反事实",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b606",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "与事实相反",
+          "meaning": "假如有的话（实际没有）",
+          "reason": "「ありさえしたら」＋「であろう」构成反事实假定，事实是无尾",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b372",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点用法",
+          "meaning": "也许、说不定",
+          "reason": "「もしかしたら」为固定副词，非条件形たら，不属本考点用法",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b657",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点用法",
+          "meaning": "也许、说不定",
+          "reason": "「もしかしたら」与「かもしれない」呼应，是副词用法，非假定条件",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

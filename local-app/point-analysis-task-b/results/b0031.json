@@ -1,0 +1,31 @@
+{
+  "batch": "b0031",
+  "results": [
+    {
+      "id": "203-2010-translation-01|body|b36",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "仅仅是……的",
+          "reason": "动词连体形＋「だけの」后续名词「信号」，限定范围，非「だけあって／だけでなく」",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2010-translation-01|body|b428",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "仅此、只是那样",
+          "reason": "「それだけで」＝だけ＋格助词で，表仅此即足，属中性限定，非并列「だけでなく」",
+          "confidence": 0.88
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0186",
+  "results": [
+    {
+      "id": "203-2013-reading-02|body|b913",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像……那样的东西",
+          "reason": "ような直接修饰名词「もの」，举出同类代表性例子",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-03|body|b407",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文",
+          "meaning": "像这样、如此",
+          "reason": "このように作状语指代前文所述方式，非比喻非目的",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-03|body|b582",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "像是……似的",
+          "reason": "ような修饰「解放感」，用样子状态打比方",
+          "confidence": 0.68
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-04|body|b120",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测",
+          "meaning": "似乎是……",
+          "reason": "句尾「だったようだ」表委婉推断，非修饰名词",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-04|body|b180",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像……那样的",
+          "reason": "三处ような均直接修饰名词，举出同类事物作例示",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-04|body|b823",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "宛如……似的",
+          "reason": "ような修饰「月」，以拨云之景作比，非列举同类",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-03|body|b131",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文",
+          "meaning": "像这样、如此",
+          "reason": "このように指代上文所述情况，作状语修饰「違う」",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-03|body|b462",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "变化",
+          "meaning": "变得能够……",
+          "reason": "ように直接接なる，表能力状态的变化",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

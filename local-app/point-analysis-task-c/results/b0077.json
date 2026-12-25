@@ -1,0 +1,109 @@
+{
+  "batch": "b0077",
+  "results": [
+    {
+      "id": "203-2021-reading-04|body|b739",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "受祖先和过去支配的状态",
+          "reason": "被动＋ている，表持续结果状态，非具体动作进行",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-04|body|b787",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "一直反复说“不”",
+          "reason": "つねに＋言い続けている，表长期反复习惯",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-04|body|b851",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经接受、处于接受状态",
+          "reason": "受け入れる＋ている，表接受后的状态",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-04|body|b924",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "充满、处于满的状态",
+          "reason": "満ちる＋ている表状态持续，非动作进行",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-01|body|b122",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "显现出来的状态",
+          "reason": "発現する＋ている，表结果状态",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-01|body|b218",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被排除在外的状态",
+          "reason": "被动＋ている，表结果状态",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-01|body|b301",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "具有、拥有（体系）",
+          "reason": "具える＋ている表拥有状态，非进行",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-01|body|b485",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（经常）使用着",
+          "reason": "定语中表某类论说惯常使用，属反复",
+          "confidence": 0.65
+        }
+      ]
+    }
+  ]
+}

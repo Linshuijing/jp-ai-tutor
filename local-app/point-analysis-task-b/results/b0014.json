@@ -1,0 +1,83 @@
+{
+  "batch": "b0014",
+  "results": [
+    {
+      "id": "203-2013-cloze-01|body|b222",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示具体场所",
+          "meaning": "寒冷的地方、寒冷的环境",
+          "reason": "「寒い」形容词基本形直接修饰「ところ」，后续「で」表示动作进行的场所",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2013-cloze-01|body|b607",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示具体场所",
+          "meaning": "相当寒冷的地方",
+          "reason": "形容词「寒い」修饰「ところ」，后接「でも」表让步，整体指饲养场所",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2012-translation-01|body|b39",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接接续词",
+          "meaning": "然而、可是",
+          "reason": "句首「ところが」作逆接接续词，不是形式名词「ところ」的考点用法",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b858",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "部分、点、特征",
+          "meaning": "（我）看来、看法",
+          "reason": "「見る」基本形＋「ところ」表示看法的一点，后接「では」提示判断依据",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2009-translation-01|body|b272",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "部分、点、特征",
+          "meaning": "（人们）所愿之处、心愿所在",
+          "reason": "动词「願う」连体形修饰「ところ」，指愿望的内容、一点，属抽象的“点”",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2009-translation-01|body|b566",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "表示动作阶段",
+          "meaning": "刚开了花的时候",
+          "reason": "动词「た」形＋「ところ」，表示动作完成后的阶段，后接格助词「が」作主语",
+          "confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0060",
+  "results": [
+    {
+      "id": "203-2025-translation-01|body|b386",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着想一想",
+          "reason": "「考えてみるべきです」接意志动词连用形，表示试做思考",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2025-translation-01|body|b632",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "委婉提议",
+          "meaning": "不妨想一想",
+          "reason": "「考えてみるとよい」为劝告句式，属委婉提议",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2023-cloze-01|body|b615",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点",
+          "meaning": "从本人角度来看",
+          "reason": "「～にとってみれば」是立场惯用搭配，非尝试义",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2023-cloze-01|body|b846",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着怀疑一下",
+          "reason": "「疑ってみることだ」接动作动词，表试做看看",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2022-cloze-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "想试着去旅行",
+          "reason": "「してみたく」接「たい」表愿望，核心仍是试做",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2022-cloze-01|body|b332",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "即使试着听一听",
+          "reason": "「聞いてみても」接动作动词，表试做并让步",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2022-translation-01|body|b545",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点",
+          "meaning": "从学校方面来看",
+          "reason": "「～にしてみれば」表立场，不属尝试义",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2021-cloze-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "从未试着想过",
+          "reason": "「考えてみたことがない」接动作动词过去式，表未曾试做",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

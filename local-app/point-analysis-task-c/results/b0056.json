@@ -1,0 +1,96 @@
+{
+  "batch": "b0056",
+  "results": [
+    {
+      "id": "203-2012-reading-04|body|b332",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只要去那里（就……）",
+          "reason": "「行くだけで」后接既成结果，为中性限定的だけ",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-04|body|b507",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只有地球",
+          "reason": "だけ接名词に后，限定范围，非だけあって/だけでなく",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-04|body|b892",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只有一面",
+          "reason": "「一方だけが…のではなく」限定主语范围，非并列的だけでなく",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-03|body|b308",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只是接受而已",
+          "reason": "「ただ…だけ」呼应，句末限定，表仅此而已",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "だけでなく（不仅）",
+          "meaning": "不仅是身体的能量",
+          "reason": "「だけでなく」后接「も」，构成并列追加",
+          "confidence": 0.96
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b94",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "就相应消耗那么多",
+          "reason": "「それだけ」表相应程度量，属中性限定用法",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b474",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "だけでなく（不仅）",
+          "meaning": "不仅是热心工作",
+          "reason": "「だけでなく」与后项「も」并列，表追加",
+          "confidence": 0.96
+        }
+      ]
+    }
+  ]
+}

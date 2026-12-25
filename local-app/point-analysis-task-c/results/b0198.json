@@ -1,0 +1,109 @@
+{
+  "batch": "b0198",
+  "results": [
+    {
+      "id": "203-2026-reading-03|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "情况（因……而异）",
+          "meaning": "根据（是哪种情况），……会变化",
+          "reason": "「それによって」承接前面前提的选择，后项接「変化します」，与「～によって変わる」同型，表随前项不同而变化",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "情况（因……而异）",
+          "meaning": "根据情况",
+          "reason": "「状況によっては」后项为「影響や結果が…大きなものになる」，表示随情况不同结果不同",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-02|body|b826",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "情况（因……而异）",
+          "meaning": "因物种不同",
+          "reason": "「種によって」后接「違いはある」，属因……而异",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-03|body|b872",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段（通过……、靠……）",
+          "meaning": "凭借（其读书能力）",
+          "reason": "前接名词「読書力」，后项是凭借该能力获得学識，表手段",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-01|body|b863",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段（通过……、靠……）",
+          "meaning": "通过它（来实现）",
+          "reason": "「それによって実現される」，前接代词指代精神交流，后接被动实现动词，表手段途径",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-01|body|b984",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段（通过……、靠……）",
+          "meaning": "靠（经济实力）",
+          "reason": "前接名词「経済的実力」，后项为「地位を向上させつつあった」，表凭借的手段",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-03|body|b392",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "情况（因……而异）",
+          "meaning": "根据情况",
+          "reason": "「場合によっては」后接「常識と異なる」，与「異なる」搭配，表因情况而异",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b390",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段（通过……、靠……）",
+          "meaning": "通过（吃）",
+          "reason": "前接动词连体形＋こと「食べること」，后项表由此获得丰富内容，为手段",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

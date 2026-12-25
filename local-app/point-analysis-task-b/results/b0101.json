@@ -1,0 +1,57 @@
+{
+  "batch": "b0101",
+  "results": [
+    {
+      "id": "203-2015-cloze-01|body|b537",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "契机（一……原来）",
+          "meaning": "一注意到时已经……",
+          "reason": "接动词过去形「気づいた」，后项为已实现状态，以前项为契机发现后项",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2014-cloze-01|body|b875",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点用法",
+          "meaning": "（无法填入此处）",
+          "reason": "空位前为名词「記憶」、后接动词「もたらされた」，たら接续不成立，不属本考点用法",
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "id": "203-2014-cloze-01|body|b952",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "与事实相反",
+          "meaning": "如果……的话（实际并非如此）",
+          "reason": "「もし…していたら…なかっただろう」反实假设句式，句尾为推量过去",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2012-cloze-01|body|b897",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点用法",
+          "meaning": "（无法填入此处）",
+          "reason": "空位处为句首接续词位置、后接逗号，たら不能作接续词，不属本考点用法",
+          "confidence": 0.4
+        }
+      ]
+    }
+  ]
+}

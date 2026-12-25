@@ -1,0 +1,44 @@
+{
+  "batch": "b0117",
+  "results": [
+    {
+      "id": "203-2012-reading-04|body|b768",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "保持原样",
+          "meaning": "使……持续留住、维持着",
+          "reason": "つなぎとめておく＝保持在固定状态，非事前准备",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-04|body|b819",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "保持原样",
+          "meaning": "使……保持留住、维持住",
+          "reason": "とどめておく表维持某种状态，非为将来预备",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-02|body|b611",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "放置不管、保持原样",
+          "meaning": "使……保持模糊状态、搁置不管",
+          "reason": "あいまいにしておく＝维持模糊状态不处理",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

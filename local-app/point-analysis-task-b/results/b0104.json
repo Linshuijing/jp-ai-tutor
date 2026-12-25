@@ -1,0 +1,109 @@
+{
+  "batch": "b0104",
+  "results": [
+    {
+      "id": "203-2022-cloze-01|body|b878",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点",
+          "meaning": "永远、始终",
+          "reason": "「いつまでも」是「まで＋も」构成的固定副词，不属三类“でも”用法",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2022-cloze-01|body|b929",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "表示举例",
+          "meaning": "之类的地方",
+          "reason": "「にでも」接在名词后，举出一个不确定的场所作例子，不强调极端",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2022-cloze-01|body|b1067",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点",
+          "meaning": "即便如此",
+          "reason": "「それでも」是逆接接续词，连接前后转折，不属三类“でも”用法",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2022-translation-01|body|b760",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "即使在新大纲之下也……",
+          "reason": "「の下でも」接名词短语，后项是否定/禁止性判断，提示极端条件",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2021-cloze-01|body|b933",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも",
+          "meaning": "任何人都……",
+          "reason": "疑问词「誰」后接「でも」，构成全面肯定",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2021-translation-01|body|b373",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "即使不到……的程度",
+          "reason": "「ないまでも」为固定搭配，举出极端程度作让步，后项作较弱的判断",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2020-cloze-01|body|b812",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "表示举例",
+          "meaning": "既不是……也不是……",
+          "reason": "「でも…でもない」并列举例，后接否定，用来否定所举事物",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2020-cloze-01|body|b861",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "表示举例",
+          "meaning": "在我国（这样的地方）也",
+          "reason": "「国でも」接场所名词，后接「も」的提示，举一处作为范围代表",
+          "confidence": 0.45
+        }
+      ]
+    }
+  ]
+}

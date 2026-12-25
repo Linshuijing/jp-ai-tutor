@@ -1,0 +1,109 @@
+{
+  "batch": "b0111",
+  "results": [
+    {
+      "id": "203-2010-reading-04|body|b895",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（效率）变得比以前差了",
+          "reason": "形容词连用形＋なっている，表变化后的结果状态",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b945",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "近来习惯比以前早起一小时",
+          "reason": "与「以前よりも」对比，起きている表持续的习惯性行为",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b1199",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "持续状态",
+          "meaning": "是基于（这一事实）的",
+          "reason": "よる为状态性动词，ている表持续状态，不属本考点三用法",
+          "confidence": 0.4
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-01|body|b205",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（画中）分别画着一根根毛发",
+          "reason": "他动词描き分ける＋ている，描述画作所呈现的结果状态",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-01|body|b369",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "只显露出笔意",
+          "reason": "出る为瞬间动词，出ている表动作实现后残留的状态",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-01|body|b442",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "状态",
+          "meaning": "类似于、相似",
+          "reason": "似ている为状态性表达，表属性而非进行/结果/习惯",
+          "confidence": 0.4
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-01|body|b499",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "一味强调（笔意）",
+          "reason": "「ばかりを強調している」描述一贯做法，属反复性行为",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-01|body|b842",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（书中）用图说明",
+          "reason": "「説明しているものが多い」描述书籍的一般性惯常内容",
+          "confidence": 0.45
+        }
+      ]
+    }
+  ]
+}

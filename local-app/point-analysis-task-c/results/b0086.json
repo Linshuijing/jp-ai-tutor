@@ -1,0 +1,109 @@
+{
+  "batch": "b0086",
+  "results": [
+    {
+      "id": "203-2017-reading-01|body|b575",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（当时）很畅销",
+          "reason": "売れる为瞬间动词，卖れる＋ていた表畅销状态持续，非动作进行",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-01|body|b626",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "还存续着、还活着",
+          "reason": "生きる接ている表状态存续，主语为功能与美德等抽象物",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-01|body|b984",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "相似、相像",
+          "reason": "似る接ている固定表相似状态，非正在进行的动作",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-01|body|b1074",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "取决于、系于",
+          "reason": "かかる接ている表依赖关系状态，后接のである作断定",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-02|body|b31",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "师从、跟着（老师学）",
+          "reason": "つく接ている表师从关系状态，非此刻正在进行的动作",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-02|body|b104",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "拥有、有（多位老师）",
+          "reason": "持つ接ている表拥有状态，宾语为先生，非进行动作",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-02|body|b365",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "总是被（学生）看着",
+          "reason": "いつも与被动＋ている呼应，表经常反复被注视",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-02|body|b409",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正被看着、处于被看的状态",
+          "reason": "被动＋ている表持续受视的动作状态，与「真似られる」并列陈述",
+          "confidence": 0.5
+        }
+      ]
+    }
+  ]
+}

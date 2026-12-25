@@ -1,0 +1,109 @@
+{
+  "batch": "b0138",
+  "results": [
+    {
+      "id": "203-2015-reading-03|body|b962",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "朝说话人方向过来、进来",
+          "reason": "「中へ」表方向，「乗ってくる」表向说话人这里移动",
+          "confidence": 0.86
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-03|body|b45",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从过去到现在",
+          "meaning": "一直表现出（至今）",
+          "reason": "接持续动词「示す」＋きた，表状态从过去延续到现在",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-03|body|b361",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从过去到现在",
+          "meaning": "一直紧密相连至今",
+          "reason": "接「結びつく」＋きた，表关系从过去延续到现在",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-03|body|b797",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从过去到现在",
+          "meaning": "一直以来被称作",
+          "reason": "「これまで」与「呼ばれてきた」呼应，表从过去到现在",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-03|body|b922",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "逐渐被强烈动摇起来",
+          "reason": "接「揺さぶられる」＋くる，表状态开始出现、逐渐展开",
+          "confidence": 0.84
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-02|body|b196",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "逐渐发生变化",
+          "reason": "接变化动词「変わる」＋くる，表状态逐渐出现",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-03|body|b31",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "（喜欢厌恶的问题）随之产生、卷入",
+          "reason": "「からまってくる」表问题作为新状态出现并卷入",
+          "confidence": 0.78
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-04|body|b180",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从过去到现在",
+          "meaning": "一直搁置至今",
+          "reason": "接「置き去りにする」＋きた，表动作状态持续到现在",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

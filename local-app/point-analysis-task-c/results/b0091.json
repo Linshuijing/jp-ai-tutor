@@ -1,0 +1,109 @@
+{
+  "batch": "b0091",
+  "results": [
+    {
+      "id": "203-2016-reading-02|body|b359",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "一直挂念、放心不下",
+          "reason": "「気にかける」为心理状态动词，ている表持续状态而非进行",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b545",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在说着",
+          "reason": "「話している間」接时间范围名词，明确表动作进行中",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b647",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（母亲）正笑着接受，处于该状态",
+          "reason": "「受け止めてくれている」修饰様子，表动作结果留下的状态",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b851",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "总是沉默着",
+          "reason": "「たいていいつも」表习惯性反复，黙る为状态性动词",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b871",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经上了年纪（变化后的状态）",
+          "reason": "「年をとってしまった」为变化结果，ている表结果状态",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b1028",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经化作（胸中的言语）",
+          "reason": "「～にしていた」表动作完成后的结果状态，非进行",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-03|body|b168",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在发生",
+          "reason": "「起こっているか」问当前正在发生的事，接「実例を挙げよう」",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-03|body|b262",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（录音）已经录下来了",
+          "reason": "「録音している」无「～ているところ」进行标记，表录音结果存留",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}

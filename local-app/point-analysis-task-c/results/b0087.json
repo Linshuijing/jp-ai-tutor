@@ -1,0 +1,109 @@
+{
+  "batch": "b0087",
+  "results": [
+    {
+      "id": "203-2017-reading-02|body|b571",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（心境）沉稳下来的状态",
+          "reason": "「落ち着く」「失う」为瞬间动词，ている表变化后的结果状态",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-02|body|b692",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "过着（快乐的生活）",
+          "reason": "与「せっせと」「かつ」呼应，叙述日常反复的生活方式",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-02|body|b866",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（至今）遇见过几位",
+          "reason": "「何人の師に逢っているか」表多次相遇的累积反复",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-02|body|b1073",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "一直认为",
+          "reason": "「思う」为持续动词，ている表想法持续至今",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（当时）总是带着",
+          "reason": "「出る時は必ず」与过去时呼应，表当时反复的习惯",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b110",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "排着队",
+          "reason": "「できる」为瞬间动词，できている表队列已形成的状态",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b242",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "总是随身带着的",
+          "reason": "「いつも持ち歩く」修饰名词，ている表习惯性行为",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b309",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "总是带着走",
+          "reason": "「いつも」＋「歩いている」叙述日常习惯",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

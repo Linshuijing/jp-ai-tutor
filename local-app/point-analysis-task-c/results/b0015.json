@@ -1,0 +1,109 @@
+{
+  "batch": "b0015",
+  "results": [
+    {
+      "id": "203-2022-reading-04|body|b211",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "（做）……这件事",
+          "reason": "こと前接动词连体形「書く」，把动作名词化并作「から」的宾语",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-04|body|b401",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "推测语气",
+          "meaning": "大概是因为天生吧",
+          "reason": "「という＋こと＋か」构成推测句式，非名词化指代，不属本考点用法",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-04|body|b511",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "（被要求同意）这件事",
+          "reason": "こと前接「求められている」连体修饰，后接「だけは分かる」，名词化指代事件",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-04|body|b998",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……的事、含义",
+          "reason": "「何のことが」中こと作名词，指代前文所述内容",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-01|body|b617",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "查资料这件事",
+          "reason": "こと前接动词连体形「調べる」，后接助词「で」表手段，名词化",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-02|body|b384",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "否定判断",
+          "meaning": "并不是说不在乎",
+          "reason": "「～ということはない」为否定某命题的句型，非「不必」用法",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-02|body|b932",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "也有过（哭）的时候",
+          "reason": "「泣いたことだってある」以こと名词化经历，属形式名词指代事件",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-02|body|b996",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "（不好的）事",
+          "reason": "「悪いことだ」中こと作名词指代事情，前接形容词连体形",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

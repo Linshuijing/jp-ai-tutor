@@ -1,0 +1,109 @@
+{
+  "batch": "b0052",
+  "results": [
+    {
+      "id": "203-2013-cloze-01|body|b1025",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "长着、生长着（状态）",
+          "reason": "生える为瞬间动词，ている表长出后结果状态的持续",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2013-translation-01|body|b170",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "生活着、活在……之中",
+          "reason": "生きる为持续动词，ている表持续进行的状态",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2013-translation-01|body|b409",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在追求、寻求",
+          "reason": "求める为持续动词，ている表动作正在持续进行",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2013-translation-01|body|b456",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "处于焦躁、着急的状态",
+          "reason": "焦る为表感情变化的瞬间动词，ている表变化后的状态",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2013-translation-01|body|b567",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被人们认为、被视为",
+          "reason": "被动形＋ている，表被认知后所形成的状态",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2012-cloze-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（人数）增多了、在增多",
+          "reason": "増える为变化自动词，ている表变化结果的持续",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2012-cloze-01|body|b223",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（夫妇）增多了",
+          "reason": "増えており与上句同型，变化自动词＋ている表结果状态",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2012-cloze-01|body|b368",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（结构）变成了、呈现为",
+          "reason": "なる的变化结果用ている表示，已成状态持续",
+          "confidence": 0.8
+        }
+      ]
+    }
+  ]
+}

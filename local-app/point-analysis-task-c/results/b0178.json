@@ -1,0 +1,109 @@
+{
+  "batch": "b0178",
+  "results": [
+    {
+      "id": "203-2019-reading-03|body|b387",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测（ようだ）",
+          "meaning": "似乎、好像",
+          "reason": "「ようだ」结句，前接动词「やっている」，表示对状态的委婉推量",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-03|body|b743",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "变化（ようになる）",
+          "meaning": "变得……、成了……的状态",
+          "reason": "「ように」后接「なっている」，表示能力、状态变化后的结果",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-03|body|b878",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "宛如、仿佛……一般",
+          "reason": "「ように」修饰「作用して」，描摹作用的方式，非意志动作故非目的",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-04|body|b303",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "像……一样的",
+          "reason": "「ような」直接修饰名词「強さ」，用「燃える」描摹强度，属比喻；前句「ようでいて」表看似",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-04|body|b356",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "仿佛……似的",
+          "reason": "「ように」后接感觉动词「感じられた」，描摹感受方式，属比喻样态",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-04|body|b558",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "宛如画一般",
+          "reason": "「ような」修饰名词「色」，前有「まるで」提示比喻，非列举同类",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-04|body|b608",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "像……似的",
+          "reason": "「ような」修饰「不思議な感じ」，用「揺らぐ」描摹感觉，属比喻",
+          "confidence": 0.66
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-04|body|b914",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "像……那样的人",
+          "reason": "「ような」修饰「人」，举出志村这类代表性例子，非描摹状态",
+          "confidence": 0.8
+        }
+      ]
+    }
+  ]
+}

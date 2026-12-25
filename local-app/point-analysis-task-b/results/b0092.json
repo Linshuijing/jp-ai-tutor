@@ -1,0 +1,18 @@
+{
+  "batch": "b0092",
+  "results": [
+    {
+      "id": "203-2009-translation-01|body|b939",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "像枯木一样（倒下）",
+          "reason": "「枯木」＋のように＋动词「倒れる」，表样子比喻",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

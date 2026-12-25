@@ -1,0 +1,109 @@
+{
+  "batch": "b0008",
+  "results": [
+    {
+      "id": "203-2019-reading-04|body|b1144",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "强调名词本身",
+          "meaning": "……本身、正是",
+          "reason": "「ささやかさそのもの」为名词＋そのもの的强调用法，不属本考点四义",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-01|body|b656",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "算是……之类的东西",
+          "reason": "「みたいなものだ」承接前文「遊ぶこと」，指代前述具体事态",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-02|body|b863",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "并非由……造成的东西",
+          "reason": "「によるものではない」中もの指代前述事态，属形式名词指代",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b965",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接接续（ものの）",
+          "meaning": "虽然……但是",
+          "reason": "「ものの」接动词现在形作逆接接续，非形式名词四义",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-02|body|b666",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "表示感慨",
+          "meaning": "真难啊",
+          "reason": "「難しいものだ」结句，前接形容词表感叹，非本质断定",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-02|body|b1031",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "接尾词「者」",
+          "meaning": "……的人（怠惰者）",
+          "reason": "「なまけもの」为复合名词，もの作构词成分表人，不属本考点",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b1048",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "只能存在于心中的东西",
+          "reason": "「存在し得ないものだ」指代前文「袋」，属形式名词指代具体事物",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-04|body|b137",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "ものだから表原因",
+          "meaning": "因为……",
+          "reason": "「ものだから」接续表原因理由，带辩解语气，非本考点四义",
+          "confidence": 0.88
+        }
+      ]
+    }
+  ]
+}

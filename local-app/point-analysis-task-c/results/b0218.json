@@ -1,0 +1,109 @@
+{
+  "batch": "b0218",
+  "results": [
+    {
+      "id": "203-2019-reading-01|body|b188",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点用法",
+          "meaning": "（言うまでもない）不用说、不言而喻",
+          "reason": "「でも」实为「まで＋も」的固定搭配，整体是惯用句，不属でも的三种用法",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-03|body|b276",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "即使在那种环境下也……",
+          "reason": "接在指示连体词「そんな」修饰的名词后，与后项「慣れてくれば」构成让步",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-03|body|b1056",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "表示举例",
+          "meaning": "也并不是有（固定休息时间）",
+          "reason": "「わけでもない」中でも提示一种事例，非全面肯定也非极端让步",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-04|body|b533",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも全面肯定",
+          "meaning": "无论哪个季节都……",
+          "reason": "「どの季節でも」为疑问词＋でも，后接否定只否定谓语，前项仍表全面",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-04|body|b1217",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "表示举例",
+          "meaning": "也可以说是……之类",
+          "reason": "「でもあろう」接名词后，举出一例作推测，非极端事例",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-03|body|b443",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "即使现在也……",
+          "reason": "「今でも」以时间词作极端事例，后项否定呼应「忘れられない」",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-03|body|b499",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "即使现在也还……",
+          "reason": "「今でも」结构同前，提示极端时点，并非疑问词用法",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-03|body|b533",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "即使圣诞节过完也……",
+          "reason": "接动词过去形「済ん」后，与后项「そのまま…変らない」构成让步",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

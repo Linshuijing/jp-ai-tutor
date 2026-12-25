@@ -1,0 +1,109 @@
+{
+  "batch": "b0034",
+  "results": [
+    {
+      "id": "203-2023-reading-03|body|b15",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了吃",
+          "reason": "前接动词基本形「食べる」，后项「作らなければならない」为意志性动作",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-03|body|b977",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了自己活命",
+          "reason": "前接「生きる」基本形，后项「破壊せざるをえない」表为达此目的的必要行为",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-01|body|b86",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了什么、为何",
+          "reason": "「何のために」疑问词＋ために，问目的，后接存在句",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b26",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "原因",
+          "meaning": "因为……",
+          "reason": "前接「であった」过去形，后项为已成立的既成事实叙述，表原因",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-04|body|b639",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "原因",
+          "meaning": "由于……",
+          "reason": "前接名词＋の「やりくりのために」，表引发借钱行为的缘由",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-03|body|b538",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "原因",
+          "meaning": "因此",
+          "reason": "「そのために」承接前文作原因，后项为已然趋势叙述",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-03|body|b731",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了寻找",
+          "reason": "前接「探す」基本形，后项「てほしい」表意志性期待",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-01|body|b266",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了客观把握",
+          "reason": "前接动词基本形「とらえる」，后项「確認しておきたい」为意志性动作",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0236",
+  "results": [
+    {
+      "id": "203-2015-reading-02|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "义务惯用",
+          "meaning": "必须、不得不",
+          "reason": "～なければならない为义务惯用型，非恒常或假定条件",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b253",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果从…来看",
+          "reason": "から見れば构成视角条件，前接名词短语，表假定前提",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b334",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果想一想",
+          "reason": "考えてみれば为动词假定形，作提起看法的条件",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-04|body|b694",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果从…来说",
+          "reason": "からすれば前接のねらいとするところ，表判断视角的假定条件",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-01|body|b816",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果变强就好",
+          "reason": "なればいい为动词假定形＋いい，表假定评价",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-03|body|b103",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果只是那样",
+          "reason": "もし…ならば及～ばよい均为假定条件",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-03|body|b181",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "怎样改变才好",
+          "reason": "どう変えればよいか中ば为假定形，表条件",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-03|body|b922",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "恒常条件",
+          "meaning": "一旦被侵蚀",
+          "reason": "前项为一般事态，后项表随之而来的必然结果",
+          "confidence": 0.65
+        }
+      ]
+    }
+  ]
+}

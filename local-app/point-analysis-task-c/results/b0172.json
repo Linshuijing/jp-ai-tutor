@@ -1,0 +1,109 @@
+{
+  "batch": "b0172",
+  "results": [
+    {
+      "id": "203-2024-reading-04|body|b1220",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "像是想说出来一般的那种诱惑",
+          "reason": "ような直接修饰名词「誘惑」，前项并非「誘惑」的下位实例，而是描摹其样态，故为比喻性修饰",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b1308",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "这样的（一种）感情",
+          "reason": "「このような」后接名词「感情」，指示此类感情的代表类型，属列举性用法",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b1342",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "仿佛必须隐藏起来的那种阴影",
+          "reason": "ような修饰「影」，前项「秘密にしなければならぬ」不是影的例子而是比况性描写",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b175",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测（ようだ）",
+          "meaning": "感觉似乎被用作相反的意思",
+          "reason": "「ように」后接「感じられる」，属委婉推断的句法框架",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b445",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "这样的（一类）事情",
+          "reason": "「このような」+名词「こと」，指代前文所述那类情形，作示例性修饰",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b550",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "目的（为了……）",
+          "meaning": "为了不把心思用在多余的事情上",
+          "reason": "「ように」后接意志性「しようと思う」，表示努力目标",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b1090",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文（正如……那样）",
+          "meaning": "像这样（如前所述地）",
+          "reason": "「このように」作副词性修饰，回指上文已述的思考方式",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-03|body|b142",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测（ようだ）",
+          "meaning": "似乎是确实的事实",
+          "reason": "「ようである」结句，接在名词「事実」后表委婉断定",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

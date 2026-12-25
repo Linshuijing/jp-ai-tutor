@@ -1,0 +1,109 @@
+{
+  "batch": "b0177",
+  "results": [
+    {
+      "id": "203-2019-reading-02|body|b52",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "同样的、类似的",
+          "reason": "ような直接修饰名词「心理的傾向」，表类似样态而非列举实例",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-02|body|b147",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像这样……的",
+          "reason": "ような后接名词「こういう習性」，把前项内容具体化为一种习性",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-02|body|b529",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "目的",
+          "meaning": "为了不……",
+          "reason": "ように后接意志性表达「しようとする」，表行为目的",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-02|body|b749",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "如同……一样",
+          "reason": "ように引出与身体状态类比的情形，后接状态性叙述",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-02|body|b852",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测",
+          "meaning": "如果似乎是……",
+          "reason": "「ようであれば」是ようだ的假定活用，表委婉判断、样态",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-02|body|b926",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "被造成……的样子",
+          "reason": "ように后接「できている」表状态样态，属样态性用法",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-03|body|b13",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "同样地、一样地",
+          "reason": "「同じように」作状语修饰「並んだ」，表方式样态，非指前文",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-03|body|b196",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "看起来像……一样",
+          "reason": "ように后接知觉动词「見える」，表比喻性外观",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

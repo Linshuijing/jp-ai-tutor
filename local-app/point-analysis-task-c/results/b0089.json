@@ -1,0 +1,109 @@
+{
+  "batch": "b0089",
+  "results": [
+    {
+      "id": "203-2017-reading-04|body|b137",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "保留着、留存着",
+          "reason": "他动词残す＋を＋ている，表动作完成后遗留的状态",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-04|body|b199",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "坐着",
+          "reason": "座る是瞬间动词，ている表坐下后的结果状态",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-04|body|b232",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "期待、期望",
+          "reason": "期待する为持续性心理动词，ている表持续进行的心理作用",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-04|body|b312",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "兼备着",
+          "reason": "兼ね備える表具备状态，ている强调该状态持续存在",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-04|body|b351",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在诊察",
+          "reason": "与かと思うと呼应，ている表正在进行的动作被突然打断",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-04|body|b416",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在强迫、施加",
+          "reason": "状況を主语的持续作用，ている表该作用正在进行",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-04|body|b615",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "坐着",
+          "reason": "腰を下ろす为瞬间动作，ている表动作完成后的状态",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-04|body|b868",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "关联着、有关",
+          "reason": "かかわる表关系性状态，ている强调该状态持续",
+          "confidence": 0.45
+        }
+      ]
+    }
+  ]
+}

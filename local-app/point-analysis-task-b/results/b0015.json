@@ -1,0 +1,70 @@
+{
+  "batch": "b0015",
+  "results": [
+    {
+      "id": "203-2026-cloze-01|body|b1033",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "应该、理应",
+          "meaning": "本应舒适的（空调）",
+          "reason": "「はずの」后接名词，基于常识推断理应如此，非「はずがない」",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2024-translation-01|body|b834",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "应该、理应",
+          "meaning": "按理不会成立",
+          "reason": "「ないはずだ」为否定式加はず，整体仍是主观推断，非「はずがない」",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2018-cloze-01|body|b1137",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "应该、理应",
+          "meaning": "应该不是那样的时代",
+          "reason": "「ではないはずだ」接名词判断句，据现状推断，属推测用法",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2017-cloze-01|body|b1056",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "应该、理应",
+          "meaning": "应该是……的吧",
+          "reason": "「であったはずだ」前接名词过去式，与「おそらく」呼应，表有据推测",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2014-cloze-01|body|b512",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "应该、理应",
+          "meaning": "本应早已消失的",
+          "reason": "「はずの」修饰名词，据理应推断；形式非「はずだった」，仍属推测",
+          "confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

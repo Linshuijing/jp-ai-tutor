@@ -1,0 +1,109 @@
+{
+  "batch": "b0042",
+  "results": [
+    {
+      "id": "203-2025-reading-04|body|b766",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、光",
+          "meaning": "全是、尽是",
+          "reason": "名词「物」＋ばかり＋でした，表示限定为某一类，带有单一化的语感",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-01|body|b537",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "不仅……而且",
+          "meaning": "不仅……",
+          "reason": "「ばかりでなく」后接「も」，构成递进句型，表示不限于此",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-04|body|b238",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、光",
+          "meaning": "光是、只有",
+          "reason": "名词「声」＋ばかり＋大きくして，限定仅此一方面，含贬义",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-01|body|b856",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、光",
+          "meaning": "光是、只有",
+          "reason": "「形ばかりの＋名词」作定语，表示只有表面形式而无实质",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-04|body|b763",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "刚刚（たばかり）",
+          "meaning": "刚……不久",
+          "reason": "动词た形「入った」＋ばかりの＋名词，表示动作刚完成不久",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-03|body|b253",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、光",
+          "meaning": "光是这样、仅此",
+          "reason": "代词「それ」＋ばかりでは，表示仅限此，含不足的消极评价",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-03|body|b620",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、光",
+          "meaning": "光是、只",
+          "reason": "「にばかり目を向ける」限定对象，与后文「ではなく」构成对比",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-03|body|b51",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、光",
+          "meaning": "唯独、只是",
+          "reason": "名词「ちがい」＋ばかり＋が，限定主语范围，强调仅此一点",
+          "confidence": 0.82
+        }
+      ]
+    }
+  ]
+}

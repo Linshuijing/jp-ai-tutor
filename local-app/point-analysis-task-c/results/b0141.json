@@ -1,0 +1,109 @@
+{
+  "batch": "b0141",
+  "results": [
+    {
+      "id": "203-2026-reading-04|body|b927",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由近及远",
+          "meaning": "逐渐远去",
+          "reason": "接「遠ざかる」这类位移动词，表身影向远处移动",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-03|body|b447",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从现在到未来",
+          "meaning": "一直测下去",
+          "reason": "持续动作＋たら条件，表从现在往后的延续",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b975",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由近及远",
+          "meaning": "往上涌",
+          "reason": "「上がる」表由下向上的移动，方向性明确",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b994",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态逐渐变化",
+          "meaning": "渐渐变红",
+          "reason": "接形容词「赤くなる」，表状态逐步变化",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-03|body|b903",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态逐渐变化",
+          "meaning": "逐渐被外部化",
+          "reason": "接「外部化する」＋次々に，表状态逐步推移",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-01|body|b283",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从现在到未来",
+          "meaning": "今后继续做下去",
+          "reason": "接意志性动作「やる」，表今后持续进行",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-01|body|b332",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从现在到未来",
+          "meaning": "逐项达成下去",
+          "reason": "接动作动词「達成する」＋一つ一つ，表往后累积进行",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-01|body|b352",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从现在到未来",
+          "meaning": "继续推进下去",
+          "reason": "接「進める」持续动作，表今后延续进行",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

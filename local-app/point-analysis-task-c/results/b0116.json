@@ -1,0 +1,109 @@
+{
+  "batch": "b0116",
+  "results": [
+    {
+      "id": "203-2025-reading-03|body|b373",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "放置不管、保持原样",
+          "meaning": "搁着不管、放任",
+          "reason": "「放る」＋ておく，表示对不感兴趣的课不予理会、任其搁置",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-02|body|b281",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "预先做好（准备）",
+          "meaning": "（事先）叠好收起来",
+          "reason": "「たたんでしまう」＋ておく，指先叠好收起以备存放，动作带准备性",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-02|body|b443",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "放置不管、保持原样",
+          "meaning": "扔在那儿不管",
+          "reason": "「抛る」＋ておく，后接「たら」表一直搁置，结果东西不见了",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b290",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "预先做好（准备）",
+          "meaning": "姑且就这样打个招呼",
+          "reason": "意志形「ておこう」，以这种方式先行处理一下打招呼之事",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b606",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "预先做好（准备）",
+          "meaning": "先摇那么两三下了事",
+          "reason": "「振っておいて」表示先把这动作做一下再接着做别的，带有先行处理的性质",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b1153",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "预先做好（准备）",
+          "meaning": "就用那个应付过去",
+          "reason": "「済ましておく」表示以该动作了结、不再多作，属先行处理用法",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b87",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "放置不管、保持原样",
+          "meaning": "一直保持干净",
+          "reason": "形容词连用形「きれいに」＋ておく，表维持某种状态不变",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-01|body|b857",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "预先做好（准备）",
+          "meaning": "事先好好了解",
+          "reason": "「知る」＋ておく接「必要がある」，指事先掌握以备后用",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

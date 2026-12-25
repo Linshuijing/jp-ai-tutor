@@ -1,0 +1,109 @@
+{
+  "batch": "b0102",
+  "results": [
+    {
+      "id": "203-2013-reading-04|body|b986",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在眺望、望着",
+          "reason": "眺める为持续动词，接ている表动作持续进行中",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "据说、被说成",
+          "reason": "言われる被动＋ている，表被说的状态存续，非正在进行",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-01|body|b82",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "拥有、具有",
+          "reason": "持つ表所得结果，持っている为状态性用法，非动作进行",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-01|body|b355",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正将要被消除",
+          "reason": "动词意向形＋としている，表动作即将实现、进行中",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-01|body|b496",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经变成了",
+          "reason": "なってしまっている表变化后的结果状态持续",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-01|body|b674",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "正在丧失、已被失去",
+          "reason": "失われる为瞬间性变化，ている表变化结果的存续",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-01|body|b767",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正支配着、占据着",
+          "reason": "支配する为持续动词，ている表该状态持续进行",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-02|body|b62",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "当时正走着、正磨蹭着",
+          "reason": "行く、くずぐずする接ていた，表过去某时的动作持续",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}

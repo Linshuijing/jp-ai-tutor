@@ -1,0 +1,109 @@
+{
+  "batch": "b0036",
+  "results": [
+    {
+      "id": "203-2025-cloze-01|body|b750",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在拼命扇动翅膀",
+          "reason": "羽ばたく为持续动作动词，句末ている表此刻动作进行",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2025-cloze-01|body|b769",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在前进",
+          "reason": "前進する为持续动作动词，独句陈述当前进行中的动作",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2025-cloze-01|body|b1200",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "彩虹挂在天上（已经出现）",
+          "reason": "出る为瞬间动词，出ている表出现后留存的状态，非进行",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2025-translation-01|body|b281",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（球）看得很清楚",
+          "reason": "見える为状态性动词，見えている表视觉得以成立的状态而非进行",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2025-translation-01|body|b440",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（训练结果）能分辨出来",
+          "reason": "前有「結果」，聞き分けている表训练后形成的持续状态，非进行",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2025-translation-01|body|b632",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "日常怎样运用眼睛",
+          "reason": "「普通」「生活の中で」提示日常反复行为，働かせている表习惯性动作",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2025-translation-01|body|b841",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（苹果）呈现出美丽的色调",
+          "reason": "色合いをする为状态性表达，している表属性状态而非进行",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2025-translation-01|body|b885",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "每天坐的椅子／（椅子）是什么形状",
+          "reason": "「毎日」修饰座っている，表反复习惯；句中している为状态，取主句标志",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}

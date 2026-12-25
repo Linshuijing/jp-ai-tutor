@@ -1,0 +1,109 @@
+{
+  "batch": "b0075",
+  "results": [
+    {
+      "id": "203-2025-cloze-01|body|b161",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非呼应用法",
+          "meaning": "不属呼应副词用法",
+          "reason": "后接肯定叙述「下がってきた」，无否定/推测/疑问/比况/假定呼应",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2025-translation-01|body|b155",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非呼应用法",
+          "meaning": "不属呼应副词用法",
+          "reason": "句末为反语疑问「なんの…か」，但「なんの」非本考点呼应副词",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2024-cloze-01|body|b482",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非呼应用法",
+          "meaning": "不属呼应副词用法",
+          "reason": "句中有「のではないか」推测，但无「きっと」等呼应副词",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2024-cloze-01|body|b787",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "与假定呼应",
+          "meaning": "如果（与假定呼应）",
+          "reason": "「もし」与「であれば」构成假定呼应",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2023-translation-01|body|b382",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "与否定呼应",
+          "meaning": "完全（不）",
+          "reason": "「ぜんぜん」后接否定「不可能ではない」",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2023-translation-01|body|b597",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非呼应用法",
+          "meaning": "不属呼应副词用法",
+          "reason": "「たとえて」为动词，无比况副词与「ようだ」呼应",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2022-cloze-01|body|b283",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "与假定呼应",
+          "meaning": "如果（与假定呼应）",
+          "reason": "「もしも」与「ならば」构成假定呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2022-cloze-01|body|b488",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "与否定呼应",
+          "meaning": "很少（与否定呼应）",
+          "reason": "「めったに」与否定性谓语「少ない」呼应",
+          "confidence": 0.92
+        }
+      ]
+    }
+  ]
+}

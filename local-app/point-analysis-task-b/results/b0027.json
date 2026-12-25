@@ -1,0 +1,109 @@
+{
+  "batch": "b0027",
+  "results": [
+    {
+      "id": "203-2025-cloze-01|body|b41",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只是、仅仅",
+          "reason": "接动词「俯いている」后，句尾限定动作范围，表中性限定",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2025-cloze-01|body|b776",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只、仅",
+          "reason": "接名词「意志と力」后加助词，限定依靠对象为唯一",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2025-translation-01|body|b801",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只、仅",
+          "reason": "「だけ」后接「しか」，与否定呼应，限定「針」",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2024-cloze-01|body|b693",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "正因为（だけに）",
+          "meaning": "正因为…",
+          "reason": "「だけに」表因果强调＝正因为，属だけ派生，不属清单三项",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2024-translation-01|body|b328",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只、仅",
+          "reason": "接名词「日本語教室」后加「に」，限定通学的场所唯一",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2023-cloze-01|body|b299",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只、仅",
+          "reason": "接名词「入学」后加「を」，限定目标仅为升学",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2023-cloze-01|body|b683",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "正因为如此（だけに）",
+          "meaning": "正因为如此",
+          "reason": "「それだけに」承接前项表因果强调，属だけ派生，不属清单三项",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2022-cloze-01|body|b283",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只、仅",
+          "reason": "接名词「書物」后修饰「読んで」，限定阅读对象唯一",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

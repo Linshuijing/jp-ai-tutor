@@ -1,0 +1,25 @@
+import type { Attempt, Entry, Mode, Progress } from "./review.mjs";
+import type { Note } from "../lib/notebook";
+import type { NoteQuizQuestion } from "../lib/noteQuiz";
+import type { QuizItem, QuizRecord } from "../lib/qbank";
+export type Item = {
+  id:string; lessonId:string; source:string; term:string; kind:string; answer:string; quote:string;
+  modes:Mode[]; reason:string; stem:string; context:string; chunks:string[]; reading:string; translation:string;
+  gap?:string; reverse?:boolean; wrongAt?:number;
+};
+export const labels: Record<Mode,string>;
+export const selfModes: Mode[];
+export const material: Item[];
+export function noteCards(notes:Note[]):Item[];
+export function convertQuiz(bank:QuizItem[],generated:NoteQuizQuestion[],records:Record<string,QuizRecord>,progress:Progress):Item[];
+export function normalize(value:string):string;
+export function match(item:Item,mode:Mode,input:string):boolean;
+export type Assessment = {due:boolean;weak:boolean;stable:boolean;misses:number;reason:string;marked:boolean;last?:Attempt};
+export function assessment(entry:Entry | undefined,now:number):Assessment;
+export type Ranked = {item:Item;state:Assessment;bucket:number};
+export function rank(items:Item[],progress:Progress,now:number,preferred?:string):Ranked[];
+export function nextMode(item:Item,previous?:Mode):Mode;
+export function dayKey(date:number|Date):string;
+export type Day = {key:string;total:number;correct:number};
+export type Activity = Attempt & {id:string;key:string;mode:Mode};
+export function timeline(progress:Progress,now:number,days?:number):{calendar:Day[];streak:number;events:Activity[];today:Day};

@@ -1,0 +1,109 @@
+{
+  "batch": "b0081",
+  "results": [
+    {
+      "id": "203-2026-cloze-01|body|b136",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "仿佛、好像……一样",
+          "reason": "「かのように」后接「響く」表样态，把蝉鸣比作等待此刻",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2026-cloze-01|body|b437",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文（正如……那样）",
+          "meaning": "如同……一样",
+          "reason": "「と同じように」以花火浴衣为基准作类比，非比喻非目的",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2026-cloze-01|body|b468",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "变化（ようになる）",
+          "meaning": "变得……了",
+          "reason": "「ように」直接接「なり」，表消费状态的变化",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2026-cloze-01|body|b591",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "像……那样的",
+          "reason": "「ような」后接名词「生活」，举出代表性例子",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2026-cloze-01|body|b807",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "像……那样",
+          "reason": "「家にいる時のように」后接状态描述，以在家时作比拟",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2026-cloze-01|body|b881",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "变化（ようになる）",
+          "meaning": "变得……了",
+          "reason": "「ように」后接「なった」，表使用状况的变化结果",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2026-cloze-01|body|b1033",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "变化（ようになる）",
+          "meaning": "变得……了",
+          "reason": "「ようになってしまった」接「なる」，表状态变化",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2026-cloze-01|body|b1104",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "像……那样的",
+          "reason": "「ような」后接名词「生活」，举现今生活为代表",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

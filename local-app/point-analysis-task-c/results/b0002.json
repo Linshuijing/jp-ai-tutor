@@ -1,0 +1,109 @@
+{
+  "batch": "b0002",
+  "results": [
+    {
+      "id": "203-2021-reading-03|body|b176",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "逆接（～ながらも）",
+          "meaning": "虽说是出于多管闲事",
+          "reason": "名词「老婆心」＋ながら，构成让步铺垫，并非两个动作并行",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-04|body|b583",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边演说一边……",
+          "reason": "动词ます形去ます＋ながら，主语同为母亲，两动作并行",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-04|body|b986",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边大笑一边……",
+          "reason": "「大笑いし」＋ながら，与后项「歩いていった」同主语并行",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-04|body|b1101",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边把……放在心上一边",
+          "reason": "「置き」＋ながら，后续「考える」，两动作同时进行",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-01|body|b540",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边付出努力一边……",
+          "reason": "「努力をし」＋ながら，与「至った」同主语，动作并行",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-02|body|b262",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边发牢骚一边……",
+          "reason": "「言い」＋ながら，接「掃除におりて行く」，同主语同时进行",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-02|body|b443",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边想着一边放着不管",
+          "reason": "「思い」＋ながら，与「抛っておいた」同主语，心理与动作并行",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b217",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边迷迷糊糊一边……",
+          "reason": "「うつらうつらし」＋ながら，与「振って見せる」同主语并行",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

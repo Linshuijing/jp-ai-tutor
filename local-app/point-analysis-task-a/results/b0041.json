@@ -1,0 +1,7 @@
+{"batch":"b0041","results":[
+{"id":"203-2025-cloze-01|blank|q8","judgments":[
+{"slot":"self","usage":"1","label":"动作结果的存在","meaning":"（速度）降下来的状态","reason":"「落ちる」为自动词，接てある不成句","confidence":0.2}]},
+{"id":"203-2021-cloze-01|blank|q3","judgments":[
+{"slot":"self","usage":"1","label":"动作结果的存在","meaning":"（色泽）增加后的状态","reason":"「他动词＋てある」表结果存续；此处句意不自然","confidence":0.3}]},
+{"id":"203-2018-cloze-01|blank|q6","judgments":[
+{"slot":"self","usage":"1","label":"动作结果的存在","meaning":"（有意）塑造好的状态","reason":"「作る＋てある」表结果存续；此处宜为ていく","confidence":0.3}]}]}

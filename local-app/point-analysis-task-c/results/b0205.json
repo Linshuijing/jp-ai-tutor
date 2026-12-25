@@ -1,0 +1,109 @@
+{
+  "batch": "b0205",
+  "results": [
+    {
+      "id": "203-2010-reading-02|body|b268",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "通过它、靠它",
+          "reason": "「それ」指代前文优秀译本，后项为读者获益的结果，属凭借某种事物达成动作，非变化",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-03|body|b655",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "情况",
+          "meaning": "因……不同而（变化）",
+          "reason": "前接「あるなし」这种有无对立的名词性组合，后项「変化する」是典型变化动词",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-03|body|b734",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "情况",
+          "meaning": "因是否……而（产生差异）",
+          "reason": "前接「使うか使わないか」的选择并列，后项「違いが出てくる」表随前项而不同",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-03|body|b826",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "依据",
+          "meaning": "根据是断定还是推测",
+          "reason": "前接两种说法的选择，后项为「計算している」这一判断性动作而非变化，故为判断依据",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-03|body|b925",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "依据",
+          "meaning": "根据「られる」的出现方式",
+          "reason": "「推測されている」为以某迹象为线索的推断，前项「表れ方」是推断所依据的材料",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b1199",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "依据",
+          "meaning": "基于……这一事实",
+          "reason": "「～によっている」为动词「よる」的依存义，前接「事実」，表示所依据的基础",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-01|body|b699",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "通过浓淡、靠明暗层次",
+          "reason": "前接手段性名词「濃淡」，后项「あらわして」为借助该手段进行的表现行为",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-01|body|b765",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "凭借这一点、通过这一点",
+          "reason": "「そのこと」指代前文所述做法，后项说借此与文字一样起作用，属凭借手段",
+          "confidence": 0.7
+        }
+      ]
+    }
+  ]
+}

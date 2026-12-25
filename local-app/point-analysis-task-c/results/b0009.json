@@ -1,0 +1,109 @@
+{
+  "batch": "b0009",
+  "results": [
+    {
+      "id": "203-2016-reading-02|body|b80",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "（答案）就是这样的内容",
+          "reason": "「答えは…というものだった」承接前文具体内容，属指代具体事物",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-03|body|b328",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "（说话）的方式、东西",
+          "reason": "「ものの言い方」为名词+の结构，指代抽象的言语事物",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-03|body|b656",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "本质感慨",
+          "meaning": "本来就是粗糙的东西",
+          "reason": "「粗雑なものだ」前接形容动词词干，表事物固有性质",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-04|body|b821",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "事物的（形状）",
+          "reason": "「ものの形」名词+の，指生活中接触的具体事物",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b653",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "本质感慨",
+          "meaning": "所谓职人精神就是这样的东西",
+          "reason": "「～というものか」提示事物本质并带感叹，非回忆",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-01|body|b816",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "本质感慨",
+          "meaning": "并非只要变强就好",
+          "reason": "「～というものではない」为一般性本质判断的否定惯用形",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-01|body|b857",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "什么样的东西",
+          "reason": "「どんなものか」作「知る」的宾语，指代具体事物",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-02|body|b95",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "属于（农耕村落）的东西",
+          "reason": "「でのものだった」指代具体事物并表归属",
+          "confidence": 0.8
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0085",
+  "results": [
+    {
+      "id": "203-2021-cloze-01|body|b389",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "仿佛、像是……一样",
+          "reason": "「ように」前为动作性短语，后接「分かれて…抱きついている」描写样态",
+          "confidence": 0.68
+        }
+      ]
+    },
+    {
+      "id": "203-2021-cloze-01|body|b529",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "这样的、像这类的",
+          "reason": "「このような」直接修饰名词「根」，指示某一类事物",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2021-cloze-01|body|b598",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "这样的、像这般的",
+          "reason": "「ような」后接名词「苦しみ」，举出该类情形作修饰",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2021-cloze-01|body|b819",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "这样的、如此的",
+          "reason": "「ような」后接名词「苦労」，作定语表此类情形",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2021-cloze-01|body|b873",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "变化（ようになる）",
+          "meaning": "变得……起来",
+          "reason": "「ように」后接「なった」，表感情、状态的变化",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2021-translation-01|body|b86",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "像……这样的",
+          "reason": "「ような」后接名词「第一次産業」，「農業や林業」为列举示例",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2021-translation-01|body|b178",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文（正如……那样）",
+          "meaning": "像这样、如上所述",
+          "reason": "「このように」作状语总括上文所述内容，非修饰名词",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2021-translation-01|body|b746",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "这样的、这类",
+          "reason": "「このような」修饰形式名词「こと」，指代上述那一类情况",
+          "confidence": 0.62
+        }
+      ]
+    }
+  ]
+}

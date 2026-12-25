@@ -1,0 +1,109 @@
+{
+  "batch": "b0074",
+  "results": [
+    {
+      "id": "203-2022-reading-04|body|b52",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（过去）常常说",
+          "reason": "「よく」＋过去「言っていた」，表过去反复的习惯行为",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-04|body|b166",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "一直关注着、一直怀着",
+          "reason": "持续动词「注目する」「持つ」＋ていた，表过去持续的状态",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-04|body|b235",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "常常独自看得出神",
+          "reason": "「～ていることがよくあった」明示过去反复出现的情形",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-04|body|b446",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正只是看着",
+          "reason": "「見ているだけの」修饰名词，表当时持续着的动作",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-04|body|b511",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正被要求着",
+          "reason": "被动持续动词「求められている」修饰「こと」，表持续中的状态",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-04|body|b587",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "清楚地记着",
+          "reason": "「覚えている」为瞬间动词＋ている，表记忆留存的结果状态",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-04|body|b893",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "挂在（脖子上）",
+          "reason": "「かける」为瞬间动词，＋ている表动作完成后留下的状态",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "（一直）认为",
+          "reason": "「思っている」表持续持有的想法状态，非瞬间结果",
+          "confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0092",
+  "results": [
+    {
+      "id": "203-2016-reading-03|body|b316",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在给予（说明）",
+          "reason": "「与える」为持续动词，ている在此表动作正在持续进行",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-03|body|b354",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在（棒读）背诵",
+          "reason": "「暗唱する」持续动作＋ている，描写当下正在进行的动作；前项「緊張していて」为状态",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-03|body|b382",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在说着",
+          "reason": "「話す」持续动词＋ている，描写眼前正在进行的说话动作",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-03|body|b538",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "变得说不出话（的状态）",
+          "reason": "「できなくなっている」表变化后的结果状态仍在持续",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-03|body|b556",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在推行（这种教育）",
+          "reason": "「している」后接「のだろうか」，指当下持续进行的教育行为",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-04|body|b341",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（过去）一再反复犯",
+          "reason": "「何回も…繰り返していた」以回数词＋过去ている表过去的反复",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-04|body|b821",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "日常接触着",
+          "reason": "「生活の中で接している」表平素经常性接触，属习惯反复",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-04|body|b928",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "成立着（的状态）",
+          "reason": "「成立している」表动作完成后结果状态持续，非进行",
+          "confidence": 0.65
+        }
+      ]
+    }
+  ]
+}

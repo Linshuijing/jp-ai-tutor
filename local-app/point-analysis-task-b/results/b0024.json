@@ -1,0 +1,109 @@
+{
+  "batch": "b0024",
+  "results": [
+    {
+      "id": "203-2026-cloze-01|body|b750",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度",
+          "meaning": "到了……的程度",
+          "reason": "前接动词连体形「感じる」，后接「に冷房されている」，表达到某种程度",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2026-cloze-01|body|b1104",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度",
+          "meaning": "到了……的地步",
+          "reason": "前接「どうにもできない」连体形＋に，修饰「汚してきた」，表程度之甚",
+          "confidence": 0.84
+        }
+      ]
+    },
+    {
+      "id": "203-2025-cloze-01|body|b139",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度",
+          "meaning": "不至于到……的程度",
+          "reason": "「というほど…ない」框架，后接否定「つもりはなかった」，表程度未达",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2025-cloze-01|body|b524",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度",
+          "meaning": "到了……的程度",
+          "reason": "前接「錯覚をおこさせる」连体形，作程度状语修饰后句",
+          "confidence": 0.84
+        }
+      ]
+    },
+    {
+      "id": "203-2025-cloze-01|body|b898",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度",
+          "meaning": "到了……的程度",
+          "reason": "前接动词「見える」连体形，后接「鈍くなる」，表变化所达程度",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2025-translation-01|body|b386",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度",
+          "meaning": "多么、何等（程度）",
+          "reason": "「どれほど」为程度疑问词，后接「必要であったか」构成疑问小句",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2025-translation-01|body|b440",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度",
+          "meaning": "到了……的程度",
+          "reason": "「信じられないほどの」作连体修饰，前接否定形表程度",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2022-cloze-01|body|b35",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度",
+          "meaning": "到了……的程度",
+          "reason": "前接「ありすぎる」连体形，后接「ある」，表数量多到某种程度",
+          "confidence": 0.8
+        }
+      ]
+    }
+  ]
+}

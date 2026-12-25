@@ -1,0 +1,109 @@
+{
+  "batch": "b0133",
+  "results": [
+    {
+      "id": "203-2023-reading-04|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "逐渐……起来",
+          "reason": "「しだいに」与被动「占められて」搭配，表示状态逐步显现，非位移动",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-04|body|b51",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "（向说话人方向）靠近过来",
+          "reason": "「近づいてきた」表示站台由远向说话人一侧靠近",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-04|body|b339",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "（从里面）出来、出现",
+          "reason": "「出てくる」表从包裹内侧向说话人视点移出",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "（电话）打过来",
+          "reason": "「かかってくる」表来电朝说话人一方而来，属空间方向",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-01|body|b283",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "（对方）过来访问",
+          "reason": "「来訪してくる」表编辑朝说话人处移动而来",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-01|body|b595",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "（朝这边）过来",
+          "reason": "「やってきて」表人朝说话人方向来，前接动作动词て形",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-01|body|b644",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "（突然）过来、跑来",
+          "reason": "「突然やってきて」表中学生朝说话人处而来，方向性明确",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-01|body|b741",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "（电话）打过来",
+          "reason": "「電話をかけてきて」表来电指向说话人一方",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

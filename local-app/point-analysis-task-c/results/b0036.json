@@ -1,0 +1,109 @@
+{
+  "batch": "b0036",
+  "results": [
+    {
+      "id": "203-2016-reading-02|body|b1158",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了（将来某天）",
+          "reason": "名词「日」＋の＋ためも，后接意志性「覚えておきたい」，表目的",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b653",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "是为了（做调整）",
+          "reason": "「調整をするためだった」句尾说明行为目的，非既成结果的原因",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b127",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了马（着想）",
+          "reason": "名词「馬」＋のため，后项为同一主语的意志动作「下りてやる」",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-04|body|b271",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了纠正（错误）",
+          "reason": "动词基本形「正す」＋ためには，后接「必要であった」表达成目的所需",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-01|body|b496",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为获取（建筑材）",
+          "reason": "动词基本形「得る」＋ための修饰名词，表用途目的",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-01|body|b716",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了生存（所需）",
+          "reason": "动词基本形「生きる」＋ための修饰名词，表目的",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-02|body|b248",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "原因、理由",
+          "meaning": "因此、由于那个",
+          "reason": "「そのために」作接续，后项「つかみとることもある」为客观事态，非意志结句",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-03|body|b372",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了了解（自身）",
+          "reason": "动词基本形「知る」＋ためには，后项为达成目的的手段叙述",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

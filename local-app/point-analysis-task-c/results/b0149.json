@@ -1,0 +1,109 @@
+{
+  "batch": "b0149",
+  "results": [
+    {
+      "id": "203-2019-reading-04|body|b239",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "别人为我做",
+          "meaning": "（志村女士）给我看",
+          "reason": "志村さんが＋見せてくれた，动作主体为他人，我受益",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-04|body|b516",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "别人为我做",
+          "meaning": "（志村女士）告诉我",
+          "reason": "主语志村さん为他人，てくれた表为我方做",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-04|body|b914",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "别人为我做",
+          "meaning": "（某人）为我们展示",
+          "reason": "人が…見せてくれる，动作主体为他人，受益为我方",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-02|body|b512",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "别人为我做",
+          "meaning": "（那些人）替我们拿走",
+          "reason": "連中が持っていってくれた，他人动作惠及我方",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-02|body|b748",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "别人为我做",
+          "meaning": "（老师）教我们",
+          "reason": "教えてくれる人，动作主体为他人，受益为说话方",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b990",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "别人为我做",
+          "meaning": "（对方）给我们装袋",
+          "reason": "袋に入れて渡してくれる，他人动作惠及我方",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b1094",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "别人为我做",
+          "meaning": "（别人）替我们捡",
+          "reason": "拾ってくれる，他人为我方做的动作，此处为否定",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b647",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "别人为我做",
+          "meaning": "（母亲）为我接受",
+          "reason": "母は…受け止めてくれている，主语他人惠及我方",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

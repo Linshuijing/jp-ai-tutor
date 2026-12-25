@@ -1,0 +1,109 @@
+{
+  "batch": "b0029",
+  "results": [
+    {
+      "id": "203-2024-reading-03|body|b447",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "わけではない（并非）",
+          "meaning": "并非、并不是",
+          "reason": "「わけではない」接句末，对「一番になる」作部分否定",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-02|body|b281",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "わけにはいかない（不能）",
+          "meaning": "不能、不可以",
+          "reason": "「というわけにはいかない」接动词连体形，表情理上不能",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-02|body|b517",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "わけだ（当然、怪不得）",
+          "meaning": "也就是说、当然",
+          "reason": "「というわけだ」接名词句，前项为根据，后项归纳结论",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b26",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "わけだ（当然、怪不得）",
+          "meaning": "当然、自然",
+          "reason": "「恵まれているわけだ」接句末，前项因「ために」表原因，后项为当然结果",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-04|body|b103",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "わけだ（当然、怪不得）",
+          "meaning": "当然、也就是",
+          "reason": "「さしているわけだ」接句末表当然结论，后接逆接「が」",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-04|body|b589",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "わけではない（并非）",
+          "meaning": "并不是",
+          "reason": "「すべてというわけではない」句末部分否定，与「実のところ」呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-03|body|b1077",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "わけだ（当然、怪不得）",
+          "meaning": "当然、自然",
+          "reason": "「というわけだ」前有「のだから」表原因，后项为理所当然结论",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-04|body|b533",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "わけではない（并非）",
+          "meaning": "并非、并不是",
+          "reason": "「取れるわけではない」句末，与「どの季節でも」呼应表部分否定",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

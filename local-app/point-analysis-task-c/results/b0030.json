@@ -1,0 +1,109 @@
+{
+  "batch": "b0030",
+  "results": [
+    {
+      "id": "203-2016-reading-01|body|b683",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "わけにはいかない（不能）",
+          "meaning": "不能不提、不能不谈",
+          "reason": "「語らない」后接わけにはいかない，属情理上不能不做",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-01|body|b855",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "わけだ（当然、怪不得）",
+          "meaning": "当然就能、自然可以",
+          "reason": "前项为条件根据，句尾わけだ导出理所当然结论",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-02|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "わけにはいかない（不能）",
+          "meaning": "不能不提及",
+          "reason": "「ふれない」后接わけにはいかない，表情理上不可不做",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-04|body|b1027",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "わけにはいかない（不能）",
+          "meaning": "不能那样做",
+          "reason": "「というわけにはいかない」句尾否定，表事理上办不到",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "わけではない（并非）",
+          "meaning": "并不是统计过",
+          "reason": "「とったわけではない」部分否定前项，非全盘否定",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-04|body|b664",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "わけではない（并非）",
+          "meaning": "并非支配着所有人的心",
+          "reason": "「決して…わけではない」呼应，构成部分否定",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-01|body|b720",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "わけではない（并非）",
+          "meaning": "并不是不会计算",
+          "reason": "「決して…できないわけではない」双重否定表部分否定",
+          "confidence": 0.96
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-02|body|b529",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "わけではない（并非）",
+          "meaning": "并不是能作为权利主张",
+          "reason": "「できるわけではない」否定前项命题，表并非如此",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

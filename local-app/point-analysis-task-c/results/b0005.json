@@ -1,0 +1,31 @@
+{
+  "batch": "b0005",
+  "results": [
+    {
+      "id": "203-2011-reading-04|body|b219",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "逆接（～ながらも）",
+          "meaning": "虽然……却",
+          "reason": "接动词ます形且后接「も」，前后项转折，属逆接用法",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-01|body|b266",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边……一边",
+          "reason": "接动词ます形去ます，前后项同一主语的两个动作并行",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

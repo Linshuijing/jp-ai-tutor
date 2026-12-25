@@ -1,0 +1,109 @@
+{
+  "batch": "b0107",
+  "results": [
+    {
+      "id": "203-2014-cloze-01|body|b467",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "就连自己都……",
+          "reason": "「自分でも」提示连自己这一极端主体也如此，属极端事例提示",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2014-cloze-01|body|b658",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "表示举例（……之类）",
+          "meaning": "这样也不是那样也不是",
+          "reason": "「ああでもない、こうでもない」为并列举出若干说法的惯用型",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2014-cloze-01|body|b952",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接接续词",
+          "meaning": "但是",
+          "reason": "句首「でも」为逆接接续词，不属本考点用法",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2013-cloze-01|body|b607",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "即使在相当冷的地方",
+          "reason": "「寒いところでも」举出极端条件，后接可能表达「飼える」",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2013-translation-01|body|b120",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも（全面肯定）",
+          "meaning": "无论怎样的天才都",
+          "reason": "「どんな天才でも」为疑问词＋でも，表毫无例外",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2013-translation-01|body|b207",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "就连说都不必说",
+          "reason": "「言うまでもなく」为极端事例惯用，表连说这一步都不到",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2013-translation-01|body|b567",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "其中尤其",
+          "meaning": "其中尤其",
+          "reason": "「なかでも」为表尤其的副词性成分，不属本考点三类用法",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2012-cloze-01|body|b637",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "即使是同样的单身者",
+          "reason": "「同じ単身者でも」举出极端事例，后项表仍出现不良状况",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

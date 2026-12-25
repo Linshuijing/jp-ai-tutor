@@ -1,0 +1,109 @@
+{
+  "batch": "b0153",
+  "results": [
+    {
+      "id": "203-2024-reading-04|body|b860",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "与否定呼应",
+          "meaning": "一点也（不）",
+          "reason": "「少しも」后接否定「入っていない」，构成否定呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b1187",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "与否定呼应",
+          "meaning": "一点也不",
+          "reason": "「少しも」与句末「感じなかった」否定相呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-03|body|b410",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "举例",
+          "meaning": "例如",
+          "reason": "「たとえば」表举例，不属本考点五种呼应用法",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-04|body|b361",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与推测呼应",
+          "meaning": "大概、也许",
+          "reason": "「たぶん」与句末「だろう」推测语气呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-04|body|b686",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "与比况呼应",
+          "meaning": "简直像……一样",
+          "reason": "「まるで」后接相似表达「そっくり」表比况，非「ようだ」形",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-01|body|b438",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "与比况呼应",
+          "meaning": "简直（像……）",
+          "reason": "「まるで」修饰断定句，表比况，省略「ようだ」",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b26",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "与比况呼应",
+          "meaning": "简直像……一样",
+          "reason": "「まるで」后接「のような印象」，典型比况呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b233",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "与假定呼应",
+          "meaning": "即使、纵然",
+          "reason": "「たとえ」与「であっても」逆接假定相呼应",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

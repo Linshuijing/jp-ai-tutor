@@ -1,0 +1,109 @@
+{
+  "batch": "b0038",
+  "results": [
+    {
+      "id": "203-2026-reading-04|body|b1108",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "就那样、原样地",
+          "reason": "「そのまま」后接动词読み上げた，表示照原样不改动",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-04|body|b1193",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "就那样、保持着原状态",
+          "reason": "「そのまま」作状语修饰蹲り，表示维持前状态不变",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-03|body|b502",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "原样地、照原样",
+          "reason": "「そのまま」修饰書きうつす，表示不加改动地抄写",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b1308",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非考点用法",
+          "meaning": "（句中无「まま」）",
+          "reason": "句中只有「いままで」，无「まま」形式，属误匹配，不属本考点用法",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b204",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "一直保持着（不区分的）状态",
+          "reason": "「ないままで」接否定形，表示维持未区分的状态不变",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-04|body|b438",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "就那样、原样地",
+          "reason": "「そのまま」修饰詰めた，表示不经处理照原样装入",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-01|body|b760",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "保持着（繊細的）原样",
+          "reason": "形容词＋「ままに」作状语，表示维持该性质不变地传达",
+          "confidence": 0.78
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-01|body|b612",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "就这样、直接地",
+          "reason": "「そのまま」修饰つながる，表示原样不变地相连",
+          "confidence": 0.88
+        }
+      ]
+    }
+  ]
+}

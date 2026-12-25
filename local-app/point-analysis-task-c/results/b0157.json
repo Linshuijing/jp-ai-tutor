@@ -1,0 +1,109 @@
+{
+  "batch": "b0157",
+  "results": [
+    {
+      "id": "203-2018-reading-01|body|b210",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "举例",
+          "meaning": "比如、例如",
+          "reason": "たとえば引出例示，后无否定/推测/比况呼应，不属本考点用法",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-01|body|b273",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "程度强调",
+          "meaning": "完全、简直",
+          "reason": "まるで直接修饰「別の反応の仕方をする」，后无ようだ等比况呼应，不属本考点用法",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-01|body|b402",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "举例",
+          "meaning": "比如、例如",
+          "reason": "たとえば后接具体例示，句末非否定、推测、比况、假定呼应",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-01|body|b772",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "与假定呼应",
+          "meaning": "如果、假如",
+          "reason": "もし与后文「～たら」假定条件呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-02|body|b108",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "与否定呼应",
+          "meaning": "很少、几乎不",
+          "reason": "めったに后接否定「ない」，属否定呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-02|body|b423",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "举例",
+          "meaning": "比如、例如",
+          "reason": "たとえば单用例示，无对应的句末语气呼应，不属本考点用法",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b705",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "与否定呼应",
+          "meaning": "很少、几乎不",
+          "reason": "めったに与后文「～ことはなく」否定呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-01|body|b879",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "与否定呼应",
+          "meaning": "完全不、一点也不",
+          "reason": "全然后接否定「面白くない」，属否定呼应",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

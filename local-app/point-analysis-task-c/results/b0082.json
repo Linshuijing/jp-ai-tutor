@@ -1,0 +1,109 @@
+{
+  "batch": "b0082",
+  "results": [
+    {
+      "id": "203-2019-reading-03|body|b711",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被（人从背后）盯上",
+          "reason": "被动「つけられる」＋ている，瞬间动作结果的持续状态，非正在进行的动作",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-03|body|b743",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经形成……的状态",
+          "reason": "「～ようになっている」定型，接否定可能式后表已成立的状态",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-03|body|b932",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（空间时间）延展着",
+          "reason": "「広がる」＋ている描写场所已呈现的延展状态，非个别动作进行",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-03|body|b1008",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "遍在着",
+          "reason": "「遍在する」＋ている表存在状态的持续，句末为断定判断句",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-03|body|b1077",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（平时一直）让……做",
+          "reason": "「ふだんから」＋使役形＋ている，明示平日反复的做法",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-03|body|b1126",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被赋予着；形成……机制",
+          "reason": "被动「与えられている」表所受状态，「なっている」表已成立的机制",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-04|body|b58",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在发出（话语）的",
+          "reason": "「発している」直接修饰名词「人間」，表发话动作正在进行",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-04|body|b239",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在说话的时候",
+          "reason": "「話していた」＋时点名词「時」，表过去某时正在进行的动作",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

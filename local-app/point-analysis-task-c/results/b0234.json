@@ -1,0 +1,109 @@
+{
+  "batch": "b0234",
+  "results": [
+    {
+      "id": "203-2017-reading-04|body|b100",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "必须是、非…不可",
+          "reason": "でなければならない由否定假定形＋ならない构成，表必要条件",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-04|body|b137",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果（医生）是…的话",
+          "reason": "であれば接状态判断，后项つとまらない是推论结果",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-04|body|b587",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "必须、不得不",
+          "reason": "しつづけなければならない为义务惯用，ば为否定假定形",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-04|body|b649",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "必须处于…状态",
+          "reason": "いなければならない＝否定假定＋ならない，表持续必要",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-04|body|b718",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "必须、不得不",
+          "reason": "やらなければならない为义务表现，ば接动词否定假定形",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-01|body|b57",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "恒常条件",
+          "meaning": "越…就越…",
+          "reason": "ければ与それだけ呼应，表普遍性相关条件而非个别假定",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-01|body|b491",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "…就行了、不妨…",
+          "reason": "喋ればいい为假定形＋いい，表提出做法即可",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-01|body|b904",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "必须、不得不",
+          "reason": "動かさなければならなくなる含否定假定＋ならない，表必要",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}

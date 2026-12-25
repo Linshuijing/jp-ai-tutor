@@ -1,0 +1,31 @@
+{
+  "batch": "b0080",
+  "results": [
+    {
+      "id": "203-2012-cloze-01|body|b665",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "気がつく（注意到）",
+          "meaning": "没有注意到、没有察觉",
+          "reason": "「気がつく」后用否定形「なかった」，与补语「に」搭配，表示未察觉，非意志性",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b337",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "気がつく（注意到）",
+          "meaning": "注意到、察觉",
+          "reason": "「気がついた」后接「ことがある」，与「～を見ていて」搭配，表示察觉某事",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0161",
+  "results": [
+    {
+      "id": "203-2014-reading-01|body|b212",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与推测呼应",
+          "meaning": "想必、一定",
+          "reason": "「きっと」与句末「思うのだろう」的推量语气呼应",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-01|body|b471",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "与假定呼应",
+          "meaning": "如果",
+          "reason": "「もし」后接「…していたとしたら」假定条件句",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-01|body|b857",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "与假定呼应",
+          "meaning": "如果",
+          "reason": "「もし」与后项「なら」假定语气呼应",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-02|body|b470",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "与否定呼应",
+          "meaning": "完全（没有）、根本（没有）",
+          "reason": "「まるで」后接「ない」否定，表完全否定而非比况",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-03|body|b103",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "与假定呼应",
+          "meaning": "如果",
+          "reason": "「もし」与「ならば」假定条件呼应",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与推测呼应",
+          "meaning": "恐怕、大概",
+          "reason": "「おそらく」与句末「のではないかと思う」推测语气呼应",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-01|body|b64",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非呼应用法",
+          "meaning": "更加",
+          "reason": "「もっと」为程度副词，属比较程度，不属本考点呼应用法",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-01|body|b324",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与推测呼应",
+          "meaning": "也许、说不定",
+          "reason": "「もしかすると」与句末「かもしれない」推测呼应",
+          "confidence": 0.88
+        }
+      ]
+    }
+  ]
+}

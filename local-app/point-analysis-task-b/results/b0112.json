@@ -1,0 +1,109 @@
+{
+  "batch": "b0112",
+  "results": [
+    {
+      "id": "203-2019-cloze-01|body|b575",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "一旦进入的话",
+          "reason": "动词「入る」假定形＋「一度」，提出一次性假定，后项为由此推出的结果",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2018-cloze-01|body|b949",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "只要…的话",
+          "reason": "「ありさえすれば」是「さえ～ば」最低条件句式，前接形容词连用形，属假定条件",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2017-cloze-01|body|b410",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果没有…的话",
+          "reason": "「いなければ」前接否定形，提出假定前提，后项「勝てない」为推论",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2017-translation-01|body|b290",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "必须是…（なければならない）",
+          "reason": "「のでなければなりません」为「～なければならない」惯用，以假定形表必要条件",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2017-translation-01|body|b393",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "必须是…（なければならない）",
+          "reason": "「のでなければならない」接于引用句后，属「なければならない」义务惯用",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2017-translation-01|body|b489",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "必须是能够…（なければならない）",
+          "reason": "「できるのでなければなりません」为「なければならない」惯用，表必要条件",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2017-translation-01|body|b597",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "必须处于…状态（なければならない）",
+          "reason": "「開かれていなければならない」为状态＋「なければならない」惯用，表必要",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b472",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果处于…的状态",
+          "reason": "「ていれば」前接状态持续形，设定假定情形，后项「当然です」为判断",
+          "confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

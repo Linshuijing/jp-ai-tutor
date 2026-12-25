@@ -1,0 +1,109 @@
+{
+  "batch": "b0097",
+  "results": [
+    {
+      "id": "203-2018-translation-01|body|b72",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示原因",
+          "meaning": "由于……造成的",
+          "reason": "「思い込みによるもの」后接名词，前项为心理性起因，非手段或依据",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2017-translation-01|body|b155",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段（通过……、靠……）",
+          "meaning": "通过……（方式）",
+          "reason": "前接动词短语「与えられること」，后项为可实现的动作，表凭借手段",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2017-translation-01|body|b597",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "情况（因……而异）",
+          "meaning": "视情况（而定）",
+          "reason": "「場合によっては」为固定搭配，表示随情况不同而变",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b940",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段（通过……、靠……）",
+          "meaning": "通过这样做",
+          "reason": "前接「そうすること」，后项为有意志动作，表凭借的方式",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2015-translation-01|body|b16",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示原因",
+          "meaning": "由于……（的缘故）",
+          "reason": "「導入により」前接事件名词，后项是结果性判断，表起因",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2015-translation-01|body|b307",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段（通过……、靠……）",
+          "meaning": "通过（进行）……",
+          "reason": "前接「行うこと」，后项为目的性动作，表凭借手段",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2014-translation-01|body|b547",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段（通过……、靠……）",
+          "meaning": "通过……（才）",
+          "reason": "前接名词「教育」，被动句「開かれる」中该名词作凭借手段，非纯施动者",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2014-translation-01|body|b991",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示原因",
+          "meaning": "由……带来的",
+          "reason": "「参加による教育」连体修饰，前项为起因性名词，表由此产生的",
+          "confidence": 0.75
+        }
+      ]
+    }
+  ]
+}

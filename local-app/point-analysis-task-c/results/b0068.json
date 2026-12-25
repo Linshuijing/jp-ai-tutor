@@ -1,0 +1,109 @@
+{
+  "batch": "b0068",
+  "results": [
+    {
+      "id": "203-2025-reading-04|body|b926",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "受到质问、被质疑的状态",
+          "reason": "问われる为瞬间动词被动，ている表被动结果状态的持续",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-04|body|b988",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被促使反省（的状态）",
+          "reason": "反省させられる为使役被动，ている表持续的心理状态",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-01|body|b249",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（影响）一直存在着",
+          "reason": "与えている接抽象影响，表施加结果状态的持续",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-01|body|b372",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（历来）被认为",
+          "reason": "言われている为传闻惯用表达，表社会上反复通行的说法",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-02|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（被）要求着",
+          "reason": "求められています为被动持续，表要求这一状态的存续",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-02|body|b39",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在兴起",
+          "reason": "巻き起こる为持续动词，ている表议论正在展开",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-02|body|b352",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（习惯性地）划线区分",
+          "reason": "無意識のうちに表日常反复进行的惯常行为",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-02|body|b698",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "总是设想、假定",
+          "reason": "与すべての状況で、たら呼应，表反复假定的惯常情形",
+          "confidence": 0.5
+        }
+      ]
+    }
+  ]
+}

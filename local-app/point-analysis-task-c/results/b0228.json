@@ -1,0 +1,109 @@
+{
+  "batch": "b0228",
+  "results": [
+    {
+      "id": "203-2026-reading-03|body|b72",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果不……的话（就不行）",
+          "reason": "「なければいけない」为义务句式，前项否定形＋ば表假定，非恒常现象",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-01|body|b252",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果有人承担（责任）的话",
+          "reason": "前接动词假定形，提出假设性条件，后项为由此产生的结果",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-01|body|b812",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果没有查清的话",
+          "reason": "否定形「ていなければ」＋ば构成假定，后项「ようがない」表推论结果",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-02|body|b826",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果把它考虑进去的话",
+          "reason": "动词假定形后接「一定といえる」的判断，属假设前提下的推论",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-03|body|b201",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "只要有意愿的话",
+          "reason": "「さえ～すれば」强调唯一假定条件，后项述其成立时的结果",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-02|body|b126",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果不防备的话（不行）",
+          "reason": "「なければならない」固定义务句式，ば前接否定形表假定条件",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-02|body|b203",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果不考虑的话（不行）",
+          "reason": "与「ならない」呼应构成义务表达，ば部分为否定形假定",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-03|body|b29",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果超过的话",
+          "reason": "前接动词「超える」假定形，设定界限性假设，后项「話は別だ」表判断",
+          "confidence": 0.7
+        }
+      ]
+    }
+  ]
+}

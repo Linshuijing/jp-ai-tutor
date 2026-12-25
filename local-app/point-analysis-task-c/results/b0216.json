@@ -1,0 +1,109 @@
+{
+  "batch": "b0216",
+  "results": [
+    {
+      "id": "203-2023-reading-04|body|b272",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接接续词",
+          "meaning": "即便如此、尽管如此",
+          "reason": "「それでも」为逆接接续词，连接前后转折句，不属本考点用法",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-04|body|b865",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接接续词",
+          "meaning": "尽管如此",
+          "reason": "「が、それでも」为逆接接续，前项不利仍然后项成立，非本考点用法",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-04|body|b975",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも全面肯定",
+          "meaning": "随时、任何时候",
+          "reason": "疑问词「いつ」＋でも，表任何时间都成立，全面肯定",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-01|body|b56",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点用法",
+          "meaning": "（句中无该形式）",
+          "reason": "句中仅见「電話でものを」，无「でも」形式，疑提取偏差，不属本考点用法",
+          "confidence": 0.4
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-01|body|b187",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "哪怕一点点",
+          "reason": "「少し」＋でも，举最小量作极端事例，表哪怕少许也",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-02|body|b147",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも全面肯定",
+          "meaning": "无论怎样、任何方式",
+          "reason": "「どのように」＋でも，疑问词后接でも表全面肯定",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b1030",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "即使是在个人的场合",
+          "reason": "名词「場合」＋でも，举极端事例表即使如此也成立",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-04|body|b639",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "即使绕远路也要",
+          "reason": "动词「して」＋でも，举极端事例表不惜如此也要",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

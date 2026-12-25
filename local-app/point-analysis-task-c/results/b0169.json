@@ -1,0 +1,109 @@
+{
+  "batch": "b0169",
+  "results": [
+    {
+      "id": "203-2026-reading-02|body|b786",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "像日本人那样",
+          "reason": "「ように」接名词后修饰「言わない」，表比拟样态而非列举名词",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-04|body|b201",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "类似的那种想法",
+          "reason": "「ような」直接修饰名词「思い」，举出同类事例",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-04|body|b367",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "目的",
+          "meaning": "为了成为好孩子",
+          "reason": "「ように」后接命名行为的意图，表目的，非变化",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-04|body|b440",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文",
+          "meaning": "正如地名所示",
+          "reason": "「示すように」承接前述依据，表「正如……那样」",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-04|body|b701",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "像避开视线似的",
+          "reason": "「ようにして」后接动作，描写做动作的样态",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-04|body|b1160",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "像抱在怀里似的",
+          "reason": "「ようにしていた」描写持伞样态，属比拟而非目的",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-01|body|b151",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文",
+          "meaning": "如下所述",
+          "reason": "「次のように」后接引用内容，指代后文说法",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-01|body|b546",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "目的",
+          "meaning": "为了不重复失败",
+          "reason": "「ようにする」表为实现该状态而努力，属目的用法",
+          "confidence": 0.82
+        }
+      ]
+    }
+  ]
+}

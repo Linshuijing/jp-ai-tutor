@@ -1,0 +1,44 @@
+{
+  "batch": "b0057",
+  "results": [
+    {
+      "id": "203-2011-translation-01|body|b702",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（文中）这样陈述着",
+          "reason": "「と」引述＋述べている，指陈述行为的记述留存，非当场进行",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2010-translation-01|body|b249",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已成为……（状态）",
+          "reason": "なる的ている形接名词性成分，表变化后结果状态的持续",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2010-translation-01|body|b457",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "具有、拥有",
+          "reason": "持つ＋ている接「価値をも」表所有状态，非正在进行的动作",
+          "confidence": 0.75
+        }
+      ]
+    }
+  ]
+}

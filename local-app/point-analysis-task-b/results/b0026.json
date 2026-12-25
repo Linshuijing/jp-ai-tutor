@@ -1,0 +1,109 @@
+{
+  "batch": "b0026",
+  "results": [
+    {
+      "id": "203-2015-cloze-01|body|b495",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度（ほど～ない）",
+          "meaning": "并不那么……、没那么",
+          "reason": "「それほど」后接否定「よくなかった」，构成ほど～ない的程度比较句式",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2013-cloze-01|body|b275",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "越……越……（ば～ほど）",
+          "meaning": "越……就越……",
+          "reason": "前项为「球に近い」这一程度条件，后项随之变化，属比例程度句",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2013-cloze-01|body|b912",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "越……越……（ば～ほど）",
+          "meaning": "越……就越……",
+          "reason": "「～ばいるほど」以假定形＋同一动词＋ほど，典型越……越句式",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2013-translation-01|body|b298",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "其他（无论多么）",
+          "meaning": "无论多么、不管多……",
+          "reason": "「どれほど」后接「ても」表让步，不属ほど～ない／大约／ば～ほど",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2013-translation-01|body|b622",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "越……越……（ば～ほど）",
+          "meaning": "越……就越……",
+          "reason": "「すればするほど」为假定形＋同词＋ほど的比例句式",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b44",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "大约",
+          "meaning": "大约、上下",
+          "reason": "「二十種類ほど」接数量词，表约数",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2011-translation-01|body|b211",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "其他（时间名词）",
+          "meaning": "刚才、方才",
+          "reason": "「先ほど」为表时间的固定说法，后接名词，不属程度或约数用法",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2014-cloze-01|body|b913",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "其他（感叹词）",
+          "meaning": "原来如此、的确",
+          "reason": "「なーるほど」为独立感叹词，句末单独使用，不属本考点用法",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

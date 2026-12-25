@@ -1,0 +1,109 @@
+{
+  "batch": "b0028",
+  "results": [
+    {
+      "id": "203-2022-translation-01|body|b664",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "不仅",
+          "meaning": "不只是",
+          "reason": "だけ＋ではなく呼应，构成だけではなく表限定否定叠加",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2021-cloze-01|body|b873",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "不仅",
+          "meaning": "不仅、不只是",
+          "reason": "だけではなく固定搭配，后项追加同类对象",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2021-translation-01|body|b746",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "正因如此、仅此",
+          "reason": "それだけ作程度限定，接在指示词后表「就那么」",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2020-cloze-01|body|b673",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "仅自己、独自",
+          "reason": "自分だけ接名词性成分，限定范围，非だけあって",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2020-translation-01|body|b314",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "不仅",
+          "meaning": "不仅、不只是",
+          "reason": "だけ＋でなく，后项石製のものも追加，表累加",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2020-translation-01|body|b434",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "不仅",
+          "meaning": "不仅是、不只",
+          "reason": "だけでなく接「境界線という」并追加縁起物，累加限定",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2019-cloze-01|body|b1109",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "光是、仅仅",
+          "reason": "动词过去形＋だけでも，表最低条件限定",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2017-cloze-01|body|b446",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "光是、只是",
+          "reason": "蹴っている＋だけで，限定动作范围表「光是踢」",
+          "confidence": 0.86
+        }
+      ]
+    }
+  ]
+}

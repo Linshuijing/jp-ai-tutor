@@ -1,0 +1,109 @@
+{
+  "batch": "b0059",
+  "results": [
+    {
+      "id": "203-2026-reading-04|body|b908",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非さえ用法",
+          "meaning": "无（句中没有「さえ」）",
+          "reason": "句中是「出かかった」的「かかった」，不含提示助词「さえ」，属误匹配",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-03|body|b201",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "さえ～ば（只要……就）",
+          "meaning": "只要……就",
+          "reason": "「なりさえすれば」为动词连用形＋さえ＋すれば，构成条件句",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-03|body|b943",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "连……都（极端事例）",
+          "meaning": "甚至觉得",
+          "reason": "「とさえ思われる」接引用助词と后，提示极端内容",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b724",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "连……都（极端事例）",
+          "meaning": "甚至可以说",
+          "reason": "「とさえ言える」，さえ接引用节，举极端评价",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-03|body|b717",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "连……都（极端事例）",
+          "meaning": "就连自己的身体都",
+          "reason": "「でさえ」接名词，提示极端事例，后项为否定叙述",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-02|body|b625",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "连……都（极端事例）",
+          "meaning": "就连……也",
+          "reason": "「さえも」接名词后加も，强调极端事例",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-01|body|b393",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "さえ～ば（只要……就）",
+          "meaning": "只要……就",
+          "reason": "「受けさえすれば」为连用形＋さえ＋すれば的条件构式",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-02|body|b901",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "连……都（极端事例）",
+          "meaning": "就连……也",
+          "reason": "「自主性さえ」接名词，与「おろか」呼应举极端例",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

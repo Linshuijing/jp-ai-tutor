@@ -1,0 +1,109 @@
+{
+  "batch": "b0203",
+  "results": [
+    {
+      "id": "203-2014-reading-03|body|b435",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "依据",
+          "meaning": "根据它（那本书）的记载",
+          "reason": "「それによると」引出依据来源，非原因或手段；形式上为によると变体",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-03|body|b506",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "被动句中的动作主体",
+          "meaning": "由康德的《判断力批判》带来的",
+          "reason": "后续「もたらされた」为被动，によって前接作品名，标出动作来源主体",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-01|body|b501",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示原因",
+          "meaning": "由于地球变暖而引起",
+          "reason": "前接事态名词「温暖化」，后接「起こる」非意志结果，表原因",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-01|body|b555",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "依据",
+          "meaning": "根据CO2增加来推测",
+          "reason": "后接「推測される」，前项为推断所据的依据而非直接原因",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-03|body|b89",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "依据",
+          "meaning": "根据喜欢还是讨厌",
+          "reason": "前接「好きか嫌いか」这一判断标准，后接「左右されている」",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-01|body|b82",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "被动句中的动作主体",
+          "meaning": "由多种树木造就的",
+          "reason": "后接被动「つくられる」，によって前为施动者「木々」",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-01|body|b121",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "靠着这份恩惠",
+          "reason": "前接具体恩惠，后接可能表达「生きてゆくことのできる」，表凭借手段；亦可解作原因，故置信度低",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-01|body|b355",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示原因",
+          "meaning": "由于重视生产率政策",
+          "reason": "前接政策名词，后接「消し去られようとしている」这一结果，表原因",
+          "confidence": 0.8
+        }
+      ]
+    }
+  ]
+}

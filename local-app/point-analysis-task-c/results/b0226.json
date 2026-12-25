@@ -1,0 +1,109 @@
+{
+  "batch": "b0226",
+  "results": [
+    {
+      "id": "203-2010-reading-03|body|b965",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "即使……也",
+          "meaning": "即使到现在也……",
+          "reason": "「今」＋でも，提示极端时间点，后接否定「退化しない」，表即使现在也不退化",
+          "confidence": 0.78
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b154",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋全面肯定",
+          "meaning": "任何人都……",
+          "reason": "「誰」＋でも，疑问词后接でも表全面肯定",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b1199",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "举例（……之类）",
+          "meaning": "既不是「物」之类也不是「机械」之类",
+          "reason": "「でもない」并列提示两个类别，表举例性否定，非极端事例",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-01|body|b205",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "举例（……之类）",
+          "meaning": "无论是和风画还是中国风画",
+          "reason": "「AでもBでも」并列同类名词作例示，非单个极端事例",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-01|body|b934",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "兼提（也是）",
+          "meaning": "同时也是政教的工具",
+          "reason": "「でもある」表兼提另一性质，不属极端事例或举例用法",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-02|body|b115",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "惯用（不言而喻）",
+          "meaning": "不言而喻",
+          "reason": "字面「までも」属「言うまでもない」惯用，不是「でも」考点",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-02|body|b386",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "即使……也",
+          "meaning": "即使是脑死状态的人也一样",
+          "reason": "名词「人間」＋でも提示极端事例，后接「同じである」",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-02|body|b496",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "惯用（不言而喻）",
+          "meaning": "不言而喻",
+          "reason": "「いうまでもない」固定搭配，「までも」非「でも」考点用法",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

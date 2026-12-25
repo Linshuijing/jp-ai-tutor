@@ -1,0 +1,5 @@
+{"batch":"b0048","results":[
+{"id":"203-2019-cloze-01|blank|q2","judgments":[
+{"slot":"self","usage":"1","label":"我请别人做","meaning":"请（警方）让自己同行","reason":"「同行してもらう」中主语为接受者","confidence":0.8}]},
+{"id":"203-2017-cloze-01|blank|q11","judgments":[
+{"slot":"self","usage":"1","label":"我请别人做","meaning":"请老师（为我）写上「good」","reason":"「書いてもらう」表接受他人所为","confidence":0.75}]}]}

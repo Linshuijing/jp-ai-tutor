@@ -1,0 +1,109 @@
+{
+  "batch": "b0128",
+  "results": [
+    {
+      "id": "203-2016-reading-02|body|b871",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "已经上了年纪（含无奈）",
+          "reason": "前接变化动词，叙述不希望的结果，带感慨",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-04|body|b468",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "完成、完了",
+          "meaning": "会忘掉、会改变",
+          "reason": "接变化动词，表变化结果已完成",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-01|body|b509",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "被远远甩开（含无奈）",
+          "reason": "被动变化＋消极结果，带惋惜语气",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-01|body|b687",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "会生病（不希望的结果）",
+          "reason": "前接消极变化，表不如意结果",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-01|body|b731",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "最终折断（不希望的结果）",
+          "reason": "前接消极动作，表遗憾结果",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-04|body|b98",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "完成、完了",
+          "meaning": "不由得吃了一惊",
+          "reason": "接感情动词，表动作自然发生完成",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-04|body|b758",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "完成、完了",
+          "meaning": "已经消失",
+          "reason": "接变化动词，强调变化完成",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-01|body|b864",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "轻率地断定（含批评）",
+          "reason": "前接消极行为，表不理想结果",
+          "confidence": 0.65
+        }
+      ]
+    }
+  ]
+}

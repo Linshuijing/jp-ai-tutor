@@ -1,0 +1,109 @@
+{
+  "batch": "b0108",
+  "results": [
+    {
+      "id": "203-2010-reading-01|body|b587",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "具有（某种作用）",
+          "reason": "持つ表示获得持有的瞬间，ている表该结果状态的持续，非正在进行",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-01|body|b670",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在想、心里想着",
+          "reason": "思う为持续动词，前面接「心に」表思维活动持续进行",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-02|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（变得）最清楚明白的",
+          "reason": "はっきりする为瞬间变化，している表变化后残留的状态",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-02|body|b58",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "（一直）认为",
+          "reason": "思っている接在「訳せる」后，表思维内容持续保持",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-02|body|b268",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经问世、处于出版状态",
+          "reason": "出る为瞬间动词，出ており表出现后的结果状态；后句被动ている亦表状态",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-02|body|b342",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（数量）在增加着",
+          "reason": "増える为变化动词，ている表增加后的状态持续",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-02|body|b374",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在考虑",
+          "reason": "考える为持续动词，らしい表推测，ている表思考活动进行中",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-02|body|b505",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被承载着的（内容）",
+          "reason": "被动盛る＋ている表承载动作完成后留下的状态",
+          "confidence": 0.65
+        }
+      ]
+    }
+  ]
+}

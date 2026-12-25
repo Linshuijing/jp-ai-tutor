@@ -1,0 +1,109 @@
+{
+  "batch": "b0156",
+  "results": [
+    {
+      "id": "203-2019-reading-02|body|b349",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "与假定呼应",
+          "meaning": "如果…的话",
+          "reason": "「もし」与句末「たら」条件句呼应，表假定",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-02|body|b749",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "与否定呼应",
+          "meaning": "什么也不…",
+          "reason": "「何も」后接「しないで」否定形，构成否定呼应",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-02|body|b852",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "与假定呼应",
+          "meaning": "如果…的话",
+          "reason": "「もし」与「であれば」假定条件呼应",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-03|body|b633",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与推测呼应",
+          "meaning": "似乎、好像",
+          "reason": "「どうやら」与句末「らしい」推量呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-03|body|b711",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与推测呼应",
+          "meaning": "也许、说不定",
+          "reason": "「もしかしたら」与「んじゃないだろうか」推量句呼应",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-03|body|b743",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "与否定呼应",
+          "meaning": "绝不、决不",
+          "reason": "「決して」后接「できない」否定，构成否定呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-04|body|b558",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "与比况呼应",
+          "meaning": "简直像…一样",
+          "reason": "「まるで」与「のような色」比况表达呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-04|body|b1024",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非否定呼应",
+          "meaning": "完全、截然",
+          "reason": "「全然」后接肯定「別の色をしている」，不属否定呼应",
+          "confidence": 0.8
+        }
+      ]
+    }
+  ]
+}

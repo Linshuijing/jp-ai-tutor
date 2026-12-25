@@ -1,0 +1,109 @@
+{
+  "batch": "b0093",
+  "results": [
+    {
+      "id": "203-2026-cloze-01|body|b338",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "样态（看起来）",
+          "meaning": "看起来很好吃地",
+          "reason": "美味しさ＋そうに，形容词词干接そう，作状语修饰饮用",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2026-cloze-01|body|b528",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "迹象（眼看就要）",
+          "meaning": "冷得快要冻僵",
+          "reason": "动词「凍えてしまう」ます形去ます＋そうな，据迹象判断即将发生",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2026-translation-01|body|b353",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "指示代词そう",
+          "meaning": "如此、那样",
+          "reason": "「そうであった」指代前文所述状态，非样态或传闻用法",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2026-translation-01|body|b542",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "指示代词そう",
+          "meaning": "如此、那样",
+          "reason": "「そうである」承接前文内容，属指示代名词，不属本考点",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2025-translation-01|body|b324",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "传闻（据说）",
+          "meaning": "据说他讲过",
+          "reason": "前接简体句「語った」，句尾そうだ表传闻",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2024-cloze-01|body|b693",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "传闻（据说）",
+          "meaning": "据说是很遗憾的",
+          "reason": "前接「残念だった」普通形过去式，句尾そうだ表传闻",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2024-translation-01|body|b692",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "样态（看起来）",
+          "meaning": "似乎可以说",
+          "reason": "可能形「言える」去ます＋そう，据外观印象作判断而非传闻",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2021-cloze-01|body|b230",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "样态（看起来）",
+          "meaning": "看起来很开心地",
+          "reason": "「楽し」形容词词干＋そうに，作状语修饰往来动作",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0160",
+  "results": [
+    {
+      "id": "203-2016-reading-02|body|b816",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与推测呼应",
+          "meaning": "也许、说不定",
+          "reason": "もしかしたら与句末かもしれない（推测）呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-03|body|b490",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点",
+          "meaning": "简直、完全",
+          "reason": "まるで后接否定「なっていない」，表完全否定而非比况ようだ",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-03|body|b614",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与推测呼应",
+          "meaning": "或许、也许",
+          "reason": "少々…かもしれない，副词与句末推测语气呼应",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-01|body|b237",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "与假定呼应",
+          "meaning": "即使、纵然",
+          "reason": "たとえ与句末であっても（让步假定）呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-01|body|b509",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "与假定呼应",
+          "meaning": "即使、哪怕",
+          "reason": "たとえ与でも（让步）呼应，表即使少量也",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b923",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与推测呼应",
+          "meaning": "也许、说不定",
+          "reason": "かもしれません为推测语气，句中副词与之呼应",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-04|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点",
+          "meaning": "例如、比如",
+          "reason": "たとえば后接具体举例，非假定呼应用法",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-01|body|b9",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "与比况呼应",
+          "meaning": "简直像……一样",
+          "reason": "まるで与句末ようである（比况）呼应",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

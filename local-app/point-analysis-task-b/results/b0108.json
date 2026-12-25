@@ -1,0 +1,83 @@
+{
+  "batch": "b0108",
+  "results": [
+    {
+      "id": "203-2012-cloze-01|body|b919",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "表示举例（……之类）",
+          "meaning": "朋友之类的也可以",
+          "reason": "接名词「友達」＋でもいい，提示可接受的例子，非极端强调",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2012-cloze-01|body|b972",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "即使是沉迷赌博的人",
+          "reason": "与前项「少なくても」并列，举极端事例表让步",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b737",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "即使只是看也……",
+          "reason": "「見ただけでも」接在だけ后，举最低限度的极端事例",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2010-translation-01|body|b154",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "表示举例（……之类）",
+          "meaning": "符号啦数字啦都可以",
+          "reason": "「でも…でも」并列举出可选项，属举例而非极端",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2010-translation-01|body|b249",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "即使是那样的消费者也",
+          "reason": "接名词「消費者」，后项「聞けばわかる」构成让步，举极端事例",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2010-translation-01|body|b529",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点用法",
+          "meaning": "也是……（兼带）",
+          "reason": "「でもある」为断定「である」＋も的追加用法，不属三类",
+          "confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

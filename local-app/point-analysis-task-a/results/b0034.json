@@ -1,0 +1,13 @@
+{"batch":"b0034","results":[
+{"id":"203-2026-cloze-01|blank|q7","judgments":[
+{"slot":"self","usage":"1","label":"保持原状不变","meaning":"就那样成了理所当然的事","reason":"「なっている＋ままだ」表状态维持原样","confidence":0.45}]},
+{"id":"203-2019-cloze-01|blank|q8","judgments":[
+{"slot":"self","usage":"2","label":"随心、按照","meaning":"趁拘留之势（照原样办理）","reason":"「名词＋の＋ままに」表顺势、照原样进行","confidence":0.6}]},
+{"id":"203-2013-cloze-01|blank|q6","judgments":[
+{"slot":"self","usage":"1","label":"保持原状不变","meaning":"保持圆滚的体形","reason":"形容词＋まま表状态不变；与后项接续不顺","confidence":0.35}]},
+{"id":"203-2012-cloze-01|blank|q7","judgments":[
+{"slot":"self","usage":"1","label":"保持原状不变","meaning":"在未感到不便的状态下","reason":"「なかった＋まま」表状态持续；此处句法不顺","confidence":0.3}]},
+{"id":"203-2012-cloze-01|blank|q8","judgments":[
+{"slot":"self","usage":"1","label":"保持原状不变","meaning":"就那样（未察觉）","reason":"「そのまま」表维持原状","confidence":0.3}]},
+{"id":"203-2011-cloze-01|blank|q5","judgments":[
+{"slot":"self","usage":"2","label":"随心、按照","meaning":"一味顺从地（生来）","reason":"「ままに」表任其自然、随心；此处宜为ため","confidence":0.3}]}]}

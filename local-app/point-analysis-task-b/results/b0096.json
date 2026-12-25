@@ -1,0 +1,109 @@
+{
+  "batch": "b0096",
+  "results": [
+    {
+      "id": "203-2026-translation-01|body|b274",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "被动句中的动作主体",
+          "meaning": "由近世文学研究者（分析）",
+          "reason": "接动作主体名词，后接被动「分析されていた」",
+          "confidence": 0.96
+        }
+      ]
+    },
+    {
+      "id": "203-2025-cloze-01|body|b720",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "通过扇动翅膀",
+          "reason": "接「ことによってしか」，表实现后项的手段",
+          "confidence": 0.96
+        }
+      ]
+    },
+    {
+      "id": "203-2023-cloze-01|body|b732",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示原因",
+          "meaning": "由于突然自杀",
+          "reason": "接事件名词「自殺」，后项「分かる」是由此产生的结果",
+          "confidence": 0.78
+        }
+      ]
+    },
+    {
+      "id": "203-2023-translation-01|body|b467",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "通过文字和文章",
+          "reason": "接手段名词「文字と文章」，后接意志动作「しようとする」",
+          "confidence": 0.96
+        }
+      ]
+    },
+    {
+      "id": "203-2022-cloze-01|body|b395",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "依据",
+          "meaning": "根据偶然的机缘",
+          "reason": "接「機縁」并后接「決める」，表决定的依据",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2022-translation-01|body|b760",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示原因",
+          "meaning": "由于理想与现场的落差",
+          "reason": "接表示事态的「ギャップ」，后项「機能しなかった」为结果",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2021-translation-01|body|b979",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "通过保持一定水量",
+          "reason": "接「こと」名词化动作，表示实现后项调整的手段",
+          "confidence": 0.96
+        }
+      ]
+    },
+    {
+      "id": "203-2020-translation-01|body|b119",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示原因",
+          "meaning": "由于风化和居民不注意",
+          "reason": "接「風化」「不注意」等致因名词，后接「壊れる」结果",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0077",
+  "results": [
+    {
+      "id": "203-2019-translation-01|body|b857",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与推测呼应",
+          "meaning": "想必、一定（与推测语气呼应）",
+          "reason": "「きっと」与句末「だろう」推测语气呼应",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2018-cloze-01|body|b594",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "举例（非考点）",
+          "meaning": "例如、比如",
+          "reason": "「たとえば」表举例，不属本考点呼应副词用法",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2017-cloze-01|body|b1056",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与推测呼应",
+          "meaning": "恐怕、大概",
+          "reason": "「おそらく」与句末「はずだ」的推测语气呼应",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b281",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "感叹词（非考点）",
+          "meaning": "不，不对",
+          "reason": "「いや」是感叹词兼接续词，不属本考点呼应副词",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b292",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "程度（非考点）",
+          "meaning": "相应的、足够的",
+          "reason": "「だけ」表程度限定，句中并无呼应副词，不属本考点",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2015-translation-01|body|b770",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "与假定呼应",
+          "meaning": "即使、纵然",
+          "reason": "「たとえ」与后项「でも」呼应，表假定让步",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2015-translation-01|body|b881",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与推测呼应",
+          "meaning": "好像、似乎",
+          "reason": "「どうやら」与句末「のではあるまいか」推测语气呼应",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2014-cloze-01|body|b587",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "与比况呼应",
+          "meaning": "简直像……一样",
+          "reason": "「まるで」与「みたいに」呼应，表比况",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

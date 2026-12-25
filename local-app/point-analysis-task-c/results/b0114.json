@@ -1,0 +1,109 @@
+{
+  "batch": "b0114",
+  "results": [
+    {
+      "id": "203-2025-reading-03|body|b799",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作结果的存在",
+          "meaning": "（书中）写着，处于记载状态",
+          "reason": "他动词「書く」＋てある，内容以「が」提示，表有意写下的结果留存",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b50",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作结果的存在",
+          "meaning": "被栽种着（结果留存）",
+          "reason": "「植えられる」＋てあった，描述种植后的状态持续",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b565",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作结果的存在",
+          "meaning": "被排列摆放着",
+          "reason": "「並べられる」＋てある，「が」提示对象，表摆放结果留存",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-02|body|b932",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点用法",
+          "meaning": "有过（哭泣的）经历",
+          "reason": "此处是「たことがある」经验句式，非他动词＋てある",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-02|body|b305",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作结果的存在",
+          "meaning": "被丢弃着（垃圾留存）",
+          "reason": "「捨てる」＋てある，「ものが」提示对象，表丢弃结果留存",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-02|body|b365",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作结果的存在",
+          "meaning": "被丢弃在那里",
+          "reason": "同上「捨ててある」，接「こともある」仍表结果状态",
+          "confidence": 0.87
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-03|body|b651",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作结果的存在",
+          "meaning": "写着（字样留存）",
+          "reason": "「書く」＋てある，引用内容作对象，表记载结果存在",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-03|body|b435",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作结果的存在",
+          "meaning": "被记载着",
+          "reason": "「書かれる」＋てある，表记载内容留存的状态",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

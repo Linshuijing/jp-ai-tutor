@@ -1,0 +1,109 @@
+{
+  "batch": "b0112",
+  "results": [
+    {
+      "id": "203-2009-reading-02|body|b678",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "正处于……状态",
+          "reason": "「なっている」为瞬间变化结果留存，表状态",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-03|body|b775",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（事件）所具有的",
+          "reason": "「持っている」接名词作定语，表持续持有的状态",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-03|body|b837",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在看（电视）",
+          "reason": "「見ている」接「人間」作定语，表观看动作持续进行",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-04|body|b122",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "一直被称作",
+          "reason": "「言われている」被动持续，表状态的存续",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-04|body|b399",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（是否）充分理解着",
+          "reason": "「理解している」表理解这一状态的持续",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-04|body|b442",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（人们）平时这样称呼",
+          "reason": "「言っている」表社会上普遍反复的称呼习惯",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-04|body|b803",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "处于泛滥状态",
+          "reason": "「氾濫している」为结果状态留存，非进行",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-04|body|b850",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在认真地说",
+          "reason": "「語っている」接名词作定语，表发言动作持续",
+          "confidence": 0.8
+        }
+      ]
+    }
+  ]
+}

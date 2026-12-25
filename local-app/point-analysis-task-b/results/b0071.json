@@ -1,0 +1,109 @@
+{
+  "batch": "b0071",
+  "results": [
+    {
+      "id": "203-2022-cloze-01|body|b93",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从现在到未来",
+          "meaning": "继续往下看",
+          "reason": "テ形＋いく接续动词「見る」，表示动作从现在起持续下去，后接「と」表条件",
+          "confidence": 0.68
+        }
+      ]
+    },
+    {
+      "id": "203-2022-cloze-01|body|b670",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由近及远",
+          "meaning": "飞奔出去（离开）",
+          "reason": "「飛び出す」为移动动词，いく表示由近及远离去",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2022-translation-01|body|b289",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从现在到未来",
+          "meaning": "持续培养下去",
+          "reason": "「育てる」＋ていく，指今后长期持续培育，属时间推移",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2022-translation-01|body|b837",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从现在到未来",
+          "meaning": "今后逐步自立",
+          "reason": "「これからの社会で」明示将来，「自立していく」表面向未来的持续过程",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2019-translation-01|body|b583",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从现在到未来",
+          "meaning": "（今后）持续思考下去",
+          "reason": "「考えていく」＋ないと表必要条件，指从现在起持续思考，属时间推进",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2019-translation-01|body|b857",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从现在到未来",
+          "meaning": "从末端做起（推进下去）",
+          "reason": "「から」表起点，ていく表动作由此向前推进，属过程延续",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2018-translation-01|body|b463",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态逐渐变化",
+          "meaning": "逐渐变成真的",
+          "reason": "「本物となる」为状态变化，ていく表示变化逐步加深",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2018-translation-01|body|b602",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态逐渐变化",
+          "meaning": "逐渐造就出来",
+          "reason": "「作り上げる」＋ていく，强调逐步形成的过程变化",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}

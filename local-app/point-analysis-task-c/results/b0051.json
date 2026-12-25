@@ -1,0 +1,109 @@
+{
+  "batch": "b0051",
+  "results": [
+    {
+      "id": "203-2023-reading-01|body|b400",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只、仅仅",
+          "reason": "「一部分の言葉＋だけ＋を取る」，限定宾语范围，表中性限定",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-01|body|b893",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只是、仅仅",
+          "reason": "动词连体形＋だけで，表示仅做前项动作，属中性限定",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b613",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "だけでなく（不仅）",
+          "meaning": "不仅",
+          "reason": "「響くだけでなく」后接「生活の水準も…」，构成不仅A而且B",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-04|body|b446",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只是、仅仅是",
+          "reason": "「見ているだけの」修饰名词，表示仅仅处于某种状态",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-04|body|b511",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "唯独、至少",
+          "reason": "「こと＋だけ＋は分って」，提示限定范围，属中性限定",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-04|body|b879",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "就这些、只",
+          "reason": "「それ＋だけ＋言って」，限定所言内容的量",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-01|body|b393",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "仅此、只这样",
+          "reason": "「それ＋だけで」承接前项，表仅此就足够，属中性限定",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-02|body|b400",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点用法",
+          "meaning": "但是（转折接续词）",
+          "reason": "「だけど」为逆接接续词，非限定助词だけ的用法",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

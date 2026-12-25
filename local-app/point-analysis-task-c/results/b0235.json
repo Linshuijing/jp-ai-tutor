@@ -1,0 +1,109 @@
+{
+  "batch": "b0235",
+  "results": [
+    {
+      "id": "203-2016-reading-02|body|b871",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "必须、如果不…就不行",
+          "reason": "「でなければならない」固定呼应，前接名词表假定必要条件",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-03|body|b112",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果…的话",
+          "reason": "「とすれば」前接动词假定形，提出假定前提",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-03|body|b507",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "恒常条件",
+          "meaning": "既没有…也没有…",
+          "reason": "「も～もなければ」并列否定呼应，非个别假定",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-03|body|b795",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果不是…的话",
+          "reason": "前接否定形容词「でなければ」，后项为假定推论",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-04|body|b177",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果需要的话",
+          "reason": "前接名词＋「であれば」，提出条件",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-04|body|b468",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "恒常条件",
+          "meaning": "一看记录就能…",
+          "reason": "「見れば」与后项「思い出す」构成反复恒常的条件呼应",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-04|body|b698",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "恒常条件",
+          "meaning": "…就可以了",
+          "reason": "「～ばよい」惯用，表一般性做法，非单次假定",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-01|body|b816",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "与此相比的话",
+          "reason": "「に比べれば」前接名词，构成比较的假定前提",
+          "confidence": 0.8
+        }
+      ]
+    }
+  ]
+}

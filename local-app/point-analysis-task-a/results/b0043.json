@@ -1,0 +1,7 @@
+{"batch":"b0043","results":[
+{"id":"203-2025-cloze-01|blank|q8","judgments":[
+{"slot":"self","usage":"1","label":"尝试做","meaning":"试着（降下来）","reason":"自动词＋てみる不合句意，此处宜为てきた","confidence":0.2}]},
+{"id":"203-2018-cloze-01|blank|q6","judgments":[
+{"slot":"self","usage":"1","label":"尝试做","meaning":"试着塑造（自己的活法）","reason":"「作ってみる」表试做，句意勉强可通","confidence":0.45}]},
+{"id":"203-2017-cloze-01|blank|q10","judgments":[
+{"slot":"self","usage":"1","label":"尝试做","meaning":"试着涌起","reason":"「沸く＋てみる」不成句，此处宜为てきた","confidence":0.2}]}]}

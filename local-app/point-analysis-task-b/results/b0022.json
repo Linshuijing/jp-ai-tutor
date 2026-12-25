@@ -1,0 +1,109 @@
+{
+  "batch": "b0022",
+  "results": [
+    {
+      "id": "203-2026-translation-01|body|b806",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "刚刚（たばかり）",
+          "meaning": "刚刚起步、才刚开始",
+          "reason": "接动词「た形」＋ばかり，前有「まだ」，表示动作刚完成不久",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2024-cloze-01|body|b388",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、光",
+          "meaning": "不能只说成、不能一概断定为",
+          "reason": "「と＋ばかり＋は＋いえない」，用「は」否定限定，表并非只是如此",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2024-cloze-01|body|b412",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、光",
+          "meaning": "光看空气、一味察言观色",
+          "reason": "接名词「空気」＋を＋ばかり，带不满语感，限定对象",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2024-cloze-01|body|b535",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、光",
+          "meaning": "只在意「空气」",
+          "reason": "「名词＋ばかり＋を＋动词」，表限定并含消极评价",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b35",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、光",
+          "meaning": "只把目光投向那一点",
+          "reason": "「に＋ばかり」限定对象，后接「目を注ぐ」",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b207",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "刚刚（たばかり）",
+          "meaning": "刚刚发现的",
+          "reason": "「た形＋ばかりの＋名词」作定语，表刚完成",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b171",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、光",
+          "meaning": "净是田地、全是田地",
+          "reason": "「名词＋ばかり＋で」，表范围内全是此物、其它少",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2012-cloze-01|body|b223",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "一味、越来越",
+          "meaning": "一味减少、越来越小",
+          "reason": "「动词辞书形＋ばかり」表程度单向发展，不属本考点用法",
+          "confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

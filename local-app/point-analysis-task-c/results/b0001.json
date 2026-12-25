@@ -1,0 +1,109 @@
+{
+  "batch": "b0001",
+  "results": [
+    {
+      "id": "203-2026-reading-04|body|b249",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边走一边……",
+          "reason": "动词ます形「歩き」＋ながら，前后项同主语，两个动作并行",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-04|body|b234",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非考点用法",
+          "meaning": "不至于导致……",
+          "reason": "此处是动词「つながる」的活用部分，非接续助词ながら",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b1151",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边走一边……",
+          "reason": "「歩き」＋ながら修饰后续「繰り返して唄った」，同主语并行动作",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-04|body|b591",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边走一边……",
+          "reason": "动词ます形「歩き」＋ながら，主句为同一主语的另一动作",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-04|body|b930",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边大口吃一边……",
+          "reason": "「ほおばり」＋ながら，与后面发言动作同时进行，同主语",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-04|body|b511",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "逆接（～ながらも）",
+          "meaning": "虽然不明白……",
+          "reason": "否定形「分らない」＋ながら，前后项意思相反，表让步逆接",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-02|body|b28",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边扫地一边……",
+          "reason": "「掃き」＋ながら，与「不安になっていた」同主语并行",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-03|body|b123",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边享受一边……",
+          "reason": "「楽しみ」＋ながら，与「吸収できる」为同一主语的并行动作",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

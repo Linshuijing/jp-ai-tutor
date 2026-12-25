@@ -1,0 +1,109 @@
+{
+  "batch": "b0231",
+  "results": [
+    {
+      "id": "203-2020-reading-02|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果……的话",
+          "reason": "动词「する」假定形「すれば」接在「言い方」后，提出假定说法",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-02|body|b198",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果……的话",
+          "reason": "「考えれば」为动词假定形，前接「もう少し象徴的に」表假设前提",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-02|body|b1021",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果……就……",
+          "reason": "「まわれば」动词假定形，后接「完了する」表假设推演结果",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-03|body|b16",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果可能的话",
+          "reason": "「できれば」为「できる」假定形，惯用表假定前提",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-01|body|b188",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "必须、不得不（否定假定）",
+          "reason": "「なければならない」为ない假定形固定搭配，含否定假定",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-01|body|b359",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "否则、要不然",
+          "reason": "「さもなければ」由ない假定形构成的惯用接续，表否定假定",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-02|body|b749",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果不……的话",
+          "reason": "「しなければ」否定假定形作前提，后接「はずである」推断",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-02|body|b852",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果……的话",
+          "reason": "「であれば」前有「もし」呼应，明示假定条件",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

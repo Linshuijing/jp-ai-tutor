@@ -1,0 +1,109 @@
+{
+  "batch": "b0199",
+  "results": [
+    {
+      "id": "203-2023-reading-02|body|b486",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示原因",
+          "meaning": "由于这一点、因此",
+          "reason": "「それ」指代前项「物が豊かになった」，后项为结果，属原因",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b788",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "通过货币价值",
+          "reason": "前接名词「貨幣価値」作价值赋予的手段，后接被动动作",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b823",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "依据",
+          "meaning": "根据价格",
+          "reason": "前接「値段」这一计量标准，后接「計測する」，表示依据",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b896",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "依据",
+          "meaning": "按照价格",
+          "reason": "「値段」为计量所依据的标准，后接被动「計測される」",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b949",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "情况（因……而异）",
+          "meaning": "视时间、对象、地点而定",
+          "reason": "前接疑问小句「いつ誰と、どこで飲むか」，后项「異なる」",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "用照片（编成）的",
+          "reason": "「による」作定语修饰名词，照片为编写所凭手段/素材",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b920",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "通过接触",
+          "reason": "前接动作性名词「接触」，后接被动「深められる」，表手段而非施事主体",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b1030",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "通过摩擦",
+          "reason": "前接「摩擦」这一动作性名词，表示提高所凭借的手段",
+          "confidence": 0.8
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0067",
+  "results": [
+    {
+      "id": "203-2025-reading-03|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "排列着、摆放着",
+          "reason": "「並ぶ」为瞬间动词，ている表摆放后的结果状态",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-03|body|b94",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被公开、处于公开状态",
+          "reason": "被动形＋ている，表公开后持续的结果状态",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-03|body|b201",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "处于自由化状态",
+          "reason": "「自由化される」瞬间变化＋ている，表变化后的状态",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-03|body|b943",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被书包围着",
+          "reason": "被动「とりかこまれる」＋ている，表包围后的状态",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-04|body|b362",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "一直承蒙教导",
+          "reason": "授受「ていただく」＋ている，表持续受教的既成状态",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-04|body|b674",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（过去）总是还回土里",
+          "reason": "「ていた」表过去反复进行的习惯性动作",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-04|body|b717",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（过去）一直共存着",
+          "reason": "「ていた」表过去长期持续的反复状态",
+          "confidence": 0.4
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-04|body|b824",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（过去）一直使用着",
+          "reason": "「ていた」表过去反复、习惯性地使用",
+          "confidence": 0.7
+        }
+      ]
+    }
+  ]
+}

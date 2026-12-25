@@ -1,0 +1,109 @@
+{
+  "batch": "b0043",
+  "results": [
+    {
+      "id": "203-2020-translation-01|body|b650",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被雕刻着（雕刻的结果留存）",
+          "reason": "被动「彫刻される」的テ形＋いる，瞬间动作结果留存的状态",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2020-translation-01|body|b747",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "刻着（纹样已刻上）",
+          "reason": "「刻まれる」为瞬间动作，テ形＋いる表刻上后留下的结果状态",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2020-translation-01|body|b990",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "是共通的、相同的",
+          "reason": "「共通する」为状态性动词，テ形＋いる表当前状态而非进行",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2019-cloze-01|body|b182",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被规定着（条文已定下）",
+          "reason": "被动「定められる」テ形＋いる，表规定内容已成立并留存",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2019-cloze-01|body|b784",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（不知不觉）成了被逮捕的结果",
+          "reason": "「ことになっている」表既定结果状态，非正在进行的动作",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2019-translation-01|body|b22",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "（当时）一直在说、一直认为",
+          "reason": "「言っていた」「思っていた」为过去テ形＋いた，表当时持续的言行与心理",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2019-translation-01|body|b261",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（已经）变得很有名",
+          "reason": "「有名になる」变化结果以テ形＋いる留存，表现已处于该状态",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2019-translation-01|body|b295",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "以……为专业（持续的状态）",
+          "reason": "「専門とする」为状态性表达，テ形＋いる表当前持续状态",
+          "confidence": 0.5
+        }
+      ]
+    }
+  ]
+}

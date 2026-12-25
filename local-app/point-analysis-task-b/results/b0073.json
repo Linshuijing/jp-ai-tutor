@@ -1,0 +1,96 @@
+{
+  "batch": "b0073",
+  "results": [
+    {
+      "id": "203-2013-cloze-01|body|b378",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从现在到未来",
+          "meaning": "继续生存下去",
+          "reason": "接动词「生きる」连用形，指今后持续生存的状态，非空间移动",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2013-cloze-01|body|b792",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态逐渐变化",
+          "meaning": "逐渐变小",
+          "reason": "「なっていく」承接形容词变化，与「北から南へ」对应，表渐进",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2013-cloze-01|body|b878",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从现在到未来",
+          "meaning": "持续维持下去",
+          "reason": "「維持していく」接「ため」表目的，指今后持续维持体温",
+          "confidence": 0.78
+        }
+      ]
+    },
+    {
+      "id": "203-2013-translation-01|body|b673",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态逐渐变化",
+          "meaning": "逐渐丧失",
+          "reason": "被动「失われていく」表人性逐步丧失的过程，属渐进变化",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2012-cloze-01|body|b134",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态逐渐变化",
+          "meaning": "渐渐增长",
+          "reason": "「年々」提示渐进，接「伸びる」连用形表数值逐步增大",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b517",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态逐渐变化",
+          "meaning": "逐步完成",
+          "reason": "「次々に取り替えながら」支撑渐进过程，表作品逐步趋近完成",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2009-translation-01|body|b70",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态逐渐变化",
+          "meaning": "逐渐增强",
+          "reason": "「どんどん」「やがて」表渐进，接「勢いつく」连用形指势头渐增",
+          "confidence": 0.8
+        }
+      ]
+    }
+  ]
+}

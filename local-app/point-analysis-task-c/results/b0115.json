@@ -1,0 +1,31 @@
+{
+  "batch": "b0115",
+  "results": [
+    {
+      "id": "203-2011-reading-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非てある构式",
+          "meaning": "历经（五天）；某所小学",
+          "reason": "「にわたって」后接连体词「ある」修饰「小学校」，非补助动词てある",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-03|body|b734",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非てある构式",
+          "meaning": "曾经有过（这样的习惯）",
+          "reason": "「あった」是动词「ある」的过去形作谓语，前无「て」，不属てある考点",
+          "confidence": 0.92
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "batch": "b0031",
+  "results": [
+    {
+      "id": "203-2009-reading-04|body|b183",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "わけではない（并非）",
+          "meaning": "并非（特别严格）",
+          "reason": "「わけではあるまい」是「わけではない」的推测否定，构成部分否定",
+          "confidence": 0.92
+        }
+      ]
+    }
+  ]
+}

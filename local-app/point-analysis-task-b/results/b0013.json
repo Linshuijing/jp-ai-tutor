@@ -1,0 +1,109 @@
+{
+  "batch": "b0013",
+  "results": [
+    {
+      "id": "203-2019-translation-01|body|b680",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "具体场所",
+          "meaning": "某处、某个地方",
+          "reason": "「あるところで」接助词で，表示动作发生的地点",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2018-cloze-01|body|b110",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "部分、点、特征",
+          "meaning": "有……之处、倾向",
+          "reason": "「するところがある」表示某方面或倾向，属点、特征",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2018-cloze-01|body|b767",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "部分、点、特征",
+          "meaning": "有……的一面、倾向",
+          "reason": "句末「ところがある」表示某方面或倾向；句首「ところが」为接续词",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2018-cloze-01|body|b876",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "部分、点、特征",
+          "meaning": "方便之处、点",
+          "reason": "「便利なところが」中ところ接形容词后表示方面、点",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2017-cloze-01|body|b575",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接接续词",
+          "meaning": "然而、可是",
+          "reason": "「ところが」作逆接接续词，不属本考点用法",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2017-cloze-01|body|b739",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接接续词",
+          "meaning": "然而、可是",
+          "reason": "句首「ところが」为逆接接续词，不属形式名词用法",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2014-cloze-01|body|b512",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接接续词",
+          "meaning": "然而、可是",
+          "reason": "「ところが」用于逆接连接，不属本考点用法",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2013-cloze-01|body|b60",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "具体场所",
+          "meaning": "这样的地方",
+          "reason": "「ところにも」接助词に，表示存在的场所",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

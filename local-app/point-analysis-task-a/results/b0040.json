@@ -1,0 +1,13 @@
+{"batch":"b0040","results":[
+{"id":"203-2022-cloze-01|blank|q6","judgments":[
+{"slot":"self","usage":"1","label":"动作正在进行","meaning":"正在（反复）查证","reason":"「ている」表动作进行；与后项「最後には」衔接不顺","confidence":0.4}]},
+{"id":"203-2022-cloze-01|blank|q9","judgments":[
+{"slot":"self","usage":"1","label":"动作正在进行","meaning":"正难以（推荐）","reason":"「かねている」表正在处于难以…的状态","confidence":0.35}]},
+{"id":"203-2021-cloze-01|blank|q1","judgments":[
+{"slot":"self","usage":"2","label":"动作结果的状态","meaning":"一直有（这种感觉）","reason":"心理状态用「ていた」表持续的状态","confidence":0.4}]},
+{"id":"203-2018-cloze-01|blank|q9","judgments":[
+{"slot":"self","usage":"2","label":"动作结果的状态","meaning":"并非（早已）定好","reason":"「決まっている」为自动词结果状态，与「わけではない」呼应","confidence":0.6}]},
+{"id":"203-2014-cloze-01|blank|q6","judgments":[
+{"slot":"self","usage":"2","label":"动作结果的状态","meaning":"（一直）沉默着","reason":"「黙っている」表沉默状态的持续","confidence":0.4}]},
+{"id":"203-2013-cloze-01|blank|q13","judgments":[
+{"slot":"self","usage":"2","label":"动作结果的状态","meaning":"（被做成）不受影响的状态","reason":"「なっている」表结果状态的存续","confidence":0.6}]}]}

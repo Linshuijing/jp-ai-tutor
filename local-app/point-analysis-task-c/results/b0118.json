@@ -1,0 +1,109 @@
+{
+  "batch": "b0118",
+  "results": [
+    {
+      "id": "203-2025-reading-02|body|b206",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着调查之后（发现）",
+          "reason": "动词「調べる」て形＋みる，接「と」表试做后的发现，属试做",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b193",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着绕过去看了看",
+          "reason": "「廻る」て形＋みた，过去试做动作，后接逆接が",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b434",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "也想试着拿去",
+          "reason": "「持って行く」て形＋みたい，表想试做，接愿望助动词",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b1220",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "想试着说出口",
+          "reason": "「口に出す」て形＋みたい＋ような，表试做愿望，非提议",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-01|body|b30",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着站在对方立场",
+          "reason": "「なる」て形＋みる＋ことが必要，表试做行为",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-01|body|b109",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着思考",
+          "reason": "「考える」て形＋みる＋ことが必要，与上句同构，表试做",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b45",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着想一想",
+          "reason": "「考える」て形＋みると，表试做后引出认识，属尝试",
+          "confidence": 0.87
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-04|body|b507",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "我来试着做做看吧",
+          "reason": "主语为第一人称，てみようか表自己试做的意志，非向对方提议",
+          "confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0067",
+  "results": [
+    {
+      "id": "203-2025-translation-01|body|b536",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "（自然）映入、传入",
+          "reason": "「目に写る／耳に聞こえる」＋てくる，表示对象朝说话人方向呈现",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2024-translation-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "逐渐兴盛起来",
+          "reason": "「盛んになってきている」是形容词变化＋てくる，表状态开始出现",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2024-translation-01|body|b131",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "（从国外）来到日本",
+          "reason": "「渡日してくる」表示由外地朝日本这一立足点移动",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2024-translation-01|body|b251",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "来到（教室）",
+          "reason": "「やってくる」为趋向动词＋てくる，表朝说话人处移动",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2024-translation-01|body|b328",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "（往返）来到这里",
+          "reason": "「通ってくる」表示从住处往返到此处的空间趋近",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2024-translation-01|body|b373",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "跟着过来",
+          "reason": "「ついてくる」表跟随朝说话人所在方向移动",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2024-translation-01|body|b955",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从过去到现在",
+          "meaning": "（一路）习得至今",
+          "reason": "「身につけてきた」后接名词，表过去持续积累到现在",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2022-translation-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从过去到现在",
+          "meaning": "一直实施至今",
+          "reason": "「実施されてきた」被动＋てくる，表从过去持续到现在",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0114",
+  "results": [
+    {
+      "id": "203-2013-cloze-01|body|b912",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "恒常条件",
+          "meaning": "越……就越……",
+          "reason": "「ば＋同一动词＋ほど」表随程度变化而反复成立，属恒常条件",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2013-translation-01|body|b249",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "必须……、若不……就不行",
+          "reason": "「ねば」为否定假定形，接「ならず」构成义务句式，属假定条件",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2013-translation-01|body|b351",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "必须处于……状态",
+          "reason": "「ていなければならない」否定假定＋义务，假定未成立则不许可",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2013-translation-01|body|b622",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "恒常条件",
+          "meaning": "越……就越……",
+          "reason": "「すればするほど」同一动词反复，表比例变化的恒常条件",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2011-translation-01|body|b374",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "恒常条件",
+          "meaning": "一……就……",
+          "reason": "前接动作动词，后续成立为一般性、反复性结果，非个别假定",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2010-translation-01|body|b184",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "一旦……的话",
+          "reason": "「なれば」「となれば」提出未定前提，后续「一転する」为假定结果",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2010-translation-01|body|b647",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果那样的话",
+          "reason": "「そうなれば」承接前文假设事态，属个别假定条件",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2009-translation-01|body|b387",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "若能……的话",
+          "reason": "「得れば」接可能形，提出条件后接「できる」，属假定条件",
+          "confidence": 0.62
+        }
+      ]
+    }
+  ]
+}

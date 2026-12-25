@@ -1,0 +1,109 @@
+{
+  "batch": "b0039",
+  "results": [
+    {
+      "id": "203-2023-cloze-01|body|b663",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（与……）相似、类似",
+          "reason": "「似ている」为状态性动词て形，表持续相似状态，非进行、非反复",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2023-translation-01|body|b219",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在动着的（东西）",
+          "reason": "「動いている」直接修饰名词「もの」，动作持续进行中",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2023-translation-01|body|b501",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被写着的（文字）",
+          "reason": "「書かれている」被动て形修饰「文字」，表书写后留下的结果状态",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2023-translation-01|body|b597",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（一直）比喻为",
+          "reason": "「たとえております」引用文中主张，表已成立的比喻状态的持续，非眼前进行",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2023-translation-01|body|b646",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（书里）陈述着",
+          "reason": "「申しております」前接引用「と」，表所述内容持续成立的状态",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2023-translation-01|body|b702",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "燃烧着的（思想）",
+          "reason": "「燃えている」接续动词修饰「思想」，表持续燃烧的进行状态",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2022-translation-01|body|b837",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正被要求着",
+          "reason": "「求められている」被动て形结句，表当前持续的要求状态",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2021-cloze-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "住着／（根）是怎么样一种状态",
+          "reason": "「住んでいて」「どうなっているか」均为て形表持续状态，非进行非反复",
+          "confidence": 0.7
+        }
+      ]
+    }
+  ]
+}

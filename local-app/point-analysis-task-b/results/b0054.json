@@ -1,0 +1,109 @@
+{
+  "batch": "b0054",
+  "results": [
+    {
+      "id": "203-2012-translation-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（持续）被剥夺着",
+          "reason": "被动态夺われ＋ている，表被剥夺后的状态延续，非眼前进行",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2012-translation-01|body|b217",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在看着的过程中",
+          "reason": "「見ている途中で」接「途中」，明示动作正在进行之中",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2012-translation-01|body|b261",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "一直被弄得习惯于……",
+          "reason": "被动态惯らされている表被动养成的状态持续，非当下进行",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2012-translation-01|body|b424",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（书）卖得好、畅销",
+          "reason": "売れている接「よく」，表销售状况的持续状态，非此刻动作",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b177",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正热衷于工作",
+          "reason": "「仕事に熱中している」与「無言のまま」共现，表持续进行的动作",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b371",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "（道具）正自由地动着",
+          "reason": "「動いている」作定语修饰道具，表持续进行的动作；吸いついている表状态",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b423",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（与人）成为一体",
+          "reason": "「一体になっている」表变化实现后的结果状态，非进行",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b448",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被放置在那里的（东西）",
+          "reason": "被动态置かれている作定语，表放置后的状态留存",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0064",
+  "results": [
+    {
+      "id": "203-2019-cloze-01|body|b487",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "（结果）竟然……了，含批评语气",
+          "reason": "接他动词「認める」的て形，句意为对法官轻易批准证据申请持批判态度，带不理想语感",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2018-cloze-01|body|b916",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "（令人无奈地）被接受了",
+          "reason": "被动态「受け入れられる」＋てしまう，与「どうも」呼应，表示说话人对该结果不满",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2018-translation-01|body|b502",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "不由得变得悲伤",
+          "reason": "接形容词「悲しい」的て形，表示情不自禁、消极情绪，非动作完成",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2018-translation-01|body|b582",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "不由得就变成那种心情",
+          "reason": "「なる」的て形＋てしまう，与「なんとなく」搭配，表非本意、自然而然",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b772",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "完成、完了",
+          "meaning": "（干脆）全部抛弃了",
+          "reason": "接他动词「投げすてる」的て形，与「あっさりと」呼应，强调动作彻底完成",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b1044",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "（无奈）会被反过来操纵",
+          "reason": "被动态「操られる」＋てしまう＋でしょう，表示对不利结果的担忧",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2014-cloze-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "完成、完了",
+          "meaning": "（结果）整个变成了雪白",
+          "reason": "接「なる」的て形，前有原因小句「雪が降って」，强调变化结果彻底完成",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2019-translation-01|body|b22",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "完成、完了",
+          "meaning": "（将来）会完全被埋没／会全部消失",
+          "reason": "被动态「埋まる」「なくなる」＋てしまう，与「今に」「このままでいくと」呼应，表将来彻底完了",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0072",
+  "results": [
+    {
+      "id": "203-2017-translation-01|body|b60",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从现在到未来",
+          "meaning": "今后继续专业化下去",
+          "reason": "接动词「専門化する」连用形，指向今后持续展开",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2017-translation-01|body|b707",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从现在到未来",
+          "meaning": "向着普遍性不断敞开",
+          "reason": "「開いていく」接动词て形＋いく，表向未来持续展开",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b538",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态逐渐变化",
+          "meaning": "渐渐焦躁起来",
+          "reason": "「いらいらする」接ていく，表状态逐步加深",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b495",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态逐渐变化",
+          "meaning": "逐渐生长起来",
+          "reason": "「育つ」て形＋いった，表状态随时间渐渐变化",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b898",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态逐渐变化",
+          "meaning": "渐渐变化下去",
+          "reason": "「変わっていく」表状态逐步变化的过程",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b1046",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态逐渐变化",
+          "meaning": "渐渐联结起来",
+          "reason": "「つながりができていく」表联系逐步形成",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b1176",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由近及远",
+          "meaning": "一路爬上山去",
+          "reason": "「登っていく」表动作由近及远向山中移动",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2014-translation-01|body|b1090",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从现在到未来",
+          "meaning": "今后自行选择下去",
+          "reason": "「選択していく」接在「考えながら」后，指向未来持续行为",
+          "confidence": 0.75
+        }
+      ]
+    }
+  ]
+}

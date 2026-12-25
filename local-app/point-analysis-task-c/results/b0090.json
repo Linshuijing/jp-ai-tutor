@@ -1,0 +1,109 @@
+{
+  "batch": "b0090",
+  "results": [
+    {
+      "id": "203-2017-reading-04|body|b984",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正（在）主张着",
+          "reason": "「自己主張する」为持续动作，ている表该动作正在进行",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-01|body|b57",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "充满（活力）",
+          "reason": "「溢れる」自动词＋ている，表结果状态而非具体动作进行",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-01|body|b104",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（总是）来回走动",
+          "reason": "叙述一般性日常行为，「だれもが」为泛指主语，故表习惯反复",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-01|body|b187",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正被实行着",
+          "reason": "「行われている」被动持续，表该做法仍在进行中",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-01|body|b269",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在上演着",
+          "reason": "「展開が行われている」表同一做法持续进行，非结果状态",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-01|body|b629",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（日常）工作着",
+          "reason": "「働いているのは…からだ」指日常持续的工作状态，属习惯反复",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-01|body|b757",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "（当时）很突出",
+          "reason": "状态性动词「目立つ」＋ていた，表过去一段时间持续的状态",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-01|body|b799",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（已）相互勾结的",
+          "reason": "「馴れ合う」相互动词＋ている，表关系已成立的状态",
+          "confidence": 0.5
+        }
+      ]
+    }
+  ]
+}

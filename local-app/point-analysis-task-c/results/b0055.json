@@ -1,0 +1,109 @@
+{
+  "batch": "b0055",
+  "results": [
+    {
+      "id": "203-2015-reading-02|body|b815",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "だけでなく（不仅）",
+          "meaning": "不仅限于……",
+          "reason": "「だけにとどまらず」＝だけでなく、后项递进，属限定＋不限于",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b923",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "仅仅（凭）这种感受",
+          "reason": "接名词「感覚」后加で，表限定范围",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-03|body|b103",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "仅此而已",
+          "reason": "「それだけ」代名词＋だけ，接ならば表限定",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-04|body|b411",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "相应的、足够的",
+          "reason": "「だけの」修饰名词，表达到某种程度所需的量",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-01|body|b324",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只是、不过是",
+          "reason": "接动词「あたっている」后＋かもしれない，限定范围",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-03|body|b299",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "那么、相应地",
+          "reason": "「それだけ」作程度副词性用法，表相应程度之甚",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-03|body|b446",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "尽量、尽可能",
+          "reason": "「できるだけ」为固定搭配，表尽量限定",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-04|body|b183",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只有、唯独",
+          "reason": "接名词「地球」后＋である，表唯一限定",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

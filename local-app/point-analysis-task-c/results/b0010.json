@@ -1,0 +1,109 @@
+{
+  "batch": "b0010",
+  "results": [
+    {
+      "id": "203-2014-reading-02|body|b354",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "……的人",
+          "reason": "前接动词连体形「かつぐ」，指扛山车神轿的具体人群",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-02|body|b787",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "……的东西、事物",
+          "reason": "「華やかなもの」前接形容动词连体形，指代前文所述的具体事物",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-03|body|b181",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点",
+          "meaning": "……本身",
+          "reason": "「人間そのもの」是「そのもの」复合形式，表自身，不属本考点用法",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-03|body|b316",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "……的东西、事物",
+          "reason": "「呼んできたものの実体」，连体修饰后加「の」接名词，指代所称之物",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-03|body|b797",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "……的东西、内容",
+          "reason": "「呼ばれてきたものの内容」，连体修饰＋「の」，指代被称作文化的内容",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-02|body|b342",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "本来就是……、就该",
+          "meaning": "（是）……的吧、本来就……",
+          "reason": "句尾「ものだろう」接连体形，表本质性推断，近于本性断定",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-04|body|b562",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "……的东西、事物",
+          "reason": "「潜むもの」「邪悪なもの」均前接连体形，指代具体事物",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-04|body|b664",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "……的东西、者",
+          "reason": "「善なるもの」「邪悪なもの」前接连体形，指代具体事物或存在",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

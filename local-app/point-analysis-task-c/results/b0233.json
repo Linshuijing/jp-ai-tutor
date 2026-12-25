@@ -1,0 +1,109 @@
+{
+  "batch": "b0233",
+  "results": [
+    {
+      "id": "203-2018-reading-04|body|b126",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果是人的话",
+          "reason": "名词＋ならば，提出假定条件，后项为相应反应",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b705",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果过十分钟",
+          "reason": "数量词＋もすれば，设定假定条件引出结果",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b1036",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "动不动就",
+          "reason": "ややもすれば为固定表达，含假定条件，非恒常",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-01|body|b230",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果只是报道的话",
+          "reason": "动词＋だけならば，假定某条件成立后立论",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-01|body|b299",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "否定条件",
+          "meaning": "必须传达",
+          "reason": "なければならない为义务句型，不属本考点假定用法",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-02|body|b365",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果被称作老师",
+          "reason": "被动态＋ば，假定条件，后项为对应要求",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b242",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果是想要的东西",
+          "reason": "名词＋ならば（であったならば），假定条件",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b946",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "否定条件",
+          "meaning": "如果不……就",
+          "reason": "なければ＝ない＋ば，否定条件接续，不属本考点假定用法",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}

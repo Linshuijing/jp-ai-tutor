@@ -1,0 +1,70 @@
+{
+  "batch": "b0078",
+  "results": [
+    {
+      "id": "203-2014-cloze-01|body|b952",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "与假定呼应",
+          "meaning": "如果、假如",
+          "reason": "「もし」与后项「…していたら」「だろう」的假定语气相呼应",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2013-cloze-01|body|b104",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "无呼应副词",
+          "meaning": "（无明显呼应副词）",
+          "reason": "该句为陈述句，句中无任何呼应副词，不属本考点用法",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2012-translation-01|body|b554",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "与否定呼应",
+          "meaning": "怎么也（不）",
+          "reason": "「どうしても」后接「満足させることのできない」否定，属否定呼应",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b448",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "与比况呼应",
+          "meaning": "简直像……一样",
+          "reason": "「まるで」后接「生き物のように」，为比况呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2009-translation-01|body|b832",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "与假定呼应",
+          "meaning": "如果、倘若",
+          "reason": "「もし」与后项假定条件「そうなれば」呼应",
+          "confidence": 0.93
+        }
+      ]
+    }
+  ]
+}

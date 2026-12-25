@@ -1,0 +1,109 @@
+{
+  "batch": "b0102",
+  "results": [
+    {
+      "id": "203-2026-cloze-01|body|b468",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "全面肯定",
+          "meaning": "任何时候都",
+          "reason": "「いつ」是疑问词＋でも，构成「いつでも」，全面肯定",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2026-cloze-01|body|b528",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "极端事例",
+          "meaning": "即使是……的日子也",
+          "reason": "名词「日」＋でも，后项肯定，表让步的极端事例",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2026-cloze-01|body|b750",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "まで＋も",
+          "meaning": "甚至连……都",
+          "reason": "此处是「まで」＋も＋が，并非格助词でも，因此不属本考点用法",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2026-cloze-01|body|b881",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "全面肯定",
+          "meaning": "这里那里都、到处都",
+          "reason": "指示代词＋でも并列，表各处无一例外，非疑问词但属全面用法",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2026-translation-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "举例（也是）",
+          "meaning": "也是一个……的时代",
+          "reason": "名词＋でもある，举出另一侧面、一例，非让步",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2026-translation-01|body|b98",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "极端事例",
+          "meaning": "其中尤其",
+          "reason": "「なかでも」是固定搭配，从同类中特别提示一项",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2026-translation-01|body|b542",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "极端事例",
+          "meaning": "即使是活字本也",
+          "reason": "名词「活字本」＋でも，后项「そうである」仍成立，表让步",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2025-cloze-01|body|b243",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "极端事例",
+          "meaning": "即使在这种时候也",
+          "reason": "指示连体词「こんな」＋時＋でも，后项照常成立，表让步",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

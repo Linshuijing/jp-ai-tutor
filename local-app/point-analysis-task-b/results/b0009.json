@@ -1,0 +1,109 @@
+{
+  "batch": "b0009",
+  "results": [
+    {
+      "id": "203-2020-cloze-01|body|b131",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……这件事",
+          "reason": "接在「健康になる」等动词短语后，把该事件名词化作主语，属事件指代",
+          "confidence": 0.78
+        }
+      ]
+    },
+    {
+      "id": "203-2019-cloze-01|body|b734",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "视为、当作",
+          "meaning": "在书面上就当作……",
+          "reason": "「～ことにする」表决定或当成，属该派生句式，不属本考点用法",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2019-cloze-01|body|b984",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "（没有）好事",
+          "reason": "「いいことはない」中こと指代事物、事件，前接形容词连体形",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2019-translation-01|body|b151",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "结果、变得",
+          "meaning": "（变得）会去关注",
+          "reason": "「～ことになる」表结果或决定，属该派生句式，不属本考点用法",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2019-translation-01|body|b760",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "能做的事",
+          "reason": "前接「できる」连体形，把动作内容名词化并指代具体事项",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2017-cloze-01|body|b533",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……的事",
+          "reason": "「当然のこと」前接の，こと作形式名词指代前述事实",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2017-translation-01|body|b99",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "（就是）……这件事",
+          "reason": "「与えることだ」为名词化后断定，作定义性说明，非忠告用法",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2017-translation-01|body|b265",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……这回事、所谓……",
+          "reason": "「ということです」接名词后，把概念名词化并作解释说明",
+          "confidence": 0.78
+        }
+      ]
+    }
+  ]
+}

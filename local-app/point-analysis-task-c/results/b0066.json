@@ -1,0 +1,109 @@
+{
+  "batch": "b0066",
+  "results": [
+    {
+      "id": "203-2025-reading-01|body|b681",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已成为（重要因素）",
+          "reason": "になる的ている形，接名词性成分，表变化后留下的状态",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-01|body|b911",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已看透（并叹息着）",
+          "reason": "見抜く为瞬间动词，ている表看透后状态延续；て连接叹息",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-02|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正活着、活着",
+          "reason": "生きる为持续动词，ている表动作状态持续进行",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-02|body|b22",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "一直是那样做的",
+          "reason": "そうする为反复性动作，配合副词性一応表一贯做法",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-02|body|b297",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "总是饿着、贪婪地（过活）",
+          "reason": "いつも呼应，ガツガツする表反复出现的一贯状态",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-02|body|b336",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "正处在（危机）状态",
+          "reason": "瀕する表状态，ている修饰状態，表持续的结果状态",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-02|body|b733",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（条件）是相符的",
+          "reason": "叶う为状态性动词，ている表符合这一状态的持续",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-02|body|b917",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在想着",
+          "reason": "考える为持续动词，ている表思考动作正在进行",
+          "confidence": 0.7
+        }
+      ]
+    }
+  ]
+}

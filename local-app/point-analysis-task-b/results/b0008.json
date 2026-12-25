@@ -1,0 +1,109 @@
+{
+  "batch": "b0008",
+  "results": [
+    {
+      "id": "203-2026-cloze-01|body|b207",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……的时代这件事",
+          "reason": "「時代のことだから」中こと承接前文所述时代状况，作名词指代事情",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2026-cloze-01|body|b680",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……的事情",
+          "reason": "「考えられなかったことだ」「着ること」均以こと名词化并指代事件，非句尾命令或ことだ用法",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2026-translation-01|body|b98",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "并非如此",
+          "meaning": "并不是……这种情况",
+          "reason": "「ということはない」表否定判断，并非「不必」义，不属本考点用法",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2025-translation-01|body|b83",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……这件事",
+          "reason": "「見たり聞いたりすること」由こと名词化指代行为事件，后接「は」作主题",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2023-cloze-01|body|b443",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……的事",
+          "reason": "「やっかいなことだ」中こと受形容词修饰，指代事情，非「就该」义",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2023-cloze-01|body|b846",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "就得、就该（ことだ）",
+          "meaning": "应该试着怀疑一下",
+          "reason": "动词连体形＋ことだ，句尾表建议、应当，「疑ってみることだ」",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2021-cloze-01|body|b933",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……的事情",
+          "reason": "「知っていることだが」中こと指代前述事实，后接逆接助词が",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2021-translation-01|body|b933",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "感叹",
+          "meaning": "是多么……啊",
+          "reason": "「いかに～ことか」为感叹句型，不属本清单所列用法",
+          "confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

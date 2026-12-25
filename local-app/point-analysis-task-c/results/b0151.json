@@ -1,0 +1,109 @@
+{
+  "batch": "b0151",
+  "results": [
+    {
+      "id": "203-2026-reading-01|body|b232",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "举例提示",
+          "meaning": "例如、比如",
+          "reason": "たとえば用于举例，句末为非推测、非假定的陈述，不属本考点呼应用法",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-01|body|b854",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与推测呼应",
+          "meaning": "似乎、好像",
+          "reason": "どうやら与句末「ようです」的推测语气呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-01|body|b939",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "无呼应副词",
+          "meaning": "无对应呼应副词",
+          "reason": "句末虽为「かもしれません」，但句中无与之呼应的副词，不属本考点",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-01|body|b1182",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "与假定呼应",
+          "meaning": "即使、纵然",
+          "reason": "たとえ与后项「なくても」的让步假定呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-01|body|b59",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "与假定呼应",
+          "meaning": "即使",
+          "reason": "たとえ与后项「でも」的让步条件呼应",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-02|body|b826",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "无呼应副词",
+          "meaning": "无对应呼应副词",
+          "reason": "句末「かもしれない」前无おそらく等推测副词，不属本考点",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-03|body|b373",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "程度副词",
+          "meaning": "几乎、大部分",
+          "reason": "ほとんど后接肯定谓语表程度，非与否定呼应，不属本考点",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-03|body|b502",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "转折接续词",
+          "meaning": "不过、话虽如此",
+          "reason": "もっとも置于句首作接续词表补充转折，非呼应副词",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

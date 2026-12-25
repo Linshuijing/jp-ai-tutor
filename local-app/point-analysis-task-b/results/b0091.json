@@ -1,0 +1,109 @@
+{
+  "batch": "b0091",
+  "results": [
+    {
+      "id": "203-2012-cloze-01|body|b134",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测",
+          "meaning": "感觉好像……",
+          "reason": "「ような気がする」前接小句，表委婉推断，属推测表达",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b228",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像……那样的人",
+          "reason": "「ような」后接名词「人たち」，举出代表性类型",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b371",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "仿佛……一样",
+          "reason": "「かのように」后接「動いている」，表比拟的样子",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b448",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "像活物一样",
+          "reason": "「まるで…のように」修饰「躍動し始める」，典型比喻",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b901",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像……那样的东西",
+          "reason": "「ような」后接名词「もの」，举出代表性例子",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b1054",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像我这样的",
+          "reason": "「わたしのような」后接名词「参観者」，举例",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b1145",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测",
+          "meaning": "总觉得好像……",
+          "reason": "「ような気がする」前接完成小句，表委婉推断",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2009-translation-01|body|b479",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像秦始皇那样",
+          "reason": "「のように」后接「不死の薬を求める」，举同类事例作比",
+          "confidence": 0.8
+        }
+      ]
+    }
+  ]
+}

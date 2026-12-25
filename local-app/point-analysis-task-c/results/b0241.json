@@ -1,0 +1,44 @@
+{
+  "batch": "b0241",
+  "results": [
+    {
+      "id": "203-2022-reading-04|body|b724",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "打算",
+          "meaning": "打算、有意",
+          "reason": "前接动词基本形「教育する」，与「でもあったのか」搭配表推测的意图",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b1263",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与事实不符，以为……",
+          "meaning": "自以为、自认为",
+          "reason": "「しているつもり」前有「自分では」，表示本人自认为如此而实际未必",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b855",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "打算",
+          "meaning": "打算、有意",
+          "reason": "前接动词基本形「くる」，疑问「つもりか」询问对方意图",
+          "confidence": 0.88
+        }
+      ]
+    }
+  ]
+}

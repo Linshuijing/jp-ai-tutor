@@ -1,0 +1,18 @@
+{
+  "batch": "b0113",
+  "results": [
+    {
+      "id": "203-2009-reading-04|body|b964",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "熟知、很了解的状态",
+          "reason": "「熟知する」为瞬间性动词，接「ている」表示已掌握后的结果状态，非正在进行或习惯",
+          "confidence": 0.88
+        }
+      ]
+    }
+  ]
+}

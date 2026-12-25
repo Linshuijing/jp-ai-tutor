@@ -1,0 +1,70 @@
+{
+  "batch": "b0074",
+  "results": [
+    {
+      "id": "203-2021-translation-01|body|b853",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "别人为我做",
+          "meaning": "（土地）为我们提供",
+          "reason": "主语「土地」为动作主体，省略的受益者是说话人一方，属受益用法",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2019-cloze-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "てください（请求）",
+          "meaning": "请让我说说",
+          "reason": "此处是「聞かせてください」的请求句式，并非表示他人为自己做事的受益用法",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2018-translation-01|body|b539",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "别人为我做",
+          "meaning": "周围的人夸奖我",
+          "reason": "主语「周囲の人」是动作主体，动作指向说话人自己，属受益用法",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2017-cloze-01|body|b312",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "别人为我做",
+          "meaning": "他（为我）讲了话",
+          "reason": "主语「彼」是动作主体，动作指向说话人，属受益用法",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2011-translation-01|body|b950",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "别人为我做",
+          "meaning": "（某物）让我感受到",
+          "reason": "动作主体给说话人带来恩惠，省略的受益者是说话人一方",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

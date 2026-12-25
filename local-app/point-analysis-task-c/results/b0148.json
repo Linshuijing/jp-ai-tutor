@@ -1,0 +1,109 @@
+{
+  "batch": "b0148",
+  "results": [
+    {
+      "id": "203-2026-reading-01|body|b622",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "别人为我做",
+          "meaning": "（身体系统）为我处理掉",
+          "reason": "主语为「システムが」，动作施益于说话人一方，用「てくれます」",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-01|body|b854",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "别人为我做",
+          "meaning": "（果蔬）为我补充",
+          "reason": "主语「野菜や果物が」为施益者，后接「てくれるなら」表假定受益",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-01|body|b1079",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "てください（请求）",
+          "meaning": "请吃",
+          "reason": "「食べてください」是请求句式，非てくれる受益用法，不属本考点",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-04|body|b73",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "てください（请求）",
+          "meaning": "请返回",
+          "reason": "「返してください」为委托请求，非别人为我做的てくれる",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-04|body|b234",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "别人为我做",
+          "meaning": "（猪狗）替我收拾",
+          "reason": "主语「ブタやイヌが」施行动作，受益方为人类一方",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-04|body|b457",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "てくださる（尊敬）",
+          "meaning": "（某团体）告诉了我们",
+          "reason": "「教えてくださった」为くださる过去形，主语为集团，含敬意",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-01|body|b714",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "别人为我做",
+          "meaning": "（特意）为我寻找",
+          "reason": "「探したりしてくれる」主语为对方，动作施益于「私」",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-03|body|b868",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "てください（请求）",
+          "meaning": "请告诉我",
+          "reason": "引用内的「教えてください」是请求，不是てくれる受益句",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

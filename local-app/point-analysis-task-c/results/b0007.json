@@ -1,0 +1,109 @@
+{
+  "batch": "b0007",
+  "results": [
+    {
+      "id": "203-2022-reading-03|body|b718",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "……的东西",
+          "reason": "「共通のものです」为名词句，もの指代前文列举的服装、喜忧等事物",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-04|body|b337",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "感慨回忆过去",
+          "meaning": "过去常……来着",
+          "reason": "「言ったものだ」前接动词た形，回忆过去常有的言行",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-01|body|b92",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "本质感慨",
+          "meaning": "本来就是……",
+          "reason": "「というのは～ものです」前接名词，陈述一般性质倾向",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-01|body|b661",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "本质感慨",
+          "meaning": "本来就是……",
+          "reason": "「というのは～ものです」述说一般本质倾向，非回忆",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-03|body|b123",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "本质感慨",
+          "meaning": "就是……、本来就该",
+          "reason": "「できるというものだ」前接动词连体形，表强烈断定本质",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-01|body|b479",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "……的东西、事物",
+          "reason": "「ものの一つ」前有连体修饰，もの指代具体事物",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-04|body|b58",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "……这种东西",
+          "reason": "「言葉というもの」前接名词，もの指代抽象事物，非感慨",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-04|body|b416",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "……的东西",
+          "reason": "「取り出したものだろう」もの指煮出的东西，后接推测",
+          "confidence": 0.5
+        }
+      ]
+    }
+  ]
+}

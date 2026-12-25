@@ -1,0 +1,44 @@
+{
+  "batch": "b0012",
+  "results": [
+    {
+      "id": "203-2009-reading-01|body|b656",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体事物",
+          "meaning": "……的东西（构成名词「なぐさみもの」）",
+          "reason": "「なぐさみもの」为复合名词，指具体物品，与括号注释「消遣品」对应",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-04|body|b629",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接接续",
+          "meaning": "虽然……但是",
+          "reason": "「ものの」为逆接接续助词，连接前后分句，不属本考点用法",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-04|body|b943",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "比喻等同",
+          "meaning": "就像……一样",
+          "reason": "「ようなものだ」表比喩、等同，非指代、感慨或回忆，不属本考点用法",
+          "confidence": 0.62
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0239",
+  "results": [
+    {
+      "id": "203-2010-reading-02|body|b578",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "只要技术优秀（就）",
+          "reason": "「さえ～ば」提出假定前提，后项为推测判断",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-02|body|b1057",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果试着想一想",
+          "reason": "「考えてみれば」为假定性条件句，后项作评价",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-03|body|b176",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果使用了（断定表达）",
+          "reason": "「用いてあれば」提出假设条件，后项为可能风险",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-03|body|b345",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "其他",
+          "meaning": "必须、不得不",
+          "reason": "固定句型「なければならない」表义务，非条件用法",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b1021",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "其他",
+          "meaning": "越……越……",
+          "reason": "「～ば～ほど」表比例程度，不属恒常/假定条件",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-01|body|b263",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "恒常条件",
+          "meaning": "一看（就）",
+          "reason": "「見れば」表每次看都如此的一般条件，后项为必然结果",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-01|body|b656",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果比较起来",
+          "reason": "「くらべれば」提出比较的假定前提，后项作判断",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-02|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果没有它",
+          "reason": "「なければ」为否定假定条件，后项述其结果",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

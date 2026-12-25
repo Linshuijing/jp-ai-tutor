@@ -1,0 +1,109 @@
+{
+  "batch": "b0211",
+  "results": [
+    {
+      "id": "203-2016-reading-02|body|b816",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "副词固定用法",
+          "meaning": "或许、说不定",
+          "reason": "「もしかしたら」为固定副词，不是假定形たら",
+          "confidence": 0.97
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-04|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "动词もたらす",
+          "meaning": "带来了（变化）",
+          "reason": "「もたらした」是もたらす过去式，非条件たら",
+          "confidence": 0.99
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-04|body|b928",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "动词もたらす",
+          "meaning": "带来的（影响）",
+          "reason": "「もたらした」是もたらす过去式，非条件たら",
+          "confidence": 0.99
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b728",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "推量らしい",
+          "meaning": "似乎、好像",
+          "reason": "「た」＋推量「らしい」，并非たら条件形",
+          "confidence": 0.98
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-01|body|b471",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果……的话",
+          "reason": "「もし…ていたとしたら」提出假定条件",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-03|body|b506",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "动词もたらす",
+          "meaning": "被带来的",
+          "reason": "「もたらされた」为もたらす被动过去，非たら",
+          "confidence": 0.99
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-04|body|b950",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果遇到……",
+          "reason": "接动词过去形＋たら，后项为义务表现，表假定",
+          "confidence": 0.96
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-04|body|b1027",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果天气好转",
+          "reason": "接动词过去形＋たら，后项为意志动作，表假定",
+          "confidence": 0.96
+        }
+      ]
+    }
+  ]
+}

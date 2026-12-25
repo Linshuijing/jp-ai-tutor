@@ -1,0 +1,109 @@
+{
+  "batch": "b0188",
+  "results": [
+    {
+      "id": "203-2010-reading-02|body|b143",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "变化（ようになる）",
+          "meaning": "变得被使用",
+          "reason": "ように直接后接なる，表状态变化",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-02|body|b320",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测（ようだ）",
+          "meaning": "似乎、让人觉得",
+          "reason": "ように后接思われる，为委婉推断",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-02|body|b578",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测（ようだ）",
+          "meaning": "仿佛、误以为",
+          "reason": "后接认知动词錯覚する，表示主观误认，近似推测",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-02|body|b618",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测（ようだ）",
+          "meaning": "看似、好像",
+          "reason": "ようでいて表外观上的判断，非变化非举例",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-02|body|b691",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "变化（ようになる）",
+          "meaning": "变得能懂",
+          "reason": "ように＋なって，表能力状态的变化",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-02|body|b804",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "像……那样的",
+          "reason": "ような后接名词経験，举出代表性事例",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-02|body|b1006",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "变化（ようになる）",
+          "meaning": "变得能够获得",
+          "reason": "ように后接なるのである，表状态变化",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-03|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "7",
+          "label": "愿望、请求",
+          "meaning": "要（像这样）写",
+          "reason": "ように后接言う，表示要求、指示的内容",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}

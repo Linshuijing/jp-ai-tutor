@@ -1,0 +1,109 @@
+{
+  "batch": "b0079",
+  "results": [
+    {
+      "id": "203-2020-reading-03|body|b76",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "现在几乎都在医院进行",
+          "reason": "「現在」加被动持续，描述社会上长期反复的普遍做法",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-03|body|b254",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "平常生活着的",
+          "reason": "「暮らす」是持续动词，テイル表示生活状态的持续",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-03|body|b1018",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经包含在内",
+          "reason": "「入る」是瞬间动词，テイル表示进入后的结果状态",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-03|body|b1105",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "一直认为",
+          "reason": "「思う」为持续性心理动词，テイル表示想法持续",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-04|body|b93",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被制定成的状态",
+          "reason": "「つくる」的被动形，テイル表示做好后的现存状态",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-04|body|b168",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "常常勉强鼓励自己",
+          "reason": "「ところがあった」提示过去反复出现的倾向，非某一瞬间",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-04|body|b243",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "坐着",
+          "reason": "「座る」是瞬间动词，テイル表示动作完成后保持的状态",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-04|body|b353",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正犹豫着",
+          "reason": "「ためらう」是持续动词，テイル加「と」表正在进行的动作",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

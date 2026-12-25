@@ -1,0 +1,109 @@
+{
+  "batch": "b0021",
+  "results": [
+    {
+      "id": "203-2026-reading-02|body|b140",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示具体场所",
+          "meaning": "各种地方、各处",
+          "reason": "「ところに現れる」接助词に表出现所在，指场所",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-02|body|b917",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "部分、点、特征",
+          "meaning": "（两者的）优点、长处",
+          "reason": "「いいところ」指事物好的一面，非具体地点",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-03|body|b350",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "即使……也",
+          "meaning": "即使……也（无济于事）",
+          "reason": "「たところで」为逆接让步句式，不属本考点形式名词用法",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b486",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "然而",
+          "meaning": "然而、可是",
+          "reason": "「ところが」是逆接接续词，非形式名词ところ",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-04|body|b98",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示具体场所",
+          "meaning": "高的地方、高处",
+          "reason": "「高いところ」后接が＋苦手，指空间位置",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-04|body|b161",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示具体场所",
+          "meaning": "悬崖那儿",
+          "reason": "「名词のところで」表示动作进行的场所",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-04|body|b829",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示具体场所",
+          "meaning": "原先展望台那个地方",
+          "reason": "「のところへ帰る」接方向助词へ，指地点",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-02|body|b685",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "即使……也",
+          "meaning": "即使被放进……也",
+          "reason": "「入れられたところで（は）」为逆接让步，非考点形式名词用法",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}

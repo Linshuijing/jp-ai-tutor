@@ -1,0 +1,109 @@
+{
+  "batch": "b0100",
+  "results": [
+    {
+      "id": "203-2013-reading-01|body|b1017",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正混淆着、处于混淆状态",
+          "reason": "混同する为持续性动作，て形连体修饰「人」，表人们持续处于该动作状态",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-02|body|b137",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "配备着、装有",
+          "reason": "備えられる为被动态瞬间动词，ていた表配备后留下的状态",
+          "confidence": 0.78
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-02|body|b196",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "反复地做",
+          "reason": "「屈んでは…また屈んでは」与「繰り返す」搭配，ていた表过去反复",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-02|body|b295",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（做成）呈…样子",
+          "reason": "できている接「大きくて丈夫に」，表制作完成后的状态",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-02|body|b714",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "占据着（多数）",
+          "reason": "占める带结果性，ている修饰「今日」，表已形成并持续的状态",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-02|body|b817",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已成为决定性的",
+          "reason": "なる的て形＋いる，表变化完成后的结果状态",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-02|body|b961",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（状态上）不同着",
+          "reason": "異なる表状态，ている强调现存差异状态，非进行动作",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-03|body|b89",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被左右着、受支配",
+          "reason": "被动「左右される」＋ている，表受某因素制约的持续状态",
+          "confidence": 0.62
+        }
+      ]
+    }
+  ]
+}

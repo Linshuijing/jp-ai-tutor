@@ -1,0 +1,109 @@
+{
+  "batch": "b0057",
+  "results": [
+    {
+      "id": "203-2025-reading-02|body|b605",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "しか～ない（只有）",
+          "meaning": "只（栖息于大雪山）",
+          "reason": "「にしかいない」后接否定「いない」，表限定",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-03|body|b1053",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "しか～ない（只有）",
+          "meaning": "只不过是",
+          "reason": "「でしかない」＝「である＋しかない」，后接否定，表限定",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-01|body|b449",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "しか～ない（只有）",
+          "meaning": "只有一次",
+          "reason": "「一度しかない」接数量词并后接否定，表限定",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-01|body|b868",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "しかない（只好）",
+          "meaning": "只好刻苦用功",
+          "reason": "「励むしかありません」接动词辞书形，表别无他法",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-01|body|b359",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "しか～ない（只有）",
+          "meaning": "只有二者之一",
+          "reason": "「どちらかしかなかった」后接否定，表限定",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b1128",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "しか～ない（只有）",
+          "meaning": "只有那个时期才有",
+          "reason": "「その時にしかない」修饰名词，后接否定「ない」，表限定",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-01|body|b541",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "しか～ない（只有）",
+          "meaning": "不过是",
+          "reason": "「道具でしかない」后接否定，表限定、不过如此",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-04|body|b648",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "しか～ない（只有）",
+          "meaning": "只有三个",
+          "reason": "「3つしかなく」接数量词并后接否定，表限定",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

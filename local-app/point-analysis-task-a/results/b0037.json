@@ -1,0 +1,7 @@
+{"batch":"b0037","results":[
+{"id":"203-2015-cloze-01|blank|q8","judgments":[
+{"slot":"self","usage":"1","label":"程度（ほど～ない）","meaning":"到（开出红花的）程度","reason":"「花ほど咲かせていた」句法不顺，此处宜为まで","confidence":0.25}]},
+{"id":"203-2011-cloze-01|blank|q5","judgments":[
+{"slot":"self","usage":"1","label":"程度（ほど～ない）","meaning":"到了只动手做东西的程度","reason":"「だけのほどに」表程度，句意勉强可通","confidence":0.35}]},
+{"id":"203-2011-cloze-01|blank|q9","judgments":[
+{"slot":"self","usage":"1","label":"程度（ほど～ない）","meaning":"到那种程度（已无区别）","reason":"句首单用ほど不自然，此处宜为もはや","confidence":0.25}]}]}

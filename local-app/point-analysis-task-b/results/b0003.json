@@ -1,0 +1,31 @@
+{
+  "batch": "b0003",
+  "results": [
+    {
+      "id": "203-2013-cloze-01|body|b60",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边适应一边生存",
+          "reason": "「適応する」的ます形去ます接ながら，与「生きている」同主语，两个动作并行",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b517",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边轮换一边完成",
+          "reason": "「取り替える」的ます形去ます接ながら，与「完成していく」同主语職人，动作同时并行",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

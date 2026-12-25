@@ -1,0 +1,109 @@
+{
+  "batch": "b0062",
+  "results": [
+    {
+      "id": "203-2026-cloze-01|body|b136",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "完成、完了",
+          "meaning": "被完全淹没、盖过",
+          "reason": "被动「消される」＋てしまう，强调声音被完全盖住，非后悔",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2026-cloze-01|body|b528",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "会陷入冻僵",
+          "reason": "「てしまいそう」接状态动词，表可能陷入不利结果",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2026-cloze-01|body|b1033",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "竟然变得受冷气困扰",
+          "reason": "「なってしまった」接变化结果，含不如意、意外",
+          "confidence": 0.78
+        }
+      ]
+    },
+    {
+      "id": "203-2024-translation-01|body|b625",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "无意中施加",
+          "reason": "「かけてしまう」接意志动词，表非本意地做出",
+          "confidence": 0.86
+        }
+      ]
+    },
+    {
+      "id": "203-2023-cloze-01|body|b149",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "竟然变得不再是",
+          "reason": "「なくなってしまった」接否定变化，含惋惜、意外",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2023-cloze-01|body|b229",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "陷入消沉",
+          "reason": "「滅入ってしまい」接消极心理动词，表陷入不良状态",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2023-cloze-01|body|b362",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "竟然结束了",
+          "reason": "「終わってしまい」接状态结束，含惋惜、无奈",
+          "confidence": 0.68
+        }
+      ]
+    },
+    {
+      "id": "203-2022-cloze-01|body|b332",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "变得不知该信谁",
+          "reason": "「分からなくなってしまう」接否定变化，表陷入困惑",
+          "confidence": 0.84
+        }
+      ]
+    }
+  ]
+}

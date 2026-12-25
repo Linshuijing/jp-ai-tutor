@@ -1,0 +1,18 @@
+{
+  "batch": "b0041",
+  "results": [
+    {
+      "id": "203-2009-reading-01|body|b44",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "保持原状不变",
+          "meaning": "就那样处于不明白的状态",
+          "reason": "前接形容词「わからない」，表示保持该状态不变",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

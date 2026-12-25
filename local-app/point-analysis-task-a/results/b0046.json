@@ -1,0 +1,9 @@
+{"batch":"b0046","results":[
+{"id":"203-2024-cloze-01|blank|q3","judgments":[
+{"slot":"self","usage":"2","label":"时间上从现在到未来","meaning":"传承下去","reason":"「受け継ぐ＋ていく」表向未来延续；此处宜为てきた","confidence":0.45}]},
+{"id":"203-2018-cloze-01|blank|q6","judgments":[
+{"slot":"self","usage":"2","label":"时间上从现在到未来","meaning":"今后塑造（自己的活法）","reason":"「作る＋ていく」表面向未来的展开","confidence":0.75}]},
+{"id":"203-2017-cloze-01|blank|q10","judgments":[
+{"slot":"self","usage":"3","label":"状态逐渐变化","meaning":"（念头）逐渐涌起","reason":"「沸く＋ていく」表状态朝某方向发展","confidence":0.4}]},
+{"id":"203-2013-cloze-01|blank|q3","judgments":[
+{"slot":"self","usage":"2","label":"时间上从现在到未来","meaning":"保持（体温）下去","reason":"「保つ＋ていく」表维持到将来","confidence":0.6}]}]}

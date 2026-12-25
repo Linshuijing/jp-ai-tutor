@@ -1,0 +1,109 @@
+{
+  "batch": "b0121",
+  "results": [
+    {
+      "id": "203-2015-reading-03|body|b1014",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着回头看一看",
+          "reason": "动词て形＋みる，后接と，表示试做后出现所见结果",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-04|body|b229",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着问一问",
+          "reason": "动词て形＋みる，后接と，表示尝试询问后得知结果",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-04|body|b389",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着查一查",
+          "reason": "动词て形＋みる，后接と，表示试着查证后得到数据",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-03|body|b181",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着探讨一下",
+          "reason": "动词て形＋みる，后接と，表示尝试检讨后有所发现",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-03|body|b291",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着想一想",
+          "reason": "动词て形＋みる修饰必要，表示有必要试着思考",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-04|body|b98",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着重新意识到",
+          "reason": "接动词て形＋みる，后接と，按试做并引出认识理解",
+          "confidence": 0.68
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-04|body|b411",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着凝视审视",
+          "reason": "动词て形＋みる，后接と，表示尝试审视后得出看法",
+          "confidence": 0.94
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-01|body|b314",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着旅行体验",
+          "reason": "动词て形＋みて，表示实际尝试做某事后产生感受",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

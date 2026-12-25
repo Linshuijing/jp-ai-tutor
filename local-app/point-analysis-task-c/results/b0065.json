@@ -1,0 +1,109 @@
+{
+  "batch": "b0065",
+  "results": [
+    {
+      "id": "203-2026-reading-04|body|b271",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "状态·非本考点",
+          "meaning": "像、类似",
+          "reason": "似る为状态动词，似ている固定表性质状态，不属进行、结果或习惯",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-04|body|b326",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "一直紧绷着的",
+          "reason": "張りつめる为瞬间变化动词，ていた表变化后紧绷状态的留存",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-04|body|b677",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "抱着、夹着",
+          "reason": "抱える为持续动词，ている表持续中的动作状态",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-04|body|b986",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "一直期待着",
+          "reason": "期待する为持续心理动词，ていた表过去持续的进行状态",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-04|body|b1081",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已被封好的",
+          "reason": "封のされる为瞬间被动动作，ていた表封口结果的留存",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-04|body|b1160",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "一直保持着抱的姿势",
+          "reason": "ようにしていた表过去持续保持的姿势，属持续状态",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-01|body|b151",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已断言道",
+          "reason": "言い切る为瞬间达成动词，ている表其言论结果的留存",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-01|body|b281",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被混为一谈",
+          "reason": "混同される为瞬间被动动作，ている表被混淆后的状态",
+          "confidence": 0.8
+        }
+      ]
+    }
+  ]
+}

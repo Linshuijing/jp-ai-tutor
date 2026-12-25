@@ -1,0 +1,109 @@
+{
+  "batch": "b0041",
+  "results": [
+    {
+      "id": "203-2021-translation-01|body|b86",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（以土地为对象）成立着、存在着",
+          "reason": "「成り立つ」为状态性动词，て形おり表持续成立的状态，非正在进行",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2021-translation-01|body|b255",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被交易着（的状态）",
+          "reason": "被动「取引されている」描写土地所处的持续状态，而非某一时点正在进行",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2021-translation-01|body|b295",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已成为私有的对象",
+          "reason": "「なる」为瞬间变化动词，なっている表变化结果留存的状态",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2021-translation-01|body|b614",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "加进了（整地劳动）",
+          "reason": "「加わる」为瞬间动词，て形いる表动作结果的状态残留",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2021-translation-01|body|b979",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（水田）一直起着蓄水作用",
+          "reason": "使役＋ていた叙述水田反复、惯常的功能，非某一时刻正在进行",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2021-translation-01|body|b1103",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "至今仍在进行着",
+          "reason": "「今日なお」提示当下持续，行なわれており表动作正在进行",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2020-cloze-01|body|b50",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经放弃（了）",
+          "reason": "「てしまう」＋ている，表动作完了后结果状态的存续",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2020-cloze-01|body|b172",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "处于困窘状态",
+          "reason": "「困る」为状态性动词，困っている表持续的状态而非正在进行的动作",
+          "confidence": 0.5
+        }
+      ]
+    }
+  ]
+}

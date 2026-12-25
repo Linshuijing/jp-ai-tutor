@@ -1,0 +1,44 @@
+{
+  "batch": "b0023",
+  "results": [
+    {
+      "id": "203-2012-cloze-01|body|b1188",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "不仅……而且",
+          "meaning": "不只限于……",
+          "reason": "ばかり前接名词「時」，后接「ではない」构成非限定，与ばかりか同类的「不仅」义",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2012-translation-01|body|b261",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、光",
+          "meaning": "一味地、光是",
+          "reason": "ばかり前接助词に，后接被动惯用句，表动作反复偏向，带消极评价",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2009-translation-01|body|b865",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、光",
+          "meaning": "净是、光是",
+          "reason": "ばかり前接名词「老人」后接が，表限定且带消极语感，非时间或数量用法",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

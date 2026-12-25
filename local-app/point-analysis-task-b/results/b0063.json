@@ -1,0 +1,109 @@
+{
+  "batch": "b0063",
+  "results": [
+    {
+      "id": "203-2022-cloze-01|body|b594",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "完成、完了",
+          "meaning": "（干脆）定下来、决定下来",
+          "reason": "前接他动词连用形「決めて」，表示动作彻底完成、确定下来",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2022-cloze-01|body|b629",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "完成、完了",
+          "meaning": "（最终）定下来",
+          "reason": "「場所に決めてしまう」同表决定的达成、完了，无消极语气",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2022-cloze-01|body|b758",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "（不知不觉）就错过了",
+          "reason": "「知らずに見逃す」含非本意的惋惜语感，与「ありがち」呼应",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2020-cloze-01|body|b308",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "（终究）会变得毫无意义",
+          "reason": "假定推演的消极归结「無意味になる」，带无可奈何的评价",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2020-cloze-01|body|b524",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "（一病）生活就一片漆黑",
+          "reason": "「真っ暗になる」为说话人不愿见到的消极结果，非单纯完成",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2020-cloze-01|body|b861",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "立刻陷入困境",
+          "reason": "「困る」为负面状态，与「不幸」搭配，表令人困扰的结果",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2020-translation-01|body|b861",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "（如今）沦为孩子们的玩具",
+          "reason": "与「今では」呼应，含今昔对比的惋惜，非中性完成",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2019-cloze-01|body|b355",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "结果受到与逮捕相同的对待",
+          "reason": "前项「主張したが」「行かせてもらえず」为不利经过，表无奈遗憾",
+          "confidence": 0.68
+        }
+      ]
+    }
+  ]
+}

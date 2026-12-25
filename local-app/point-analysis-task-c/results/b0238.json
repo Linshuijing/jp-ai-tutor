@@ -1,0 +1,109 @@
+{
+  "batch": "b0238",
+  "results": [
+    {
+      "id": "203-2012-reading-03|body|b1046",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "越…越…",
+          "reason": "「深ければ深いほど」以ば表条件，前项程度变化则后项程度随之变化，属假定条件。",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-04|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "（如果住不了）移居即可",
+          "reason": "「～すればよい」提出假定条件下的对策，属假定条件。",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-04|body|b58",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "偶尔来一下就行",
+          "reason": "「～ばよい」表假定条件下的建议或对策，非恒常反复。",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-04|body|b448",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果考虑…",
+          "reason": "「考えれば」设定假定前提，后项表判断，非恒常反复。",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-01|body|b928",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果住在父母家",
+          "reason": "以ば提出生活状态的前提，后项为由该前提得出的结论。",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-02|body|b37",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "其他",
+          "meaning": "既不…也不…",
+          "reason": "「も～なければ～もない」为并列惯用，并非恒常或假定条件。",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-03|body|b438",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果考虑…",
+          "reason": "「考えれば」设定假定前提，后项作判断，属假定条件。",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-01|body|b90",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果想传达",
+          "reason": "「～ようとすれば」表假设的尝试条件，后项为由此产生的结果。",
+          "confidence": 0.8
+        }
+      ]
+    }
+  ]
+}

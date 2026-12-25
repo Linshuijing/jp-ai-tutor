@@ -1,0 +1,109 @@
+{
+  "batch": "b0166",
+  "results": [
+    {
+      "id": "203-2026-reading-04|body|b201",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "気がつく（注意到）",
+          "meaning": "注意到、察觉到",
+          "reason": "「ことに気づいた」以「に」格承接察觉对象，是自发觉察",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-04|body|b1017",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "気がつく（注意到）",
+          "meaning": "注意到、发觉",
+          "reason": "「あるものに気づいた」用「に」标记觉察对象，属自发察觉",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b1049",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "気がつく（注意到）",
+          "meaning": "注意到、意识到",
+          "reason": "「多様性に気づく」的「に」提示所察觉的内容，非意志性察觉",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-01|body|b393",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "気になる（在意）",
+          "meaning": "觉得、自以为",
+          "reason": "「勉強した気になる」为自发的感觉，并非有意识地介意",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-02|body|b854",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "気がつく（注意到）",
+          "meaning": "意识到、觉察到",
+          "reason": "「間違っていることに気がついた」的「に」格提示觉察对象",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b1036",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "気がつく（注意到）",
+          "meaning": "察觉、注意到",
+          "reason": "「礼を失していたことに気がつき」的「に」格表示所察觉之事",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-04|body|b984",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "気がつく（注意到）",
+          "meaning": "注意到、发觉",
+          "reason": "「自己主張しているのに気づく」的「のに」提示所察觉的内容",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-03|body|b181",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "気がつく（注意到）",
+          "meaning": "被提醒而意识到",
+          "reason": "「気づかされる」为気づく的使役被动态，「ことに」提示觉察对象",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

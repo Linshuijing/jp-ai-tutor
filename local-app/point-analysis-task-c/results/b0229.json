@@ -1,0 +1,109 @@
+{
+  "batch": "b0229",
+  "results": [
+    {
+      "id": "203-2024-reading-04|body|b612",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "并列列举",
+          "meaning": "既有…也有…，并列并存",
+          "reason": "「も～ば～も」句式，前后项并列对照，非条件关系，不属本考点用法",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b1342",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果不…就不行（否定假定）",
+          "reason": "否定形＋ば＋ならぬ的惯用型，前项为假定未成立条件",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-01|body|b400",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果只取一部分的话",
+          "reason": "动词终止形＋ならば，后项为说话人主观判断，属假定条件",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b550",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "必须…（否定假定＋ならない）",
+          "reason": "ない形＋ば＋ならない惯用型，前项为假定性必要条件",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-03|body|b15",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "必须…（否定假定＋ならない）",
+          "reason": "ない形＋ば＋ならない，前项为假定未成立的前提",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-01|body|b187",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果让我说的话",
+          "reason": "使役形＋ば的惯用插入表达，前项为假定前提",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-01|body|b246",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果有电话的话",
+          "reason": "名词＋があれば，后项为基于假定的评价，非恒常规律",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-01|body|b595",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "必须拒绝时（否定假定）",
+          "reason": "ない形＋ば＋ならない修饰名词時，前项为假定条件",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}

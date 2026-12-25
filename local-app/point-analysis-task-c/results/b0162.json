@@ -1,0 +1,109 @@
+{
+  "batch": "b0162",
+  "results": [
+    {
+      "id": "203-2013-reading-01|body|b704",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与推测呼应",
+          "meaning": "大概、恐怕",
+          "reason": "おそらく与句末『ではないかと思う』推测语气呼应",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-02|body|b608",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点用法",
+          "meaning": "无对应呼应副词",
+          "reason": "只有しか…ない否定呼应，非清单副词，不属本考点用法",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-04|body|b65",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与推测呼应",
+          "meaning": "一定、肯定",
+          "reason": "きっと与句末『に違いない』推测语气呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-04|body|b346",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "与否定呼应",
+          "meaning": "绝不",
+          "reason": "決して与否定『よいはずがない』呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-04|body|b590",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点用法",
+          "meaning": "例如",
+          "reason": "たとえば表举例，非たとえ假定，不属本考点用法",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-04|body|b664",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "与否定呼应",
+          "meaning": "绝不、并非",
+          "reason": "決して与否定『わけではない』呼应",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-01|body|b604",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "与假定呼应",
+          "meaning": "如果",
+          "reason": "もし与句末假定『ならば』呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-02|body|b596",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点用法",
+          "meaning": "无对应呼应副词",
+          "reason": "句中今さら…てもしかたがない非清单副词呼应，不属本考点用法",
+          "confidence": 0.7
+        }
+      ]
+    }
+  ]
+}

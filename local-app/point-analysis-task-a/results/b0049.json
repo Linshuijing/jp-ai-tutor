@@ -1,0 +1,5 @@
+{"batch":"b0049","results":[
+{"id":"203-2019-cloze-01|blank|q2","judgments":[
+{"slot":"self","usage":"1","label":"别人为我做","meaning":"（警方）为我方同行","reason":"「てくれる」表他人施惠于我方；此处主语为警方，方向不顺","confidence":0.5}]},
+{"id":"203-2016-reading-02|blank|q28","judgments":[
+{"slot":"self","usage":"1","label":"别人为我做","meaning":"（请您）为我（好好活下去）","reason":"空位为完整句，てくれる无接续位置；仅能按受益方向理解","confidence":0.2}]}]}

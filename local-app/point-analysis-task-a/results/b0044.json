@@ -1,0 +1,7 @@
+{"batch":"b0044","results":[
+{"id":"203-2021-cloze-01|blank|q3","judgments":[
+{"slot":"self","usage":"1","label":"完成、完了","meaning":"（色泽）变得浓郁（的结果）","reason":"「増す＋てしまう」表变化完成","confidence":0.4}]},
+{"id":"203-2017-cloze-01|blank|q11","judgments":[
+{"slot":"self","usage":"2","label":"遗憾、懊悔","meaning":"竟然写了「good」","reason":"含意外、感慨的语气","confidence":0.45}]},
+{"id":"203-2013-cloze-01|blank|q3","judgments":[
+{"slot":"self","usage":"1","label":"完成、完了","meaning":"（把体温）保持住","reason":"「保つ＋てしまう」表完成；此处宜为ておく","confidence":0.3}]}]}

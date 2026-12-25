@@ -1,0 +1,31 @@
+{
+  "batch": "b0032",
+  "results": [
+    {
+      "id": "203-2026-cloze-01|body|b207",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "しか～ない（只有）",
+          "meaning": "只有（西瓜），强调限定",
+          "reason": "「しか」后接否定「なかった」，构成限定唯一选项的呼应句式",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2019-translation-01|body|b789",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "しか～ない（只有）",
+          "meaning": "只有（500人），强调数量之少",
+          "reason": "接数量词「500人」后跟否定「なかった」，为しか～ない限定用法",
+          "confidence": 0.93
+        }
+      ]
+    }
+  ]
+}

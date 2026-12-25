@@ -1,0 +1,70 @@
+{
+  "batch": "b0240",
+  "results": [
+    {
+      "id": "203-2009-reading-02|body|b43",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果……的话",
+          "reason": "ならば接判断性谓语，提出假定前提，后项为疑问性主张，非反复事实",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-02|body|b410",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果有……的话",
+          "reason": "あるならば前接状态谓语，设定假设前提，后项为意志性主张",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-02|body|b1034",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "从……来看的话",
+          "reason": "动词假定形みれば构成惯用「からみれば」，假定某立场作前提",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-03|body|b374",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果有……的话",
+          "reason": "あれば前接名词性状态，主句为过去时断言，属个别假定而非恒常",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-03|body|b775",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "换言之、进一步说",
+          "reason": "言いかえれば等为假定形惯用插入语，仍是设定前提的假定用法",
+          "confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

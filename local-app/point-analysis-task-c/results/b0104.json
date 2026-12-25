@@ -1,0 +1,109 @@
+{
+  "batch": "b0104",
+  "results": [
+    {
+      "id": "203-2012-reading-03|body|b889",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被命名",
+          "reason": "命名される的被动持续，表已完成的命名结果状态",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-03|body|b985",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "紧密相连着",
+          "reason": "结びつく为瞬间性结合，ている表结合的结果状态",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-04|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被污染了",
+          "reason": "汚れる为变化动词，ている表变化后留下的结果状态",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-04|body|b109",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "正逼近",
+          "reason": "迫る为瞬间动词，ている表迫近后的状态；非持续进行",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-04|body|b183",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已确认",
+          "reason": "確認する动作已完成，ている表确认所得结果状态的存续",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-04|body|b332",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被限定",
+          "reason": "限られる为被动瞬间性，ている表受限制的状态",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-04|body|b648",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "位于",
+          "reason": "位置する表所处位置，ている描述位置状态",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-04|body|b873",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在自转",
+          "reason": "自転する为持续性动作，ている表该动作正在进行",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

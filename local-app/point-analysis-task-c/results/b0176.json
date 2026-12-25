@@ -1,0 +1,109 @@
+{
+  "batch": "b0176",
+  "results": [
+    {
+      "id": "203-2021-reading-04|body|b622",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文",
+          "meaning": "正如……那样",
+          "reason": "「そうした」承接前文动作，ように结句，指代前述做法",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-04|body|b811",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "像……一样",
+          "reason": "「まるで」呼应，ように修饰吠える的样子，表比喻",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-02|body|b747",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文",
+          "meaning": "这样的",
+          "reason": "「このような」＋名词，指代前文所述错觉，非列举同类",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-02|body|b859",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "诸如……那样的",
+          "reason": "「というような」＋考え，引出前述内容作概括性举例",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-03|body|b181",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文",
+          "meaning": "如此、这样",
+          "reason": "「このように」作状语，指代前文所述情形",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-04|body|b676",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "像……一样",
+          "reason": "「別人のように」＋改まる，比拟状态而非列举或目的",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-04|body|b986",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "目的",
+          "meaning": "为了不……",
+          "reason": "「見ないようにして」后接有意动作，表目的",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-02|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测",
+          "meaning": "似乎、好像",
+          "reason": "「あるようである」接句节，表委婉推断",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

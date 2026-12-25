@@ -1,0 +1,109 @@
+{
+  "batch": "b0225",
+  "results": [
+    {
+      "id": "203-2010-reading-01|body|b496",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "极端事例（即使…也）",
+          "meaning": "即使……也",
+          "reason": "接名词「時」后，把「母国語で話す時」举为极端事例，含让步语气",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-01|body|b670",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも全面肯定",
+          "meaning": "任何……都",
+          "reason": "「何でも」为疑问词何＋でも，后接可能表达，表全面肯定",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-02|body|b58",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも全面肯定",
+          "meaning": "什么都能",
+          "reason": "「なんでも」即何でも，与可能表达「訳せる」呼应，表全面肯定",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-02|body|b121",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "极端事例（即使…也）",
+          "meaning": "哪怕一个单词也",
+          "reason": "接数量词「一つ」，以最小单位作极端事例，含「连……都」让步语气",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-02|body|b143",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "极端事例（即使…也）",
+          "meaning": "就连日本也",
+          "reason": "接地名「日本」后，举为极端事例，与「使われるようになった」相承",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-02|body|b578",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも全面肯定",
+          "meaning": "无论什么都能",
+          "reason": "「何でも」为疑问词＋でも，后接「できる」，表全面肯定",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-03|body|b534",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "传闻副词",
+          "meaning": "听说、据说",
+          "reason": "句首「何でも」为传闻副词，不属本考点极端事例/举例/全面肯定用法",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-03|body|b826",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "极端事例（即使…也）",
+          "meaning": "即使现在也",
+          "reason": "接时间名词「現在」后，举为极端事例，与「意識下では常に吟味され」呼应",
+          "confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

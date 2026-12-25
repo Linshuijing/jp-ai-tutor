@@ -1,0 +1,109 @@
+{
+  "batch": "b0219",
+  "results": [
+    {
+      "id": "203-2018-reading-03|body|b669",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "极端事例（即使…也）",
+          "meaning": "连中国和日本也（有差异）",
+          "reason": "「日本でも」接名词，表连……也，属极端事例",
+          "confidence": 0.86
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも",
+          "meaning": "任何人（都）",
+          "reason": "「誰でも」为疑问词＋でも表全面肯定",
+          "confidence": 0.98
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b1202",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接接续词",
+          "meaning": "即便如此",
+          "reason": "「それでも」为逆接接续，不属本考点用法",
+          "confidence": 0.96
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b1263",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "极端事例（即使…也）",
+          "meaning": "即使（对方）不明白",
+          "reason": "接否定形「分からない」表让步，即使……也",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-01|body|b879",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも",
+          "meaning": "很多、多少都有",
+          "reason": "「いくらでも」为疑问词＋でも表全面肯定",
+          "confidence": 0.97
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-02|body|b31",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点（までも）",
+          "meaning": "不必说、自不待言",
+          "reason": "「言うまでもない」为まで＋も固定搭配，不属でも考点",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-02|body|b130",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも",
+          "meaning": "什么都、任何",
+          "reason": "「何でも」为疑问词＋でも表全面肯定",
+          "confidence": 0.98
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-02|body|b505",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "举例（…之类）",
+          "meaning": "和服之类（都可以）",
+          "reason": "「着物でも何でも」中「着物でも」接名词表举例",
+          "confidence": 0.78
+        }
+      ]
+    }
+  ]
+}

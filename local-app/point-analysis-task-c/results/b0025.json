@@ -1,0 +1,109 @@
+{
+  "batch": "b0025",
+  "results": [
+    {
+      "id": "203-2012-reading-02|body|b744",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点用法",
+          "meaning": "顺便说一下（转换话题）",
+          "reason": "「ところで」为句首接续词，表转换话题，不属形式名词ところ的用法",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-01|body|b643",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "表示动作阶段",
+          "meaning": "……之后（发现）、结果",
+          "reason": "动词连用形＋た＋ところ，表动作完成后的结果或发现，属动作阶段",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-03|body|b717",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点用法",
+          "meaning": "即使……也",
+          "reason": "「た＋ところで」为逆接让步句式，表即使，不属形式名词ところ考点",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-04|body|b518",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点用法",
+          "meaning": "然而、可是",
+          "reason": "「ところが」为句首逆接接续词，非形式名词ところ的用法",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-02|body|b58",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "部分、点、特征",
+          "meaning": "真实情况、实情",
+          "reason": "「ほんとうのところ」以の＋ところ指名実情，属点/方面用法",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-02|body|b342",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点用法",
+          "meaning": "顺便说一下（转换话题）",
+          "reason": "「ところで」作接续词引出新话题，不属形式名词ところ用法",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b412",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "部分、点、特征",
+          "meaning": "……这一点、……之处",
+          "reason": "「しているところが…面白いところ」均指某一方面、特征点，非场所",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-02|body|b205",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "部分、点、特征",
+          "meaning": "……之处、……这一点",
+          "reason": "「拒むところにその本質がある」接に表抽象的点、方面",
+          "confidence": 0.82
+        }
+      ]
+    }
+  ]
+}

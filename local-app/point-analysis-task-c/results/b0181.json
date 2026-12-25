@@ -1,0 +1,109 @@
+{
+  "batch": "b0181",
+  "results": [
+    {
+      "id": "203-2017-reading-03|body|b757",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "像是要流泪的那种景象",
+          "reason": "「ような」后接名词「光景」，修饰其样态而非列举同类实例，属比况性描述",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b829",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "像……那样的购物袋",
+          "reason": "「ような」直接修饰名词「買い物袋」，以类似事例限定袋子的性质",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-04|body|b28",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "仿佛在象征……一样",
+          "reason": "「かのように」是比况的固定形式，后接状态描写「置かれている」",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-01|body|b104",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "像奔跑一样的速度",
+          "reason": "「ような」修饰名词「速度」，以比喻方式形容速度之快，并非举实例",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-01|body|b269",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "与此相同的（那种）展开",
+          "reason": "「同じような」＋名词「展開」，举出与前例同类的样子来限定",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b179",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测（ようだ）",
+          "meaning": "觉得仿佛……",
+          "reason": "「ような気がする」与「ように思う」同属委婉推断句式，非比喻",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b545",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测（ようだ）",
+          "meaning": "似乎是在揣度……的样子",
+          "reason": "「ようであった」作句末推量，表对当时情形的推测判断",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b871",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "像……之类的事情",
+          "reason": "「というようなこと」以「ような」＋名词列举同类内容，为典型的举例用法",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}

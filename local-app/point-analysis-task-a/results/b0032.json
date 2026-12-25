@@ -1,0 +1,15 @@
+{"batch":"b0032","results":[
+{"id":"203-2019-reading-02|blank|q29","judgments":[
+{"slot":"self","usage":"other","label":"逆接接续词","meaning":"然而、可是","reason":"「ところが」为逆接接续词，不属形式名词ところ的用法","confidence":0.75}]},
+{"id":"203-2017-reading-04|blank|q36","judgments":[
+{"slot":"self","usage":"other","label":"转换话题","meaning":"顺便说、话说","reason":"「ところで」为转换话题的接续词，不属本考点用法","confidence":0.7}]},
+{"id":"203-2015-reading-03|blank|q32","judgments":[
+{"slot":"self","usage":"other","label":"逆接接续词","meaning":"然而、可是","reason":"「ところが」表逆接，与后项「怎么也抓不到」相承","confidence":0.75}]},
+{"id":"203-2015-reading-04|blank|q39","judgments":[
+{"slot":"self","usage":"other","label":"逆接接续词","meaning":"然而、可是","reason":"「ところが」为逆接接续词；此处前后为解说关系","confidence":0.5}]},
+{"id":"203-2014-reading-01|blank|q22","judgments":[
+{"slot":"self","usage":"other","label":"逆接接续词","meaning":"然而、可是","reason":"「ところが」为逆接接续词，此处上下文为宜例","confidence":0.5}]},
+{"id":"203-2014-reading-02|blank|q27","judgments":[
+{"slot":"self","usage":"other","label":"逆接接续词","meaning":"然而、可是","reason":"「ところが」表与前段预想相反的逆接","confidence":0.7}]},
+{"id":"203-2012-cloze-01|blank|q5","judgments":[
+{"slot":"self","usage":"other","label":"逆接接续词","meaning":"然而、可是","reason":"「ところが」与「にもかかわらず」呼应，表逆接","confidence":0.75}]}]}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0066",
+  "results": [
+    {
+      "id": "203-2026-cloze-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "朝这边过来",
+          "reason": "「公園にやってくる」表移动主体向说话人所在处靠近，属空间方向",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2026-cloze-01|body|b338",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "（从庭院）吹过来",
+          "reason": "「庭から吹いてくる」接「から」表起点，风由远处向此处移动",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2026-cloze-01|body|b1104",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从过去到现在",
+          "meaning": "一直污染到现在",
+          "reason": "「汚し続け…てきた」与「続け」呼应，表动作持续至现在",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2025-cloze-01|body|b89",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "离开家来到这里",
+          "reason": "「家を出てきた」表离开起点向现所在处移动，是空间方向用法",
+          "confidence": 0.68
+        }
+      ]
+    },
+    {
+      "id": "203-2025-cloze-01|body|b161",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "（成绩）开始下降",
+          "reason": "「下がってきた」表状态开始出现、朝某方向变化",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2025-cloze-01|body|b915",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "（影子）逐渐偏移起来",
+          "reason": "「少しずつずれてきた」表状态的渐次出现与变化",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2025-translation-01|body|b28",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "（声音）传过来",
+          "reason": "「聞こえてくる」表声音由外传至听者处，属空间方向",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2025-translation-01|body|b386",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "逐渐变得看得见",
+          "reason": "「見えてくる」表视觉状态逐渐成立，非空间位移",
+          "confidence": 0.62
+        }
+      ]
+    }
+  ]
+}

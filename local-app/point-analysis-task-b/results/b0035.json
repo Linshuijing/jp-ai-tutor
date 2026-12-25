@@ -1,0 +1,109 @@
+{
+  "batch": "b0035",
+  "results": [
+    {
+      "id": "203-2026-translation-01|body|b274",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "（当时）正被分析着",
+          "reason": "持续动词「分析する」的被动形后接「ていた」，表过去某时正在持续进行",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2026-translation-01|body|b317",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "（一直）在零星地处理着",
+          "reason": "「扱う」为持续动词，「ていた」表过去一段时间内持续进行的动作",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2026-translation-01|body|b625",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "接受过（那种训练）",
+          "reason": "「訓練を受ける」为瞬间动词，接「ている」表结果状态的存续；前项「研究している」兼表习惯",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2025-cloze-01|body|b41",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "低着头",
+          "reason": "「俯く」为瞬间性姿势动词，接「ている」表动作完成后状态持续",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2025-cloze-01|body|b456",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "粘着、贴着",
+          "reason": "「張りつく」为瞬间动词，接「ている」表贴附结果的持续状态",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2025-cloze-01|body|b524",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "紧贴着（不动）",
+          "reason": "「張りついていて」中顿，瞬间动词「張りつく」＋ている，表贴住不动这一结果状态",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2025-cloze-01|body|b612",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "仍旧贴着",
+          "reason": "「張りつく」＋ている，表贴附状态继续存在，非动作进行",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2025-cloze-01|body|b693",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "坐着",
+          "reason": "「座る」为瞬间性姿势动词，＋ている表坐定后的状态持续",
+          "confidence": 0.75
+        }
+      ]
+    }
+  ]
+}

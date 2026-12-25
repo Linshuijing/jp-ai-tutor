@@ -1,0 +1,109 @@
+{
+  "batch": "b0131",
+  "results": [
+    {
+      "id": "203-2026-reading-01|body|b182",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "（报告）开始出现、陆续出现",
+          "reason": "「出てくる」接动词て形，表示新事物开始显现，非空间移动",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-01|body|b686",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "逐渐衰弱下去",
+          "reason": "「衰える」接てくる，表状态朝着说话时点逐步变化",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-03|body|b231",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "（开门）进来",
+          "reason": "「入ってくる」以面试官为视点，动作向说话人一侧移动",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-03|body|b308",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "走过来",
+          "reason": "「歩いてくる」后接「まで」，表向说话人所在处靠近",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-03|body|b361",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "进来（到房间）",
+          "reason": "「入ってくる」以房内人为视点，表由外向内移动",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-04|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "回到（这里）来",
+          "reason": "「帰ってくる」以父亲所在的家为视点，表向此处返回",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-04|body|b424",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "（坂道）开始显现出来",
+          "reason": "「見えてくる」表视觉上新状态开始出现，非位置移动",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-04|body|b802",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "走着过来的",
+          "reason": "「歩いてきた」以说话人为终点，表移动到此处来",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

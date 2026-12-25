@@ -1,0 +1,109 @@
+{
+  "batch": "b0163",
+  "results": [
+    {
+      "id": "203-2012-reading-04|body|b819",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "与假定呼应",
+          "meaning": "如果、假如",
+          "reason": "「もし」与句末「～としたら」的假定语气前后呼应",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-01|body|b720",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "与否定呼应",
+          "meaning": "绝不、一点也不",
+          "reason": "「決して」后接「できない」这一否定谓语，构成全面否定",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-01|body|b1010",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与推测呼应",
+          "meaning": "也许、说不定",
+          "reason": "「もしかしたら」与句末「のではないだろうか」的推测语气呼应",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-03|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "程度副词非呼应",
+          "meaning": "相当、颇为",
+          "reason": "「かなり」是程度副词，修饰形容词，不属本考点的呼应用法",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-03|body|b226",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "无呼应副词",
+          "meaning": "（句末）也许、或许",
+          "reason": "句中只有形容词「かた苦しい」作修饰语，没有呼应副词",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-04|body|b412",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "样态副词非呼应",
+          "meaning": "目不转睛地、一动不动地",
+          "reason": "「ジッと」是描写动作样态的副词，不是与否定或推测呼应的副词",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-04|body|b879",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "无呼应副词",
+          "meaning": "（句末）也许、或许",
+          "reason": "句末「かもしれない」表示推测，但句中缺少与之呼应的副词",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-01|body|b872",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与推测呼应",
+          "meaning": "恐怕、大概",
+          "reason": "「おそらく」与句末「であろう」的推测语气呼应",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "batch": "b0028",
+  "results": [
+    {
+      "id": "203-2019-reading-02|body|b242",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "应该、理应",
+          "meaning": "应该、理应会",
+          "reason": "动词连体形＋はずだ结句，基于前项事实作推断",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-04|body|b1054",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "应该、理应",
+          "meaning": "本应正确的",
+          "reason": "はずの＋名词作连体修饰，表主观认定的属性，非否定形",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-02|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "应该、理应",
+          "meaning": "本该用惯了的",
+          "reason": "过去式连体形＋はずの＋名词，表主观认定本应如此",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-02|body|b45",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "应该、理应",
+          "meaning": "理应在的",
+          "reason": "はずの＋ところ，连体修饰表主观推测的位置",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-04|body|b346",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "はずがない（不可能）",
+          "meaning": "绝不可能好",
+          "reason": "形容词＋はずがない，与「決して」呼应表强烈否定推断",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

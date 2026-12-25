@@ -1,0 +1,109 @@
+{
+  "batch": "b0044",
+  "results": [
+    {
+      "id": "203-2019-translation-01|body|b383",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "经常看到",
+          "reason": "「よく見ている」接频度副词よく，表日常反复的观察行为",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2019-translation-01|body|b478",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（人们）认为",
+          "reason": "「思っている」表思考状态的持续，非眼前正在进行",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2019-translation-01|body|b514",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（一直）认为，持此看法",
+          "reason": "与「のではないだろうか」呼应，表持续持有的看法状态",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2019-translation-01|body|b857",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经带着意识在做",
+          "reason": "接「すでに」及「から」，表已具备并持续的状态",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2018-cloze-01|body|b44",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "老是说（这种话）",
+          "reason": "「言っている」后接「と」条件，指反复说而言的习惯",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2018-cloze-01|body|b949",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在看（讨论节目）",
+          "reason": "「見ていたら」表正在看电视的过程中，属进行",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2018-cloze-01|body|b1082",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（社会上）存在着",
+          "reason": "「存在している」表存在状态的持续，接身分作定语",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2018-translation-01|body|b413",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "一定是（援助了）",
+          "reason": "「に決まっている」为固定搭配，表既定判断状态",
+          "confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

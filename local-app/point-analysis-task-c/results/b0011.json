@@ -1,0 +1,109 @@
+{
+  "batch": "b0011",
+  "results": [
+    {
+      "id": "203-2012-reading-03|body|b131",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事物",
+          "meaning": "事物；东西",
+          "reason": "「ものの考え方」为固定搭配，もの泛指事物",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-03|body|b271",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "本质感慨",
+          "meaning": "本来就是；往往",
+          "reason": "「知らないものだ」前接非过去动词，表一般倾向",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-01|body|b145",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "回忆过去",
+          "meaning": "过去曾常常……",
+          "reason": "「がまんしたものだ」前接た形，回忆过去习惯",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-02|body|b609",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "本质感慨",
+          "meaning": "本来就是；不过是",
+          "reason": "「何でもないものだ」表事物本质或一般判断",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-02|body|b871",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "本质感慨",
+          "meaning": "本来就是；总是",
+          "reason": "「あるものだ」前接非过去，表普遍事理",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-02|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "东西；事物",
+          "reason": "「外国のもの」前接の，指具体事物",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-02|body|b374",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "回忆过去",
+          "meaning": "过去曾……",
+          "reason": "「想像したものだ」前接た形，表过去习惯",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-01|body|b44",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "东西；……之物",
+          "reason": "「奇怪なもの」「作りあげたもの」均指具体事物",
+          "confidence": 0.8
+        }
+      ]
+    }
+  ]
+}

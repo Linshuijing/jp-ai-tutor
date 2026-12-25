@@ -1,0 +1,109 @@
+{
+  "batch": "b0083",
+  "results": [
+    {
+      "id": "203-2019-reading-04|body|b303",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（颜色）沉稳、处于沉静状态",
+          "reason": "落ち着く为变化性动词，接ている表变化后的状态，非正在进行",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-04|body|b640",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正要做…、即将…",
+          "reason": "意志动词＋（よ）うとする＋ている，表眼下正朝某状态推进",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-04|body|b1024",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "呈现出…颜色（状态）",
+          "reason": "色をする＋ている表外观状态；同句「生み出している」为进行，取前项",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-01|body|b402",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（形）残留着、保留着",
+          "reason": "残る为瞬间性变化动词，接ている表退化后残留的结果状态",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-01|body|b474",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "具备着（攻击性）",
+          "reason": "備える表具备，接ている叙述已具备的状态，非动作进行",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-01|body|b772",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "（过去）一直在努力",
+          "reason": "ていた为过去进行，与「もし…たら」反实条件配合，表当时持续",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-02|body|b18",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "呈…形状、描绘着（曲线）",
+          "reason": "なる、描く接ている表变化结果与呈现的状态，非眼前动作进行",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-02|body|b210",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被规定着、定好了",
+          "reason": "被动形決められる＋ている表规定成立后的结果状态",
+          "confidence": 0.88
+        }
+      ]
+    }
+  ]
+}

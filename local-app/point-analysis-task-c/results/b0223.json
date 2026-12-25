@@ -1,0 +1,109 @@
+{
+  "batch": "b0223",
+  "results": [
+    {
+      "id": "203-2013-reading-04|body|b964",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも全面肯定",
+          "meaning": "无论从哪里",
+          "reason": "「どこ」疑问词后接でも，表任何地点均如此，全面肯定",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-04|body|b986",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "即使是远方故乡、近处邻镇也",
+          "reason": "「でも」接名词并列远与近两处地点，举极端事例表让步",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-04|body|b1037",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも全面肯定",
+          "meaning": "无论从哪里",
+          "reason": "「どこ」＋から＋でも，疑问词后接でも，全面肯定",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-04|body|b1092",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "兼提（也是）",
+          "meaning": "也是神",
+          "reason": "「であり…でもある」为断定并列兼提，不属极端事例、举例或疑问词全面肯定",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-01|body|b213",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "惯用（不言而喻）",
+          "meaning": "不言而喻、不用说",
+          "reason": "「いうまでもない」为固定惯用，由まで＋も构成，非本考点三类用法",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-02|body|b784",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "惯用（始终）",
+          "meaning": "始终、一直",
+          "reason": "「いつまでも」由まで＋も构成，非疑问词＋でも，不属本考点用法",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-02|body|b899",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "惯用（始终）",
+          "meaning": "始终、一直",
+          "reason": "「いつまでも」为まで＋も的惯用表达，非本考点三类用法",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-03|body|b304",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "兼提（也是）",
+          "meaning": "也是（识别、取出）",
+          "reason": "「ことでもある」表断定兼提，与上文并列，非极端事例、举例或疑问词全面肯定",
+          "confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

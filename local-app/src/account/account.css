@@ -1,0 +1,134 @@
+:root {
+  --bg: #f4f4ee;
+  --paper: #fffefa;
+  --paper-2: #f8f8f2;
+  --ink: #193733;
+  --ink-soft: #546862;
+  --ink-faint: #74837e;
+  --line: #d8ded6;
+  --line-soft: #e7ebe4;
+  --accent: #206459;
+  --accent-ink: #144d46;
+  --accent-soft: #e3efea;
+  --hi-red: #b34d34;
+}
+.hi-loading, .hi-gate {
+  min-height: 100vh; min-height: 100dvh; display: grid; place-items: center;
+  padding: clamp(16px,4vw,60px); background: radial-gradient(ellipse at 2% 100%,#dee8df,transparent 64%), #f7f6ef;
+}
+.hi-card {
+  display: grid; grid-template-columns: 1.06fr 1fr; width: min(100%,1080px);
+  border-radius: 26px; box-shadow: 0 25px 80px #15332d14, 0 2px 6px #15332d0a;
+  background: var(--paper); overflow: hidden; border: 1px solid #163b3014;
+}
+.hi-print {
+  display:flex; flex-direction:column; align-items:flex-start;
+  background:#dae4d9 url("./landscape.svg") center 57%/cover;
+  padding:44px 48px 30px;
+}
+.hi-logo {display:inline-flex; align-items:center; gap:12px; letter-spacing:.075em; font: bold 23px/1.3 var(--serif-zh);}
+.hi-logo > span {background:var(--hi-red); color: #fff9ea; font: 600 23px/36px var(--serif-jp); width:34px; text-align:center; border-radius:9px 9px 10px 6px; transform:rotate(-4deg);}
+.hi-motto {margin-top:48px; font: 600 clamp(32px,3.6vw,48px)/1.4 var(--serif-jp); letter-spacing:.06em;}
+.hi-imprint {display:flex; width:100%; justify-content:space-between; margin-top:auto; font-size:12px; letter-spacing:.15em; color:#efefe0;}
+.hi-entry {margin:auto; padding:54px 24px; width:min(100%,388px); min-height:620px; display:flex; flex-direction:column; justify-content:center;}
+.hi-tabs {display:flex; gap:30px; border-bottom:1px solid var(--line);}
+.hi-tabs button, .hi-link, .hi-guest {font:inherit; color:var(--ink-soft); border:0; background:none; padding:0;}
+.hi-tabs button {padding:0 3px 12px; border-bottom:2px solid transparent; margin-bottom:-1px; font-size:15px;}
+.hi-tabs [aria-pressed=true] {color:var(--accent-ink); font-weight:650; border-color:var(--accent);}
+.hi-entry h1 {margin:32px 0 6px; font: bold 32px/1.3 var(--serif-zh); letter-spacing:.035em;}
+.hi-entry p, .hi-dialog p {margin:0 0 24px; font-size:14px; color:var(--ink-soft);}
+.hi-form {display:grid; gap:18px;}
+.hi-form label {display:block; font-size:14px; font-weight:550;}
+.hi-form input, .hi-form select {
+  display:block; width:100%; border:1px solid #cbd4cc; background:#fff; margin-top:6px; border-radius:10px;
+  padding:0 14px; height:46px; font:400 15px var(--sans); color:var(--ink);
+}
+.hi-form input:focus, .hi-form select:focus {outline: 3px solid #20645920; border-color:var(--accent);}
+.hi-form input::placeholder {color:#838f88;}
+.hi-password {position:relative;}
+.hi-password input {padding-right:64px;}
+.hi-password button {position:absolute; right:14px; bottom:12px; font-size:13px;}
+.hi-link, .hi-guest {color:var(--accent-ink); font-size:14px;}
+.hi-link:hover, .hi-guest:hover {text-decoration:underline; text-underline-offset:4px;}
+.hi-submit {position:relative; margin-top:6px; font-size:15px; color:white; background:var(--accent); border:0; border-radius:10px; height:48px; width:100%; font-weight:600;}
+.hi-submit span {position:absolute; right:18px; font-size:20px; top:8px;}
+.hi-submit:hover {background:var(--accent-ink);}
+.hi-submit:disabled {opacity:.65;}
+.hi-form [role=alert], .hi-failure {color:var(--err-ink); font-size:14px; padding:10px 12px; background:var(--err-bg); border-radius:8px;}
+.hi-guest {margin:25px auto 2px;}
+.hi-entry small {text-align:center; color:var(--ink-soft); font-size:12px;}
+.hi-bar, .hi-dialog-head, .hi-secondary, .hi-identity, .hi-person {display:flex; align-items:center; justify-content:space-between; gap:12px;}
+.hi-bar {padding:0 0 15px; border-bottom:1px solid var(--line);}
+.hi-person {background:var(--paper); border:1px solid var(--line); padding:6px 12px; color:var(--ink); border-radius:40px; font-size:14px;}
+.hi-person span {max-width:10em; text-overflow:ellipsis; overflow:hidden; white-space:nowrap;}
+.hi-person b {background:#dae9dd; display:grid; place-items:center; border-radius:50%; width:28px; height:28px;}
+.hi-sync {font-size:12px; color:var(--ink-soft);}
+.hi-sync::before {content:""; display:inline-block; background:#54846f; width:7px; height:7px; border-radius:50%; margin:0 6px 1px 0;}
+.hi-sync.saving::before {background:#cb892d;}
+.hi-sync.error::before {background:#be4624;}
+.hi-dialog {width:min(420px,92vw); color:var(--ink); border:0; padding:28px; background:var(--paper); border-radius:20px; box-shadow:var(--shadow-3);}
+.hi-dialog::backdrop {background:#132e2a66; backdrop-filter:blur(4px);}
+.hi-dialog h2 {margin:0; font-size:21px;}
+.hi-dialog p {margin:12px 0 20px;}
+.hi-secondary {border-top:1px solid var(--line); padding-top:18px; margin-top:22px;}
+.hi-secondary button:last-child {color:var(--hi-red);}
+.hi-failure button {color:var(--err-ink); padding:6px; border:0; background:none; text-decoration:underline;}
+.page:not(.chat-open) {max-width:1040px; padding-top:22px;}
+.page .toolbar {background:#f4f4eef5; gap:8px; margin-bottom:22px;}
+.page .view-switch {border:0; border-radius:0; padding:0; background:transparent; gap:3px;}
+.page .view-switch button {font-size:14px; padding:8px 12px; border-radius:9px;}
+.page .view-switch button.on {background:var(--accent-ink); color:white; box-shadow:none;}
+.page .toolbar .chip {border-radius:9px; padding:6px 11px;}
+.page .toolbar .view-switch {width:100%;}
+.page .view-switch button:last-child {margin-left:auto;}
+.page .paper {max-width:880px; margin-inline:auto;}
+.page .jr-banner {
+  border-radius:16px; overflow:hidden; padding:22px 32px; margin:0 0 20px;
+  background:linear-gradient(90deg,#e5ebe1 0%, #e5ebe1 38%,transparent 78%), url("./landscape.svg") right 51% / 64% auto no-repeat, #e5ebe1;
+}
+.jr-banner h1 {font:600 30px/1.4 var(--serif-zh); margin:4px 0;}
+.jr-banner p {font-size:14px; color:var(--ink-soft); margin:0;}
+.page .jr-banner progress {width: min(40%,265px); height:6px; margin:0;}
+.page .jr nav button {padding:10px 12px;}
+.page .jr nav button[aria-current=true] {background:#e7f0ea; border-color:#c5dace;}
+.page .jr-paper button[aria-pressed=true]:not([data-state=bad]) {border-color:var(--accent);}
+.page .jr .jr-levels button[aria-pressed=true] {border-color:var(--accent-ink); color:white; background:var(--accent-ink);}
+.page .jr-layout {grid-template-columns:240px minmax(0,1fr); gap:22px;}
+.page .jr-body {line-height:2.05; font-size:19px;}
+.page .jr-caption {color:var(--hi-red);}
+.page .jr-quote {border-left:3px solid #9ab8a4; padding-left:18px;}
+@media(max-width:925px) {
+  .page .view-switch {display:grid; grid-template-columns:repeat(5,minmax(0,1fr));}
+  .page .view-switch button {white-space:nowrap; padding:9px 1px; font-size:13px; text-overflow:ellipsis; overflow:hidden;}
+  .page .view-switch button:last-child {margin-left:0;}
+}
+@media(max-width:780px) {
+  .hi-gate {padding:0; align-items:start; background:var(--paper);}
+  .hi-card {display:block; border:0; box-shadow:none; border-radius:0;}
+  .hi-print {height:clamp(132px,30vw,215px); padding:24px; background:linear-gradient(90deg,#e2e9dd 0%,#e2e9ddcc 24%,transparent 65%), url("./landscape.svg") right 52% / 83% auto no-repeat;}
+  .hi-motto, .hi-imprint {display:none;}
+  .hi-entry {min-height:0; padding:28px 24px 40px; max-width:440px;}
+  .hi-entry h1 {margin-top:22px; font-size:28px;}
+  .hi-form input, .hi-form select {font-size:16px;}
+  .hi-logo {font-size:20px; gap:8px;}
+  .hi-logo > span {font-size:19px; width:29px; line-height:31px;}
+  .hi-person span {display:none;}
+  .hi-person {padding:4px 8px; gap:6px;}
+  .hi-bar {padding-bottom:12px;}
+  .hi-identity {gap:7px;}
+  .page .toolbar {position:static; margin-bottom:14px;}
+  .page .jr-banner {padding:14px 18px; background-size:auto,76% auto,auto;}
+  .jr-banner h1 {font-size:24px;}
+  .jr-banner p {font-size:12px;}
+  .page .jr-body {font-size:17px;}
+}
+@media(max-width:730px) {
+  .page .jr-layout {grid-template-columns:minmax(0,1fr); gap:12px;}
+}
+@media(max-width:480px) {
+  .page:not(.chat-open) {padding-top:14px; padding-inline:14px;}
+  .page:not(.chat-open) .toolbar {margin-inline:-14px; padding-inline:14px;}
+  .page .jr-banner {background-image:linear-gradient(90deg,#e5ebe1 0%,#e5ebe1 35%,transparent 85%),url("./landscape.svg"); background-size:auto,86% auto;}
+  .hi-dialog {padding:20px;}
+}
+

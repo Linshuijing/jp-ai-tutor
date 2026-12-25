@@ -1,0 +1,109 @@
+{
+  "batch": "b0194",
+  "results": [
+    {
+      "id": "203-2018-reading-02|body|b672",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "传闻（据说……）",
+          "meaning": "据说……",
+          "reason": "接简体句「いる」后，句尾そうだ表传闻",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-02|body|b778",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "传闻（据说……）",
+          "meaning": "据说……",
+          "reason": "前接简体「多い」，句尾そうだ表传闻",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-02|body|b571",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "传闻（据说……）",
+          "meaning": "据说……",
+          "reason": "「なのだそうだ」前接简体判断句，表传闻",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-02|body|b636",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "传闻（据说……）",
+          "meaning": "据说……",
+          "reason": "「ないのだそうだ」接简体否定，传闻用法",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b64",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "传闻（据说……）",
+          "meaning": "据说……",
+          "reason": "「からなのだそうだ」前为简体句，句尾表传闻",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b159",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "传闻（据说……）",
+          "meaning": "据说……",
+          "reason": "接动词简体「並ぶ」＋のだそうだ，表传闻",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b372",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "传闻（据说……）",
+          "meaning": "据说……",
+          "reason": "「意味なのだそうだ」接名词判断句简体，表传闻",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-01|body|b87",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "指示副词",
+          "meaning": "那样地、如此",
+          "reason": "そう为指示副词修饰なる，不属样态或传闻用法",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

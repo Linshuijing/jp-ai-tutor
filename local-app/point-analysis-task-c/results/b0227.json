@@ -1,0 +1,57 @@
+{
+  "batch": "b0227",
+  "results": [
+    {
+      "id": "203-2009-reading-02|body|b984",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接接续词",
+          "meaning": "即便如此",
+          "reason": "「それでも」整体作逆接接续词连接前句，不接名词也不接疑问词，不属本考点用法",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-02|body|b1034",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "表示举例",
+          "meaning": "也算是……",
+          "reason": "接名词「生きがい」＋でもある，与前面的「であり」并列，提示另一项，属举例性提示",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-03|body|b121",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "表示举例",
+          "meaning": "可以说是……之类",
+          "reason": "「とでもいう」接在名词性短语后，举出一种称法，属举例用法",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-03|body|b183",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも（全面肯定）",
+          "meaning": "无论哪里、无论何时",
+          "reason": "「どこ」「いつ」疑问词后接でも，表全面肯定，句中并列使用",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

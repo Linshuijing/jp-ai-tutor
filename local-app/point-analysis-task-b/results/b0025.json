@@ -1,0 +1,109 @@
+{
+  "batch": "b0025",
+  "results": [
+    {
+      "id": "203-2021-translation-01|body|b537",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度（ほど～ない）",
+          "meaning": "并不那么……",
+          "reason": "「それほど」＋否定谓语「執着はない」，程度比较句式，非约数",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2020-cloze-01|body|b395",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度（ほど～ない）",
+          "meaning": "并不那么……",
+          "reason": "「それほど」后接否定「意味しない」，为程度比较否定",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2019-translation-01|body|b22",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "大约",
+          "meaning": "大约、左右",
+          "reason": "「30年ほど」接数量词，表约数",
+          "confidence": 0.97
+        }
+      ]
+    },
+    {
+      "id": "203-2019-translation-01|body|b338",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度（ほど～ない）",
+          "meaning": "达到……的程度",
+          "reason": "前接动词短语「乗り出す」，后接名词修饰，表程度而非否定比较",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2018-translation-01|body|b36",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度（ほど～ない）",
+          "meaning": "没有比这更……的",
+          "reason": "「これほど…もない」以否定形式表最高程度",
+          "confidence": 0.78
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b389",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度（ほど～ない）",
+          "meaning": "不至于到……的程度",
+          "reason": "「感じるほど」后接否定「背負いこまず」，程度＋否定",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b550",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "越……越……",
+          "meaning": "越……就越……",
+          "reason": "「なればなるほど」为ば形＋ほど的反复呼应句",
+          "confidence": 0.96
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b857",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "越……越……",
+          "meaning": "越是……就越……",
+          "reason": "「人ほど」接名词表比例递进，虽无ば形但同属越……越句式",
+          "confidence": 0.58
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0073",
+  "results": [
+    {
+      "id": "203-2022-reading-03|body|b26",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "蒙受着、得天独厚地拥有",
+          "reason": "恵まれる为瞬间性动词，接ている表结果状态，非正在进行",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b173",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在起作用",
+          "reason": "働く为持续动作动词，接ている表动作持续进行",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b233",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "来源于、起因于",
+          "reason": "来る接ている表已然到达后的持续状态，此处指来源关系",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b350",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "变得……了，呈……状态",
+          "reason": "なる接ている表变化完成后的结果状态，且后接ほど厚く",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b613",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在逐渐趋于一样",
+          "reason": "一様化する为变化动词，受「次第に」修饰，表变化正在进行",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b787",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "来源于、出于",
+          "reason": "来る接ている表已然成立后的持续状态，表来源",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b994",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在发挥着作用",
+          "reason": "働く为持续动词，接ている表作用持续进行",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b1030",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "构成了、形成了",
+          "reason": "成す带を，接ている表形成后的状态，非动作进行",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}

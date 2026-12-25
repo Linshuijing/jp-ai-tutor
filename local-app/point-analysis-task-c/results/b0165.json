@@ -1,0 +1,70 @@
+{
+  "batch": "b0165",
+  "results": [
+    {
+      "id": "203-2009-reading-02|body|b879",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "与假定呼应",
+          "meaning": "即使、纵然……也",
+          "reason": "「たとえ」与后项「～であっても」的让步假定相呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-02|body|b1034",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "无呼应副词",
+          "meaning": "或许、也许（仅表推测）",
+          "reason": "句中只有推测助动词「かもしれない」，无「きっと」等呼应副词，不属本考点用法",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-03|body|b955",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "无呼应副词",
+          "meaning": "无呼应副词，为普通陈述",
+          "reason": "「刻々」「その代わり」均为修饰语或接续，不与句末语气构成呼应，不属本考点用法",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-04|body|b183",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "与否定呼应",
+          "meaning": "并不特别、格外不",
+          "reason": "「格別」后接「厳しいわけではあるまい」的否定判断，构成否定呼应",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-04|body|b964",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "无呼应副词",
+          "meaning": "或许、也许（仅表推测）",
+          "reason": "仅「そうした」「なんか」等，无推测呼应副词，句末「かもしれない」单用，不属本考点用法",
+          "confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

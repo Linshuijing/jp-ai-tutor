@@ -1,0 +1,109 @@
+{
+  "batch": "b0221",
+  "results": [
+    {
+      "id": "203-2015-reading-02|body|b253",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点用法",
+          "meaning": "到那时也……",
+          "reason": "此处是「それまで」＋も，属まで的用法，不是「でも」",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b1035",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "无论是笔尖还是铅笔都……",
+          "reason": "名词＋でも＋名词＋でも并列，提示各类均适用",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b500",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "表示举例",
+          "meaning": "到海边的别墅之类的地方",
+          "reason": "接名词后表不确定的举例，暗示随便一处",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-04|body|b143",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "即使现在也……",
+          "reason": "「今でも」提示时间上的极端例，含即使…也",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-04|body|b858",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "即使现在也……",
+          "reason": "同为「今でも」，名词＋でも提示极端时间",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-02|body|b824",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接接续词",
+          "meaning": "尽管如此",
+          "reason": "「それでも」是逆接接续词，非本考点用法",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-04|body|b411",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも",
+          "meaning": "不管谁、任何人",
+          "reason": "「だれでも」疑问词＋でも，表全面肯定",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-04|body|b758",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点用法",
+          "meaning": "用……（手段、工具）",
+          "reason": "「でもって」是手段格复合助词，非「でも」",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

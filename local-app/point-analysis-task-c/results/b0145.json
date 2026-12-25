@@ -1,0 +1,18 @@
+{
+  "batch": "b0145",
+  "results": [
+    {
+      "id": "203-2021-reading-03|body|b339",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "我为别人做",
+          "meaning": "男性为女性拿行李（施惠）",
+          "reason": "持って＋あげる，主体为他人做受益动作；非谦让さしあげる",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

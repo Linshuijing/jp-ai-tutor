@@ -1,0 +1,109 @@
+{
+  "batch": "b0232",
+  "results": [
+    {
+      "id": "203-2019-reading-03|body|b231",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "只要稍微一抬头（就会…）",
+          "reason": "动词「上げる」假定形接后续「ことになる」，假设某动作一发生即导致结果",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-03|body|b276",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "一旦习惯了的话",
+          "reason": "「慣れてくる」假定形＋後項可能表現，设定条件后导出结果",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-04|body|b821",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "试着想一想（的话）",
+          "reason": "「考えてみれば」为动词假定形构成的惯用条件句，非恒常反复",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-04|body|b956",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "这样看来的话",
+          "reason": "「見てくれば」接「このように」，以假定形提示前提，后接判断",
+          "confidence": 0.68
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-01|body|b899",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "从表面积来说",
+          "reason": "「からすれば」为名词＋から＋假定形的惯用前提表达，属假定条件",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-02|body|b169",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "假定条件",
+          "meaning": "如果不打扫（就不行）",
+          "reason": "「なければならない」中「ない」的假定形提示否定条件，后接「ならない」",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-02|body|b512",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "传闻依据",
+          "meaning": "据妻子说",
+          "reason": "「によれば」为传闻的固定表达，不属恒常条件或假定条件",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-03|body|b16",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "并列否定",
+          "meaning": "既没有…也没有…",
+          "reason": "「も～ば～も」为并列句式，前项非条件，不属本考点用法",
+          "confidence": 0.5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "batch": "b0007",
+  "results": [
+    {
+      "id": "203-2013-translation-01|body|b351",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "（人生是）怎样的事物",
+          "reason": "「どういうものか」中もの作形式名词指代事物，疑问词修饰，无感慨语气",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2013-translation-01|body|b907",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "……的东西／事物",
+          "reason": "前接动词连体形「支配する」，もの作名词指代事物；后一处「知識に過ぎないもの」同",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2012-translation-01|body|b513",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点用法",
+          "meaning": "难道没有……吗（表愿望）",
+          "reason": "「ないものだろうか」表祈愿推测，不属指代、本质感慨、感慨或たものだ回忆",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}

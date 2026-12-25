@@ -1,0 +1,109 @@
+{
+  "batch": "b0018",
+  "results": [
+    {
+      "id": "203-2017-reading-04|body|b929",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "不必",
+          "meaning": "不必、没必要",
+          "reason": "动词连体形＋ことはない，句尾表无必要",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b19",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……的事（经历、事实）",
+          "reason": "「経験してきたこと」「考えてみたこと」均以连体形＋こと指代事件经验",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b453",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "感叹（ことだ）",
+          "meaning": "真是……啊",
+          "reason": "形容词＋ことですな表句尾感叹，不属本考点用法",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b512",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "ことになる",
+          "meaning": "决定为、结果变成",
+          "reason": "连体形＋ことになった表决定结果，不属本考点用法",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b816",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "ことになる",
+          "meaning": "得以、结果变成",
+          "reason": "动词连体形＋ことになった表事态结果，不属本考点用法",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b871",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……这件事",
+          "reason": "「～こと、～ということ」并列作「話す」的宾语，名词化事件",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "ことになる",
+          "meaning": "结果就变成……",
+          "reason": "两处均为连体形＋ことになり，表事态结果，不属本考点用法",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b457",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "是……时候的事",
+          "reason": "「行ったときのことです」以こと指代前述事件作谓语",
+          "confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

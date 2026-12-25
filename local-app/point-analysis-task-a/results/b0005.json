@@ -1,0 +1,7 @@
+{"batch":"b0005","results":[
+{"id":"203-2011-cloze-01|usage|q15","judgments":[
+{"slot":"passage","usage":"1","label":"同时进行","meaning":"一边逐个更换（一边完成雕刻）","reason":"「取り替える」连用形＋ながら，与后项动作并行","confidence":0.9},
+{"slot":"A","usage":"2","label":"逆接（～ながらも）","meaning":"虽然不情愿（还是做）","reason":"「いやいや」＋ながら，表让步","confidence":0.8},
+{"slot":"B","usage":"1","label":"同时进行","meaning":"一边打工（一边坚持到毕业）","reason":"两动作同时进行，主语一致","confidence":0.95},
+{"slot":"C","usage":"2","label":"逆接（～ながらも）","meaning":"虽然知道（却一直撒谎）","reason":"动词连用形＋ながら，前后相反","confidence":0.9},
+{"slot":"D","usage":"2","label":"逆接（～ながらも）","meaning":"虽然在一起（却总争吵）","reason":"「いる」连用形＋ながら，前后相反","confidence":0.85}]}]}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0089",
+  "results": [
+    {
+      "id": "203-2015-cloze-01|body|b537",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "像树一样",
+          "reason": "前接名词「木の」，构成「Nのように」，后接「なり」表状态，属比况而非能力变化",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b915",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测（ようだ）",
+          "meaning": "似乎、好像",
+          "reason": "「ように」后接「思えた」，为委婉推断句式，非比喻或目的",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b1011",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测（ようだ）",
+          "meaning": "感觉好像……",
+          "reason": "「ような」后接「気がした」，构成委婉推断，不接意志动作也非变化",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b1176",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "像……那样",
+          "reason": "「あとのように」修饰后面的状语动作，表比况方式，非目的",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2014-cloze-01|body|b446",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "变化（ようになる）",
+          "meaning": "变得……了",
+          "reason": "「ように」直接后接「なった」，前接动词辞书形，表状态变化",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2014-translation-01|body|b547",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文（正如……那样）",
+          "meaning": "这样的",
+          "reason": "「このような」＋名词，指代前述样态而非举例，接近指示前文",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2014-translation-01|body|b1090",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文（正如……那样）",
+          "meaning": "这样的",
+          "reason": "「このような」修饰名词，回指前文所述状况，非列举同类例",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2013-cloze-01|body|b60",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文（正如……那样）",
+          "meaning": "那样的",
+          "reason": "「そのような」＋名词，指代前述场所类型，属指示而非举例",
+          "confidence": 0.45
+        }
+      ]
+    }
+  ]
+}

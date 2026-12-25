@@ -1,0 +1,7 @@
+{"batch":"b0052","results":[
+{"id":"203-2021-cloze-01|blank|q1","judgments":[
+{"slot":"self","usage":"other","label":"感觉（気がする）","meaning":"总觉得（像是…）","reason":"「ような気がする」表感觉，不属本考点五词组","confidence":0.45}]},
+{"id":"203-2014-cloze-01|blank|q8","judgments":[
+{"slot":"self","usage":"1","label":"気がつく（注意到）","meaning":"注意到（某件事）","reason":"「あることに気がつく」＝察觉到，属注意到","confidence":0.9}]},
+{"id":"203-2012-reading-02|blank|q26","judgments":[
+{"slot":"self","usage":"1","label":"気がつく（注意到）","meaning":"没有察觉地","reason":"「気づかずに」是気づく的否定，表未察觉","confidence":0.75}]}]}

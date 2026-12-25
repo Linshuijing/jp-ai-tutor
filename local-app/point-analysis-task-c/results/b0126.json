@@ -1,0 +1,109 @@
+{
+  "batch": "b0126",
+  "results": [
+    {
+      "id": "203-2020-reading-03|body|b254",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "完成、完了",
+          "meaning": "（死）消失了、不复存在",
+          "reason": "接「なくなる」表状态变化完成，句末「なのです」为客观陈述",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-03|body|b520",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "竟变成了异常，令人遗憾",
+          "reason": "「なのに」转折，负面变化「異常になる」＋てしまう表惋惜",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-03|body|b868",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "不由自主地回嘴了（带懊悔）",
+          "reason": "「思わず」提示无意中做出，てしまう表后悔",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-02|body|b242",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "完成、完了",
+          "meaning": "完全适应到底",
+          "reason": "「しきる」表彻底，てしまう强调动作完成",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-02|body|b852",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "终归会沦为奴隶（不如意）",
+          "reason": "假设句中的负面结果「奴隷になる」，てしまう表无奈、遗憾",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-04|body|b58",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "无奈不得不背负",
+          "reason": "「いや応なしに」表不情愿，てしまう表无奈",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-04|body|b136",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "完成、完了",
+          "meaning": "必然会反映出来",
+          "reason": "客观陈述「反映する」，てしまう表结果完成，无懊悔语气",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-01|body|b144",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "彻底丧失了（令人痛惜）",
+          "reason": "「徹底的に喪失する」负面动作＋てしまった，表遗憾",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}

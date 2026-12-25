@@ -1,0 +1,109 @@
+{
+  "batch": "b0096",
+  "results": [
+    {
+      "id": "203-2015-reading-04|body|b143",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（处于）确信的状态",
+          "reason": "「確信する」为心理瞬间动词，ている表该状态持续，非正在进行",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-04|body|b460",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经变成（的状态）",
+          "reason": "「変わる」为瞬间变化动词，ている表变化后结果状态的存续",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-04|body|b858",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "具有（着）",
+          "reason": "「持つ」ている形表保有状态，非动作进行；主语为文章",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-04|body|b988",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经成为（常识）",
+          "reason": "「常識になる」瞬间变化，ている表变化结果状态的持续",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-01|body|b471",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "（一直）在支配着",
+          "reason": "「もし…としたら」假设下，ていた表过去某时持续的支配行为",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-01|body|b647",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（处于）自负、自认",
+          "reason": "「自負する」心理动词，ている表心理状态的持续",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-02|body|b113",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "具有（过）",
+          "reason": "「持つ」ていた表过去保有状态，非进行或反复",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-02|body|b180",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经复兴起来",
+          "reason": "「よみがえる」为瞬间动词，ている表变化结果的存续",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0106",
+  "results": [
+    {
+      "id": "203-2011-reading-01|body|b876",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "结果状态",
+          "meaning": "（孩子）在增多",
+          "reason": "「増える」为变化动词，ている表变化结果状态的持续，非具体动作进行",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-02|body|b195",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "结果状态",
+          "meaning": "（感到）满足",
+          "reason": "「満足する」为瞬间变化动词，ている表变化后所保持的状态",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-02|body|b378",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "正在进行",
+          "meaning": "正在追求",
+          "reason": "「求める」为持续性动作动词，ている表该动作正在进行",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-02|body|b544",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "结果状态",
+          "meaning": "（从中）找到了",
+          "reason": "「見いだす」为瞬间动词，ている表动作完成后的结果状态",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-02|body|b609",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "正在进行",
+          "meaning": "正看着",
+          "reason": "「見る」为持续动作动词，后接「と」表正在看时的情形",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-02|body|b751",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "结果状态",
+          "meaning": "已经觉察到",
+          "reason": "「気づく」为瞬间动词，ている表觉察这一结果状态的持续",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-02|body|b811",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "正在进行",
+          "meaning": "正认为、看作",
+          "reason": "「考える」为持续动词，ている表持有某种看法这一持续动作",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-03|body|b588",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "结果状态",
+          "meaning": "拥有（理想）",
+          "reason": "「持つ」表获得，ている表持有这一结果状态的持续",
+          "confidence": 0.75
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0122",
+  "results": [
+    {
+      "id": "203-2012-reading-01|body|b879",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "想试着审视、试着关注",
+          "reason": "「てみたい」接动词连用形，表说话人想试做某动作",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-02|body|b62",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着追溯一下",
+          "reason": "「てみる」＋と，前接动作动词，表试着做并引出结果",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-03|body|b404",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着接触之后",
+          "reason": "「接して」为动作动词连用形，后接「みると」表试做后得出发现",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-01|body|b313",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着问了一下",
+          "reason": "「聞いてみた」接动作动词连用形，后接逆接「が」，表试做",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-02|body|b609",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着抓住看看",
+          "reason": "「とらえてみる」＋と，前为动作动词，表试做后转向结果",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-01|body|b199",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着去旅行就会明白",
+          "reason": "「旅行してみる」＋と，动作动词后表通过试做获得认识",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-01|body|b449",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着先说一遍",
+          "reason": "「言ってみてから」为连用形＋てみる，表试做后再进行下一动作",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-02|body|b1057",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着想一想的话",
+          "reason": "「考えてみれば」为动作动词＋てみる，表试着一想",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

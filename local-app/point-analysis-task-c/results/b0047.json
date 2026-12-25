@@ -1,0 +1,109 @@
+{
+  "batch": "b0047",
+  "results": [
+    {
+      "id": "203-2014-reading-04|body|b627",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度",
+          "meaning": "到……的程度",
+          "reason": "「まけぬほど＋正確に」，用程度句修饰状态，非比较句式，属程度用法",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度",
+          "meaning": "比不上……那样",
+          "reason": "「日本ほど…少ない」即AはBほど～ない比较句式，表程度基准",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-01|body|b425",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度",
+          "meaning": "到了……的程度",
+          "reason": "「言えるほど」后接程度修饰，表达到某种程度，非比较、非约数",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-03|body|b985",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度",
+          "meaning": "到了无法比拟的程度",
+          "reason": "「ならぬほど＋密接に」以程度句修饰副词，属程度用法",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-03|body|b1046",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "越……越……",
+          "meaning": "越……越……",
+          "reason": "「深ければ深いほど」正是ば～ほどの呼应句式",
+          "confidence": 0.98
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-01|body|b271",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度",
+          "meaning": "甚至到了……的地步",
+          "reason": "「いるほどだ」句末表程度，说明事态达到的程度",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-03|body|b653",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "其他",
+          "meaning": "的确、果然",
+          "reason": "「なるほど」为独立副词，不属ほど的程度、约数、越……越用法",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-04|body|b875",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "程度",
+          "meaning": "这么、如此（表程度）",
+          "reason": "「これほどの＋形容词」表程度量，近程度用法，但非比较句式",
+          "confidence": 0.5
+        }
+      ]
+    }
+  ]
+}

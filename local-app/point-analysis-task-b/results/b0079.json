@@ -1,0 +1,109 @@
+{
+  "batch": "b0079",
+  "results": [
+    {
+      "id": "203-2025-cloze-01|body|b669",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "気がつく（注意到）",
+          "meaning": "忽然注意到、察觉",
+          "reason": "「ふと」加「気づいて」，前接副词，表示无意志的察觉，属気がつく",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2024-cloze-01|body|b535",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "気にする（介意）",
+          "meaning": "在意、放在心上",
+          "reason": "「を気にする」带宾格助词，前接名词，是有意识地介意，非自发",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2023-cloze-01|body|b683",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "気がつく（注意到）",
+          "meaning": "察觉、注意到",
+          "reason": "「気づかずに」否定连用形修饰后项，前接对象「周囲」，表未察觉",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b72",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "気がつく（注意到）",
+          "meaning": "察觉到",
+          "reason": "「気づかぬ」否定形修饰名词，前接「に」表对象，属察觉义",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b207",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "気がつく（注意到）",
+          "meaning": "没有察觉、未注意到",
+          "reason": "「気づかずにいる」前接「に」格，表持续未察觉的状态",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b678",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "気がつく（注意到）",
+          "meaning": "没有注意到",
+          "reason": "「気づかない」前接「のに」引导的对象内容，属察觉义",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b772",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "気がつく（注意到）",
+          "meaning": "意识到、察觉",
+          "reason": "「ことに気づき」前接「ことに」，连用形中顿，表察觉某事实",
+          "confidence": 0.94
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b537",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "気がつく（注意到）",
+          "meaning": "回过神来、察觉时",
+          "reason": "「気づいたら」为察觉义的たら形，表意识到某状态",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

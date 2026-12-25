@@ -1,0 +1,109 @@
+{
+  "batch": "b0190",
+  "results": [
+    {
+      "id": "203-2010-reading-04|body|b642",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "正如、像……一样",
+          "reason": "「ように」连接两个事实作类比，非目的或变化",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b870",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "变化",
+          "meaning": "变得……起来",
+          "reason": "「ようになる」表示习惯或状态的变化",
+          "confidence": 0.98
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b1021",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像……那样的",
+          "reason": "「というような」后接名词，举出类型例子",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b1141",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像……之类的事情",
+          "reason": "「というようなこと」后接名词，表举例",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-01|body|b304",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像……那样的",
+          "reason": "「ような」直接修饰名词并列名词，表举例",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-01|body|b499",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "就像……一样",
+          "reason": "「ようなものである」以比喻说明状态",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-01|body|b608",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像……之类",
+          "reason": "「というようなこと」后接名词，表同类举例",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-01|body|b765",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "像……一样、同样",
+          "reason": "「と同じように」表类比相似，后接作用表达",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "batch": "b0065",
+  "results": [
+    {
+      "id": "203-2014-cloze-01|body|b110",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "（不小心）…了",
+          "reason": "与「間違えて」搭配，表示非本意地做了某事并带有懊悔语气",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2014-cloze-01|body|b512",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "竟然…了（出乎意料且不如意）",
+          "reason": "接非意志动词「支配する」，表说话人无法控制的意外结果，含无奈语气",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2014-cloze-01|body|b746",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "不小心就…了",
+          "reason": "「何も考えずに」修饰，动作出于无意识，后续亦为反省语境",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2014-translation-01|body|b351",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "（令人遗憾地）彻底夺走",
+          "reason": "接「奪う」等消极结果动词，句末结句，强调不良后果不可挽回",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2013-cloze-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "完成、完了",
+          "meaning": "（完全）被…封住",
+          "reason": "接被动态「閉ざされる」，表示状态彻底形成、告一段落",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2012-translation-01|body|b261",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "遗憾地失去…",
+          "reason": "接「失う／なくす」等消极动词，表不理想、无可奈何的结果",
+          "confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

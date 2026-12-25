@@ -1,0 +1,109 @@
+{
+  "batch": "b0018",
+  "results": [
+    {
+      "id": "203-2022-translation-01|body|b341",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了（实现该理念）",
+          "reason": "动词基本形「実現する」＋ための＋名词，修饰「施策」，表目的",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2022-translation-01|body|b837",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了（不重蹈覆辙）",
+          "reason": "「ない」形＋ためにも，后项为要求、意志性内容，表目的",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2021-translation-01|body|b86",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了（获得住居）",
+          "reason": "动词基本形「得る」＋ためにも，后项为命题性前提，表目的",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2020-translation-01|body|b434",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了（不让妖怪靠近）",
+          "reason": "「ない」形＋ための＋名词「縁起物」，名词修饰表目的",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2019-cloze-01|body|b38",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了自身（利益）",
+          "reason": "名词「身」＋のためだ，表受益目的，非解释原因的「ためだ」",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2018-translation-01|body|b602",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了（电脑）",
+          "reason": "名词＋のために＋动词「生まれ」，表目的对象",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2017-cloze-01|body|b901",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了（能看见）",
+          "reason": "动词基本形「見える」＋ためには，与「必要だ」呼应表目的",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2016-cloze-01|body|b701",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了（配合季节感）",
+          "reason": "动词基本形＋ために，后项为有意为之的行为「遅らせた」，表目的",
+          "confidence": 0.8
+        }
+      ]
+    }
+  ]
+}

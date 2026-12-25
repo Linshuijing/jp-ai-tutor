@@ -1,0 +1,7 @@
+{"batch":"b0026","results":[
+{"id":"203-2011-cloze-01|usage|q18","judgments":[
+{"slot":"passage","usage":"other","label":"主格の（从句中的）","meaning":"性情相投的（朋友）","reason":"「気の合う」中的の代替が，表从句主格，不属本考点三种用法","confidence":0.7},
+{"slot":"A","usage":"1","label":"所属关系（……的）","meaning":"是谁的（钢笔）","reason":"「どなたの」表所属","confidence":0.95},
+{"slot":"B","usage":"1","label":"所属关系（……的）","meaning":"他那位已故的朋友","reason":"「彼の」表所属关系","confidence":0.7},
+{"slot":"C","usage":"2","label":"同位语关系","meaning":"花都巴黎","reason":"「花の都パリ」の前后为同位关系","confidence":0.9},
+{"slot":"D","usage":"other","label":"主格の（从句中的）","meaning":"有金鱼的池子","reason":"「金魚のいる」中的の代替が，表从句主格","confidence":0.85}]}]}

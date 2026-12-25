@@ -1,0 +1,7 @@
+{"batch":"b0007","results":[
+{"id":"203-2023-cloze-01|usage|q18","judgments":[
+{"slot":"passage","usage":"3","label":"就得、就该（ことだ）","meaning":"应当试着怀疑一下","reason":"「动词基本形＋ことだ」表忠告、应当","confidence":0.9},
+{"slot":"A","usage":"3","label":"就得、就该（ことだ）","meaning":"首先应当持有正确想法","reason":"「基本形＋ことだ」表应当，与原文同","confidence":0.9},
+{"slot":"B","usage":"other","label":"表说明、断定","meaning":"也就是应当回校","reason":"「ということだ」表说明内容，不属本考点用法","confidence":0.55},
+{"slot":"C","usage":"other","label":"表感叹","meaning":"真是令人羡慕","reason":"感情形容词＋ことだ表感叹，不属本考点用法","confidence":0.5},
+{"slot":"D","usage":"1","label":"指代事件","meaning":"量大、水质好这些事","reason":"「こと」名词化并列事实内容","confidence":0.75}]}]}

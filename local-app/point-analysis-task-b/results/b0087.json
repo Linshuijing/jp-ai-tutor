@@ -1,0 +1,109 @@
+{
+  "batch": "b0087",
+  "results": [
+    {
+      "id": "203-2020-translation-01|body|b358",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "目的",
+          "meaning": "为了……方便",
+          "reason": "「便利なように」后接「している」表人为状态处置，属意志性目的",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2020-translation-01|body|b747",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像家纹那样的东西",
+          "reason": "「ような」直接修饰名词「もの」，举出同类代表例",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2019-cloze-01|body|b823",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "仿佛有强制力一样",
+          "reason": "「かのように」后接「装い」，表装扮成某种样态，非真实",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2019-translation-01|body|b338",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "变化",
+          "meaning": "变得被谈论起来",
+          "reason": "「ように」后接「なった」，表状态、局面的变化",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2019-translation-01|body|b383",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测",
+          "meaning": "看上去似乎……",
+          "reason": "「ように見える」表外观上的委婉推断，属推测用法",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2018-cloze-01|body|b247",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "目的",
+          "meaning": "为了不表现得像……",
+          "reason": "「ように」后接意志行为「ふるまおうとする」，表行为目标",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2018-cloze-01|body|b446",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "宛如那人一生的东西",
+          "reason": "「のようなものだ」把前项比作同类比拟物，非列举实例",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2018-cloze-01|body|b767",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "有让人安心的一面",
+          "reason": "「ような」修饰「ところ」，举出该类性质的一个侧面",
+          "confidence": 0.52
+        }
+      ]
+    }
+  ]
+}

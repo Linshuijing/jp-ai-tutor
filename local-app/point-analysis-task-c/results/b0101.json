@@ -1,0 +1,109 @@
+{
+  "batch": "b0101",
+  "results": [
+    {
+      "id": "203-2013-reading-03|body|b170",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被允许着（处于允许状态）",
+          "reason": "「許される」为瞬间动词，被动＋ている表动作实现后留下的状态",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-03|body|b299",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正面对着的（时候）",
+          "reason": "「相対する」为持续动词，ている＋とき表该动作正在持续中",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-03|body|b374",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在做（喜欢的事）",
+          "reason": "「やる」为持续动作动词，后接「とき」表动作进行中",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-03|body|b794",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在度过（数小时）",
+          "reason": "「過ごす」为持续动词，ている表一段时间内动作持续进行",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-04|body|b83",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "一定是、必然如此",
+          "reason": "「決まる」瞬间动词＋ている构成「に決まっている」，表已定状态",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-04|body|b664",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正支配着、正战斗着",
+          "reason": "「支配する」「戦う」均为持续动词，ている表动作、状态在持续",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-04|body|b805",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（天）晴着",
+          "reason": "「晴れる」为变化动词，ている表变化实现后的结果状态",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-04|body|b823",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（天气）晴着、处于晴朗状态",
+          "reason": "「晴れる」瞬间变化动词＋ている，表变化后的持续状态",
+          "confidence": 0.88
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0049",
+  "results": [
+    {
+      "id": "203-2015-cloze-01|body|b872",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "有……的习惯，常常做",
+          "reason": "后接「ことが多い」表频率，说明是习惯性、反复的行为",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b915",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "呈现出……的样子",
+          "reason": "「～そうにしている」是样态表达，说明呈现并持续保持某种样子，并非具体动作正在进行",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b946",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "活着的、持续生存的",
+          "reason": "持续动词「生きる」＋ている，修饰名词表示状态持续",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b1011",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "处于被温暖包裹的状态",
+          "reason": "被动「温められる」＋ている，表被动结果所形成的状态持续",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2015-translation-01|body|b74",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经忘记了",
+          "reason": "瞬间动词「忘れる」＋ていた，表动作完成后结果状态的存续",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2015-translation-01|body|b559",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "一直做得夸张、持续夸大",
+          "reason": "「おおげさにする」的ている形，指持续进行的行为方式",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2015-translation-01|body|b713",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经放弃了",
+          "reason": "瞬间动词「放棄する」＋ている，表结果状态留存",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2014-cloze-01|body|b248",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经习惯了",
+          "reason": "「慣れる」＋てしまっている，表变化结果状态的持续",
+          "confidence": 0.75
+        }
+      ]
+    }
+  ]
+}

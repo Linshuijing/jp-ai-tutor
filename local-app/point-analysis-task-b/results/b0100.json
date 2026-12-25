@@ -1,0 +1,109 @@
+{
+  "batch": "b0100",
+  "results": [
+    {
+      "id": "203-2020-cloze-01|body|b524",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果生病的话",
+          "reason": "接动词过去形，后项为假定产生的消极结果",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2020-cloze-01|body|b861",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "一旦生病的话",
+          "reason": "接动词过去形，后接「困ってしまう」表假定条件",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2019-cloze-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果被叫住的话",
+          "reason": "「られたら」后接「どうするべきか」，表假定条件",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2018-cloze-01|body|b177",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果被问的话",
+          "reason": "「いわれたら」后接「困るだろう」，表假定条件",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2018-cloze-01|body|b207",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果被要求的话",
+          "reason": "「言われたら」后接「わからない」，表假定条件",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2018-cloze-01|body|b813",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果被问的话",
+          "reason": "「聞かれたら」后接「困るだろう」，表假定条件",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2018-cloze-01|body|b949",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "契机",
+          "meaning": "正在看时，结果发现",
+          "reason": "「見ていたら」表持续动作中引出后项发现，句尾过去",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2015-cloze-01|body|b97",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "契机",
+          "meaning": "一告知，结果（他说不知道）",
+          "reason": "前项实际动作「告げたら」引出后项反应，句尾过去",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

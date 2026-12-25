@@ -1,0 +1,109 @@
+{
+  "batch": "b0030",
+  "results": [
+    {
+      "id": "203-2013-cloze-01|body|b222",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "尽可能、尽量（程度限定）",
+          "reason": "「できる＋だけ」构成程度限定的惯用副词，前接动词可能形",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2013-cloze-01|body|b319",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "相应地、就那么些",
+          "reason": "「それだけ」后接比较性谓语，表限定到该程度，非だけあって等",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2012-cloze-01|body|b847",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "仅凭、只靠",
+          "reason": "「だけでは」接名词短语，后接否定可能形，纯限定",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b228",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只、仅",
+          "reason": "「ことだけの」后接名词修饰，限定唯一内容",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b633",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只有、唯有",
+          "reason": "「だけが」接名词后作主语，排除其他，纯限定",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b737",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "光是、仅仅",
+          "reason": "「ただけでも」接动词过去形，表最低限度的限定",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2011-translation-01|body|b720",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "不仅（だけでなく）",
+          "meaning": "不只是、不仅",
+          "reason": "「だけではない」为だけでなく的否定并列形，后接否定呼应",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2010-translation-01|body|b3",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只是、仅仅（起…作用）",
+          "reason": "「だけの」接名词修饰，限定该品牌仅具指示功能",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

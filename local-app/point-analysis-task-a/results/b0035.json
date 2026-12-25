@@ -1,0 +1,15 @@
+{"batch":"b0035","results":[
+{"id":"203-2026-cloze-01|blank|q3","judgments":[
+{"slot":"self","usage":"1","label":"只、光","meaning":"只有西瓜（而已）","reason":"「ばかり＋しか」语义重复，此处宜为ぐらい","confidence":0.35}]},
+{"id":"203-2023-cloze-01|blank|q7","judgments":[
+{"slot":"self","usage":"other","label":"正因为…反而","meaning":"正因为…（才导致坏结果）","reason":"「たばかりに」表招致不利结果的因果，不属本考点四种用法","confidence":0.7}]},
+{"id":"203-2023-cloze-01|blank|q12","judgments":[
+{"slot":"self","usage":"1","label":"只、光","meaning":"只当作五月病","reason":"「名词＋ばかり」表限定，含轻视语感","confidence":0.6}]},
+{"id":"203-2020-cloze-01|blank|q1","judgments":[
+{"slot":"self","usage":"1","label":"只、光","meaning":"只想要幸福","reason":"「ばかり」表限定；此处与「ほしくない」搭配不顺","confidence":0.3}]},
+{"id":"203-2020-cloze-01|blank|q11","judgments":[
+{"slot":"self","usage":"1","label":"只、光","meaning":"仅仅到达（这一地步）","reason":"「ところばかり」句法不顺，此处宜为まで","confidence":0.25}]},
+{"id":"203-2012-cloze-01|blank|q4","judgments":[
+{"slot":"self","usage":"2","label":"刚刚（たばかり）","meaning":"刚结婚（就…）","reason":"「た形＋ばかり」表动作刚完成","confidence":0.6}]},
+{"id":"203-2011-cloze-01|blank|q8","judgments":[
+{"slot":"self","usage":"1","label":"只、光","meaning":"只是被放在那里","reason":"「置かれているばかりは」句法不顺，此处宜为ところ","confidence":0.25}]}]}

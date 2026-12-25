@@ -1,0 +1,109 @@
+{
+  "batch": "b0016",
+  "results": [
+    {
+      "id": "203-2021-reading-03|body|b51",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……的事（指前述情况）",
+          "reason": "前接过去式连体修饰「考えられなかった」，后接「だが」作名词性成分，指代事件",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-04|body|b483",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "就是这么回事",
+          "reason": "「こういう」连体修饰＋ことだ，名词性指代前文所说内容",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-04|body|b924",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "感叹（ことか）",
+          "meaning": "多么……啊",
+          "reason": "「どんなに…ことか」为感叹句尾，不属本考点用法",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-03|body|b27",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……的事情",
+          "reason": "「特別な」连体修饰＋ことだ，后接「から」表原因，指代事件",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-03|body|b315",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "ことになる（结果）",
+          "meaning": "就变成……了",
+          "reason": "构成「ことになった」表客观决定、结果，不属本考点用法",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-03|body|b1105",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……这件事",
+          "reason": "「そのことのほうが」「重要なことだ」均为名词性指代事件",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-03|body|b314",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "（做）……这种事",
+          "reason": "「すること」将行为名词化，后接「だって」提示也，指代事件",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-03|body|b743",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "回头这件事",
+          "reason": "动词连体形＋ことだけは，行为名词化后受「だけは」限定，指代事件",
+          "confidence": 0.62
+        }
+      ]
+    }
+  ]
+}

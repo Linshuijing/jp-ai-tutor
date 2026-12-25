@@ -1,0 +1,31 @@
+{
+  "batch": "b0123",
+  "results": [
+    {
+      "id": "203-2010-reading-04|body|b690",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着想一想",
+          "reason": "意志形「～てみよう」表示说话人自己试做，不是对听话人的委婉提议",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-04|body|b683",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着想一想",
+          "reason": "「考えてみる」后接顺接条件「と」，表示先试做再引出结果，属于试做",
+          "confidence": 0.8
+        }
+      ]
+    }
+  ]
+}

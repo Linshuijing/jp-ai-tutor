@@ -1,0 +1,13 @@
+{"batch":"b0054","results":[
+{"id":"203-2025-reading-01|blank|q24","judgments":[
+{"slot":"self","usage":"1","label":"表示原因","meaning":"由此、因此","reason":"「これによって」承前文表原因，与后项困难相接","confidence":0.45}]},
+{"id":"203-2022-cloze-01|blank|q5","judgments":[
+{"slot":"self","usage":"5","label":"情况（因……而异）","meaning":"因人而异","reason":"「人によって違う」表因……而异","confidence":0.85}]},
+{"id":"203-2019-cloze-01|blank|q3","judgments":[
+{"slot":"self","usage":"4","label":"依据（根据……）","meaning":"根据（法条第2条）","reason":"「第2条により」引法条为依据","confidence":0.8}]},
+{"id":"203-2018-cloze-01|blank|q12","judgments":[
+{"slot":"self","usage":"5","label":"情况（因……而异）","meaning":"视（人性）而定","reason":"「人間性によっては」表视情况而定","confidence":0.7}]},
+{"id":"203-2014-cloze-01|blank|q10","judgments":[
+{"slot":"self","usage":"2","label":"被动句中的动作主体","meaning":"由（记忆）带来的","reason":"「によって＋もたらされた」被动表施事","confidence":0.8}]},
+{"id":"203-2013-cloze-01|blank|q12","judgments":[
+{"slot":"self","usage":"other","label":"不成立（需につれて）","meaning":"此处不能使用","reason":"「行くによって」不成立，此空需につれて","confidence":0.4}]}]}

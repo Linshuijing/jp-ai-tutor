@@ -1,0 +1,109 @@
+{
+  "batch": "b0142",
+  "results": [
+    {
+      "id": "203-2021-reading-01|body|b895",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态逐渐变化",
+          "meaning": "逐渐提升、不断长进",
+          "reason": "伸びる为变化性动词，て形＋いく表学力随时间渐渐变化",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-03|body|b51",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由近及远",
+          "meaning": "（离开日本）飞去",
+          "reason": "飛び立つ表离起点移动，ていく表示由近及远离去",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-03|body|b620",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从现在到未来",
+          "meaning": "今后持续构筑下去",
+          "reason": "築く为意志性持续动作，后续べきだ表面向未来的方针",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-03|body|b472",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态逐渐变化",
+          "meaning": "逐渐发生变化",
+          "reason": "変化する＋ていく，与ともに呼应，表状态逐步推移",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-04|body|b806",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由近及远",
+          "meaning": "（从七楼）走下去",
+          "reason": "降りる为移动动词，七階から一階まで表由远及近的空间移动",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-04|body|b986",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由近及远",
+          "meaning": "（朝停车场）走去",
+          "reason": "歩く为移动动词，接へ表朝远处移动，ていく示远离",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-01|body|b47",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从现在到未来",
+          "meaning": "（代代）传下去",
+          "reason": "次の世帯へと表世代相承，ていく指传向未来",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-02|body|b609",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从现在到未来",
+          "meaning": "持续对抗下去",
+          "reason": "逆らう为意志性持续动作，ていく表今后一直对抗",
+          "confidence": 0.5
+        }
+      ]
+    }
+  ]
+}

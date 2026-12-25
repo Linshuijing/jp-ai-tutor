@@ -1,0 +1,109 @@
+{
+  "batch": "b0110",
+  "results": [
+    {
+      "id": "203-2010-reading-04|body|b154",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "知道、懂得",
+          "reason": "「知る」为瞬间动词，ている表获得知识后的状态持续",
+          "confidence": 0.78
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b288",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "总是笑眯眯的",
+          "reason": "「会う度に」提示每次见面都如此，表反复出现的状态",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b384",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（总是）以冷淡态度接待",
+          "reason": "描述一贯的接待方式，非此刻正在进行的个别动作",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b412",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（时常）露出疲惫表情",
+          "reason": "「たりしている」列举惯常反复出现的行为",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b446",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "精力过剩、充沛",
+          "reason": "「有り余る」表状态，ている示该状态持续存在",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b474",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（一直）活跃着",
+          "reason": "叙述其一贯的活动状况，非某一时刻正在进行",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b539",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（心）感到疲惫",
+          "reason": "「疲れる」瞬间变化，ている表变化后形成的状态",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b578",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "每次看到",
+          "reason": "「見ていると」表反复观察时引出一般性判断，非此刻动作",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}

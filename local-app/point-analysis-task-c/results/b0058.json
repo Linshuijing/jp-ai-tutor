@@ -1,0 +1,18 @@
+{
+  "batch": "b0058",
+  "results": [
+    {
+      "id": "203-2010-reading-01|body|b90",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "只好",
+          "meaning": "只好依靠语言",
+          "reason": "动词「頼る」后接しかない，表示别无他法",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

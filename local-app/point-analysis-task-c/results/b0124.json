@@ -1,0 +1,109 @@
+{
+  "batch": "b0124",
+  "results": [
+    {
+      "id": "203-2026-reading-02|body|b242",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "完成、完了",
+          "meaning": "吃光、吃完",
+          "reason": "接「食べる」这种带结果的动作，表示把剩下的菜吃尽，属完了",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-02|body|b612",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "（不小心）对人做了那种事",
+          "reason": "后项接道歉「すみません」，被修饰的动作带有不该做的懊悔语气",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-03|body|b796",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "（遗憾地）落选了",
+          "reason": "引用落选者的话，此形式修饰的是不如意的结果，而不是动作的完成",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-03|body|b896",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "（竟然）落选了",
+          "reason": "与前项「訝しげ」搭配，疑问语气带有对落选结果的不满和懊悔",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-01|body|b252",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "完成、完了",
+          "meaning": "就（一律）不予追究了",
+          "reason": "接「不問にする」，指把处理做到底、事情就此了结，属完了",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-01|body|b546",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "（不幸）发生了的失败",
+          "reason": "修饰「失敗」，指已经发生且令人遗憾的事态，所以不是单纯完了",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-02|body|b957",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "完成、完了",
+          "meaning": "彻底燃尽",
+          "reason": "与「さっさと」「燃え尽きる」搭配，强调彻底、干净地结束",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2025-reading-04|body|b824",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "结果（不幸）造成了",
+          "reason": "「ことになってしまいました」是期待之外的不如意结果，带有遗憾语气",
+          "confidence": 0.75
+        }
+      ]
+    }
+  ]
+}

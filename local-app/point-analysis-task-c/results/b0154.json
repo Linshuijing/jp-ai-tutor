@@ -1,0 +1,109 @@
+{
+  "batch": "b0154",
+  "results": [
+    {
+      "id": "203-2022-reading-03|body|b350",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "与否定呼应",
+          "meaning": "几乎（不）",
+          "reason": "副词「ほとんど」后接否定「なくなり」，属否定呼应",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b476",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与推测呼应",
+          "meaning": "或许、也许",
+          "reason": "「あるいは」与句末「かもしれません」推测语气呼应",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b838",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "与否定呼应",
+          "meaning": "决（不）",
+          "reason": "「決して」后接「意味しない」否定谓语，典型否定呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-01|body|b92",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "与否定呼应",
+          "meaning": "怎么也（不）",
+          "reason": "「なかなか」后接否定「おもしろくならない」",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-01|body|b145",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非呼应副词",
+          "meaning": "并不……",
+          "reason": "句中无否定呼应副词，仅「ものではありません」否定判断，不属本考点用法",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-01|body|b222",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非呼应副词",
+          "meaning": "绝对、一定",
+          "reason": "「絶対に」修饰义务性谓语，不属否定/推测/疑问/比况/假定任一呼应",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-03|body|b319",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非呼应副词",
+          "meaning": "例如",
+          "reason": "「たとえば」表举例，非「たとえ＋ても」假定呼应，不属本考点用法",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-04|body|b448",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与推测呼应",
+          "meaning": "说不定、也许",
+          "reason": "「もしかしたら」与句末「か」的推测语气呼应",
+          "confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

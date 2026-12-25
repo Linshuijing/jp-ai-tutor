@@ -1,0 +1,5 @@
+{"batch":"b0047","results":[
+{"id":"203-2019-cloze-01|blank|q2","judgments":[
+{"slot":"self","usage":"1","label":"我为别人做","meaning":"（警察）让嫌疑人同行","reason":"「てあげる」表施惠于对方；此处方向不合，宜为てもらう","confidence":0.4}]},
+{"id":"203-2017-cloze-01|blank|q11","judgments":[
+{"slot":"self","usage":"1","label":"我为别人做","meaning":"（老师）为我写上「good」","reason":"「てあげる」表为对方做；此处受益方向相反","confidence":0.4}]}]}

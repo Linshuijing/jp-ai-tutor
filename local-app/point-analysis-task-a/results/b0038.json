@@ -1,0 +1,17 @@
+{"batch":"b0038","results":[
+{"id":"203-2023-cloze-01|blank|q7","judgments":[
+{"slot":"self","usage":"1","label":"只、仅仅","meaning":"仅仅（人生目标结束）","reason":"「だけ」表限定范围，中性","confidence":0.5}]},
+{"id":"203-2023-cloze-01|blank|q12","judgments":[
+{"slot":"self","usage":"1","label":"只、仅仅","meaning":"只当作五月病","reason":"「だけ」限定判断范围","confidence":0.6}]},
+{"id":"203-2020-cloze-01|blank|q11","judgments":[
+{"slot":"self","usage":"1","label":"只、仅仅","meaning":"仅仅到达（这一地步）","reason":"「ところだけ」句法不顺，此处宜为まで","confidence":0.3}]},
+{"id":"203-2019-cloze-01|blank|q10","judgments":[
+{"slot":"self","usage":"1","label":"只、仅仅","meaning":"光是给（逮捕）借口","reason":"「だけで」表限定并中顿","confidence":0.7}]},
+{"id":"203-2016-cloze-01|blank|q8","judgments":[
+{"slot":"self","usage":"1","label":"只、仅仅","meaning":"只有日本（在庆祝）","reason":"「だけが」限定主体","confidence":0.75}]},
+{"id":"203-2015-cloze-01|blank|q7","judgments":[
+{"slot":"self","usage":"1","label":"只、仅仅","meaning":"只是不再（浇水）","reason":"「だけ＋否定」表限定；此处宜为しか","confidence":0.4}]},
+{"id":"203-2013-cloze-01|blank|q1","judgments":[
+{"slot":"self","usage":"1","label":"只、仅仅","meaning":"仅下降数十度","reason":"「だけ」限定数量；此处宜为まで","confidence":0.35}]},
+{"id":"203-2012-cloze-01|blank|q4","judgments":[
+{"slot":"self","usage":"1","label":"只、仅仅","meaning":"光是结了婚","reason":"「だけで」表限定条件","confidence":0.6}]}]}

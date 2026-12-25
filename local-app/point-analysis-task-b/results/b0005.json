@@ -1,0 +1,109 @@
+{
+  "batch": "b0005",
+  "results": [
+    {
+      "id": "203-2023-cloze-01|body|b615",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "本来就是……、就该",
+          "meaning": "通常会……、本来就是这样的",
+          "reason": "前接动词连体形「抱く」，后接「が」表逆接，陈述一般倾向，属于对本质的断定",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2023-translation-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "本来就是……、就该",
+          "meaning": "（文字）本来就是……的",
+          "reason": "「文字というものは……一般的なものです」以「ものです」结句，说明本质属性",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2023-translation-01|body|b188",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "……的事物",
+          "reason": "「固定したもの」由连体修饰语修饰，指称具体事物",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2021-translation-01|body|b587",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "其他用法",
+          "meaning": "本身、正是",
+          "reason": "「そのもの」是接尾词，表示「正是……本身」，不属本考点四用法",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2020-translation-01|body|b188",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "……的东西（所有物）",
+          "reason": "「皇帝のもの」前接「の」，指代所属的具体事物",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2020-translation-01|body|b861",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "被设置的（事物）",
+          "reason": "「置かれたもの」前接连体修饰，指代具体的塀，并非回忆",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2018-cloze-01|body|b446",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代具体人或物",
+          "meaning": "像……一样的东西",
+          "reason": "「のようなものだ」中「もの」作名词，指代抽象事物",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2018-cloze-01|body|b1137",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "感慨地回忆过去",
+          "meaning": "（过去）常常遭遇……",
+          "reason": "前接动词「あった」的た形，后接「が」，回忆江户时代的常态",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

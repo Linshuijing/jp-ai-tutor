@@ -1,0 +1,109 @@
+{
+  "batch": "b0088",
+  "results": [
+    {
+      "id": "203-2017-reading-03|body|b538",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经（不知不觉地）忘记了",
+          "reason": "「忘れてしまう」为瞬间动词，＋ている表动作完了后残留的结果状态",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b599",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "一直活着、生活着",
+          "reason": "「生きる」为持续动词，＋ている表该状态持续，非瞬间结果",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b620",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "（每天）过着、活着",
+          "reason": "「生きている」接在状语后表持续状态，非结果残留",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b795",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "一直生活着",
+          "reason": "「知らずに生きている」中动词为持续性的「生きる」",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b829",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "拥有着、带着",
+          "reason": "「持つ」为瞬间动词，＋ている表取得后持续保有的状态",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b1136",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "一直想着、怀着",
+          "reason": "「思っている」为持续性心理动词，表想法持续；前项「持って」为て形连接",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-04|body|b28",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被放置着",
+          "reason": "被动「置かれる」＋ている，表放置动作完成后残留的状态",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-04|body|b83",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（处于）堂堂正正的姿态",
+          "reason": "「堂々とする」为状态性动词，＋ている描写持续的样子，非进行",
+          "confidence": 0.5
+        }
+      ]
+    }
+  ]
+}

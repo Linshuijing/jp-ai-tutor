@@ -1,0 +1,109 @@
+{
+  "batch": "b0033",
+  "results": [
+    {
+      "id": "203-2024-reading-04|body|b459",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了把牵牛花送到所长家",
+          "reason": "前接动词基本形「届ける」，后项「出かけた」为意志性动作，前后主语一致",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b891",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了让人理解自己立场的说法",
+          "reason": "「ための＋名词」修饰「言い方」，表目的，前接「たい」表意愿",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了正确理解所必需的",
+          "reason": "名词「理解」＋「のために」后接「必要な」，表目的而非原因",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-01|body|b30",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了共享场面",
+          "reason": "名词「共有」＋「のためには」，后项为「必要である」表所需条件，属目的",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-01|body|b817",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了正确理解事物本身",
+          "reason": "「ための＋名词」修饰「対決」，前接动词基本形「理解する」，表目的",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b293",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "原因、理由",
+          "meaning": "正因为那个",
+          "reason": "「そのために」指代前文原因，后项「忘れられない」为既成状态，属原因用法",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b525",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了得到它",
+          "reason": "动词基本形「得る」＋「ためには」，后项「働かねばならない」为意志性义务表达",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b550",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "目的",
+          "meaning": "为了工作",
+          "reason": "动词基本形「働く」＋「ためには」，后项「節約しなければならない」为意志性动作",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

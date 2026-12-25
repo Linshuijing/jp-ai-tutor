@@ -1,0 +1,109 @@
+{
+  "batch": "b0164",
+  "results": [
+    {
+      "id": "203-2010-reading-02|body|b447",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "无呼应副词",
+          "meaning": "也许、说不定",
+          "reason": "句末为「かもしれない」表推测，但句中没有きっと等呼应副词，不属本考点用法",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-02|body|b618",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "无呼应副词",
+          "meaning": "也许、说不定",
+          "reason": "「ますます」表程度递增，非推测呼应副词；句末「かもしれない」前无呼应词",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-02|body|b1057",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "与假定呼应",
+          "meaning": "即使、纵然",
+          "reason": "「たとえ」与后项「～ても」逆接假定相呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-03|body|b130",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "与假定呼应",
+          "meaning": "如果、假如",
+          "reason": "「もし」与后项「～場合」的假定条件相呼应",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-03|body|b345",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "无呼应副词",
+          "meaning": "大致、大体上",
+          "reason": "「大体」表概略，句末「らしい」前无きっと等推测呼应副词，不属本考点用法",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b723",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "举例用法",
+          "meaning": "例如、比如",
+          "reason": "「たとえば」用于举例，后接「としよう」非假定呼应，不属本考点用法",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-01|body|b369",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "举例用法",
+          "meaning": "例如、比如",
+          "reason": "「たとえば」后接具体例子「牛を描いても」，表举例而非假定呼应",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-01|body|b499",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "与疑问呼应",
+          "meaning": "为什么",
+          "reason": "「なぜ」与后项「～のか」的疑问从句相呼应，构成疑问表达",
+          "confidence": 0.7
+        }
+      ]
+    }
+  ]
+}

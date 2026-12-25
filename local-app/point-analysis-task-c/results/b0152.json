@@ -1,0 +1,109 @@
+{
+  "batch": "b0152",
+  "results": [
+    {
+      "id": "203-2024-reading-02|body|b39",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "举例",
+          "meaning": "例如、比如",
+          "reason": "たとえば引出具体事例，后接とか…といった列举，不属呼应考点用法",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-02|body|b285",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "举例",
+          "meaning": "例如、比如",
+          "reason": "たとえば后接具体事例名词短语，无假定或推测呼应，不属本考点用法",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-02|body|b589",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "举例",
+          "meaning": "例如、比如",
+          "reason": "たとえば引出假定性事例，句末为意志表达而非假定呼应，不属本考点用法",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-02|body|b615",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "与假定呼应",
+          "meaning": "如果、万一",
+          "reason": "もしも后接「たら」假定句，与假定语气呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-02|body|b863",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "举例",
+          "meaning": "例如、比如",
+          "reason": "たとえば引出「待ち合わせ」的具体情形，属举例而非呼应考点",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-02|body|b984",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "举例",
+          "meaning": "例如、比如",
+          "reason": "たとえば后接具体概率事例，句末「はずです」非假定呼应，不属本考点用法",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-02|body|b1087",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "与推测呼应",
+          "meaning": "也许、可能",
+          "reason": "かもしれません表推测，与句末推测语气呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b413",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "与否定呼应",
+          "meaning": "很少、难得",
+          "reason": "めったに后接否定「見られやせん」，属否定呼应",
+          "confidence": 0.92
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0022",
+  "results": [
+    {
+      "id": "203-2022-reading-02|body|b783",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示具体场所",
+          "meaning": "……的地方",
+          "reason": "「というところに集中管理した」接格助词に，指集中放置的具体空间",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-02|body|b672",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "部分、点、特征",
+          "meaning": "在……这一点上",
+          "reason": "「信じたところに」后接存在句，指某种想法所在之点，非实空间",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-02|body|b958",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示具体场所",
+          "meaning": "……的地方、处",
+          "reason": "「深いところで」接で表所在，指抽象化的处所，非时间或阶段",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-03|body|b103",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "部分、点、特征",
+          "meaning": "……这一环节",
+          "reason": "「最後の死ぬところ」前有「最後の」限定，指过程的一个部分",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-03|body|b1068",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接接续词",
+          "meaning": "然而、不过",
+          "reason": "「ところが」为句首逆接接续词，不属形式名词ところ用法",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-04|body|b168",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "部分、点、特征",
+          "meaning": "有……的一面",
+          "reason": "「ているところがあった」表存在某种倾向、一面，非正在进行",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-02|body|b147",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示具体场所",
+          "meaning": "……的地方",
+          "reason": "「抵抗の少ないところを選んで」接助词を，作选择对象的场所",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-04|body|b58",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "部分、点、特征",
+          "meaning": "正在于……这一点",
+          "reason": "「ところにある」前接连体修饰，指本质所在之点、方面",
+          "confidence": 0.75
+        }
+      ]
+    }
+  ]
+}

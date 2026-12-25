@@ -1,0 +1,109 @@
+{
+  "batch": "b0202",
+  "results": [
+    {
+      "id": "203-2016-reading-04|body|b928",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "通过……、凭借……",
+          "reason": "「文字による記録」以名词＋による作连体修饰，表凭借文字记录这一手段",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-01|body|b509",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "通过……、靠……",
+          "reason": "「実践によって学ぶ」前接动作性名词，后为意志性动作，表手段",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-01|body|b625",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "因……而异",
+          "meaning": "因人（不同）",
+          "reason": "「人によって差異がない」前接人或团体类名词，后项讲差异性，表因人而异",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b653",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "通过……",
+          "reason": "「観察することによって」前接动词基本形＋こと，表借以达成后续动作的手段",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b733",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "通过……、利用……",
+          "reason": "「利用することによって」前接こと名词化短语，说明实现后项的手段",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-04|body|b858",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "因……而异",
+          "meaning": "根据理解方式（不同）",
+          "reason": "「受け取りようによって」表示随接受方式不同而产生不同结果，属因……而异",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-04|body|b988",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示原因",
+          "meaning": "由于……、因为……",
+          "reason": "前接「教育の普及」这一状态性名词，后项为由此产生的结果状态，表原因",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-02|body|b598",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "通过……、借助……",
+          "reason": "「祭りによって連帯を生む」前接名词表凭借，后为产生结果的动作，属手段",
+          "confidence": 0.65
+        }
+      ]
+    }
+  ]
+}

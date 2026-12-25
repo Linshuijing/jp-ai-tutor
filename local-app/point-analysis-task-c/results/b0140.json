@@ -1,0 +1,57 @@
+{
+  "batch": "b0140",
+  "results": [
+    {
+      "id": "203-2009-reading-02|body|b82",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "从……产生出来",
+          "reason": "「から」表来源，出てくる表示从某处朝说话者方向出现，为抽象空间的由远及近",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-03|body|b121",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "朝这边过来",
+          "reason": "「向こうからやってくる」明示方向由远处朝向己方，属空间移动",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-04|body|b122",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从过去到现在",
+          "meaning": "（至今）一直体验过来的",
+          "reason": "「体験してきた」修饰名词，表示动作从过去持续到现在",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-04|body|b683",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从过去到现在",
+          "meaning": "（至今）一直被说",
+          "reason": "「言われ続けてきた」与「続ける」连用，表从过去延续到现在",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

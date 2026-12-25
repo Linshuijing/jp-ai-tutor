@@ -1,0 +1,109 @@
+{
+  "batch": "b0023",
+  "results": [
+    {
+      "id": "203-2018-reading-02|body|b87",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接接续词",
+          "meaning": "然而、可是",
+          "reason": "「ところが」是表逆接的接续词，并非形式名词「ところ」的用法",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-03|body|b298",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接接续词",
+          "meaning": "然而、可是",
+          "reason": "句首「ところが」连接前后转折，非名词「ところ」的场所或阶段用法",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b126",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "动作阶段",
+          "meaning": "正要…的时候",
+          "reason": "「眠りかかった」＋ところを，表动作即将成立的阶段，带宾格助词を",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-02|body|b1001",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "部分、点",
+          "meaning": "…的地方、部分",
+          "reason": "「人生の最後のところ」指抽象位置点，非具体场所，故归部分点",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-04|body|b587",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "部分、点",
+          "meaning": "这一点、这个地方",
+          "reason": "「ここのところ」复指前述内容，作问题所在的部分点，非场所",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-01|body|b1006",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "部分、点",
+          "meaning": "…这一点",
+          "reason": "「～ところに」引出某种情况所在之点，后接存在句，非时间场合",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-03|body|b50",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "逆接（即使）",
+          "meaning": "即使…也",
+          "reason": "「たところで」为表让步的惯用搭配，不属清单五种用法",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b457",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "转换话题",
+          "meaning": "话说、那么",
+          "reason": "句首「ところで」是转换话题的接续词，不属形式名词考点（后文「職人さんのところ」才是用法2）",
+          "confidence": 0.8
+        }
+      ]
+    }
+  ]
+}

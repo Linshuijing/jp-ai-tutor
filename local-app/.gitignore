@@ -1,0 +1,22 @@
+node_modules/
+dist/
+web/
+.qw-pages/
+.env
+.private/
+__pycache__/
+*.sqlite3*
+*.log
+scripts/cloze/out/
+scripts/reading/out/
+scripts/lexicon/out/
+.cdp-*.png
+scripts/underline/out/
+.tmp-pdf/
+.tmp-png/
+*.tmp.mjs
+
+# 判读任务包（生成物，整体交给外部 harness）
+point-analysis-task/
+point-analysis-core/
+point-analysis-body/

@@ -1,0 +1,31 @@
+{
+  "batch": "b0130",
+  "results": [
+    {
+      "id": "203-2011-reading-04|body|b618",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "不由得、情不自禁地（有了某种反应）",
+          "reason": "前接拟态词＋きた，表示非本意、不由自主产生的情感反应，属消极／无奈语气",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-01|body|b369",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "结果竟然落得……（不如意的结果）",
+          "reason": "前接「言うことになる」，指不受欢迎的归结，含说话人不满、遗憾的语气",
+          "confidence": 0.6
+        }
+      ]
+    }
+  ]
+}

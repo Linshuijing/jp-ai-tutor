@@ -1,0 +1,109 @@
+{
+  "batch": "b0051",
+  "results": [
+    {
+      "id": "203-2013-cloze-01|body|b60",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在……着",
+          "reason": "生きる为持续动词，ている接在连用形后表动作持续进行",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2013-cloze-01|body|b426",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "呈……样子、长着",
+          "reason": "「耳をしている」表形状特征，する＋ている固定表状态",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2013-cloze-01|body|b500",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "状态持续",
+          "meaning": "正发挥着作用",
+          "reason": "役立つ为状态性动词，ている表单纯状态持续，不属本考点三用法",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2013-cloze-01|body|b542",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "设法做到、习惯性地",
+          "reason": "「～ようにしている」表平素持续的努力做法，属反复习惯",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2013-cloze-01|body|b607",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被（普遍）认为",
+          "reason": "言われる＋ている表被动态结果的持续，即一般说法的存续",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2013-cloze-01|body|b741",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被（普遍）认为",
+          "reason": "同上，いわれている接在と后表传闻状态的持续",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2013-cloze-01|body|b944",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "状态持续",
+          "meaning": "适合于",
+          "reason": "適する为状态性动词，接に表性质状态，非清单中的进行/结果/反复",
+          "confidence": 0.4
+        }
+      ]
+    },
+    {
+      "id": "203-2013-cloze-01|body|b977",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "具备着、长着",
+          "reason": "身につける为瞬间动词，ている表穿戴动作后遗留的结果状态",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

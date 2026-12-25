@@ -1,0 +1,109 @@
+{
+  "batch": "b0069",
+  "results": [
+    {
+      "id": "203-2024-reading-03|body|b123",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "收容在里面（结果状态）",
+          "reason": "「収める」为完成性他动词，ている表动作完成后所成状态持续",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-03|body|b251",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "被人们普遍这样认为",
+          "reason": "「一般の社会で…言われている」表社会上普遍、反复的认知，非正在进行",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-03|body|b493",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "处于最优秀的状态",
+          "reason": "「優れる」为状态性动词，ている表持续的状态而非动作进行",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-03|body|b726",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "具备（某种能力）的状态",
+          "reason": "「秀でる」「欠如する」均为状态性动词，ている表持续状态",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-03|body|b792",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（功能）发达的状态",
+          "reason": "「発達する」为变化性自动词，ている表变化结果的持续状态",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-03|body|b830",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（眼睛）已经退化的状态",
+          "reason": "「退化してしまう」表变化完成，ている＋てしまう表结果状态残留",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-03|body|b963",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "在某一方面出众的状态",
+          "reason": "「秀でる」状态性动词＋ている，表属性状态的持续",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-04|body|b90",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（器物里）栽着花的状态",
+          "reason": "「植わる」为瞬间自动词，ている表栽好后结果状态的持续",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0081",
+  "results": [
+    {
+      "id": "203-2019-reading-02|body|b529",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正相互对抗着（持续状态）",
+          "reason": "対抗する为持续动词，ている表两种本能处于持续对抗中",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-02|body|b609",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被公认为、已被公认",
+          "reason": "公認する为瞬间动词，ている表动作完成后留下的状态，修饰もの",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-02|body|b749",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "一直静坐着不动",
+          "reason": "じっとする为持续动作，ている表该状态的持续，作主语从句",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-02|body|b926",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被构造成（无法满足）",
+          "reason": "できる的ている形表已形成的结果状态，前接ように表构成方式",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-03|body|b13",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在自习",
+          "reason": "自習する为持续动作，主语为正在教室里的孩子们",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-03|body|b75",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正瞪视着、正震慑着",
+          "reason": "睨みをきかせる为持续动作，ている表此刻正在进行的动作",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-03|body|b387",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正搞得挺顺手",
+          "reason": "やっている为持续动作，表恶童们当时正在那样做，与ようだ呼应",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-03|body|b633",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被默许着（状态）",
+          "reason": "黙認する为瞬间动词，被动ている表被默许后形成的状态",
+          "confidence": 0.75
+        }
+      ]
+    }
+  ]
+}

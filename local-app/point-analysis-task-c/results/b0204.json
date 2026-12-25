@@ -1,0 +1,109 @@
+{
+  "batch": "b0204",
+  "results": [
+    {
+      "id": "203-2012-reading-01|body|b553",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "由……（之手）所做的",
+          "reason": "「名词＋による＋名词」作连体修饰，表示形成艺术的手段、来源",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-03|body|b709",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作主体",
+          "meaning": "由贝都因人所起的",
+          "reason": "「ベドウィンによる＋名词」，前面是动作的发出者，修饰名词，表示动作主体",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-04|body|b768",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "凭借……，靠……",
+          "reason": "「重力の強さによって」后接可能表达，表示达成的手段",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-04|body|b892",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "通过……，靠……",
+          "reason": "「自転によって」修饰后文被动结果，表示所凭借的手段",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-02|body|b67",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "原因",
+          "meaning": "是由于……的缘故",
+          "reason": "句尾「…によるのである」，前面是名词性比较，表示原因",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-03|body|b308",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作主体",
+          "meaning": "由……（之手）",
+          "reason": "「だれかの手によってつくり出され」是被动句，前面是动作主体",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-03|body|b510",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "凭借……，靠……",
+          "reason": "「力による征服被征服の関係」中，名词修饰表示实现关系所依靠的手段",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-03|body|b588",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "靠……（力量）的",
+          "reason": "「力による抗争」是连体修饰，表示抗争所凭借的手段",
+          "confidence": 0.7
+        }
+      ]
+    }
+  ]
+}

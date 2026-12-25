@@ -1,0 +1,109 @@
+{
+  "batch": "b0027",
+  "results": [
+    {
+      "id": "203-2025-reading-02|body|b733",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "应该、理应",
+          "meaning": "应该能、理应可以",
+          "reason": "接动词可能态「生きられる」＋はずだ，句尾「と思っていた」表主观推断",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-02|body|b476",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "应该、理应",
+          "meaning": "按理应该会被重新设定",
+          "reason": "接被动「設定し直される」＋はずです，与「当然」呼应表有据推断",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-02|body|b984",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "应该、理应",
+          "meaning": "按理应该也会有",
+          "reason": "接动词「ある」＋はずです，表基于常理的推测",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b378",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "はずがない（不可能）",
+          "meaning": "不可能不好吃、不会不好吃",
+          "reason": "「ないはずはない」为否定＋はずはない，双重否定表强烈否定可能",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b838",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "应该、理应",
+          "meaning": "应该不意味着、理应不会意味着",
+          "reason": "接「意味しない」＋はずです，对否定命题作有据推断",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-01|body|b953",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "应该、理应",
+          "meaning": "应该会有用",
+          "reason": "接动词「役立つ」＋はずです，表基于经验的推测",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-01|body|b543",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "はずがない（不可能）",
+          "meaning": "不可能、绝不会",
+          "reason": "两处均为「はずはない」接动词连体形，表强烈否定该可能性",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-03|body|b868",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "应该、理应",
+          "meaning": "应该会、按理总会",
+          "reason": "接敬语「お亡くなりになる」＋はずですが，表主观推测",
+          "confidence": 0.8
+        }
+      ]
+    }
+  ]
+}

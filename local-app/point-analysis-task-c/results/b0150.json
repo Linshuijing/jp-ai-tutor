@@ -1,0 +1,109 @@
+{
+  "batch": "b0150",
+  "results": [
+    {
+      "id": "203-2016-reading-04|body|b771",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "别人为我做",
+          "meaning": "（文字记录的事）为我们教给",
+          "reason": "主语为“文字に記録された事柄”，动作指向我方，表受益",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-04|body|b575",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "别人为我做",
+          "meaning": "（其努力）为我们带来享受",
+          "reason": "主语为追溯努力之事，后接「我々に」表受益对象",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-01|body|b555",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "てください表请求",
+          "meaning": "请（对方）改写",
+          "reason": "「てください」表请求，不是てくれる受益用法，不属本考点",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-04|body|b180",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "别人为我做",
+          "meaning": "（该存在）为我们提供时间",
+          "reason": "主语「存在」向说话人一方提供时间，属受益",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2013-reading-04|body|b986",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "别人为我做",
+          "meaning": "（月亮）给予我们的安心",
+          "reason": "「月」作主语，动作「与える」指向我方，表受益",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b504",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "别人为我做",
+          "meaning": "（他人）为我方费心",
+          "reason": "主语省略为他人，动作「心づかいをする」为我方而做",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-03|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "别人为我做",
+          "meaning": "（媒体）为我们送到",
+          "reason": "主语为广播电视，动作「届ける」指向人们一方，表受益",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-03|body|b58",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "别人为我做",
+          "meaning": "（新闻）为我们告知",
+          "reason": "主语为新闻，动作「知らせる」指向我方，表受益",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

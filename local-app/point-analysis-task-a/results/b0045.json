@@ -1,0 +1,13 @@
+{"batch":"b0045","results":[
+{"id":"203-2025-cloze-01|blank|q8","judgments":[
+{"slot":"self","usage":"3","label":"状态的出现、变化","meaning":"（速度）渐渐降下来","reason":"「次第に＋てくる」表状态开始变化","confidence":0.75}]},
+{"id":"203-2024-cloze-01|blank|q3","judgments":[
+{"slot":"self","usage":"2","label":"时间上从过去到现在","meaning":"从古传承下来","reason":"「昔から＋てきた」表由过去持续至今","confidence":0.85}]},
+{"id":"203-2021-cloze-01|blank|q3","judgments":[
+{"slot":"self","usage":"3","label":"状态的出现、变化","meaning":"（色泽）渐渐增加","reason":"「増す＋てくる」表状态逐渐显现","confidence":0.8}]},
+{"id":"203-2018-cloze-01|blank|q6","judgments":[
+{"slot":"self","usage":"2","label":"时间上从过去到现在","meaning":"一路塑造（自己的活法）","reason":"「てくる」表由过去累积到现在","confidence":0.6}]},
+{"id":"203-2017-cloze-01|blank|q10","judgments":[
+{"slot":"self","usage":"3","label":"状态的出现、变化","meaning":"（念头）涌上来","reason":"「沸く＋てくる」表内心状态的出现","confidence":0.85}]},
+{"id":"203-2013-cloze-01|blank|q3","judgments":[
+{"slot":"self","usage":"2","label":"时间上从过去到现在","meaning":"保持（体温）到现在","reason":"「保つ＋てくる」表持续至此；此处宜为ていく","confidence":0.35}]}]}

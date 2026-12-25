@@ -1,0 +1,96 @@
+{
+  "batch": "b0191",
+  "results": [
+    {
+      "id": "203-2009-reading-01|body|b877",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "像……那样",
+          "reason": "「のように」后接「酒席の余興に…遊ぶ」这类描述样态的表达，表比拟",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-02|body|b678",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "像……这样的",
+          "reason": "「ような」直接修饰名词「医療現場」，举出代表性实例",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-02|body|b1092",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文（正如……那样）",
+          "meaning": "那样的",
+          "reason": "「そのような」＋名词，回指前文所述「かけがえのない個別」，非比喻",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-03|body|b896",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "像……之类的",
+          "reason": "「ドラマやショーのような」后接名词「フィクション」，列举同类例",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-04|body|b442",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "变化（ようになる）",
+          "meaning": "变得能……了",
+          "reason": "「ように」后接「なった」，表示能力状态的变化",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-04|body|b507",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例（ような）",
+          "meaning": "像日本这样的",
+          "reason": "「日本のように」引出同类实例，整体修饰后续「国」，属举例",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-04|body|b943",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻（像……一样）",
+          "meaning": "就像……一样",
+          "reason": "「ようなものだ」承接前项动作，把事态比作另一情形，表比喻",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

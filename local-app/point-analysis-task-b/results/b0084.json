@@ -1,0 +1,109 @@
+{
+  "batch": "b0084",
+  "results": [
+    {
+      "id": "203-2022-cloze-01|body|b283",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "其他",
+          "meaning": "如果……的话（假定条件）",
+          "reason": "ようならば接续助词性假定，表条件，不属本考点用法",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2022-cloze-01|body|b395",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "像……一样的",
+          "reason": "ような+名词「偶然な機縁」，以掷骰子作比況而非同类列举",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2022-cloze-01|body|b629",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "像……似的",
+          "reason": "ような直接修饰「場所」，表比況而非列举同类实例",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2022-cloze-01|body|b929",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "像……一样的状态",
+          "reason": "「押し込められたような形」ような修饰名词，表比況",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2022-translation-01|body|b760",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文",
+          "meaning": "正如……那样",
+          "reason": "ように承接前句已述事实并引出同样结论，属指示前文",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2021-cloze-01|body|b52",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测",
+          "meaning": "似乎、仿佛",
+          "reason": "「であるような」后接省略的判断表达（如気がする），为委婉推断",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2021-cloze-01|body|b136",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "像……一样的",
+          "reason": "ような+名词「色艶」，以濡れた涙作比況修饰",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2021-cloze-01|body|b160",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "像……一样",
+          "reason": "「早朝のような爽やかな気分」ような修饰名词表比況",
+          "confidence": 0.5
+        }
+      ]
+    }
+  ]
+}

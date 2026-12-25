@@ -1,0 +1,109 @@
+{
+  "batch": "b0049",
+  "results": [
+    {
+      "id": "203-2026-reading-01|body|b854",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只、仅仅（限定对象）",
+          "reason": "「だけ」直接接名词「野菜や果物」后加「に」，「に」是「期待する」的对象格，表限定",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-02|body|b285",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "光是、仅仅",
+          "reason": "「だけ」接动词连体形后加「でも」，表「光是…也」，属中性限定",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-02|body|b481",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只、仅仅",
+          "reason": "「あるだけ」接动词连体形，与「ただ」呼应，限定存在范围",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-02|body|b612",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "光是、仅仅",
+          "reason": "「入るだけでも」接动词连体形加「でも」，表最低限度即可，属限定",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-03|body|b308",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只靠、仅凭",
+          "reason": "「こなしだけで」接名词后加「で」，表仅凭此即可判断，属限定",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-03|body|b643",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只是、稍微",
+          "reason": "「ちょっとだけ」接副词后，限定程度之小",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-03|body|b896",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "不属本考点用法",
+          "meaning": "（「だけど」=但是）",
+          "reason": "此处为「のだ＋けど」的句末接续，「だけど」是逆接接续词，不属「だけ」限定用法",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2026-reading-04|body|b591",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只、仅仅（说了这一句）",
+          "reason": "「とだけ言って」中「だけ」接引用助词「と」后，限定内容",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

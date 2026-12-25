@@ -1,0 +1,109 @@
+{
+  "batch": "b0055",
+  "results": [
+    {
+      "id": "203-2011-cloze-01|body|b517",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "从事雕刻（职业性习惯）",
+          "reason": "「している」修饰职人，表职业性反复，不是当前进行",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b676",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "记住了（状态）",
+          "reason": "「記憶している」表记忆留存的结果状态",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b737",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已被用旧（状态）",
+          "reason": "「使い込まれている」为被动＋ている，表使用结果的状态",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b765",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "泛着光（状态）",
+          "reason": "「光っている」描写柄因油渗入而呈现的状态",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b790",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "成为一体（状态）",
+          "reason": "「一体化している」表变化后持续的状态",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b839",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已成为一部分（状态）",
+          "reason": "「なっている」表变化结果状态的持续",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b901",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "拥有（状态）",
+          "reason": "「持っている」表持有状态，非正在进行",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2011-cloze-01|body|b979",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被围绕（状态）",
+          "reason": "「取り巻かれている」为被动＋ている，表围绕的结果状态",
+          "confidence": 0.65
+        }
+      ]
+    }
+  ]
+}

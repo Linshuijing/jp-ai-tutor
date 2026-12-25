@@ -1,14 +1,40 @@
-# AI 日语私教（毕业设计）
+# AI 辅助日语精读与自适应复习（考研日语 203 真题精读）
 
-从一篇文章练起：阅读 → 练习 → 记录错因 → 次日复习。首版优先验证学习闭环，不急着引入多 Agent、全等级题库或部署。
+这是此前已在做的日语毕设版本，2026-12-25 从 `D:/graduation/日语精读203/local-app` 导入到 `D:/project/jp-ai-tutor`，作为三个项目中的日语毕设仓库继续迭代；原目录保留未动，作为只读备份。
 
-## 第一次打开
+## 现在是什么
 
-打开 Orca 里的 Codex 聊天讨论最小闭环。先选定一篇可用文章、一道练习和一条能复现的次日复习验收，不必先选完整技术栈。
+- 面向考研日语 203 的真题精读工具：2009—2026 年真题文章（106 篇），划句/划词讲解、考点地图、题库刷题、AI 笔记测试题、学习记录与复习调度（FSRS）。
+- 形态：客户端 Vite + React 18 + TypeScript；服务端 Node.js `server.mjs`（端口见 `.env`，示例 8082）；数据在 `local-app/data/`；本地学习库 `local-app/.private/study.sqlite3`。
+- 已被部署到千问办公 Pages（域名与发布步骤见 `AGENTS.md` 上文）。**本次导入不触发发布**，线上站点保持原样。
 
-## 分工示例
+## 目录
 
-- Codex / GPT-6.3-Astra：定义错因、掌握状态与下一次复习的规则；核心判题与调度要能独立测试。
-- OpenCode：在约定的数据字段下，整理少量原创样例、编写 CSV/JSON 校验脚本，或实现已有接口定义的阅读组件。
+| 路径 | 内容 |
+|---|---|
+| `local-app/` | 应用本体：`src/` 前端、`server.mjs` 服务端、`shared/` 共享逻辑、`scripts/` 语料/词表/考点构建脚本、`tests/`（21 个测试文件）、`data/` 语料与词表 |
+| `local-app/分级精读设计与演示.md` | 分级精读设计与演示 |
+| `local-app/个性化训练与诊断.md` | 个性化训练与诊断 |
+| `local-app/账户与数据说明.md` | 账户与数据说明 |
+| `docs/thesis/` | 毕设方案（完整设计方案、系统工程实现方案、申报书课题内容、提示词设计） |
+| `AGENTS.md` | 项目长期约定与详细技术说明（原 50KB 合作笔记，顶部新增协作/Orca 工作流一节） |
 
-状态：本地起步仓库。未选定技术栈，未部署。协作见 [AGENTS.md](AGENTS.md)。
+`local-app/node_modules/`、`dist/`、`web/`、`.qw-pages/`、`.env`、`.private/`、`data/*.sqlite3*` 均已复制到本机以保持可直接运行，但被 `.gitignore` 忽略、不入库。
+
+## 怎么运行
+
+```powershell
+cd D:/project/jp-ai-tutor/local-app
+npm test              # 先 build 再跑 21 个测试文件（需 Node >= 22）
+npm run typecheck
+npm run dev           # 本地开发（vite）
+npm start             # 或双击 启动网站.cmd：node --env-file=.env server.mjs
+```
+
+`local-app/.env` 含模型接口地址与密钥（本机文件，不提交）。需要更换 key 时只改本地 `.env`。
+
+## 协作分工（简要）
+
+- **Codex（Orca 主会话，gpt-6.3-astra）**：需求、架构、讲解/判题/复习调度等核心逻辑、疑难问题、审查与验收；只跟它对接到人。
+- **OpenCode（bailian-token-plan/qwen3.8-flash）**：边界清楚的页面/组件、测试补齐、语料清洗与校验脚本等；由 Codex 通过 `opencode run --dir local-app -m bailian-token-plan/qwen3.8-flash` 直接派发并回验收。
+- 详细规则见 `AGENTS.md` 顶部一节。

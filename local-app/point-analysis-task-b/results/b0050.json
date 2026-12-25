@@ -1,0 +1,109 @@
+{
+  "batch": "b0050",
+  "results": [
+    {
+      "id": "203-2014-cloze-01|body|b274",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（当时）处于紧张状态",
+          "reason": "緊張する是瞬间变化动词，ている在此表变化后状态的持续",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2014-cloze-01|body|b512",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已被丢失、被葬送的状态",
+          "reason": "失われる为瞬间动词，失われていた表过去已然变化所留下的状态",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2014-cloze-01|body|b658",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在反复思考",
+          "reason": "「考えているうちに」表示思考这一动作正处于进行之中",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2014-cloze-01|body|b746",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "经常积雪",
+          "reason": "有しょっちゅう标示频率，ている在此表反复发生；同句另有表结果状态的用例，故判定存疑",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2014-cloze-01|body|b952",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "万一（已经）死掉了的话",
+          "reason": "死ぬ为瞬间动词，していたり在假定中表变化已实现后的状态",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2014-translation-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（不满情绪）蔓延开的状态",
+          "reason": "広がる为变化动词，ている在此表变化结果的状态持续",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2014-translation-01|body|b120",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经趋于形骸化",
+          "reason": "形骸化する为变化动词，接ている在此表变化结果状态的持续",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2014-translation-01|body|b865",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "取决于、系于",
+          "reason": "「～にかかっている」表依赖关系持续的状态，并非动作正在进行",
+          "confidence": 0.5
+        }
+      ]
+    }
+  ]
+}

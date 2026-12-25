@@ -1,0 +1,109 @@
+{
+  "batch": "b0094",
+  "results": [
+    {
+      "id": "203-2021-cloze-01|body|b389",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "样态（看起来……）",
+          "meaning": "看起来高兴地",
+          "reason": "「楽し」形容动词词干＋そうに，作状语修饰「そろえた」，表样态",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2021-cloze-01|body|b685",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "样态（看起来……）",
+          "meaning": "看起来痛苦的表情",
+          "reason": "「苦し」形容词词干＋そうな＋名词「顔」，典型样态修饰名词",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2020-translation-01|body|b681",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "传闻（据说……）",
+          "meaning": "据说",
+          "reason": "「作った」为普通形过去式＋そうだ，句尾表传闻",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2018-cloze-01|body|b420",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "指示副词",
+          "meaning": "那样、如此",
+          "reason": "「そうなる」的そう指代前文，属指示副词，不属本考点样态/传闻",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2017-translation-01|body|b290",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "指示副词",
+          "meaning": "那样、如此",
+          "reason": "「そうである」的そう指代前文“那样”，指示用法，非样态/传闻",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2017-translation-01|body|b393",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "指示副词",
+          "meaning": "那样、如此",
+          "reason": "「そうである」的そう承接前文表“那样”，指示副词，不属本考点",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b550",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "指示副词",
+          "meaning": "那样的话",
+          "reason": "「そうなれば」的そう指代前文，なれ为なる假定形，非样态/传闻",
+          "confidence": 0.87
+        }
+      ]
+    },
+    {
+      "id": "203-2016-translation-01|body|b1044",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "指示副词",
+          "meaning": "那样的话",
+          "reason": "「そうでなければ」的そう指代前文“那样”，指示用法，不属本考点",
+          "confidence": 0.88
+        }
+      ]
+    }
+  ]
+}

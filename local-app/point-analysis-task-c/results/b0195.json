@@ -1,0 +1,109 @@
+{
+  "batch": "b0195",
+  "results": [
+    {
+      "id": "203-2016-reading-01|body|b545",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "传闻（据说……）",
+          "meaning": "据说……",
+          "reason": "接在「言う」的简体形后，句尾そうな，转述传言",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-01|body|b937",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "传闻（据说……）",
+          "meaning": "据说……",
+          "reason": "前接「出向になった」简体过去式，为转述他人所闻",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b494",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "传闻（据说……）",
+          "meaning": "据说……",
+          "reason": "接「答えた」简体过去式，后续のだが仍为传闻转述",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b665",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "传闻（据说……）",
+          "meaning": "据说……",
+          "reason": "前接「言った」简体句，句尾そうだ表传闻",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-04|body|b271",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "指示副词そう",
+          "meaning": "那样、如此",
+          "reason": "「そうであって」指代前文内容，属指示词用法，不属本考点",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-01|body|b34",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "迹象（眼看就要……）",
+          "meaning": "眼看就要被压垮",
+          "reason": "接「潰され」ます形去ます，据迹象判断即将发生，修饰时",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-01|body|b314",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "样态（看起来……）",
+          "meaning": "看起来很强",
+          "reason": "接形容动词词干「強」，そうな修饰人，表外观判断",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2014-reading-01|body|b406",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "样态（看起来……）",
+          "meaning": "看起来很强壮",
+          "reason": "同样接词干「強」作定语，与b314结构相同，仍为外观样态",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0075",
+  "results": [
+    {
+      "id": "203-2021-reading-01|body|b579",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "登载着、写着",
+          "reason": "他动词「載る」的て形＋いる，表答案登载出来的结果状态",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-02|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在用扫帚扫",
+          "reason": "「使う」为持续动作，て形＋いる表此刻正在进行",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-02|body|b28",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "变得不安起来（状态）",
+          "reason": "形容词性变化「不安になる」的过去て形＋いた，表已形成的不安状态",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-02|body|b66",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在帮忙",
+          "reason": "「手伝う」为持续动作，后接「のを見つけられる」表正被看见帮忙这一进行动作",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-02|body|b281",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "沉默着",
+          "reason": "「黙る」为瞬间动词，て形＋いた表沉默状态的持续",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-02|body|b321",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "合得上、一致",
+          "reason": "「合う」表步调相符，て形＋いる表一致状态",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-02|body|b811",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "一直被表扬",
+          "reason": "「いつも」＋受身て形＋いる，表平时反复受到的表扬",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-02|body|b854",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "有错、错了",
+          "reason": "「間違う」的て形＋いる表处于错误的状态，作「こと」的修饰",
+          "confidence": 0.65
+        }
+      ]
+    }
+  ]
+}

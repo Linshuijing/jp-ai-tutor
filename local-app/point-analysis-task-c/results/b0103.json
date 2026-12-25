@@ -1,0 +1,109 @@
+{
+  "batch": "b0103",
+  "results": [
+    {
+      "id": "203-2012-reading-02|body|b220",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "成为了……（原因）",
+          "reason": "「なっている」为变化动词て形，表变化后持续的状态，非正在进行的动作",
+          "confidence": 0.78
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-02|body|b367",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在吃的时候",
+          "reason": "「食べている＋とき」为时间状语，吃这一动作与从句同时持续进行",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-02|body|b596",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经到了四五十岁",
+          "reason": "「なっている」接年龄，表变化后的持续状态；后文「黙っている」亦为状态",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-03|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "登载着",
+          "reason": "「載る」为瞬间动词，て形表刊登结果存留的状态，非正在登载",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-03|body|b208",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "通常规定（称作）",
+          "reason": "「普通」提示一般性、反复成立的行为，规定属惯常做法而非某次进行",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-03|body|b404",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "一直认为",
+          "reason": "「思っている」表心理活动形成后持续持有的状态，后接「こと」名词化",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-03|body|b709",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "过着游牧生活",
+          "reason": "修饰名词表身份职业性惯常行为，非某一时刻正在游牧",
+          "confidence": 0.68
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-03|body|b757",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "吃草的（骆驼）",
+          "reason": "「食っている」作定语表习性属性，与「妊娠した」并列构成分类称呼",
+          "confidence": 0.48
+        }
+      ]
+    }
+  ]
+}

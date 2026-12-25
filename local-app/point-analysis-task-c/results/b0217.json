@@ -1,0 +1,109 @@
+{
+  "batch": "b0217",
+  "results": [
+    {
+      "id": "203-2022-reading-04|body|b724",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点用法",
+          "meaning": "也有……的打算（で＋も＋ある）",
+          "reason": "「つもりで＋も＋あった」为断定「で」加系助词「も」，非极端、举例或疑问词用法",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-01|body|b198",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点用法",
+          "meaning": "但是（逆接接续词）",
+          "reason": "句首「でも」后接完整小句，作逆接接续词，非提示助词",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-02|body|b466",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも全面肯定",
+          "meaning": "无论是谁、任何人",
+          "reason": "疑问词「誰」＋でも，后接「みんな」，表全面肯定",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-02|body|b760",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点用法",
+          "meaning": "也是……（でもある）",
+          "reason": "「ことでもあり」为名词＋で＋も＋ある，表并列追加，非本考点三类",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-02|body|b811",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点用法",
+          "meaning": "也是……（でもある）",
+          "reason": "「恥ずかしさでもあった」为名词＋で＋も＋ある，表断定追加",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-04|body|b43",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "疑问词＋でも全面肯定",
+          "meaning": "无论如何、想尽办法",
+          "reason": "疑问词「何」＋として＋でも的惯用形，属疑问词类全面肯定",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-04|body|b235",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点用法",
+          "meaning": "也可能……（であり得る）",
+          "reason": "「肯定的で＋も＋あり得る」，为形容动词词干＋で＋も，表「也有可能」",
+          "confidence": 0.78
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-02|body|b459",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "列举极端事例",
+          "meaning": "无论是西方还是东方",
+          "reason": "「でも…でも」接名词并列提示，含「无论…都」的极端列举义",
+          "confidence": 0.5
+        }
+      ]
+    }
+  ]
+}

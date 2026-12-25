@@ -1,0 +1,109 @@
+{
+  "batch": "b0086",
+  "results": [
+    {
+      "id": "203-2021-translation-01|body|b821",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文",
+          "meaning": "像这样、如此",
+          "reason": "このように后接句子，指代上文所述方式",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2021-translation-01|body|b1103",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文",
+          "meaning": "那样的",
+          "reason": "そのような＋名词，指代前文所述的结果",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2020-cloze-01|body|b308",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像……那样的",
+          "reason": "というような＋名词，举出代表性例子",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2020-cloze-01|body|b673",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像……那样的",
+          "reason": "ような＋名词，举例说明生活体的类型",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2020-cloze-01|body|b861",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像……那样的不幸",
+          "reason": "ような＋不幸／実践，举例限定内容",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2020-translation-01|body|b50",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "变化",
+          "meaning": "变得（只能）看到",
+          "reason": "ように后接なる，表状态变化",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2020-translation-01|body|b269",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "像门槛一样的东西",
+          "reason": "ような＋もの，表类似、比拟",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2020-translation-01|body|b314",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "4",
+          "label": "推测",
+          "meaning": "似乎、好像",
+          "reason": "名词句＋ようだ后续が，委婉推断",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

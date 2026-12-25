@@ -1,0 +1,109 @@
+{
+  "batch": "b0137",
+  "results": [
+    {
+      "id": "203-2017-reading-01|body|b702",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "拿出来、提出到眼前",
+          "reason": "「持ち出す＋てくる」，动作朝说话人一方显现，属空间方向",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b19",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从过去到现在",
+          "meaning": "（多年来）一直经验过来",
+          "reason": "「長年」与「てきた」呼应，动作持续至现在",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b871",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从过去到现在",
+          "meaning": "至今一直经历过来",
+          "reason": "「今まで」＋「経験してきた」，时间由过去延续到现在",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-04|body|b821",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "逐渐增多起来",
+          "reason": "「次第に増える＋てくる」，表状态渐次出现",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-01|body|b357",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从过去到现在",
+          "meaning": "自古至今一直被反复告知",
+          "reason": "「昔から」＋「聞かされてきた」，表持续到现在",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-02|body|b66",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "从（抽屉深处）出来",
+          "reason": "「奥から出てきた」，移动从远处朝说话人一方",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b446",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "追过来",
+          "reason": "「追ってくる」表朝说话人方向移动",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-03|body|b855",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "（跟着）过来",
+          "reason": "「ぶら下がってくる」表向说话人／目的地靠近",
+          "confidence": 0.75
+        }
+      ]
+    }
+  ]
+}

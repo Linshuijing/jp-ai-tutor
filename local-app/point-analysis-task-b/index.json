@@ -1,0 +1,1189 @@
+{
+  "version": 1,
+  "promptVersion": 1,
+  "generatedAt": "2026-11-25T13:17:11.496Z",
+  "corpusHash": "173818f1a58a",
+  "sample": null,
+  "filters": {
+    "categories": [
+      "body"
+    ],
+    "sections": [
+      "cloze",
+      "translation"
+    ]
+  },
+  "totals": {
+    "batches": 116,
+    "items": 816,
+    "slots": 816,
+    "byCategory": {
+      "body": 816
+    },
+    "corpusByCategory": {
+      "body": 816
+    }
+  },
+  "batches": [
+    {
+      "batch": "b0001",
+      "pointId": "nagara",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0002",
+      "pointId": "nagara",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0003",
+      "pointId": "nagara",
+      "free": false,
+      "items": 2,
+      "slots": 2,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0004",
+      "pointId": "mono",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0005",
+      "pointId": "mono",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0006",
+      "pointId": "mono",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0007",
+      "pointId": "mono",
+      "free": false,
+      "items": 3,
+      "slots": 3,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0008",
+      "pointId": "koto",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0009",
+      "pointId": "koto",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0010",
+      "pointId": "koto",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0011",
+      "pointId": "koto",
+      "free": false,
+      "items": 3,
+      "slots": 3,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0012",
+      "pointId": "tokoro",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0013",
+      "pointId": "tokoro",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0014",
+      "pointId": "tokoro",
+      "free": false,
+      "items": 6,
+      "slots": 6,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0015",
+      "pointId": "hazu",
+      "free": false,
+      "items": 5,
+      "slots": 5,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0016",
+      "pointId": "wake",
+      "free": false,
+      "items": 6,
+      "slots": 6,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0017",
+      "pointId": "tame",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0018",
+      "pointId": "tame",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0019",
+      "pointId": "tame",
+      "free": false,
+      "items": 6,
+      "slots": 6,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0020",
+      "pointId": "mama",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0021",
+      "pointId": "mama",
+      "free": false,
+      "items": 7,
+      "slots": 7,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0022",
+      "pointId": "bakari",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0023",
+      "pointId": "bakari",
+      "free": false,
+      "items": 3,
+      "slots": 3,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0024",
+      "pointId": "hodo",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0025",
+      "pointId": "hodo",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0026",
+      "pointId": "hodo",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0027",
+      "pointId": "dake",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0028",
+      "pointId": "dake",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0029",
+      "pointId": "dake",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0030",
+      "pointId": "dake",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0031",
+      "pointId": "dake",
+      "free": false,
+      "items": 2,
+      "slots": 2,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0032",
+      "pointId": "shika",
+      "free": false,
+      "items": 2,
+      "slots": 2,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0033",
+      "pointId": "sae",
+      "free": false,
+      "items": 7,
+      "slots": 7,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0034",
+      "pointId": "teiru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0035",
+      "pointId": "teiru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0036",
+      "pointId": "teiru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0037",
+      "pointId": "teiru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0038",
+      "pointId": "teiru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0039",
+      "pointId": "teiru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0040",
+      "pointId": "teiru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0041",
+      "pointId": "teiru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0042",
+      "pointId": "teiru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0043",
+      "pointId": "teiru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0044",
+      "pointId": "teiru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0045",
+      "pointId": "teiru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0046",
+      "pointId": "teiru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0047",
+      "pointId": "teiru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0048",
+      "pointId": "teiru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0049",
+      "pointId": "teiru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0050",
+      "pointId": "teiru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0051",
+      "pointId": "teiru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0052",
+      "pointId": "teiru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0053",
+      "pointId": "teiru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0054",
+      "pointId": "teiru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0055",
+      "pointId": "teiru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0056",
+      "pointId": "teiru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0057",
+      "pointId": "teiru",
+      "free": false,
+      "items": 3,
+      "slots": 3,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0058",
+      "pointId": "tearu",
+      "free": false,
+      "items": 1,
+      "slots": 1,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0059",
+      "pointId": "teoku",
+      "free": false,
+      "items": 1,
+      "slots": 1,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0060",
+      "pointId": "temiru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0061",
+      "pointId": "temiru",
+      "free": false,
+      "items": 7,
+      "slots": 7,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0062",
+      "pointId": "teshimau",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0063",
+      "pointId": "teshimau",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0064",
+      "pointId": "teshimau",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0065",
+      "pointId": "teshimau",
+      "free": false,
+      "items": 6,
+      "slots": 6,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0066",
+      "pointId": "tekuru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0067",
+      "pointId": "tekuru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0068",
+      "pointId": "tekuru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0069",
+      "pointId": "tekuru",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0070",
+      "pointId": "tekuru",
+      "free": false,
+      "items": 2,
+      "slots": 2,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0071",
+      "pointId": "teiku",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0072",
+      "pointId": "teiku",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0073",
+      "pointId": "teiku",
+      "free": false,
+      "items": 7,
+      "slots": 7,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0074",
+      "pointId": "tekureru",
+      "free": false,
+      "items": 5,
+      "slots": 5,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0075",
+      "pointId": "kouou",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0076",
+      "pointId": "kouou",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0077",
+      "pointId": "kouou",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0078",
+      "pointId": "kouou",
+      "free": false,
+      "items": 5,
+      "slots": 5,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0079",
+      "pointId": "ki",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0080",
+      "pointId": "ki",
+      "free": false,
+      "items": 2,
+      "slots": 2,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0081",
+      "pointId": "you",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0082",
+      "pointId": "you",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0083",
+      "pointId": "you",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0084",
+      "pointId": "you",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0085",
+      "pointId": "you",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0086",
+      "pointId": "you",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0087",
+      "pointId": "you",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0088",
+      "pointId": "you",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0089",
+      "pointId": "you",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0090",
+      "pointId": "you",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0091",
+      "pointId": "you",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0092",
+      "pointId": "you",
+      "free": false,
+      "items": 1,
+      "slots": 1,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0093",
+      "pointId": "sou",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0094",
+      "pointId": "sou",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0095",
+      "pointId": "sou",
+      "free": false,
+      "items": 6,
+      "slots": 6,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0096",
+      "pointId": "niyotte",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0097",
+      "pointId": "niyotte",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0098",
+      "pointId": "niyotte",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0099",
+      "pointId": "tara",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0100",
+      "pointId": "tara",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0101",
+      "pointId": "tara",
+      "free": false,
+      "items": 4,
+      "slots": 4,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0102",
+      "pointId": "demo",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0103",
+      "pointId": "demo",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0104",
+      "pointId": "demo",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0105",
+      "pointId": "demo",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0106",
+      "pointId": "demo",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0107",
+      "pointId": "demo",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0108",
+      "pointId": "demo",
+      "free": false,
+      "items": 6,
+      "slots": 6,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0109",
+      "pointId": "ba",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0110",
+      "pointId": "ba",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0111",
+      "pointId": "ba",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0112",
+      "pointId": "ba",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0113",
+      "pointId": "ba",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0114",
+      "pointId": "ba",
+      "free": false,
+      "items": 8,
+      "slots": 8,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0115",
+      "pointId": "ba",
+      "free": false,
+      "items": 2,
+      "slots": 2,
+      "types": [
+        "body"
+      ]
+    },
+    {
+      "batch": "b0116",
+      "pointId": "tsumori",
+      "free": false,
+      "items": 2,
+      "slots": 2,
+      "types": [
+        "body"
+      ]
+    }
+  ]
+}

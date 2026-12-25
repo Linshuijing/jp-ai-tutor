@@ -1,0 +1,109 @@
+{
+  "batch": "b0014",
+  "results": [
+    {
+      "id": "203-2024-reading-03|body|b231",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……之类的事情",
+          "reason": "「高いといったこと」前接名词性内容，指代前文提到的事物",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2024-reading-03|body|b893",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "同样的事",
+          "reason": "「同じこと」作名词用，指代前述同一情况",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-01|body|b775",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "比较（这件事）",
+          "reason": "「比較する」后接こと使其名词化，再带「から」表起点",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-02|body|b871",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "（也就是）……这件事",
+          "reason": "「ということだ」前接句子，把内容名词化后作判断对象",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2023-reading-03|body|b336",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……这件事",
+          "reason": "「ということは」前接引用内容，名词化后作主题",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b26",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……（这一点）",
+          "reason": "「感じるのは…ことです」句末名词化，指代前述内容",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b233",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点用法",
+          "meaning": "不会……",
+          "reason": "「変わることはない」表「不会变化」，非清单中「不必」，不属本考点用法",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b547",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "……这一问题",
+          "reason": "「であるかということ」前接疑问小句，名词化后作句末判断",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

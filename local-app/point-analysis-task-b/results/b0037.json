@@ -1,0 +1,109 @@
+{
+  "batch": "b0037",
+  "results": [
+    {
+      "id": "203-2024-cloze-01|body|b243",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在使用",
+          "reason": "「使う」是持续动词，接「のを聞いて」表示听到学生当时正在使用",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2024-cloze-01|body|b328",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（自己）所处的",
+          "reason": "「置かれる」是被动形式的瞬间性动词，接「ている」表示被置于某种状况后形成的状态",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2024-cloze-01|body|b412",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "平时总在（读空气）",
+          "reason": "「接していると」表示每次接触学生时的情形，「ばかり読んでいて」表示反复、一贯的行为",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2024-cloze-01|body|b482",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "把……当作（口号）",
+          "reason": "「～にしている」表示人为造成某种状态并使之持续，属于结果状态",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2024-cloze-01|body|b871",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "（我）一直认为",
+          "reason": "「考えている」放在句尾，表示看法或思考活动仍在持续",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2024-cloze-01|body|b933",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（到处）散落着",
+          "reason": "「転がる」是瞬间动词，「転がっている」表示滚动后留下的结果状态",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2024-translation-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点用法",
+          "meaning": "逐渐……起来",
+          "reason": "「なってきている」是「てくる」再接「ている」，表示变化持续至今，不属本考点用法",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2024-translation-01|body|b100",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "平时在上（日语教室）的",
+          "reason": "「通う」本身表示反复往返，「通っている」作连体修饰，表示习惯性参加",
+          "confidence": 0.65
+        }
+      ]
+    }
+  ]
+}

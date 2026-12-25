@@ -1,0 +1,109 @@
+{
+  "batch": "b0001",
+  "results": [
+    {
+      "id": "203-2026-cloze-01|body|b338",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边眺望一边喝",
+          "reason": "接动词「眺める」的ます形，主语同为父，两动作并行",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2026-translation-01|body|b767",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "逆接",
+          "meaning": "当然、自然（虽说如此）",
+          "reason": "形容动词词干「当然」＋ながら，固定副词化，含让步逆接",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2025-cloze-01|body|b413",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边振翅一边飞",
+          "reason": "接动词「羽ばたく」的ます形，主语同为海鸥，动作并行",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2025-cloze-01|body|b456",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "逆接",
+          "meaning": "虽然明白却……",
+          "reason": "「悟る」与「疑う」构成矛盾，同一主语，表让步逆接",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2022-cloze-01|body|b758",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "逆接",
+          "meaning": "虽然经过眼前却……",
+          "reason": "「すぐ前を通る」与「見逃す」形成转折，非单纯同时",
+          "confidence": 0.62
+        }
+      ]
+    },
+    {
+      "id": "203-2021-translation-01|body|b478",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "固定表达",
+          "meaning": "不仅如此；且不说",
+          "reason": "「もさりながら」为固定递加表达，不属本考点用法",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2020-cloze-01|body|b578",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边担心一边过",
+          "reason": "接动词「気にする」的ます形，主语一致，两动作并行",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2020-translation-01|body|b1059",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "同时进行",
+          "meaning": "一边参观一边看",
+          "reason": "接动词「見物する」的ます形，主语一致，动作并行",
+          "confidence": 0.93
+        }
+      ]
+    }
+  ]
+}

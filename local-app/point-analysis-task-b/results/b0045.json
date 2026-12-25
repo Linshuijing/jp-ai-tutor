@@ -1,0 +1,109 @@
+{
+  "batch": "b0045",
+  "results": [
+    {
+      "id": "203-2018-translation-01|body|b739",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "……的时候；经常观察",
+          "reason": "「よく見ている」接频率副词よく，表反复习惯性动作",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2017-cloze-01|body|b203",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "处于……状态；做出了偏离的解答",
+          "reason": "「ピントの外れた解答をしている」表解答呈现的状态",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2017-cloze-01|body|b312",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经是研究生（的状态）",
+          "reason": "名词＋になっている，表变化结果状态的持续",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2017-cloze-01|body|b446",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在踢球",
+          "reason": "「蹴っている」接动作动词，表正在进行的动作",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2017-cloze-01|body|b503",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在用身体阻挡",
+          "reason": "「阻止している」接动作动词，与「のに」构成进行中的对比",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2017-cloze-01|body|b790",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "被大家认为（的状态）",
+          "reason": "「思われている」为被动持续，表周围人看法形成的状态",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2017-cloze-01|body|b991",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经处于……心境",
+          "reason": "「気持ちになっていた」表变化后状态持续，过去式＋ていた",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2017-translation-01|body|b155",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "处于向社会开放的状态",
+          "reason": "「開かれている」为被动持续，表开放这一结果状态",
+          "confidence": 0.7
+        }
+      ]
+    }
+  ]
+}

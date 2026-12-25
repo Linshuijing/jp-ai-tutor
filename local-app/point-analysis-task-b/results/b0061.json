@@ -1,0 +1,96 @@
+{
+  "batch": "b0061",
+  "results": [
+    {
+      "id": "203-2020-cloze-01|body|b524",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着想一想",
+          "reason": "「考える」て形＋みる，前接动作动词，表试做看看",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2020-translation-01|body|b1059",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "委婉提议",
+          "meaning": "不妨试着关注一下",
+          "reason": "てみる＋の＋もいいかもしれません，构成委婉建议句式",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2018-translation-01|body|b187",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着问一下",
+          "reason": "「尋ねる」て形＋みる＋ことがある，表试做行为",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2017-cloze-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着思考",
+          "reason": "「考える」て形＋みる，前接动作动词，表试做",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2017-cloze-01|body|b34",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着思考一下",
+          "reason": "「取りあげて考えてみる」后接と，表试着思考",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2015-translation-01|body|b401",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着跑一下",
+          "reason": "「走る」て形＋みる，前接动作动词，表试做",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2013-cloze-01|body|b792",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着举……为例",
+          "reason": "「例に取ってみる」固定搭配，仍含试举为例之意",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}

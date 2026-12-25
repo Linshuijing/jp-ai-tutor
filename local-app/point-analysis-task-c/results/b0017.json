@@ -1,0 +1,109 @@
+{
+  "batch": "b0017",
+  "results": [
+    {
+      "id": "203-2019-reading-03|body|b932",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "说明句式",
+          "meaning": "也就是说，表解释说明",
+          "reason": "「ということだ」表说明，不属清单四种用法",
+          "confidence": 0.82
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-01|body|b772",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "说明句式",
+          "meaning": "也就是说，表解释说明",
+          "reason": "「ということだ」用于说明，不属本考点用法",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-01|body|b814",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "被说的事情、说法",
+          "reason": "「言われること」作名词，指被说的内容",
+          "confidence": 0.86
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-02|body|b803",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "事实、事情",
+          "reason": "「していること／反すること」为形式名词，指代所述事实",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-02|body|b928",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "事情、行为",
+          "reason": "「汚いことをする」中こと作名词，指行为事情",
+          "confidence": 0.72
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-03|body|b87",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "事情、事实",
+          "reason": "「大きかったことは」中こと作名词，指前面所述事情",
+          "confidence": 0.78
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-01|body|b610",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "事情、当然的事",
+          "reason": "「当然のこと」中こと作名词，指事情",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-02|body|b409",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "指代事件",
+          "meaning": "事实、事情",
+          "reason": "「ということは」「ことだ」为形式名词，指代所述事实",
+          "confidence": 0.8
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0078",
+  "results": [
+    {
+      "id": "203-2020-reading-01|body|b543",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（被）使用着的、具备着的状态",
+          "reason": "「具えている」「話されている」均为瞬间／被动动词＋ている，表动作结果留存的状态",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-01|body|b840",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正充分发挥着作用",
+          "reason": "「機能する」为持续动词，接ている表该作用正在持续进行",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-01|body|b898",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "指的是、正意味着",
+          "reason": "「意味する」为持续状态动词，ている表该状态正在持续",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-01|body|b992",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "处于适应状态",
+          "reason": "「適応する」为瞬间动词，ている表适应后的结果状态，与前句ていた呼应",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-02|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（托尔斯泰）说过、主张着",
+          "reason": "引用他人主张时「言っている」表发言内容留存的状态，非正在说话",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-02|body|b459",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "充满着",
+          "reason": "「満ちる」为瞬间动词，ている表充满后的结果状态",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-02|body|b747",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "成为了基础／残留着",
+          "reason": "「なっている」「残っている」接瞬间动词，表变化与残留的结果状态",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-02|body|b958",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "相连着、连接着",
+          "reason": "「つながる」为瞬间动词，ている表连接成立后的状态",
+          "confidence": 0.75
+        }
+      ]
+    }
+  ]
+}

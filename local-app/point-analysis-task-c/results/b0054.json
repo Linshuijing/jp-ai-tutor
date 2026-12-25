@@ -1,0 +1,109 @@
+{
+  "batch": "b0054",
+  "results": [
+    {
+      "id": "203-2018-reading-04|body|b1263",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "至少、唯独这一项",
+          "reason": "だけは接动词している形，限定范围为最低限度",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-01|body|b230",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只是",
+          "reason": "だけならば前接动词连体形，限定行为范围",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-01|body|b540",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "仅靠",
+          "reason": "だけで前接名词，限定凭借对象",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-02|body|b192",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "所需分量",
+          "meaning": "足以……的（时间）",
+          "reason": "だけの＋名词表所需分量，不属本考点用法",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-03|body|b1009",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "只是、不过",
+          "reason": "だけである前接动词连体形，限定动作，表仅此而已",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-01|body|b57",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "相应程度",
+          "meaning": "相应地、就越",
+          "reason": "それだけ与条件句呼应表程度变化，不属本考点用法",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b871",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "只、仅仅",
+          "meaning": "唯独、只有",
+          "reason": "だけは前接名词，提示唯一例外项",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2015-reading-01|body|b855",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "尽可能",
+          "meaning": "尽量",
+          "reason": "できるだけ为惯用表达表尽力而为，不属本考点用法",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}

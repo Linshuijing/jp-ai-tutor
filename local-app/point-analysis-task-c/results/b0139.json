@@ -1,0 +1,109 @@
+{
+  "batch": "b0139",
+  "results": [
+    {
+      "id": "203-2013-reading-04|body|b326",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从过去到现在",
+          "meaning": "一直保持至今",
+          "reason": "「保つ」接てくる，与「〜てきた」过去持续相呼应，表示状态延续到现在",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-01|body|b189",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从过去到现在",
+          "meaning": "一直以来受到",
+          "reason": "「受けてきた」接「のである」作定语并结句，表示从过去持续到现在的经验延续",
+          "confidence": 0.93
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-02|body|b420",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "时间上从过去到现在",
+          "meaning": "自古以来一直相信",
+          "reason": "前面有「ずいぶん古い昔から」这一时间起点，てきた表示持续到现在",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-04|body|b178",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "（骂声）朝着这边落下来",
+          "reason": "「頭の上にふりかかってくる」表示动作朝说话人方向移来，是空间方向",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-01|body|b393",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "（低语声）向这边传来",
+          "reason": "「囁きかけてくる」表示动作朝向说话人一方趋近，主语为另一自我",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-03|body|b734",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "（差异）显现出来",
+          "reason": "「違いが出てくる」是自动词加てくる，表示新状态开始出现",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-03|body|b1017",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "空间上由远及近",
+          "meaning": "（回忆）浮现到心头",
+          "reason": "「よみがえってくる」表示记忆向说话人这一侧浮现，属于空间上的趋近",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b248",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "状态的出现、变化",
+          "meaning": "逐渐变得……起来",
+          "reason": "两个「なってくる」均接变化结果，表示状态开始显现、逐步加深",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

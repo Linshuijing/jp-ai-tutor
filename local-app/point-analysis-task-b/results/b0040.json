@@ -1,0 +1,109 @@
+{
+  "batch": "b0040",
+  "results": [
+    {
+      "id": "203-2021-cloze-01|body|b160",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "（喜悦）跃动着",
+          "reason": "「躍る」为持续动作动词，ている表该状态正在持续，被「感じられる」所感知",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2021-cloze-01|body|b293",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在崩塌（的现场）",
+          "reason": "「崩している」后续「所」，指动作正在进行中的场所",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2021-cloze-01|body|b362",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点用法",
+          "meaning": "（彼此）不同、有差异",
+          "reason": "「相違する」是状态性动词，ている表状态，不属进行／结果／反复三类",
+          "confidence": 0.4
+        }
+      ]
+    },
+    {
+      "id": "203-2021-cloze-01|body|b389",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "紧紧攀附着",
+          "reason": "「抱きつく」为瞬间动词，ている表动作完成后留下的状态",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2021-cloze-01|body|b914",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "活着、生存着",
+          "reason": "「生きる」为持续动词，ている表生存状态的持续，与前面的补格成分呼应",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2021-cloze-01|body|b933",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（谁）都知道",
+          "reason": "「知る」为瞬间动词，ている表获得认知后的结果状态，后接名词修饰",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2021-translation-01|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "生活着",
+          "reason": "「生活する」为持续动词，ている表该状态持续进行",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2021-translation-01|body|b17",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "居住着的（建筑）",
+          "reason": "「住む」为瞬间动词，ている修饰名词表居住状态；同句「往き来している」则为反复",
+          "confidence": 0.45
+        }
+      ]
+    }
+  ]
+}

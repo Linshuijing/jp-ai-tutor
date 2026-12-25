@@ -1,0 +1,109 @@
+{
+  "batch": "b0201",
+  "results": [
+    {
+      "id": "203-2018-reading-04|body|b1263",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "通过（挥动它）",
+          "reason": "「振ることによって」前接动词连体形＋こと，表手段",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-01|body|b144",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "靠（写文章）",
+          "reason": "「書くことによって」接动词短语名词化，表谋生手段",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-01|body|b626",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "凭借（其文章）",
+          "reason": "「文章によって」修饰被动「読まれる」，文章是媒介而非施动者",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-02|body|b1103",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "被动句中的动作主体",
+          "meaning": "被（孙子）",
+          "reason": "「孫によって吟味された」被动句中以人为主语施动者",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-04|body|b61",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "用（语言）",
+          "reason": "连体形「言葉による」修饰名词，表交际手段",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-04|body|b250",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "手段",
+          "meaning": "通过（文字、记录）",
+          "reason": "「文字によって残された」「記録によって」均为媒介手段",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-04|body|b341",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "表示原因",
+          "meaning": "由于（信息积累）",
+          "reason": "前接名词＋の修饰，后项为非意志的结果变化「増大する」",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2016-reading-04|body|b644",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "无对应形式",
+          "meaning": "（句中无「によって」）",
+          "reason": "该句未出现「によって」，无法判读，不属本考点用法",
+          "confidence": 0.3
+        }
+      ]
+    }
+  ]
+}

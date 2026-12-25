@@ -1,0 +1,109 @@
+{
+  "batch": "b0174",
+  "results": [
+    {
+      "id": "203-2022-reading-02|body|b461",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文",
+          "meaning": "正如前面所论述的那样",
+          "reason": "「論じたように」承接前文已述内容，属指示前文",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-02|body|b595",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像日本这样",
+          "reason": "「のように」举出日本作同类例示，后接句子",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b26",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "像……一样的印象",
+          "reason": "「まるで」＋「ような」修饰名词，为明喻",
+          "confidence": 0.88
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b173",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "像现代这样",
+          "reason": "「のように」以现代为例与过去对比，非比喻",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b350",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "类似的生活",
+          "reason": "「同じような」＋名词，表同类近似",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b613",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "比喻",
+          "meaning": "就像……一样",
+          "reason": "「ちょうど」引导明喻，「ように」后接状态句",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b718",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "举例",
+          "meaning": "同样的上班族",
+          "reason": "「同じような」修饰名词，表同类",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-03|body|b838",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "6",
+          "label": "指示前文",
+          "meaning": "像这样",
+          "reason": "「このように」指代前文所述情况",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

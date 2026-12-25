@@ -1,0 +1,18 @@
+{
+  "batch": "b0058",
+  "results": [
+    {
+      "id": "203-2011-translation-01|body|b825",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作结果的存在",
+          "meaning": "被编入其中并留存的状态",
+          "reason": "「盛り込まれてある」表示有意编入的结果状态，主体用「が」提示",
+          "confidence": 0.82
+        }
+      ]
+    }
+  ]
+}

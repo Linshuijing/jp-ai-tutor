@@ -1,0 +1,109 @@
+{
+  "batch": "b0085",
+  "results": [
+    {
+      "id": "203-2018-reading-04|body|b965",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "时常会应答一下",
+          "reason": "「ときどき」＋动作动词ている，表间歇性反复行为，非此刻进行",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b1036",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "一直处于失礼的状态",
+          "reason": "「失していた」表此前持续保持的失礼状态，非一次性动作进行",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b1109",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（想象自己）长着尾巴",
+          "reason": "「生やしている」表长着尾巴这一结果状态，接「かの如く」作比喻内容",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b1263",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "自认为一直在做应答",
+          "reason": "「振ることによって」表反复性应答行为，「しているつもり」非此刻进行",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-01|body|b56",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "（自己）一向不读",
+          "reason": "「～ことにしている」表自己定下的长期习惯，接否定动作",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-01|body|b94",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "把它当作暗自的骄傲",
+          "reason": "「～にしている」表维持某状态，非动作进行也非反复",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-01|body|b494",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "3",
+          "label": "习惯、反复",
+          "meaning": "长期一直刊登",
+          "reason": "「長い間」＋动作动词ていた，表长期反复刊载，非某刻进行",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2017-reading-01|body|b540",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "当时一直畅销",
+          "reason": "「売れていた」表持续保持的畅销状态，属结果状态而非动作进行",
+          "confidence": 0.55
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "batch": "b0076",
+  "results": [
+    {
+      "id": "203-2022-translation-01|body|b289",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "与否定呼应",
+          "meaning": "绝不、一点也不",
+          "reason": "「決して」后接「悪くなかった」否定谓语，属否定呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2020-cloze-01|body|b131",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点",
+          "meaning": "（空位处非呼应副词）",
+          "reason": "空位紧接名词「人」，非副词位置；句末「かもしれない」不与之呼应，不属本考点用法",
+          "confidence": 0.35
+        }
+      ]
+    },
+    {
+      "id": "203-2020-cloze-01|body|b172",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点",
+          "meaning": "（句中没有呼应副词）",
+          "reason": "句末「なのかもしれない」表推测，但无副词与之呼应，「早く」为时间副词，不属本考点用法",
+          "confidence": 0.3
+        }
+      ]
+    },
+    {
+      "id": "203-2020-cloze-01|body|b215",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "5",
+          "label": "与假定呼应",
+          "meaning": "即使、纵然",
+          "reason": "空位后接「立派な幸福論が書かれても」，与「ても」构成假定让步呼应",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2020-cloze-01|body|b395",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "与否定呼应",
+          "meaning": "绝不、未必",
+          "reason": "空位处需与句末「意味しない」否定谓语呼应，表部分否定",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2020-cloze-01|body|b812",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "与否定呼应",
+          "meaning": "绝不",
+          "reason": "「決して」与「でもない」双重否定谓语呼应",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2020-cloze-01|body|b861",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点",
+          "meaning": "（空位处应接助词）",
+          "reason": "「たどり着いた」前空位为格助词位置，非呼应副词，不属本考点用法",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2020-translation-01|body|b1059",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点",
+          "meaning": "（句末为建议语气）",
+          "reason": "「～てもいいかもしれません」表委婉建议，句中无呼应副词，不属本考点用法",
+          "confidence": 0.4
+        }
+      ]
+    }
+  ]
+}

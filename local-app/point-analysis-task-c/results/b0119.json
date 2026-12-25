@@ -1,0 +1,109 @@
+{
+  "batch": "b0119",
+  "results": [
+    {
+      "id": "203-2022-reading-04|body|b89",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着写写看",
+          "reason": "「書く」的て形＋みる，后接「気になる」，表试做",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2021-reading-03|body|b319",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着举例来看",
+          "reason": "「とってみても」动词て形＋みる，表试做并让步",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2022-reading-04|body|b119",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着回想一下",
+          "reason": "「思いかえす」て形＋みる，前有「まず」，表试做",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-03|body|b345",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着仔细想想",
+          "reason": "「考える」て形＋みると，表试着一想",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2020-reading-03|body|b555",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着举出（例子）",
+          "reason": "「あげる」て形＋みます，表试做，非提议听者",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-01|body|b640",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "想试着避开",
+          "reason": "「避ける」て形＋みたい，表愿望中的试做",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2019-reading-04|body|b821",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着想想",
+          "reason": "「考える」て形＋みれば，表试着设想",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b1036",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "尝试做",
+          "meaning": "试着振作（精神）",
+          "reason": "「引き締める」て形＋みる，后接逆接「が」，表试做",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

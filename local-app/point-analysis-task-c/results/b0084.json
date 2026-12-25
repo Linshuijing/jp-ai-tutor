@@ -1,0 +1,109 @@
+{
+  "batch": "b0084",
+  "results": [
+    {
+      "id": "203-2018-reading-02|body|b443",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "已经不见了（变化后的状态）",
+          "reason": "無くなる为瞬间变化动词，ている表变化结果状态的持续",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-02|body|b803",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在做的事",
+          "reason": "していること指行为者当时正在实行的行为，后续与「知ってやっている」呼应",
+          "confidence": 0.55
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-02|body|b863",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "是否具备（教养）",
+          "reason": "身につける为瞬间变化动词，ている表已获得的状态",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b0",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "（大家）都知道",
+          "reason": "知る为瞬间动词，知っている表已知状态而非正在知道",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b290",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "动作结果的状态",
+          "meaning": "沉默着、懒散着",
+          "reason": "黙る、怠ける接ている表示变化后持续的状态，非进行动作",
+          "confidence": 0.5
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b552",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在执笔、正在思索",
+          "reason": "后续接「最中」「時」，明确表动作正在进行之中",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b705",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "正在陪（客人）闲谈",
+          "reason": "相手をしている后续「と」表进行中的动作场景；敬愛している则为状态",
+          "confidence": 0.45
+        }
+      ]
+    },
+    {
+      "id": "203-2018-reading-04|body|b843",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "动作正在进行",
+          "meaning": "（当时）正在写",
+          "reason": "書いていた为过去进行，与「ついさっきまで」时间限定呼应",
+          "confidence": 0.85
+        }
+      ]
+    }
+  ]
+}

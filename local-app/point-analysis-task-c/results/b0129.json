@@ -1,0 +1,109 @@
+{
+  "batch": "b0129",
+  "results": [
+    {
+      "id": "203-2013-reading-03|body|b563",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "不由得吃多了",
+          "reason": "つい＋食べすぎてしまう，表控制不住的懊悔语气",
+          "confidence": 0.85
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-01|body|b767",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "会变得不成样子（遗憾）",
+          "reason": "駄目になってしまう表不愿看到的结果，带遗憾语气",
+          "confidence": 0.8
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-01|body|b845",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "结果就产生了（不理想）",
+          "reason": "生まれてしまう表消极结果的遗憾语气",
+          "confidence": 0.75
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-02|body|b175",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "断定（下去）",
+          "reason": "断定してしまう＋ことはない，含对行为不妥的评价",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2012-reading-04|body|b332",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "终归要变得（遗憾）",
+          "reason": "ことになってしまうに違いない表消极结局，带无奈遗憾",
+          "confidence": 0.7
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-01|body|b383",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "完成、完了",
+          "meaning": "停下了笔",
+          "reason": "ペンを止めてしまった表动作完成、结束",
+          "confidence": 0.6
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-01|body|b806",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "2",
+          "label": "遗憾、懊悔",
+          "meaning": "不禁会想（遗憾）",
+          "reason": "考えてしまいます表不禁产生的想法，带遗憾语气",
+          "confidence": 0.65
+        }
+      ]
+    },
+    {
+      "id": "203-2011-reading-04|body|b518",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "完成、完了",
+          "meaning": "被撞死了（完了）",
+          "reason": "きっちゃった为ちゃった口语缩略，表动作完成",
+          "confidence": 0.75
+        }
+      ]
+    }
+  ]
+}

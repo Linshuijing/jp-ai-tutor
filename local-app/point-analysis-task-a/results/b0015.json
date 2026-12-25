@@ -1,0 +1,7 @@
+{"batch":"b0015","results":[
+{"id":"203-2021-cloze-01|usage|q17","judgments":[
+{"slot":"passage","usage":"1","label":"样态（看起来……）","meaning":"看起来痛苦的表情","reason":"形容词词干＋そうな＋名词，表样态","confidence":0.9},
+{"slot":"A","usage":"1","label":"样态（看起来……）","meaning":"看起来没有希望","reason":"「なさそう」接词干，表样态判断","confidence":0.85},
+{"slot":"B","usage":"4","label":"传闻（据说……）","meaning":"据说过六十了","reason":"「だそうだ」接简体句，表传闻","confidence":0.95},
+{"slot":"C","usage":"4","label":"传闻（据说……）","meaning":"据说下午会下雨","reason":"「そうなので」表传闻","confidence":0.95},
+{"slot":"D","usage":"4","label":"传闻（据说……）","meaning":"据说那部电影很有趣","reason":"「そうなので」表传闻","confidence":0.95}]}]}

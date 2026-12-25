@@ -1,0 +1,70 @@
+{
+  "batch": "b0213",
+  "results": [
+    {
+      "id": "203-2010-reading-03|body|b130",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点",
+          "meaning": "带来、造成（もたらす）",
+          "reason": "「もたらす」内部的字串，不是条件形たら",
+          "confidence": 1
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-03|body|b345",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "other",
+          "label": "非本考点",
+          "meaning": "似乎、好像（らしい）",
+          "reason": "「であったらしい」中的らしい，不是条件形たら",
+          "confidence": 1
+        }
+      ]
+    },
+    {
+      "id": "203-2010-reading-04|body|b741",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "如果……的话",
+          "reason": "接「としたら」构成假定条件，表假设减少次数后的结果",
+          "confidence": 0.92
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-01|body|b44",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "该怎样……才好",
+          "reason": "「どう扱ったらよいか」中たら表处理方式的条件",
+          "confidence": 0.86
+        }
+      ]
+    },
+    {
+      "id": "203-2009-reading-02|body|b456",
+      "judgments": [
+        {
+          "slot": "self",
+          "usage": "1",
+          "label": "假定条件",
+          "meaning": "该怎样……才好",
+          "reason": "「どう考えたらよいか」中たら表思考方式的条件",
+          "confidence": 0.86
+        }
+      ]
+    }
+  ]
+}
