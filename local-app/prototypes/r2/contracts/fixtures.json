@@ -1,0 +1,138 @@
+{
+  "snapshot": {
+    "articleId": "original-pond",
+    "articleVersion": "v1",
+    "paragraphs": [
+      "🍵庭に池がある。",
+      "雨も降れば風も吹く。"
+    ],
+    "materialFamilyId": "original-pond-family",
+    "rights": {
+      "uses": [],
+      "basis": null
+    }
+  },
+  "anchor": {
+    "articleId": "original-pond",
+    "articleVersion": "v1",
+    "raw": [
+      {
+        "p": 0,
+        "start": 7,
+        "end": 8,
+        "quote": "る"
+      }
+    ],
+    "expanded": [
+      {
+        "p": 0,
+        "start": 6,
+        "end": 8,
+        "quote": "ある"
+      }
+    ]
+  },
+  "grammar": {
+    "articleId": "original-pond",
+    "articleVersion": "v1",
+    "raw": [
+      {
+        "p": 1,
+        "start": 4,
+        "end": 5,
+        "quote": "ば"
+      }
+    ],
+    "expanded": [
+      {
+        "p": 1,
+        "start": 1,
+        "end": 2,
+        "quote": "も"
+      },
+      {
+        "p": 1,
+        "start": 4,
+        "end": 5,
+        "quote": "ば"
+      },
+      {
+        "p": 1,
+        "start": 6,
+        "end": 7,
+        "quote": "も"
+      }
+    ]
+  },
+  "alias": {
+    "namespace": "prototype-v0",
+    "legacyKey": "legacy/aru",
+    "mappingVersion": 1,
+    "state": "pending",
+    "candidates": [
+      {
+        "entryId": "entry-aru",
+        "usageId": "aru-exists",
+        "usageVersion": 1
+      },
+      {
+        "entryId": "entry-aru",
+        "usageId": "aru-certain",
+        "usageVersion": 1
+      }
+    ]
+  },
+  "application": {
+    "schemaVersion": 1,
+    "ownerId": "fixture-learner",
+    "eventId": "event-1",
+    "attemptId": "attempt-1",
+    "target": {
+      "entryId": "entry-aru",
+      "usageId": "aru-exists",
+      "usageVersion": 1
+    },
+    "occurredAtMs": 1700000000000,
+    "policyVersion": 1,
+    "evidence": {
+      "kind": "application",
+      "mode": "ai-reading",
+      "verdict": "correct",
+      "exposure": {
+        "demo": "no",
+        "hint": "no",
+        "translation": "yes",
+        "answer": "no",
+        "repeat": "unknown"
+      }
+    }
+  },
+  "memory": {
+    "event": {
+      "schemaVersion": 1,
+      "ownerId": "fixture-learner",
+      "eventId": "event-2",
+      "attemptId": "attempt-2",
+      "target": {
+        "entryId": "entry-aru",
+        "usageId": "aru-exists",
+        "usageVersion": 1
+      },
+      "occurredAtMs": 1700000000000,
+      "policyVersion": 1,
+      "evidence": {
+        "kind": "memory",
+        "mode": "recall",
+        "grade": 3,
+        "exposure": {
+          "demo": "no",
+          "hint": "no",
+          "translation": "no",
+          "answer": "no",
+          "repeat": "no"
+        }
+      }
+    },
+    "expectedRevision": 0
+  }
+}
