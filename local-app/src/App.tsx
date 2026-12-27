@@ -1,3 +1,7 @@
+import "./platform.css";
+import "./n2/platform-extension.css";
+import {sectionOf,sections,sharedPage,type StudyPage} from "./studyRoutes";
+import {Settings,defaultTarget} from "./account/Settings";
 import { studyStore } from "./account/store";
 import { AccountBar } from "./account/Account";
 import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -62,17 +66,19 @@ import { buildHistoryEntries, type HistoryEntry } from "./lib/history";
 
 type YearKey = string; // "2009"..."2026" | "demo"
 type SectionKey = "reading" | "translation" | "cloze";
-const Sprint = lazy(() => import("./sprint/Sprint"));
+const Reader = lazy(() => import("./reader/Reader"));
+const sampleId = "203-2014-reading-04";
+const StudyWorkspace = lazy(() => import("./StudyWorkspace"));
 const GradedReading = lazy(() => import("./jlpt/GradedReading"));
 const LearningCenter = lazy(() => import("./jlpt/LearningCenter"));
-type ViewKey = "read" | "map" | "quiz" | "notes" | "exam" | "analysis" | "sprint" | "jlpt" | "home" | "insights";
+type ViewKey = StudyPage | "settings" | "read" | "map" | "quiz" | "notes" | "exam" | "analysis" | "203" | "n2" | "jlpt" | "home" | "insights";
 const MAX_SELECTION_CHARS = 500;
 /** 语法点的形式长度上限：超过这个长度或带句读的标题是句子，不是语法点 */
 const MAX_GRAMMAR_CHARS = 16;
 
 const SECTION_LABELS: Record<string, string> = { reading: "阅读", translation: "翻译", cloze: "完型" };
 
-const VIEW_KEYS: ViewKey[] = ["read", "map", "quiz", "notes", "exam", "analysis", "sprint", "jlpt", "home", "insights"];
+const VIEW_KEYS: ViewKey[] = ["settings","mock","network","library","cards","review","reading","mastery","read", "map", "quiz", "notes", "exam", "analysis", "203", "n2", "jlpt", "home", "insights"];
 
 function isViewKey(value: string | null): value is ViewKey {
   return VIEW_KEYS.includes(value as ViewKey);
@@ -131,19 +137,28 @@ export function App() {
   const selectedYear = examYear ?? examYears[0];
   const [examTarget, setExamTarget] = useState<{ item: ExamItem; from: ViewKey; scroll: number } | null>(null);
   const [visitedExam, setVisitedExam] = useState(false);
-  const [sprintYear, setSprintYear] = useState<number>();
   const [visitedAnalysis, setVisitedAnalysis] = useState(false);
   const [analysisRequest, setAnalysisRequest] = useState(0);
   /** 视图可通过 ?view=map / quiz / notes 直接进入，便于分享链接 */
   const [view, setView] = useState<ViewKey>(() => {
     try {
       const key = new URLSearchParams(window.location.search).get("view");
-      return isViewKey(key) ? key : "home";
+      if(key==="n2" && location.hash==="#reading")return "reading";
+      return isViewKey(key) ? key : defaultTarget()==="203" ? "203" : "home";
     } catch {
       return "read";
     }
   });
-  /** 刷题视图正在练的考点（从考点地图或考点提示带入） */
+  const [track203,setTrack203]=useState(()=>{
+    const track=new URLSearchParams(location.search).get("track");
+    return track?track==="203":defaultTarget()==="203";
+  });
+  const shared=sharedPage(view)||view==="settings";
+  const is203=shared?track203:["203","read","exam","analysis","map","quiz"].includes(view);
+  useEffect(()=>{if(!shared)setTrack203(is203)},[shared,is203]);
+  const sectionKey=sectionOf(view);
+  const active=sectionKey??view;
+  /** 刷题视图  /** 刷题视图正在练的考点（从考点地图或考点提示带入） */
   const [quizPoint, setQuizPoint] = useState<PointTerm | null>(null);
   /** 要求考点地图定位到某个考点；nonce 变化才触发，同一个考点可以反复跳回 */
   const [mapRequest, setMapRequest] = useState<{ id: string; nonce: number } | null>(null);
@@ -153,6 +168,7 @@ export function App() {
   const [pointVersion, setPointVersion] = useState(0);
   /** 旧笔记补算进度（null = 空闲） */
   const [backfill, setBackfill] = useState<{ running: boolean; done: number; total: number } | null>(null);
+  const [noteTarget,focusNote]=useState<Note>();
   const [notebookCount, setNotebookCount] = useState(0);
   /** 收藏后的全局提示 */
   const [toast, setToast] = useState<string | null>(null);
@@ -168,7 +184,12 @@ export function App() {
   /** 用户关掉的考点提示（换一道题后重新出现） */
   const [dismissedQuestion, setDismissedQuestion] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [year, setYear] = useState<YearKey>("2009");  const [articleId, setArticleId] = useState<string>("");
+  const [year, setYear] = useState<YearKey>("2014");
+  const [articleId, setArticleId] = useState<string>(sampleId);
+  const [night,setNight]=useState(()=>localStorage.getItem("study.night")==="yes");
+  useEffect(()=>{document.documentElement.classList.toggle("night",night);localStorage.setItem("study.night",night?"yes":"no")},[night]);
+  const [menu,setMenu]=useState(false);
+  const [classic, setClassic] = useState(false);
   const [section, setSection] = useState<SectionKey>("reading");
   const [savedSelection, setSavedSelection] = useState<Selection | null>(null);
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
@@ -232,11 +253,14 @@ export function App() {
   const toastTimerRef = useRef<number | null>(null);
   savedSelectionRef.current = savedSelection;
   wordCardPinnedRef.current = wordCardPinned;
+  const [load203,enable203]=useState(is203||view==="notes");
+  useEffect(()=>{if(is203||view==="notes")enable203(true)},[is203,view]);
   articleRef.current = articles?.find((a) => a.id === articleId) ?? null;
 
 
   useEffect(() => {
     let cancelled = false;
+    if(!load203)return;
     fetch("/api/articles")
       .then(async (res) => {
         if (!res.ok) throw new Error(`加载文章列表失败（${res.status}）`);
@@ -260,26 +284,31 @@ export function App() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [load203]);
 
 
   // 视图写回地址栏（replaceState，不新增历史记录）：刷新与分享都能落到同一个视图
   useEffect(() => {
     try {
       const url = new URL(window.location.href);
-      if (view === "home") url.searchParams.delete("view");
+      if (shared && is203!==(defaultTarget()==="203")) url.searchParams.set("track",is203?"203":"jlpt");
+      else url.searchParams.delete("track");
+      if(url.hash==="#reading")url.hash="";
+      if (view === "home" && defaultTarget()!=="203") url.searchParams.delete("view");
       else url.searchParams.set("view", view);
       if (view !== "jlpt") url.searchParams.delete("lesson");
+      if (view !== "read" || classic || articleId!==sampleId) url.searchParams.delete("grammar");
       window.history.replaceState(null, "", url);
     } catch {
       // 地址栏不可写时忽略（如沙箱 iframe）
     }
-  }, [view]);
+  }, [view,classic,articleId,is203,shared]);
 
 
   // 考点清单：划词时反查考点、考点提示里查可刷题数都要用，只拉一次
   useEffect(() => {
     const controller = new AbortController();
+    if(!load203)return;
     fetchPointMap(controller.signal)
       .then((payload) => {
         setPointList(payload.sections.flatMap((s) => s.points));
@@ -289,7 +318,7 @@ export function App() {
         // 清单拿不到时只是少了考点链接，不影响阅读与讲解
       });
     return () => controller.abort();
-  }, []);
+  }, [load203]);
 
 
   // 笔记本计数：工具栏上的入口要显示三个本子合计多少条
@@ -458,6 +487,7 @@ export function App() {
 
   // 切换年份或文章时：终止旧请求、清空选区与结果
   const switchArticle = useCallback((id: string) => {
+    setClassic(false);
     abortRef.current?.abort();
     seqRef.current++;
     setArticleId(id);
@@ -1041,6 +1071,7 @@ export function App() {
       setYear(art.isDemo ? "demo" : String(art.year));
       setSection((art.section as SectionKey) ?? "reading");
       switchArticle(id);
+      setClassic(true);
       setSavedSelection(selection);
       pendingJumpRef.current = { articleId: id, selection };
       setJumpNonce((nonce) => nonce + 1);
@@ -1082,6 +1113,7 @@ export function App() {
       setYear(art.isDemo ? "demo" : String(art.year));
       setSection((art.section as SectionKey) ?? "reading");
       switchArticle(art.id);
+      setClassic(true);
 
       if (entry.kind === "explain" && entry.record) {
         setChatOpen(false);
@@ -1302,10 +1334,10 @@ setChatOpen(true);
   /** 收藏所需的环境：讲解面板、对话抽屉、划词卡片里的「☆ 收藏」都从这里取 */
   const collectEnv = useMemo(
     () => ({
-      articleId: article && !article.isDemo ? article.id : null,
+      articleId: is203 && article && !article.isDemo ? article.id : null,
       sourceOf: (selection: Selection) => {
         const art = articleRef.current;
-        return art && !art.isDemo
+        return is203 && art && !art.isDemo
           ? { articleId: art.id, start: selection.start, end: selection.end, text: selection.text }
           : null;
       },
@@ -1315,7 +1347,7 @@ setChatOpen(true);
       onDrill: drillPoint,
       resolveCollectMeta,
     }),
-    [article, drillPoint, handleCollectSaved, openPoint, pointsInText, resolveCollectMeta],
+    [is203, article, drillPoint, handleCollectSaved, openPoint, pointsInText, resolveCollectMeta],
   );
 
 
@@ -1350,10 +1382,13 @@ setChatOpen(true);
   }, [view]);
 
   function openView(key: ViewKey) {
+    focusNote(undefined);
+    setMenu(false);
+    if(key!=="n2" && location.hash==="#reading")history.replaceState(null,"",location.pathname+location.search);
     if (key === "exam" && view === "read" && !examTarget && examYears.includes(Number(year))) {
       setExamYear(Number(year));
     }
-    if (key === "exam" || key === "analysis" || key === "sprint" || key === "jlpt" || key === "home" || key === "insights") {
+    if (sectionOf(key) || key==="settings" || key === "exam" || key === "analysis" || key === "203" || key === "n2" || key === "jlpt" || key === "home" || key === "insights") {
       setChatOpen(false);
       setExamTarget(null);
       window.scrollTo(0, 0);
@@ -1369,6 +1404,7 @@ setChatOpen(true);
   function jumpToExam(item: ExamItem) {
     const art = item.article;
     switchArticle(art.id);
+    setClassic(true);
     setYear(String(art.year));
     setSection(art.section as SectionKey);
     setView("read");
@@ -1464,44 +1500,63 @@ setChatOpen(true);
   }, [selectedQuestion, dismissedQuestion]);
 
 
+  const readingSample = view === "read" && article?.id === sampleId && !classic;
   return (
     <CollectEnvContext.Provider value={collectEnv}>
-    <div className={`page ${chatOpen ? "chat-open" : ""}`}>
-      <AccountBar />
-
-
-      <div className="toolbar">
-        <div className="view-switch" role="tablist" aria-label="切换视图">
-          {(
-            [
-              ["home", "学习首页"],
-              ["insights", "学情诊断"],
-              ["jlpt", "分级精读"],
-              ["read", "真题精读"],
-              ["sprint", "翻译冲刺"],
-              ["exam", "整卷批改"],
-              ["analysis", "考情分析"],
-              ["map", "考点地图"],
-              ["quiz", "专项刷题"],
-              ["notes", notebookCount ? "笔记本 " + notebookCount : "笔记本"],
-            ] as const
-          ).map(([key, label]) => (
+    {!readingSample&&<div className={menu?"rail expanded":"rail"} onKeyDown={e=>{if(e.key==="Escape")setMenu(false)}}>
+      <button type="button" className="navToggle" aria-expanded={menu} aria-controls="studyNav" onClick={()=>setMenu(!menu)}>{menu?"关闭":"☰  目录"}</button>
+      {menu&&<button className="shade" aria-label="关闭目录" onClick={()=>setMenu(false)}/>}
+        <nav id="studyNav" className="studyNav" aria-label="切换视图">
+          <div className="brandBook"><b>読</b> 知読</div>
+          {([
+            ...(is203 ? [
+              ["203","考研首页"],["read","真题精读"],["exam","整卷批改"],
+              ["analysis","考情分析"],["map","考点地图"],["quiz","专项刷题"]
+            ] : [
+              ["home","学习首页"],["n2","N2 精读"],["jlpt","分级精读"],["insights","学情诊断"]
+            ]),
+            ["library","知识库"],["notes",notebookCount ? "笔记 "+notebookCount : "笔记"],["review","复习"],
+            ["settings","设置"]
+          ] as [ViewKey,string][]).map(([key,label])=>(
             <button
               key={key}
               type="button"
-              role="tab"
-              aria-selected={view === key}
-              className={view === key ? "on" : ""}
+              aria-current={active===key?"page":undefined}
+
+              className={active === key ? "on" : ""}
               onClick={() => {
-                if (key === "sprint") setSprintYear(undefined);
-                openView(key);
+                openView(key);window.scrollTo(0,0);
               }}
               data-testid={key === "notes" ? "notes-chip" : `view-${key}`}
             >
-              {label}
+              <span className="navGlyph" aria-hidden="true">{{settings:"设",library:"知",network:"图",cards:"卡",mock:"试",reading:"読",mastery:"析",review:"習",home:"日",insights:"析",jlpt:"級",n2:"読",read:"文","203":"研",exam:"試",analysis:"考",map:"図",quiz:"練",notes:"記"}[key]}</span>{label}
             </button>
           ))}
-        </div>
+          <button aria-pressed={night} onClick={()=>setNight(!night)}><span className="navGlyph">{night?"晴":"月"}</span>{night?"浅色模式":"深色模式"}</button>
+        </nav>
+</div>}
+    <div data-view={view} className={`page ${chatOpen ? "chat-open" : ""} ${readingSample ? "zd-page" : ""}`}>
+      {readingSample && article ? <Suspense fallback={<p>正在打开精读样篇…</p>}>
+        <Reader article={article} ask={handleAsk}
+          navigate={key=>{ setChatOpen(false); openView(key); window.scrollTo(0,0); }}
+          classic={quiz=>{
+            setClassic(true);
+            setQuizOpen(quiz);
+            if (quiz) requestAnimationFrame(()=>{
+              const list = document.getElementById("quiz-list");
+              const toolbar = document.querySelector(".page > .toolbar");
+              if (list) window.scrollBy(0, list.getBoundingClientRect().top - (toolbar?.clientHeight ?? 0) - 16);
+            });
+            else window.scrollTo(0,0);
+          }}/>
+      </Suspense> : <>
+      <AccountBar><span className="pageLabel">{sectionKey?sections[sectionKey].title:({home:"学习首页","203":"考研首页",jlpt:"分级精读",insights:"学情诊断",settings:"设置",read:"真题精读",exam:"整卷批改",analysis:"考情分析",map:"考点地图",quiz:"专项刷题"} as Record<string,string>)[view]}</span></AccountBar>
+
+      <div className="toolbar">
+        {view==="read"&&<button className="chip active" onClick={()=>{
+          setYear("2014"); setSection("reading"); switchArticle(sampleId);
+          setChatOpen(false); openView("read"); window.scrollTo(0,0);
+        }}>知読 · 精读样篇</button>}
         {view === "read" && (
           <>
             <select
@@ -1575,7 +1630,7 @@ setChatOpen(true);
             </button>
           </>
         )}
-        {view !== "jlpt" && view !== "home" && view !== "insights" && <>
+        {is203 && !shared && view!=="203" && <>
         <button
           className={`chip history-chip ${historyOpen ? "active" : ""}`}
           onClick={openHistory}
@@ -1596,8 +1651,8 @@ setChatOpen(true);
       </div>
 
 
-      {(view === "home" || view === "insights") && <Suspense fallback={<p>正在整理学习记录…</p>}>
-        <LearningCenter key={view} diagnostic={view === "insights"} examRecords={examStore.records} examItems={examItems}
+      {(view === "home" || view === "insights" || view === "203") && <Suspense fallback={<p>正在整理学习记录…</p>}>
+        <LearningCenter key={view} postgraduate={view==="203"} diagnostic={view === "insights"} examRecords={examStore.records} examItems={examItems}
           go={(destination,lesson)=>{
             if (lesson) {
               const url = new URL(location.href);
@@ -1608,11 +1663,18 @@ setChatOpen(true);
             window.scrollTo(0,0);
           }}/>
       </Suspense>}
+      {view==="settings" && <Settings postgraduate={is203} change={target=>openView(target==="203"?"203":"home")}/>}
+      {sectionKey && <nav className="sectionTabs" aria-label={sections[sectionKey].title}>
+        {Object.entries(sections[sectionKey].tabs).map(([id,label])=><button key={id} aria-current={view===id?"page":undefined} onClick={()=>openView(id as StudyPage)}>{label}</button>)}
+      </nav>}
+      {sectionKey && view!=="notes" && <Suspense fallback={<p>正在加载学习内容…</p>}>
+        <StudyWorkspace page={view as Exclude<StudyPage,"notes">} navigate={openView} showNote={n=>{openView("notes");focusNote(n)}}/>
+      </Suspense>}
       {view === "jlpt" && <Suspense fallback={<p>正在加载分级材料…</p>}>
         <GradedReading modelConfigured={modelConfigured} diagnose={()=>openView("insights")} />
       </Suspense>}
-      {view !== "jlpt" && view !== "home" && view !== "insights" && loadError && <div className="error-box">{loadError}</div>}
-      {(view === "read" || view === "sprint") && !articles && !loadError && (
+      {is203 && !shared && loadError && <div className="error-box">{loadError}</div>}
+      {view === "read" && !articles && !loadError && (
         <div className="empty-years">正在加载文章列表……</div>
       )}
 
@@ -1639,11 +1701,6 @@ setChatOpen(true);
           <ExamAnalysis key={analysisRequest} items={examItems} store={examStore} onJump={jumpToExam} onSheet={() => openView("exam")} />
         </div>
       )}
-      {view === "sprint" && articles && (
-        <Suspense fallback={<p>正在加载翻译题库…</p>}>
-          <Sprint articles={articles} year={sprintYear} />
-        </Suspense>
-      )}
       {view === "map" && (
         <PointMap onJump={handlePointJump} request={mapRequest} onDrill={(id, name) => drillPoint({ id, name })} />
       )}
@@ -1658,7 +1715,7 @@ setChatOpen(true);
       )}
 
       {view === "notes" && (
-        <NotebookView
+        <NotebookView postgraduate={is203} initialNote={noteTarget}
           onJump={handlePointJump}
           labelOf={historyLabel}
           onOpenPoint={openPoint}
@@ -1675,12 +1732,6 @@ setChatOpen(true);
         <article className="paper">
           <div className="meta">
             <h2>{article.title}</h2>
-            {article.section === "translation" && article.year >= 2011 && (
-              <button className="chip active" onClick={() => {
-                setSprintYear(article.year);
-                openView("sprint");
-              }}>口述翻译 · AI 评分</button>
-            )}
             {showDemoNotice && <span className="badge demo">演示文章 · 非真题</span>}
             {showVerifiedBadge && <span className="badge verified">已校对</span>}
             {showReviewNotice && <span className="badge needs_review">未校对资料</span>}
@@ -1908,6 +1959,7 @@ setChatOpen(true);
         />
       )}
 
+      </>}
       {toast && (
         <div className="app-toast" role="status" data-testid="app-toast">
           <span>{toast}</span>
@@ -1923,7 +1975,7 @@ setChatOpen(true);
         </div>
       )}
 
-      {view !== "jlpt" && view !== "home" && view !== "insights" && <ChatDock
+      {view !== "n2" && view !== "jlpt" && view !== "home" && view !== "insights" && <ChatDock
         article={article}
         open={chatOpen}
         onOpenChange={setChatOpen}
@@ -1951,4 +2003,3 @@ setChatOpen(true);
     </CollectEnvContext.Provider>
   );
 }
-

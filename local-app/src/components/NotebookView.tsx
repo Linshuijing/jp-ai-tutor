@@ -29,6 +29,8 @@ import { useCollectEnv } from "./collectContext";
 
 
 interface Props {
+  postgraduate:boolean;
+  initialNote?:Note;
   /** 点笔记的来源跳回原文 */
   onJump: (articleId: string, start: number, end: number) => void;
   /** 文章 id → 「2019 年 · 完型 · 第 1 篇」 */
@@ -69,6 +71,7 @@ function blankNote(book: BookKey): Note {
  * 每条笔记 = 标题 + 自由文字 + 图片 + 来源链接；可手动新建，也可从划词、讲解、对话里收藏进来。
  */
 export default function NotebookView({
+  postgraduate,initialNote,
   onJump,
   labelOf,
   onOpenPoint,
@@ -80,8 +83,8 @@ export default function NotebookView({
 }: Props) {
   const env = useCollectEnv();
   const [notes, setNotes] = useState<Note[] | null>(null);
-  const [book, setBook] = useState<BookKey>("vocab");
-  const [query, setQuery] = useState("");
+  const [book, setBook] = useState<BookKey>(initialNote?.book??"vocab");
+  const [query, setQuery] = useState(initialNote?.title??"");
   const [editing, setEditing] = useState<Note | null>(null);
   /** 正在编辑的是新建的还是已有的笔记，只影响标题文案 */
   const [editorNew, setEditorNew] = useState(false);
@@ -299,7 +302,7 @@ export default function NotebookView({
       const link = document.createElement("a");
       const date = new Date();
       link.href = url;
-      link.download = `日语203笔记本-${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, "0")}${String(date.getDate()).padStart(2, "0")}.json`;
+      link.download = `知読笔记本-${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, "0")}${String(date.getDate()).padStart(2, "0")}.json`;
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -379,7 +382,7 @@ export default function NotebookView({
     <section className="notes" data-testid="notebook-view">
       <header className="drill-head">
         <div className="drill-head-text">
-          <span className="kicker">笔记本</span>
+          <span className="kicker">共用笔记本</span>
           <h2>词汇辨析 · 语法辨析 · 固定搭配</h2>
           <p className="notes-sub">
             {account ? "笔记与图片随当前账号同步，也可以导出一份本地备份。" : "游客笔记只保存在这台设备的浏览器里，换设备前请导出备份。"}
@@ -391,7 +394,7 @@ export default function NotebookView({
               补算中 {backfill.done}/{backfill.total}
             </span>
           )}
-          {!backfill?.running && pendingStats > 0 && (
+          {postgraduate && !backfill?.running && pendingStats > 0 && (
             <button
               type="button"
               className="btn"
@@ -479,7 +482,7 @@ export default function NotebookView({
       <div className="notes-hint-row">
         <p className="notes-hint">
           {current?.hint}。点「新建」可以自己录入知识点，写文字、贴图都行。
-          {(notes ?? []).length > 0 && !backfill?.running && (
+          {postgraduate && (notes ?? []).length > 0 && !backfill?.running && (
             <button type="button" className="notes-link" onClick={() => onBackfill("all")} data-testid="notes-recompute">
               重算全部统计
             </button>
@@ -488,7 +491,7 @@ export default function NotebookView({
             <span className="notes-hint-extra">（{shownUnranked} 条还没有统计，排在最后）</span>
           )}
         </p>
-        <div className="notes-sort" role="group" aria-label="排序方式" data-testid="notes-sort">
+        {postgraduate && <div className="notes-sort" role="group" aria-label="排序方式" data-testid="notes-sort">
           <span>排序</span>
           <button
             type="button"
@@ -509,7 +512,7 @@ export default function NotebookView({
           >
             常考次数
           </button>
-        </div>
+        </div>}
       </div>
 
       {shown.length === 0 ? (
@@ -534,13 +537,13 @@ export default function NotebookView({
             <article className="note-card" key={note.id} data-testid="note-card">
               <header className="note-head">
                 <h3 className="jp">{note.title}</h3>
-                <NoteStatsBadge
+                {postgraduate && <NoteStatsBadge
                   note={note}
                   onJump={onJump}
                   onOpenPoint={onOpenPoint}
                   statHitsOf={statHitsOf}
                   currentStamp={currentStamp}
-                />
+                />}
                 <div className="note-actions">
                   {confirmDelete === note.id ? (
                     <>

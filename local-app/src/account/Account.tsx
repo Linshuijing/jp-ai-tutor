@@ -8,7 +8,7 @@ function announce() {
   identity?.postMessage("changed");
 }
 function Logo() {
-  return <span className="hi-logo"><span aria-hidden="true">日</span>日和精读</span>;
+  return <span className="hi-logo"><span aria-hidden="true">読</span>知読</span>;
 }
 function Target({ initial = "N2" }: { initial?: string }) {
   return <label>学习目标<select name="target" defaultValue={initial}>
@@ -70,7 +70,7 @@ export function SignIn({ failed, guest }: { failed: boolean; guest: () => void }
   </main>;
 }
 
-export function AccountBar() {
+export function AccountBar({children}:{children?:React.ReactNode}) {
   const sync = useSyncExternalStore(subscribe, snapshot);
   const modal = useRef<HTMLDialogElement>(null);
   const [busy, setBusy] = useState(false);
@@ -120,7 +120,7 @@ export function AccountBar() {
   }
   return <>
     <div className="hi-bar">
-      <Logo />
+      {children??<Logo />}
       <div className="hi-identity">
         <span className={"hi-sync " + sync.state} role="status">{user ? (sync.state === "error" ? "未同步" : sync.message) : "游客模式"}</span>
         {user ? <button className="hi-person" onClick={() => {setMessage("");setConfirm(false);modal.current?.showModal();}} aria-label="个人资料">

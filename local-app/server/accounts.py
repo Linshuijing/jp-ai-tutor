@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS review_attempts(
 );
 CREATE INDEX IF NOT EXISTS review_history ON review_attempts(user_id,answered_at);
 """
-NAMES = {"jp203." + k for k in ("quiz.v1", "notequiz.v1", "chat.v1", "explain.v1",
+NAMES = {"jp203." + k for k in ("reading.v1", "n2exam.v1", "quiz.v1", "notequiz.v1", "chat.v1", "explain.v1",
          "exam-review.v1", "translation.v1", "exam-date", "lexicon.on", "last-lesson", "plan.v1")}
 TTL = 7 * 86400
 

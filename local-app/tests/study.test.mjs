@@ -89,3 +89,8 @@ test("专项错题去掉选项，笔记题保留翻译方向，首次巩固通�
   const p=recordAttempt({},card.id,"に",3,now,"cloze");
   assert.ok(!rank([card],p,now)[0].state.weak);
 });
+test('N2 cards share an FSRS identity across learning center and reader',()=>{
+ const n={id:'a',title:'読む',body:'读',key:'n2:0123456789abcdef'}
+ assert.equal(noteCards([n])[0].id,n.key)
+ assert.equal(noteCards([{...n,key:'読む'}])[0].id,'personal/a')
+})

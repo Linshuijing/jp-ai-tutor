@@ -111,7 +111,7 @@ for (const a of arts) {
 
 // 近年重排卷的下划线是极薄的填充矩形。用已核对的逐题原文定位，
 // 避免把两题之间的背景段也标作待译内容。2011 只能按 OCR 题号拟定。
-const passages = JSON.parse(await fs.readFile(path.join(ROOT, "src/sprint/passages.json"), "utf8"));
+const passages = JSON.parse(await fs.readFile(path.join(ROOT, "scripts/underline/translation-passages.json"), "utf8"));
 for (const article of arts) {
   if (article.section !== "translation" || article.year < 2011 || article.year > 2026) continue;
   const list = [41, 42, 43, 44, 45].map(number => {

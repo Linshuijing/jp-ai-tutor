@@ -20,7 +20,7 @@ export const material = lessons.flatMap(lesson => questionsFor(lesson).map(q => 
 
 export function noteCards(notes) {
   return notes.filter(n => n.body.trim() && n.title.trim()).map(n => ({
-    id: "personal/" + n.id, lessonId: "", source: "我的笔记", term:n.title, kind:"笔记",
+    id: /^n2:(?:[a-f0-9]{16}|[a-f0-9]{20})$/.test(n.key ?? "") ? n.key : "personal/" + n.id, lessonId: "", source: "我的笔记", term:n.title, kind:"笔记",
     answer:n.body, quote:n.source?.text || "", modes:["flash"], reason:"", stem:"", context:"",
     chunks:[], reading:"", translation:""
   }));

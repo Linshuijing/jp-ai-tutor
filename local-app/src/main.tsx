@@ -6,7 +6,7 @@ import { account, bootstrap, snapshot } from "./account/store";
 
 const App = lazy(() => import("./App").then(module => ({ default: module.App })));
 const root = createRoot(document.getElementById("root")!);
-const loading = <div className="hi-loading" role="status">正在打开日和精读…</div>;
+const loading = <div className="hi-loading" role="status">正在打开知読…</div>;
 
 function Entry({ failed }: { failed: boolean }) {
   const [guest, setGuest] = useState(() => {
