@@ -17,6 +17,7 @@ import {
 } from './lookup.mjs'
 import { plan, empty } from './study.mjs'
 import { transact } from './store.mjs'
+import { exportBackup, previewBackup, MAX_BYTES } from './backup.mjs'
 import './reading.css'
 
 const tabs = ['精读', '知识库', '收藏', '复习']
@@ -849,6 +850,156 @@ function showPanel() {
     if (matchMedia('(max-width: 830px)').matches) panel.scrollIntoView({ block: 'start' })
   })
 }
+function Backup({ ready, restored }) {
+  const modal = useRef(null)
+  const result = useRef(null)
+  const [preview, setPreview] = useState(null)
+  const [busy, setBusy] = useState(false)
+  const [feedback, report] = useState('')
+  const [error, fail] = useState('')
+  useEffect(() => {
+    if (!busy && (preview || error || feedback)) result.current?.focus()
+  }, [busy, preview, error, feedback])
+  async function run(work) {
+    setBusy(true)
+    setPreview(null)
+    report('')
+    fail('')
+    try {
+      await work()
+    } catch (e) {
+      fail(e.message + '。本次操作未写入数据。')
+    } finally {
+      setBusy(false)
+    }
+  }
+  function download() {
+    run(async () => {
+      const text = await exportBackup(await transact())
+      const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }))
+      const link = document.createElement('a')
+      link.href = url
+      link.download = 'chidoku-v1-' + new Date().toISOString().replace(/[:.]/g, '-') + '.json'
+      link.click()
+      setTimeout(() => URL.revokeObjectURL(url), 30000)
+      report('已请求下载，请在浏览器下载列表中检查文件。')
+    })
+  }
+  function inspectFile(e) {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file) return
+    run(async () => {
+      if (file.size > MAX_BYTES) throw Error('文件超过 16 MB')
+      const text = await file.text()
+      setPreview(await previewBackup(await transact(), text))
+    })
+  }
+  function restore() {
+    const action = preview.action
+    run(async () => {
+      const next = await transact(action)
+      restored(next)
+      report('恢复完成，已保留本机记录。')
+    })
+  }
+  return (
+    <>
+      <button
+        className="local backup-open"
+        disabled={!ready}
+        onClick={() => {
+          setPreview(null)
+          report('')
+          fail('')
+          modal.current.showModal()
+        }}
+      >
+        本机保存 · 备份与恢复
+      </button>
+      <dialog
+        className="backup"
+        ref={modal}
+        aria-labelledby="backup-title"
+        onCancel={(e) => {
+          if (busy) e.preventDefault()
+        }}
+      >
+        <div className="between">
+          <h2 id="backup-title">学习记录备份</h2>
+          <button disabled={busy} onClick={() => modal.current.close()}>
+            关闭
+          </button>
+        </div>
+        <p>在新设备用同一版本打开知読，选择导出的 JSON 文件即可预检。请先保存正在编辑的笔记。</p>
+        <button className="primary" disabled={busy || !ready} onClick={download}>
+          导出备份 · v1
+        </button>
+        <p className="muted">
+          包含已保存的收藏、笔记、出处、暂存原句和复习历史。文件未加密，请妥善保管，只导入自己的备份。
+        </p>
+        <label>
+          选择备份并预检
+          <input
+            type="file"
+            accept=".json,application/json"
+            disabled={busy || !ready}
+            onChange={inspectFile}
+          />
+        </label>
+        <small>
+          最多 16 MB。预检不会写入数据。已有内容会保留，缺失的原句和笔记会补回。遇到冲突将取消整批导入。
+        </small>
+        {busy && <p aria-live="polite">正在处理，请稍候…</p>}
+        <div ref={result} tabIndex={-1}>
+          {error && <p role="alert">{error}</p>}
+          {feedback && <p aria-live="polite">{feedback}</p>}
+          {preview && (
+            <section>
+              <h3>预检通过</h3>
+              <small>备份时间　{new Date(preview.exportedAt).toLocaleString('zh-CN')}</small>
+              <table>
+                <thead>
+                  <tr>
+                    <th>记录</th>
+                    <th>本机</th>
+                    <th>备份</th>
+                    <th>合并后</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {Object.entries({
+                    favorites: '全部收藏',
+                    paused: '其中暂停',
+                    sources: '出处',
+                    notes: '笔记',
+                    clips: '暂存原句',
+                    rows: '回忆评分',
+                  }).map(([k, v]) => (
+                    <tr key={k}>
+                      <th scope="row">{v}</th>
+                      <td>{preview.before[k]}</td>
+                      <td>{preview.incoming[k]}</td>
+                      <td>{preview.after[k]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {preview.action ? (
+                <button className="primary" disabled={busy || !ready} onClick={restore}>
+                  确认合并并恢复
+                </button>
+              ) : (
+                <p>本机已包含这些记录，无需恢复。</p>
+              )}
+            </section>
+          )}
+        </div>
+      </dialog>
+    </>
+  )
+}
+
 function App() {
   const [tab, setTab] = useState(0),
     [article, chooseBook] = useState(library[0]),
@@ -965,7 +1116,15 @@ function App() {
               </button>
             ))}
           </nav>
-          <span className="local">精读验证版 · 本机保存</span>
+          <Backup
+            ready={ready}
+            restored={(next) => {
+              setData(next)
+              tick(Date.now())
+              fail('')
+              channel.current?.postMessage('reload')
+            }}
+          />
         </div>
       </header>
       <main className="shell">
