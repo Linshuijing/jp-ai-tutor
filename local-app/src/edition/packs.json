@@ -1,0 +1,379 @@
+[
+  {
+    "version": 1,
+    "source": "知読原创 · 教学试标 01",
+    "title": "夕方のパン箱",
+    "zh": "傍晚的面包盒",
+    "snapshot": {
+      "articleId": "pack-bakery",
+      "articleVersion": "1",
+      "materialFamilyId": "original-bakery",
+      "paragraphs": [
+        "駅前のパン屋では、閉店前に売れ残ったパンを、翌朝のスープに使っていた。ところが、夏になるとスープを注文する人が減った。",
+        "そこで店主は、夕方にパンの詰め合わせを予約できる仕組みを考えた。中身は選べないが、値段はいつもの半分だ。",
+        "初めは安さに引かれて買った私も、今では箱を開けるのが楽しみだ。自分なら選ばなかった味に出会えるからだ。",
+        "店主によると、最近は売れ残りがほとんどないそうだ。次は、近くの農家と一緒に、形の悪い野菜も活用したいという。"
+      ],
+      "rights": {
+        "uses": [
+          "local-study"
+        ],
+        "basis": "本项目原创练习"
+      }
+    },
+    "translations": [
+      "站前面包店用打烊前没卖完的面包做第二天早上的汤。然而到了夏天，点汤的人变少了。",
+      "于是店主想出了一个办法，让顾客可以预订傍晚的面包组合装。虽然不能挑选内容，但价格是平时的一半。",
+      "我起初也是因为便宜才买，如今却期待着打开盒子的那一刻。因为这样能尝到自己平时不会选的口味。",
+      "听店主说，最近几乎没有卖剩的面包了。他说接下来还想和附近的农户合作，把外形不佳的蔬菜也利用起来。"
+    ],
+    "entries": [
+      {
+        "target": {
+          "entryId": "bakery.H1",
+          "usageId": "H1",
+          "usageVersion": 1
+        },
+        "lemma": "売れ残る",
+        "reading": "うれのこる",
+        "meaningZh": "没卖完，剩下",
+        "formation": "商品が売れ残る",
+        "modelUse": "project-original"
+      },
+      {
+        "target": {
+          "entryId": "bakery.H2",
+          "usageId": "H2",
+          "usageVersion": 1
+        },
+        "lemma": "ところが",
+        "reading": "ところが",
+        "meaningZh": "然而，意料之外的是",
+        "formation": "前句。ところが、后句。",
+        "modelUse": "project-original"
+      },
+      {
+        "target": {
+          "entryId": "bakery.H3",
+          "usageId": "H3",
+          "usageVersion": 1
+        },
+        "lemma": "そこで",
+        "reading": "そこで",
+        "meaningZh": "于是，为此",
+        "formation": "问题。そこで、应对措施。",
+        "modelUse": "project-original"
+      },
+      {
+        "target": {
+          "entryId": "bakery.H4",
+          "usageId": "H4",
+          "usageVersion": 1
+        },
+        "lemma": "詰め合わせ",
+        "reading": "つめあわせ",
+        "meaningZh": "组合装，什锦装",
+        "formation": "商品名＋の詰め合わせ",
+        "modelUse": "project-original"
+      },
+      {
+        "target": {
+          "entryId": "bakery.H5",
+          "usageId": "H5",
+          "usageVersion": 1
+        },
+        "lemma": "仕組み",
+        "reading": "しくみ",
+        "meaningZh": "机制，办法",
+        "formation": "动词普通形＋仕組み",
+        "modelUse": "project-original"
+      },
+      {
+        "target": {
+          "entryId": "bakery.H6",
+          "usageId": "H6",
+          "usageVersion": 1
+        },
+        "lemma": "引かれる",
+        "reading": "ひかれる",
+        "meaningZh": "被吸引",
+        "formation": "魅力のあるもの＋に引かれる",
+        "modelUse": "project-original"
+      },
+      {
+        "target": {
+          "entryId": "bakery.H7",
+          "usageId": "H7",
+          "usageVersion": 1
+        },
+        "lemma": "出会う",
+        "reading": "であう",
+        "meaningZh": "偶然遇到，接触到",
+        "formation": "対象＋に出会う",
+        "modelUse": "project-original"
+      },
+      {
+        "target": {
+          "entryId": "bakery.H8",
+          "usageId": "H8",
+          "usageVersion": 1
+        },
+        "lemma": "活用する",
+        "reading": "かつようする",
+        "meaningZh": "有效利用",
+        "formation": "もの＋を活用する",
+        "modelUse": "project-original"
+      }
+    ],
+    "annotations": [
+      {
+        "range": {
+          "p": 0,
+          "start": 13,
+          "end": 18,
+          "quote": "売れ残った"
+        },
+        "usageId": "H1",
+        "usageVersion": 1,
+        "pos": "五段动词",
+        "note": "売れ残る → 売れ残った。过去式修饰パン，说明哪些面包被用来做汤。"
+      },
+      {
+        "range": {
+          "p": 0,
+          "start": 35,
+          "end": 39,
+          "quote": "ところが"
+        },
+        "usageId": "H2",
+        "usageVersion": 1,
+        "pos": "接续词",
+        "note": "原来的办法能消耗面包，夏季点汤的人却变少了。"
+      },
+      {
+        "range": {
+          "p": 1,
+          "start": 0,
+          "end": 3,
+          "quote": "そこで"
+        },
+        "usageId": "H3",
+        "usageVersion": 1,
+        "pos": "接续词",
+        "note": "承接点汤的人变少这一问题，引出店主的新办法。"
+      },
+      {
+        "range": {
+          "p": 1,
+          "start": 13,
+          "end": 18,
+          "quote": "詰め合わせ"
+        },
+        "usageId": "H4",
+        "usageVersion": 1,
+        "pos": "名词",
+        "note": "把不同品种的面包装在一起，顾客不能指定内容。"
+      },
+      {
+        "range": {
+          "p": 1,
+          "start": 24,
+          "end": 27,
+          "quote": "仕組み"
+        },
+        "usageId": "H5",
+        "usageVersion": 1,
+        "pos": "名词",
+        "note": "前面的予約できる说明这种机制能让顾客做什么。"
+      },
+      {
+        "range": {
+          "p": 2,
+          "start": 6,
+          "end": 10,
+          "quote": "引かれて"
+        },
+        "usageId": "H6",
+        "usageVersion": 1,
+        "pos": "一段动词",
+        "note": "安さに引かれて说明最初购买的动机，后文动机已经改变。"
+      },
+      {
+        "range": {
+          "p": 2,
+          "start": 43,
+          "end": 47,
+          "quote": "出会える"
+        },
+        "usageId": "H7",
+        "usageVersion": 1,
+        "pos": "五段动词",
+        "note": "出会う的可能形。这里指能尝到平常不会选的口味。"
+      },
+      {
+        "range": {
+          "p": 3,
+          "start": 45,
+          "end": 50,
+          "quote": "活用したい"
+        },
+        "usageId": "H8",
+        "usageVersion": 1,
+        "pos": "サ变动词",
+        "note": "去掉ます接たい，表示店主想充分利用卖相欠佳的蔬菜。"
+      }
+    ],
+    "questions": [
+      {
+        "stem": "店主が予約の仕組みを考えたのはなぜか。",
+        "options": [
+          "朝の客が増えたから",
+          "農家から頼まれたから",
+          "夏には以前の方法でパンを使い切りにくくなったから",
+          "パンの種類を減らしたかったから"
+        ],
+        "answer": 2,
+        "evidence": {
+          "p": 0,
+          "start": 40,
+          "end": 59,
+          "quote": "夏になるとスープを注文する人が減った。"
+        },
+        "reason": "以前用余下的面包做汤。点汤的人变少，这才需要新办法。"
+      },
+      {
+        "stem": "今、筆者が箱を開けるのを楽しみにしている理由は何か。",
+        "options": [
+          "いつもと違う味を試せるから",
+          "好きなパンだけを選べるから",
+          "箱に野菜も入っているから",
+          "翌日のスープを作れるから"
+        ],
+        "answer": 0,
+        "evidence": {
+          "p": 2,
+          "start": 31,
+          "end": 51,
+          "quote": "自分なら選ばなかった味に出会えるからだ。"
+        },
+        "reason": "初めは和今では形成对比。现在的乐趣在于尝试平常不会选的味道。"
+      }
+    ]
+  },
+  {
+    "version": 1,
+    "source": "知読原创 · 教学试标 02",
+    "title": "本の交換棚",
+    "zh": "图书交换架",
+    "snapshot": {
+      "articleId": "pack-shelf",
+      "articleVersion": "1",
+      "materialFamilyId": "original-shelf",
+      "paragraphs": [
+        "駅の待合室には、読み終えた本を一冊置くと、別の一冊を持ち帰れる棚がある。誰でも自由に本を交換できる仕組みだ。",
+        "ところが、最初の一か月は、棚の本がほとんど入れ替わらなかった。持ち主が分からない本を持ち帰ってもいいのか、迷う人が多かったのだ。",
+        "そこで、駅員は棚に「次の読者へ」と書いたカードを用意し、本を置く人に、好きな一節を紹介してもらった。",
+        "今では、毎週のように本が入れ替わる。私も、短い紹介文に引かれて、普段なら手に取らない詩集を持ち帰った。"
+      ],
+      "rights": {
+        "uses": [
+          "local-study"
+        ],
+        "basis": "本项目原创练习"
+      }
+    },
+    "translations": [
+      "车站候车室里有个书架，放一本读完的书，就能带走另一本。任何人都能自由换书。",
+      "然而头一个月里，架上的书几乎没换过。很多人拿不准能不能带走不知道主人是谁的书。",
+      "于是站员准备了写有“致下一位读者”的卡片，请放书的人介绍自己喜欢的一段文字。",
+      "如今书架上的书几乎每周都会换。我也被简短的介绍吸引，带走了一本平常不会拿起来看的诗集。"
+    ],
+    "entries": [],
+    "annotations": [
+      {
+        "range": {
+          "p": 0,
+          "quote": "仕組み",
+          "start": 49,
+          "end": 52
+        },
+        "usageId": "H5",
+        "usageVersion": 1,
+        "pos": "名词",
+        "note": "这里指放下一本、带走一本的换书机制。"
+      },
+      {
+        "range": {
+          "p": 1,
+          "quote": "ところが",
+          "start": 0,
+          "end": 4
+        },
+        "usageId": "H2",
+        "usageVersion": 1,
+        "pos": "接续词",
+        "note": "原本以为大家会积极换书，实际情况却相反。"
+      },
+      {
+        "range": {
+          "p": 2,
+          "quote": "そこで",
+          "start": 0,
+          "end": 3
+        },
+        "usageId": "H3",
+        "usageVersion": 1,
+        "pos": "接续词",
+        "note": "针对旅客不确定能否取书的问题，站员采取了行动。"
+      },
+      {
+        "range": {
+          "p": 3,
+          "quote": "引かれて",
+          "start": 27,
+          "end": 31
+        },
+        "usageId": "H6",
+        "usageVersion": 1,
+        "pos": "一段动词",
+        "note": "吸引读者的是卡片上的介绍，に标示吸引力的来源。"
+      }
+    ],
+    "questions": [
+      {
+        "stem": "初めのころ、本の交換が進まなかったのはなぜか。",
+        "options": [
+          "本の数が限られていたから",
+          "本を持ち帰っていいか分からなかったから",
+          "駅員の許可が必要だったから",
+          "詩集しかなかったから"
+        ],
+        "answer": 1,
+        "evidence": {
+          "p": 1,
+          "quote": "持ち主が分からない本を持ち帰ってもいいのか、迷う人が多かったのだ。",
+          "start": 31,
+          "end": 64
+        },
+        "reason": "迷う一词说明大家不确定能否带走，并没有规定要向站员申请。"
+      },
+      {
+        "stem": "筆者が詩集を持ち帰るきっかけになったのは何か。",
+        "options": [
+          "電車の遅れ",
+          "駅員のすすめ",
+          "詩人の名前",
+          "カードに書かれた紹介文"
+        ],
+        "answer": 3,
+        "evidence": {
+          "p": 3,
+          "quote": "短い紹介文に引かれて",
+          "start": 21,
+          "end": 31
+        },
+        "reason": "「に引かれて」指出吸引作者的正是那段简短的文字。"
+      }
+    ]
+  }
+]

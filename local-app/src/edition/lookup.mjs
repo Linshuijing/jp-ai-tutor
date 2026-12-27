@@ -1,3 +1,5 @@
+import packs from './packs.json' with { type:'json' }
+import {compilePacks,annotatedHit} from './packs.mjs'
 import { createPipeline } from '../../prototypes/r3/integration/pipeline.mjs'
 import { analyze } from '../../prototypes/r3/reading/resolve.mjs'
 import { bindUsage, registry } from '../../prototypes/r3/knowledge/registry.mjs'
@@ -12,16 +14,21 @@ export const library = [...articles,...Object.keys(sample.materials).sort().map(
     snapshot:{articleId:'n2-'+key,articleVersion:'sample-1',materialFamilyId:'n2-'+key.replace(/[AB]$/,''),
       paragraphs:rows.map(s=>s.text),rights:{uses:[],basis:null}} }
 })]
+const {books, additions} = compilePacks(packs,library,registry)
+library.push(...books)
 export const book = id => library.find(a=>a.snapshot.articleId===id)
-export const entries = registry
-export const usage = id => registry.find(u => u.target.usageId===id)
+export const entries = [...registry,...additions]
+export const usage = id => entries.find(u => u.target.usageId===id)
 export const family = id => id[0]
-export const groups = { A:'ある',B:'中',C:'かける',D:'そうだ',E:'ように',F:'搭配与补助',G:'ば…ほど' }
+export const groups = { A:'ある',B:'中',C:'かける',D:'そうだ',E:'ように',F:'搭配与补助',G:'ば…ほど',H:'篇章词汇' }
 export const ref = a => ({articleId:a.articleId,articleVersion:a.articleVersion,raw:a.raw,expanded:a.expanded})
-const resolve = createPipeline({analyze,bindUsage})
+export const newResolver = () => createPipeline({analyze,bindUsage})
+const resolve = newResolver()
 export function inspect(article,p,start,end) {
   const snapshot = article.snapshot
   const raw = [{p,start,end,quote:snapshot.paragraphs[p].slice(start,end)}]
+  const mark = annotatedHit(article,raw[0])
+  if(mark) return mark
   const result = resolve({snapshot,raw})
   // Imported words are local context notes only. Never derive a target from a title.
   const line = article.rows?.[p]
@@ -77,7 +84,7 @@ export function hints(article) {
   byArticle.set(article,list)
   return list
 }
-export const examples = articles.flatMap(hints)
+export const examples = [...articles,...books].flatMap(hints)
 export function example(id) {
   return examples.find(x=>x.target.usageId===id)
 }

@@ -26,12 +26,12 @@ const find = (article, part) => {
 }
 
 test('4 original articles and 12 sample readings have aligned translations and replayable anchors', () => {
-  assert.equal(library.length, 16)
+  assert.equal(library.filter(a=>!a.marks).length, 16)
   assert.equal(
-    library.slice(4).reduce((n, a) => n + a.rows.length, 0),
+    library.filter(a=>a.rows).reduce((n, a) => n + a.rows.length, 0),
     98
   )
-  assert.equal(new Set(examples.map((a) => a.target.usageId)).size, 23)
+  assert.equal(new Set(examples.filter(x=>!book(x.articleId).marks).map((a) => a.target.usageId)).size, 23)
   for (const entry of entries) assert.ok(example(entry.target.usageId))
   for (const a of library) {
     assert.equal(a.snapshot.paragraphs.length, a.translations.length)
@@ -178,7 +178,7 @@ test('study-only, unconfirmed and context actions cannot schedule', () => {
 })
 test('every imported word can be selected without losing the surface text', () => {
   let count = 0
-  for (const article of library.slice(4)) {
+  for (const article of library.filter(a=>a.rows)) {
     for (const [p, line] of article.rows.entries()) {
       for (const w of line.words) {
         const result = inspect(article, p, w.start - line.start, w.end - line.start)

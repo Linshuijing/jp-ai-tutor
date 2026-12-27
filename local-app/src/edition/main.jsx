@@ -1,3 +1,4 @@
+import { Practice } from './Practice.jsx'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
@@ -20,7 +21,7 @@ import { transact } from './store.mjs'
 import { exportBackup, previewBackup, MAX_BYTES } from './backup.mjs'
 import './reading.css'
 
-const tabs = ['精读', '知识库', '收藏', '复习']
+const tabs = ['精读', '知识库', '收藏', '复习', '练习']
 const grades = ['忘了', '困难', '记得', '轻松']
 const date = (t) =>
   new Date(t).toLocaleString('zh-CN', {
@@ -39,6 +40,7 @@ function Icon({ name }) {
     精读: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
     知识库: 'M4 4v16M9 4v16M14 5l5-1 3 15-5 1Z',
     收藏: 'M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z',
+    练习: 'M4 3h16v18H4zM8 8h8M8 12h8M8 16h4',
     复习: 'M4 10a8 8 0 1 1 1 7M4 4v6h6m2-3v6l3 2',
   }
   return (
@@ -183,7 +185,7 @@ function Detail({ focus, ctx }) {
     return (
       <>
         <small>
-          {gloss ? '原有标注 · 未绑定义项' : focus.candidates.length ? '需要更多语境' : '七组规则之外'}
+          {gloss ? '原有标注 · 未绑定义项' : focus.candidates.length ? '需要更多语境' : '暂无对应标注'}
         </small>
         <h2 lang="ja">{gloss?.lemma || focus.raw[0].quote}</h2>
         {gloss && (
@@ -237,12 +239,12 @@ function Detail({ focus, ctx }) {
     c = focus.candidates[0]
   const f = data.favorites.find((x) => x.active && tabId(x) === id)
   const exists = f?.sources.some((x) => anchorKey(x) === anchorKey(focus))
-  const related = entries.filter((x) => family(tabId(x)) === family(id) && tabId(x) !== id)
+  const related = entries.filter((x) => (family(id) === 'H' ? x.target.entryId===entry.target.entryId : family(tabId(x)) === family(id)) && tabId(x) !== id)
   return (
     <>
       <div className="between">
         <small>本句用法 · {c.pos}</small>
-        <span className="tag">规则匹配</span>
+        <span className="tag">{focus.annotated?'篇章标注':'规则匹配'}</span>
       </div>
       <h2 lang="ja">{entry.lemma}</h2>
       <div className="kana">{entry.reading}</div>
@@ -351,12 +353,12 @@ function Reader({ ctx, article, focus, choose }) {
           value={article.snapshot.articleId}
           onChange={(e) => choose(book(e.target.value))}
         >
-          {['原创短文', 'N2 阅读样本'].map((label, i) => (
+          {['原创短文', 'N2 阅读样本', '第二版 · 专题精读'].map((label, i) => (
             <optgroup label={label} key={label}>
               {library
-                .filter((a) => !!a.rows === !!i)
+                .filter((a) => (a.marks ? 2 : a.rows ? 1 : 0) === i)
                 .map((a) => (
-                  <option key={a.title} value={a.snapshot.articleId}>
+                  <option key={a.snapshot.articleId} value={a.snapshot.articleId}>
                     {a.title} · {a.zh}
                   </option>
                 ))}
@@ -395,10 +397,11 @@ function Reader({ ctx, article, focus, choose }) {
         <article>
           <div className="hero">
             <small>
-              {article.rows ? 'N2 阅读样本' : '知読原创'}　/　{article.snapshot.paragraphs.length} 段
+              {article.source ?? (article.rows ? 'N2 阅读样本' : '知読原创')}　/　{article.snapshot.paragraphs.length} 段
             </small>
             <h1 lang="ja">{article.title}</h1>
             <span>{article.zh}</span>
+            {!!article.questions?.length && <button onClick={()=>ctx.move(4)}>去练习目录</button>}
           </div>
           <div className="pages" style={{ '--size': size + 'px' }}>
             {mode !== '原文' && (
@@ -487,7 +490,7 @@ function Dictionary({ ctx, initial }) {
     <>
       <h1>知识库</h1>
       <p>
-        七组表达 · {entries.length} 个用法　<small>本地规则验证，释义待人工复核</small>
+        {Object.keys(groups).length} 组表达 · {entries.length} 个用法　<small>本地规则验证，释义待人工复核</small>
       </p>
       <div className="tools">
         <input
@@ -783,7 +786,7 @@ function Review({ ctx }) {
   const { queue, cards, built, now } = ctx
   return (
     <>
-      <h1>今日复习</h1>
+      <div className="between"><h1>今日复习</h1><button onClick={()=>ctx.move(4)}>AI 语境阅读</button></div>
       <p>
         待复习 {queue.length} 项　·　已收藏 {cards.length} 项　·　FSRS 6
       </p>
@@ -933,10 +936,10 @@ function Backup({ ready, restored }) {
         </div>
         <p>在新设备用同一版本打开知読，选择导出的 JSON 文件即可预检。请先保存正在编辑的笔记。</p>
         <button className="primary" disabled={busy || !ready} onClick={download}>
-          导出备份 · v1
+          导出备份 · 格式 v1
         </button>
         <p className="muted">
-          包含已保存的收藏、笔记、出处、暂存原句和复习历史。文件未加密，请妥善保管，只导入自己的备份。
+          包含已保存的收藏、笔记、出处、暂存原句和复习历史。练习答卷另存于本机，不在此备份中。文件未加密，请妥善保管，只导入自己的备份。
         </p>
         <label>
           选择备份并预检
@@ -1001,9 +1004,19 @@ function Backup({ ready, restored }) {
 }
 
 function App() {
-  const [tab, setTab] = useState(0),
-    [article, chooseBook] = useState(library[0]),
-    [focus, setFocus] = useState(defaultHit)
+  const initialBook=book(location.hash.slice(1))??library[0]
+  useEffect(()=>{
+    function route(){
+      const a=book(location.hash.slice(1))
+      setTab(location.hash==='#practice'?4:0)
+      if(a)choose(a)
+    }
+    window.addEventListener('hashchange',route)
+    return ()=>window.removeEventListener('hashchange',route)
+  },[])
+  const [tab, setTab] = useState(location.hash==='#practice'?4:0),
+    [article, chooseBook] = useState(initialBook),
+    [focus, setFocus] = useState(()=>initialBook===library[0]?defaultHit:hints(initialBook)[0]??null)
   const [current, setCurrent] = useState(null),
     [data, setData] = useState(empty),
     [now, tick] = useState(Date.now)
@@ -1060,11 +1073,13 @@ function App() {
     }
   }
   function move(t) {
+    history.replaceState(null,'',location.pathname+location.search+(t===4?'#practice':''))
     setTab(t)
     setCurrent(null)
     window.scrollTo(0, 0)
   }
   function choose(a) {
+    history.replaceState(null,'',location.pathname+location.search+'#'+a.snapshot.articleId)
     chooseBook(a)
     setFocus(hints(a)[0] ?? null)
     window.scrollTo(0, 0)
@@ -1140,14 +1155,16 @@ function App() {
         ) : tab === 2 ? (
           <Saved ctx={ctx} />
         ) : (
-          <Review ctx={ctx} />
+          tab === 3 ? <Review ctx={ctx} /> : <Practice ctx={ctx} />
         )}
         <footer>
-          知読 · 精读验证版　/　记录仅保存在此浏览器，与原账户分开。清理网站数据会移除记录。
+          知読 · 第二版　/　记录仅保存在此浏览器，与原账户分开。清理网站数据会移除记录。
         </footer>
       </main>
       {notice && <div role="status">{notice}</div>}
     </>
   )
 }
-createRoot(document.getElementById('root')).render(<App />)
+const root = import.meta.hot?.data.root ?? createRoot(document.getElementById('root'))
+if (import.meta.hot) import.meta.hot.data.root = root
+root.render(<App />)

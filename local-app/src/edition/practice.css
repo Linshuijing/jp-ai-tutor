@@ -1,0 +1,105 @@
+.practice .desk {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 22px;
+  align-items: start;
+  margin-top: 18px;
+}
+.practice .desk > * {
+  min-width: 0;
+}
+.practice h2:first-child {
+  margin-top: 0;
+}
+.practice .booklet {
+  background: linear-gradient(105deg, #dceee6, #f6f8ed);
+  border-left: 5px solid #226051;
+  padding: 22px 26px;
+  margin: 18px 0 28px;
+}
+.practice .booklet h2 {
+  font: 600 29px var(--serif);
+  margin: 14px 0 4px;
+}
+.practice .history,
+.practice .choice {
+  width: 100%;
+  justify-content: flex-start;
+  margin: 5px 0;
+  text-align: left;
+  padding: 11px 14px;
+}
+.practice .history {
+  justify-content: space-between;
+}
+.practice .history small {
+  display: block;
+}
+.practice .history b {
+  white-space: nowrap;
+}
+.practice .choice:disabled {
+  opacity: 1;
+}
+.practice .choice[aria-pressed='true'] {
+  border-color: var(--pine);
+}
+.practice .story {
+  font: 20px/2 var(--serif);
+  text-indent: 1em;
+  margin: 12px 0;
+}
+.practice .question {
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+.practice .senses {
+  max-height: 220px;
+  overflow: auto;
+  margin-bottom: 15px;
+}
+.practice .senses label {
+  display: block;
+  padding: 5px 0;
+  cursor: pointer;
+}
+.practice input[type='checkbox'] {
+  accent-color: var(--pine);
+  margin-right: 12px;
+  width: 17px;
+  height: 17px;
+  vertical-align: middle;
+}
+.practice summary {
+  margin-top: 14px;
+}
+@media (max-width: 920px) {
+  .practice .desk {
+    display: block;
+  }
+  .practice .card {
+    margin-bottom: 14px;
+  }
+  header .shell {
+    gap: 8px;
+  }
+  nav button {
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 740px) {
+  header .shell nav {
+    justify-content: space-between;
+  }
+  header nav button {
+    padding: 0 4px;
+    white-space: nowrap;
+  }
+  header nav button svg {
+    display: none;
+  }
+  .practice .story {
+    font-size: 18px;
+  }
+}
