@@ -8,7 +8,7 @@ import { collect,listNotes,subscribeNotebook,type Note } from "./lib/notebook";
 import { loadProgress,saveProgress } from "./jlpt/progress";
 import { recordAttempt,latest } from "./jlpt/review.mjs";
 import { inflect } from "./n2/forms";
-import data from "./n2/sample.json";
+import data from "./n2/sample.json" with { type: "json" };
 import "./n2/study.css";
 
 type Ref={k:string;i:number;start:number;end:number;meaning:string;note:string};
@@ -126,11 +126,7 @@ export default function StudyWorkspace({page,navigate,showNote}:{page:keyof type
  return {id:n.id,title:n.title,form:s?s.text.slice(r.start-s.start,r.end-s.start):n.title,saved:book.has(key(n)),at:latest(progress[key(n)])?.at??0}
  }).sort((a,b)=>Number(b.saved)-Number(a.saved)||b.at-a.at)}
  lookup={viewCard}
- record={attempts=>{
- const before=loadProgress(),at=Date.now()
- const after=attempts.reduce((p,a)=>recordAttempt(p,'n2:'+a.id,'语境阅读',a.ok?3:1,at,'choice'),before)
- saveProgress(before,after);setProgress(after);tick(at)
- }}/>:tab==='复习'?<section className="n2quiz">
+ />:tab==='复习'?<section className="n2quiz">
  <button onClick={()=>navigate('reading')}>用最近复习的知识点生成阅读 →</button>
  {current?<><small>FSRS · 待复习 {queue.length}　{current.kind}</small><h2>{current.title}</h2>
  {quizRef&&<Example r={quizRef}/>}

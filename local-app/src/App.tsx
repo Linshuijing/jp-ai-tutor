@@ -1532,6 +1532,7 @@ setChatOpen(true);
               <span className="navGlyph" aria-hidden="true">{{settings:"设",library:"知",network:"图",cards:"卡",mock:"试",reading:"読",mastery:"析",review:"習",home:"日",insights:"析",jlpt:"級",n2:"読",read:"文","203":"研",exam:"試",analysis:"考",map:"図",quiz:"練",notes:"記"}[key]}</span>{label}
             </button>
           ))}
+          {!is203 && <button onClick={() => location.assign('./reading.html')}><span className="navGlyph" aria-hidden="true">試</span>精读验证版</button>}
           <button aria-pressed={night} onClick={()=>setNight(!night)}><span className="navGlyph">{night?"晴":"月"}</span>{night?"浅色模式":"深色模式"}</button>
         </nav>
 </div>}

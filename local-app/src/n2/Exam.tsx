@@ -1,6 +1,6 @@
 import {Fragment,useState,useEffect,useRef} from 'react'
 import {studyStore} from '../account/store'
-import data from './sample.json'
+import data from './sample.json' with { type: 'json' }
 
 const questions=data.questions
 const groups=[...new Set(questions.map(q=>q.group))]

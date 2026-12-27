@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react'
-import data from './sample.json'
+import data from './sample.json' with { type: 'json' }
 import './network.css'
 
 type Point={title:string;kind:string;reading:string;desc?:string;refs:{meaning:string}[]}
