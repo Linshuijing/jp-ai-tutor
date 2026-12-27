@@ -29,7 +29,9 @@ export function analyze(input) {
   const text = paragraph.slice(start,end)
   const span = (a,b) => ({p,start:start+a,end:start+b,quote:text.slice(a,b)})
   const candidates = []
-  function add({lemma,reading,pos,construction,range,marks=[],scope=range,signal,split=false}) {
+  function add({lemma,reading,pos,construction,range,marks=[],scope=range,trigger,signal,split=false}) {
+    // A supporting noun can complete a verb selection without owning noun-only taps.
+    if (trigger && !raw.some(x=>overlaps(x,span(...trigger)))) return
     const markers = marks.map(([a,b])=>span(a,b))
     const expanded = split ? markers.map(x=>({...x})) : [span(...range)]
     if (!raw.every(x=>expanded.some(y=>overlaps(x,y)))) return

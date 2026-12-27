@@ -21,8 +21,9 @@ function aru(text,add) {
     const experience=left.match(/[ただ](?:こと|事)(?:が|は|も)?$/u)
     if (experience) {
       const range=[a-experience[0].length,b]
+      const [past]=range
       add({lemma:"ある",reading:"ある",pos:"动词",construction:"たことがある",range,
-        marks:[range],signal:"过去形＋こと＋存在表达，提示经历"})
+        marks:[[past,past+1],[past+1,b]],signal:"过去形的「"+text[past]+"」接こと＋存在表达，提示经历"})
       continue
     }
     // Nonpast V + ことがある expresses occasional events, not past experience.
@@ -67,8 +68,11 @@ function naka(text,add) {
   }
 }
 
+// Only lexicalized senses (calling, addressing, spending, wearing, imposing
+// trouble, locking) expand. Physical objects such as 絵 remain verb-level.
+const fixedObject = /((?:携帯|公衆|固定|国際)?電話|でんわ|声|(?:[一二三四五六七八九十百千何数0-9０-９]+)?時間|手間|費用|お金|眼鏡|メガネ|めがね|鍵|かぎ|迷惑|心配)を$/u
 function kakeru(text,add) {
-  const forms=/(?:か|掛|欠)け(?:て(?:い(?:ませんでした|ません|ました|ます|なかった|ない|た|る))?|ませんでした|ません|ました|ます|なかった|ない|れば|よう|られた|られる|る|た|の|(?=だ|です))/gu
+  const forms=/(?:か|掛|欠)け(?:て(?:い(?:ませんでした|ません|ました|ます|なかった|ない|た|る))?|ませんでした|ません|ました|ます|なかった|ない|ずに|れば|よう|られた|られる|る|た|の|(?=だ|です))/gu
   for (const m of text.matchAll(forms)) {
     const a=m.index, b=a+m[0].length, left=leftOf(text,a)
     const emit=(lemma,signal,pos="动词",construction)=>add({
@@ -76,6 +80,19 @@ function kakeru(text,add) {
       ...(pos==="接尾词"?{marks:[[a,b]]}:{})
     })
     if (m[0].startsWith("欠")) { emit("欠ける","「欠」字表记，缺损或不足"); continue }
+    const fixed=left.match(fixedObject)
+    if (fixed) {
+      const start=a-fixed[0].length
+      // An unknown compound ending in a recognized noun isn't a known object.
+      if (!/[\p{Script=Han}ァ-ヺ0-9０-９]$/u.test(text.slice(Math.max(0,start-2),start))) {
+        add({lemma:m[0][0]==="掛"?"掛ける":"かける",reading:"かける",pos:"动词",
+          construction:fixed[1]+"をかける",range:[start,b],trigger:[a,b],
+          signal:"紧邻的「"+fixed[0]+"」限定了かける的搭配义"})
+        continue
+      }
+      emit(m[0][0]==="掛"?"掛ける":"かける","名词左界不明确，仅返回动词")
+      continue
+    }
     const obj = left.match(/(声|電話|でんわ|時間|手間|費用|お金|金|日数|眼鏡|メガネ|めがね|絵|写真|時計|上着|コート|帽子|鍵|かぎ|水|塩|ソース|迷惑|心配|音楽|布団|毛布|カーテン|ポスター|額|鞄|かばん|タオル)(?:を|も|は)$/u)?.[1]
     if (obj) {
       emit(m[0][0]==="掛"?"掛ける":"かける","直前宾语为「"+obj+"」","动词",obj+"をかける")
