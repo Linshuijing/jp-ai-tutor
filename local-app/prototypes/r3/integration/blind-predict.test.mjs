@@ -38,13 +38,14 @@ async function inject() {
     }
   }
 }
-function execute(input, missing = false) {
+function execute(input, missing = false, converter, evaluation = false) {
   const source = [
     'import { runCli } from ' + JSON.stringify(entry.href),
     'const target = ' + JSON.stringify(target),
     'const paragraph = ' + JSON.stringify(paragraph),
     span.toString(), inject.toString(),
-    missing ? 'await runCli(async () => { throw Error() })' : 'await runCli(inject)'
+    missing ? 'await runCli(async () => { throw Error() })' :
+      'await runCli(async () => ({...await inject(),toEvaluationTarget:' + converter + '}),{evaluation:' + evaluation + '})'
   ].join('\n')
   const child = spawnSync(process.execPath,['--input-type=module','-e',source],
     {input,encoding:'utf8',timeout:10000})
@@ -93,4 +94,23 @@ test('long stream preserves order under pipe backpressure', () => {
   const result = execute(lines.join('\n'))
   assert.equal(result.length,lines.length)
   result.forEach((row,i)=>assert.deepEqual(row,i%2 ? frame('refused') : matched))
+})
+
+test('fixed namespace conversion is opt-in, target-only and preserves anchors and statuses', () => {
+  const input = [fixture(),fixture('ば'),fixture('なる'),fixture()].map(x=>JSON.stringify(x)).join('\n')
+  function convert(t) {
+    if (arguments.length !== 1 || !Object.isFrozen(t) ||
+        Object.keys(t).sort().join(',') !== 'entryId,usageId,usageVersion') throw Error('unexpected context')
+    return { ...t, usageId:'external.mock' }
+  }
+  const mapped = {...matched,target:{...target,usageId:'external.mock'}}
+  assert.deepEqual(execute(input,false,convert),[matched,frame('ambiguous'),frame('refused'),matched])
+  assert.deepEqual(execute(input,false,convert,true),[mapped,frame('ambiguous'),frame('refused'),mapped])
+})
+
+test('missing mapping or invalid converted identity cannot silently fall back to internal IDs', () => {
+  const input = [fixture(),fixture('なる')].map(x=>JSON.stringify(x)).join('\n')
+  for (const fn of [() => null, t => ({...t,extra:'noise'}), () => {throw Error('unmapped')}]) {
+    assert.deepEqual(execute(input,false,fn,true),[frame('error'),frame('refused')])
+  }
 })
