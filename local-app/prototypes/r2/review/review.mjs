@@ -49,14 +49,22 @@ function canonical(rows, ownerId, catalog, index, p) {
     attempts.add(attempt)
     ids.set(id, { row, snapshot })
   }
-  // A deterministic tie break, not a claim about actual device arrival order.
-  return [...ids.values()].sort(({ row: { event: a } }, { row: { event: b } }) =>
-    a.occurredAtMs - b.occurredAtMs || (a.eventId < b.eventId ? -1 : 1))
+  // Use one ordering tuple for every pair. Comparing revisions only within
+  // a usage and IDs otherwise would create cycles for interleaved usages.
+  return [...ids.values()].sort(({ row: a }, { row: b }) =>
+    a.event.occurredAtMs - b.event.occurredAtMs ||
+    (a.expectedRevision ?? -1) - (b.expectedRevision ?? -1) ||
+    compareId(a.event.eventId, b.event.eventId))
+}
+
+function compareId(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0
 }
 
 function exclusion(row) {
-  const { exposure } = row.event.evidence
+  const { kind, exposure } = row.event.evidence
   for (const k of seenKeys) {
+    if (kind === 'memory' && k === 'repeat') continue
     if (exposure[k] === 'yes') return k
     if (exposure[k] === 'unknown') return 'unknown:' + k
   }
@@ -89,7 +97,7 @@ export function replay({ ownerId, usages, snapshots = [], rows, config, schedule
     if (evidence.kind === 'application') {
       // Reopening the same material under a new article version is still exposure.
       if (snapshot) {
-        const fingerprint = key(usageId, snapshot.materialFamilyId)
+        const fingerprint = key(ownerId, usageId, snapshot.materialFamilyId)
         if (seen.has(fingerprint)) reason ??= 'repeat'
         seen.add(fingerprint)
       }

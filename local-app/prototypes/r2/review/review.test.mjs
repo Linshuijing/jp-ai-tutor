@@ -39,6 +39,60 @@ test('equal timestamps sort consistently by eventId', () => {
   assert.deepEqual(run([a, b]), run([b, a]))
   assert.deepEqual(run([b, a]).audit.map(r => r.result), ['application', 'repeat'])
 })
+test('same millisecond: revision precedes lexical ID even with interleaved channels and usages', () => {
+  const first = memory(9, 0, 3, 0, 'flash')
+  const second = memory(1, 0, 4, 1)
+  const other = memory(5, 0, 2, 0, 'recall', C)
+  const reading = app(6, 0, 'school')
+  const expected = run([first, second, other, reading])
+  assert.deepEqual(target(expected).card.grades, [3, 4])
+  assert.equal(target(expected, C).revision, 1)
+  for (const permutation of [
+    [second, first, reading, other], [reading, other, second, first],
+    [first, reading, other, second], [second, other, reading, first, first]
+  ]) assert.deepEqual(run(permutation), expected)
+  for (const revision of [0, 2]) {
+    const conflict = { ...second, expectedRevision: revision }
+    assert.throws(() => run([conflict, first]), /revision conflict/)
+  }
+})
+
+test('repeat affects application only; revision, attempt and exposure checks still apply to recall', () => {
+  for (const value of ['yes', 'unknown']) {
+    const first = memory(1, 0, 3, 0)
+    const next = edit(memory(2, 1, 4, 1, 'flash'), e => { e.evidence.exposure.repeat = value })
+    assert.deepEqual(target(run([first, next, next])).card.grades, [3, 4])
+    assert.throws(() => run([first, { ...next, expectedRevision: 0 }]), /revision conflict/)
+    assert.throws(() => run([first, edit(next, e => { e.attemptId = 'a1' })]), /attempt conflict/)
+    for (const k of ['demo', 'hint', 'translation', 'answer']) {
+      const assisted = edit(next, e => { e.evidence.exposure[k] = 'unknown' })
+      assert.equal(target(run([first, assisted])).revision, 1)
+    }
+    assert.equal(target(run([first, { ...next, guessed: 'yes' }])).revision, 1)
+    assert.equal(target(run([app(3, 0, 'school', { repeat: value })])).application.length, 0)
+  }
+})
+
+test('family repetition stays within the owner, usage and application channel', () => {
+  const first = app(1, 0, 'school')
+  const other = edit(app(2, 1, 'school'), e => { e.target = C })
+  const recall = edit(memory(3, 2, 4, 0), e => { e.anchor = first.event.anchor })
+  const log = [first, other, recall, app(4, 3, 'school')]
+  assert.deepEqual(run(log).audit.map(a => a.result), ['application', 'application', 'memory', 'repeat'])
+  const another = edit(log[3], e => { e.ownerId = 'another' })
+  assert.equal(run([another], { ownerId: 'another' }).audit[0].result, 'application')
+  assert.equal(run([recall, log[3]]).audit[1].result, 'application')
+})
+
+test('guess metadata stays outside StudyEvent and ApplyMemory', () => {
+  const wire = rows[0]
+  assert.throws(() => run([edit(wire, e => { e.guessed = 'yes' })]), /invalid fields/)
+  run([{ ...wire, guessed: 'no' }], { schedule(previous, req) {
+    assert.deepEqual(req, wire)
+    return schedule(previous, req)
+  } })
+})
+
 test('same eventId with altered payload or sidecar rejected before adapter invocation', () => {
   for (const change of [(e) => { e.evidence.grade = 1 }, (_, r) => { r.guessed = 'yes' }]) {
     assert.throws(() => run([rows[0], edit(rows[0], change)],
@@ -87,10 +141,14 @@ test('reject mixed kinds, scores outside 1–4, application revision and invalid
   assert.throws(() => run([edit(rows[0], e => { e.evidence.verdict = 'correct' })]))
 })
 
-for (const k of seenKeys) test('exposure ' + k + ' requires a known no for independent evidence', () => {
+for (const k of seenKeys) test('exposure gate: ' + k, () => {
   for (const row of [rows[0], rows[1]]) {
     for (const value of ['yes', 'unknown']) {
       const r = edit(row, e => { e.evidence.exposure[k] = value })
+      if (k === 'repeat' && r.event.evidence.kind === 'memory') {
+        assert.equal(target(run([r])).revision, 1)
+        continue
+      }
       const s = target(run([r], { schedule: undefined }))
       assert.equal(s.memory.length + s.application.length, 0)
       assert.equal(s.recommendAfterMs, 0)

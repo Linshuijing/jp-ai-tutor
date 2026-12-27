@@ -12,9 +12,9 @@ node --input-type=module -e "import {fixture} from './local-app/prototypes/r2/re
 ## 输入与边界
 
 - contracts.mjs 独立检查 01 的 v1 数据形状。快照与义项版本必须能在本次回放的注册表中解析。每个 usageId 在同一回放中只有一个版本。不同版本之间不自动合并证据。
-- fixtures.mjs 固定起点为北京时间 2026-01-01 09:00。rows 是回放包装，event 为 StudyEvent，记忆调用仅传 {event, expectedRevision}。guessed 为可选的本地观察字段，未放进公共事件。没有该扩展时仅应用协议规定的五个暴露字段，有明确猜测或猜测未知时只留审计。
-- 以提交前的实际暴露生成 exposure。translationAt 接收该材料已筛选的展开时间，未知传 null，同毫秒按已看处理。五项暴露都为 no 才能独立计入，含 repeat。相比 01 的记忆入口，本策略额外排除 repeat=yes/unknown。无锚点时只能依赖上游的 repeat 标记。有锚点时同义项再次遇到相同 materialFamilyId 会被保守判为重复，包括跨文章版本和已看过提示的材料。
-- replay 一次重建一个 ownerId。按 occurredAtMs 和 eventId 升序排序，同毫秒采用 ID 字典序。相同账户 eventId 和完整包装一致的重传忽略，内容变化拒绝。换 eventId 重用 ownerId、attemptId、usageId、kind 元组会报冲突，同一次作答不能跨记忆和应用通道。未处理跨设备时钟漂移，同毫秒顺序应由正式事件源确认。
+- fixtures.mjs 固定起点为北京时间 2026-01-01 09:00。rows 是回放包装，event 为 StudyEvent，记忆调用仅传 {event, expectedRevision}。guessed 为可选的本地观察字段，未放进公共事件。该扩展不进入 StudyEvent 或 ApplyMemory。缺省时按公共协议判定，明确猜测或显式标记猜测状态未知时只留审计，不累计独立表现或推进记忆版本。
+- 以提交前的实际暴露生成 exposure。translationAt 接收该材料已筛选的展开时间，未知传 null，同毫秒按已看处理。两类证据均要求 demo、hint、translation、answer 明确为 no。仅应用要求 repeat=no，记忆复习允许 repeat=yes 或 unknown，仍须通过作答防重和版本检查。应用有锚点时按 ownerId、usageId、materialFamilyId 识别重复，包括跨文章版本和已看过提示的材料。无锚点时依赖上游的 repeat 标记。记忆事件不读写材料族曝光集合。
+- replay 一次重建一个 ownerId。按 (occurredAtMs, expectedRevision ?? -1, eventId) 升序重建。同毫秒内应用先行，记忆按版本递增，最后以事件 ID 字典序打破平局。所有义项共用该排序规则，避免混排时比较关系出现循环。同义项独立记忆版本重复或跳号仍报冲突。相同账户 eventId 和完整包装一致的重传忽略，内容变化拒绝。换 eventId 重用 ownerId、attemptId、usageId、kind 元组会报冲突，同一次作答不能跨记忆和应用通道。未处理跨设备时钟漂移，同毫秒顺序应由正式事件源确认。
 - resolveLegacy 单独保留 namespace、legacyKey、mappingVersion。仅 verified 单目标返回 target。pending、缺失映射均不拆分历史。旧格式行为不能直接当 v1 事件使用。未做存量卡迁移。
 - 仅独立 flash/recall 的 1–4 评分会调用纯调度适配器并递增该义项 revision。适配器必须无外部写入。当前隔离树未安装 ts-fsrs，测试替身仅模拟 grade=1 后 1 分钟到期，其余 10 分钟到期，用于断言调用、版本及到期边界。替身没有预测遗忘的能力。
 - application 记录 ai-reading 或 translation 的独立 verdict，保留 partial、排除 unknown。不会改动记忆卡、计算应用掌握度或自动归因。E02 的题意为把习惯变化误解为主观努力，当前 incorrect 字段本身不能证明具体混淆。
