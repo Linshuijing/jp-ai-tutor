@@ -132,3 +132,73 @@
     flex: 1 1 180px;
   }
 }
+
+.noteEditor [hidden] {
+  display: none;
+}
+.imageNotes fieldset {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+.imageDrop {
+  display: block;
+  padding: 16px;
+  background: var(--jade);
+  border: 1px dashed var(--pine);
+  border-radius: 10px;
+}
+.imageStrip {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.imageStrip div {
+  width: calc(25% - 5px);
+}
+.imageStrip img {
+  display: block;
+  width: 100%;
+  height: 85px;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+.imageStrip.zoom div {
+  width: 100%;
+}
+.imageStrip.zoom img {
+  height: auto;
+  cursor: zoom-out;
+}
+.imageStrip button {
+  padding: 3px 8px;
+  min-height: 30px;
+}
+.scanRow {
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
+  padding-top: 12px;
+}
+.scanRow input[type='checkbox'] {
+  display: inline-block;
+  vertical-align: middle;
+  width: 18px;
+  height: 18px;
+  margin: 6px;
+  accent-color: var(--pine);
+}
+.scanActions {
+  position: sticky;
+  bottom: -22px;
+  background: var(--paper);
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+.imageStrip .previewImage {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+}

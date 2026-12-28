@@ -1,3 +1,4 @@
+import { editionAI } from './scripts/edition-ai.mjs'
 import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv } from "vite";
 
@@ -12,8 +13,6 @@ export default defineConfig({
       const folder=loadEnv(server.config.mode,server.config.root,'CHIDOKU_')
       const base=folder.CHIDOKU_MODEL_DIR || server.config.root
       server.middlewares.use(localLexicon(folder.CHIDOKU_DICTIONARY || base+'/../local-data/n2-demo/standard-v1.sqlite3'))
-      const entry = './scripts/edition-ai.mjs'
-      const {editionAI} = await import(new URL(entry, import.meta.url).href)
       const {mode,root} = server.config
       const own=loadEnv(mode,root,'MODEL_')
       const shared=loadEnv(mode,root,'CHIDOKU_').CHIDOKU_MODEL_DIR

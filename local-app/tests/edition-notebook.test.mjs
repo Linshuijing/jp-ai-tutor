@@ -127,3 +127,25 @@ test('grammar lookup keeps hearsay and appearance separate and recognizes discon
       ['db:' + i],
     )
 })
+
+import {extractImages,checkImages,modelResult} from '../scripts/edition-vision.mjs'
+test('image drafts only use editable note fields and a single atomic import keeps separate meanings',async()=>{
+ const image='data:image/jpeg;base64,'+Buffer.concat([Buffer.from([255,216,255]),Buffer.alloc(50),Buffer.from([255,217])]).toString('base64')
+ const body={action:'images',instruction:'',images:[image]}
+ const {notes,skipped}=await extractImages(body,async(_,parts)=>{
+  assert.equal(parts[1].image_url.url,image)
+  return {notes:[{title:'ある',category:'单词',pos:'动词',meaning:'存在',id:'usage:A1',link:'db:x'},{title:'ある',category:'单词',pos:'连体词',meaning:'某个'},{title:'ようになる',category:'语法'},{title:'？',category:'未知'},null]}
+ })
+ assert.equal(skipped,1)
+ assert.equal(notes[3].category,'待整理')
+ const items=notes.map((n,i)=>({...n,id:'manual:'+i}))
+ const data=transition(empty(),{type:'importNotes',items})
+ assert.equal(data.notebook.length,4)
+ assert.equal(data.notebook[0].link,'')
+ assert.equal(data.rows.length+data.favorites.length,0)
+ assert.deepEqual((await readBackup(await exportBackup(data))).data,data)
+ assert.throws(()=>transition(data,{type:'importNotes',items:[{...items[0],id:'manual:new',title:'猫'},{...items[1],id:'manual:duplicate'}]}),/重复/)
+ assert.equal(data.notebook.length,4)
+ for(const images of [[],[image.slice(0,-8)],['http://example.invalid'],Array(5).fill(image)])assert.throws(()=>checkImages({...body,images}))
+ assert.deepEqual(modelResult('```json\n{"notes":[]}\n```',true),{notes:[]})
+})

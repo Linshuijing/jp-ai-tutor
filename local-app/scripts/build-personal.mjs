@@ -92,7 +92,7 @@ await cp(dir+'/package.json',site+'/package.json')
 const html=await readFile(site+'/web/index.html','utf8')
 await writeFile(site+'/web/index.html',html.replace('</head>','<link rel="stylesheet" href="/assets/settings.css"><script type="module" src="/assets/settings.js"></script></head>'))
 const runtime=await server({
- stdin:{contents:"export { exercise, valid, tutorInput } from './scripts/edition-ai.mjs'; export {targets} from './src/edition/practice.mjs'",resolveDir:process.cwd()},
+ stdin:{contents:"export { exercise, valid, tutorInput, checkImages, modelResult } from './scripts/edition-ai.mjs'; export {targets} from './src/edition/practice.mjs'",resolveDir:process.cwd()},
  bundle:true,platform:'node',target:'node22',format:'esm',metafile:true,outfile:site+'/practice.mjs',
  plugins:[{name:'exclude-local',setup(b){b.onResolve({filter:localOnly},()=>({path:empty}))}}]
 })

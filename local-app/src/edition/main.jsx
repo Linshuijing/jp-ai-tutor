@@ -1,13 +1,14 @@
-import {Collect,Notebook} from './Notebook.jsx'
-import {fromSelection,listNotes} from './notebook.mjs'
+import { Collect, Notebook } from './Notebook.jsx'
+import { fromSelection, listNotes } from './notebook.mjs'
 import { Dictionary, ReadingLinks, Tutor } from './Library.jsx'
-import { nearby,contextNote } from './catalog.mjs'
+import { nearby, contextNote } from './catalog.mjs'
 import { guide, contrast, readingSelection } from './reading-guide.mjs'
 import { Practice } from './Practice.jsx'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
-  library, locationLabel,
+  library,
+  locationLabel,
   entries,
   book,
   usage,
@@ -147,6 +148,7 @@ function Paragraph({ p, article, focus, visible, onPick, points }) {
     <p
       lang="ja"
       data-p={p}
+      data-book={article.snapshot.articleId}
       className="paragraph"
       onPointerDown={() => {
         dragged.current = false
@@ -174,7 +176,7 @@ function Guide({ article, focus, ctx }) {
   return (
     <>
       <div className="between">
-        <small>{locationLabel(article,p)} · 句解</small>
+        <small>{locationLabel(article, p)} · 句解</small>
         <Collect ctx={ctx} item={fromSelection(focus)} />
       </div>
       <blockquote lang="ja">{selected}</blockquote>
@@ -252,7 +254,11 @@ function Detail({ focus, ctx }) {
           </div>
         ))}
         {!gloss && !focus.candidates.length && (
-          <p>{article.labels?'可在下方核对词典候选，也可以直接保存选区。':'未找到可确认的用法。试试选中带下划线的词，或先把原句存下来。'}</p>
+          <p>
+            {article.labels
+              ? '可在下方核对词典候选，也可以直接保存选区。'
+              : '未找到可确认的用法。试试选中带下划线的词，或先把原句存下来。'}
+          </p>
         )}
         <blockquote>
           <Sentence source={a} />
@@ -269,7 +275,7 @@ function Detail({ focus, ctx }) {
   const related = entries.filter(
     (x) =>
       (family(id) === 'H' ? x.target.entryId === entry.target.entryId : family(tabId(x)) === family(id)) &&
-      tabId(x) !== id
+      tabId(x) !== id,
   )
   return (
     <>
@@ -291,7 +297,7 @@ function Detail({ focus, ctx }) {
         <summary>对照本段译文</summary>
         <p>{article.translations[p]}</p>
       </details>
-      <Collect ctx={ctx} item={fromSelection(focus)} focus={focus}/>
+      <Collect ctx={ctx} item={fromSelection(focus)} focus={focus} />
       <details>
         <summary>查看划选依据</summary>
         <dl>
@@ -309,7 +315,7 @@ function Detail({ focus, ctx }) {
         </dl>
         <p>{c.signals.join(' · ')}</p>
         <small>
-          {article.title} · {locationLabel(article,p)} · v{focus.articleVersion} · {id}
+          {article.title} · {locationLabel(article, p)} · v{focus.articleVersion} · {id}
         </small>
       </details>
       {comparison && (
@@ -346,9 +352,20 @@ function Detail({ focus, ctx }) {
 function Reader({ ctx, article, focus, choose }) {
   const [mode, setMode] = useState('精读'),
     [size, resize] = useState(21)
-  const parent=book(article.parentId)??article
-  const questions=book(parent.snapshot.articleId+'-questions')
-  const points = hints(article)
+  const parent = book(article.parentId) ?? article
+  const questions = book(parent.snapshot.articleId + '-questions')
+  const [wide, setWide] = useState(
+    () => typeof matchMedia !== 'undefined' && matchMedia('(min-width: 1000px)').matches,
+  )
+  const [together, pair] = useState(true)
+  const split = wide && !!questions && together
+  useEffect(() => {
+    const m = matchMedia('(min-width: 1000px)')
+    const sync = () => setWide(m.matches)
+    m.addEventListener('change', sync)
+    return () => m.removeEventListener('change', sync)
+  }, [])
+  const detailBook = book(focus?.articleId) ?? article
   const [selected, setSelected] = useState(null)
   useEffect(() => {
     function track() {
@@ -361,17 +378,22 @@ function Reader({ ctx, article, focus, choose }) {
       pre.selectNodeContents(root)
       pre.setEnd(node, r.startOffset)
       const a = pre.toString().length
-      setSelected({ p: Number(root.dataset.p), a, b: a + r.toString().length })
+      setSelected({
+        source: book(root.dataset.book),
+        p: Number(root.dataset.p),
+        a,
+        b: a + r.toString().length,
+      })
     }
     setSelected(null)
     document.addEventListener('selectionchange', track)
     return () => document.removeEventListener('selectionchange', track)
-  }, [article, mode])
-  function pickRange(range) {
+  }, [article, mode, split])
+  function pickRange(range, source = range?.source ?? article) {
     if (!range) return ctx.say('请在同一段中划选')
     const { p, a, b } = range
     try {
-      ctx.pick(readingSelection(article, p, a, b))
+      ctx.pick(readingSelection(source, p, a, b))
     } catch {
       ctx.say('选区不完整，请重新划选')
     }
@@ -385,7 +407,7 @@ function Reader({ ctx, article, focus, choose }) {
           onChange={(e) => choose(book(e.target.value))}
         >
           {['原创短文', 'N2 阅读样本', '专题精读'].map((label, i) => (
-            <optgroup label={label} key={label} hidden={i === 1 && !library.some(a => a.rows)}>
+            <optgroup label={label} key={label} hidden={i === 1 && !library.some((a) => a.rows)}>
               {library
                 .filter((a) => (a.marks ? 2 : a.rows ? 1 : 0) === i)
                 .map((a) => (
@@ -396,10 +418,33 @@ function Reader({ ctx, article, focus, choose }) {
             </optgroup>
           ))}
         </select>
-        {questions && <div className="switch" aria-label="精读范围">
-          <button aria-pressed={!article.parentId} onClick={()=>choose(parent)}>正文</button>
-          <button aria-pressed={!!article.parentId} onClick={()=>choose(questions)}>题目与选项</button>
-        </div>}
+        {questions && (
+          <div className="switch" aria-label="精读范围">
+            <button
+              aria-pressed={!split && !article.parentId}
+              onClick={() => {
+                pair(false)
+                choose(parent)
+              }}
+            >
+              正文
+            </button>
+            <button
+              aria-pressed={!split && !!article.parentId}
+              onClick={() => {
+                pair(false)
+                choose(questions)
+              }}
+            >
+              题目
+            </button>
+            {wide && (
+              <button aria-pressed={split} onClick={() => pair(true)}>
+                左右对照
+              </button>
+            )}
+          </div>
+        )}
         <div className="switch">
           {['原文', '精读', '双语'].map((m) => (
             <button key={m} aria-pressed={m === mode} onClick={() => setMode(m)}>
@@ -428,77 +473,141 @@ function Reader({ ctx, article, focus, choose }) {
           查选区
         </button>
       )}
-      <div className={'spread ' + (mode === '原文' ? 'solo' : '')}>
-        <article>
-          <div className="hero">
-            <small>
-              {parent.source ?? (parent.rows ? 'N2 阅读样本' : '知読原创')}　/　
-              {article.labels ? article.labels.length/5+' 道题' : article.snapshot.paragraphs.length+' 段'}
-            </small>
-            <h1 lang="ja">{article.title}</h1>
-            <span>{article.zh}</span>
-            {!!article.questions?.length && <button onClick={() => ctx.move(4)}>去练习目录</button>}
-          </div>
-          <div className="pages" style={{ '--size': size + 'px' }}>
-            {mode !== '原文' && <div className="tip">点击或划选查词　·　{points.length} 处关联表达　·　{article.labels?'题干和选项可分别收藏':'段末可逐词读解'}</div>}
-            {article.snapshot.paragraphs.map((t, p) => (
-              <section className={'passage'+(article.labels?' questionLine':'')} key={p} id={'para-' + p}>
-                <small>{article.labels?.[p] ?? String(p + 1).padStart(2, '0')}</small>
-                <Paragraph
-                  {...{ p, article, points }}
-                  visible={mode !== '原文'}
-                  focus={mode === '原文' ? null : focus}
-                  onPick={(r) => {
-                    if (mode !== '原文') pickRange(r)
-                  }}
-                />
-                {mode === '双语' && <div className="zh">{article.translations[p]}</div>}
-                {mode !== '原文' && (
-                  <button className="textBtn" onClick={() => pickRange({ p, a: 0, b: t.length })}>
-                    {article.labels?'查看译文与词义':locationLabel(article,p)+' · 句解与逐词标注'}
-                  </button>
+      <div
+        className={
+          split
+            ? 'spread paired' + (focus && mode !== '原文' ? ' withDetail' : '')
+            : 'spread ' + (mode === '原文' ? 'solo' : '')
+        }
+      >
+        {(split ? [parent, questions] : [article]).map((article) => {
+          const points = hints(article)
+          const selectedFocus = focus?.articleId === article.snapshot.articleId ? focus : null
+          const fullLine = (p, t) => pickRange({ p, a: 0, b: t.length }, article)
+          return (
+            <article
+              key={article.snapshot.articleId}
+              className={article.labels ? 'paperQuestions' : 'paperBody'}
+              aria-label={article.labels ? '题目与选项' : '阅读正文'}
+            >
+              {article.labels ? (
+                <div className="questionHeader">
+                  <b>题目与选项</b>
+                  <small>
+                    {article.labels.length / 5} 题　{mode !== '原文' && '点题号或序号看译文'}
+                  </small>
+                </div>
+              ) : (
+                <div className="hero">
+                  <small>
+                    {parent.source ?? (parent.rows ? 'N2 阅读样本' : '知読原创')}　/　
+                    {article.labels
+                      ? article.labels.length / 5 + ' 道题'
+                      : article.snapshot.paragraphs.length + ' 段'}
+                  </small>
+                  <h1 lang="ja">{article.title}</h1>
+                  <span>{article.zh}</span>
+                  {!!article.questions?.length && <button onClick={() => ctx.move(4)}>去练习目录</button>}
+                </div>
+              )}
+              <div className="pages" style={{ '--size': size + 'px' }}>
+                {!article.labels && mode !== '原文' && (
+                  <div className="tip">
+                    点击或划选查词　·　{points.length} 处关联表达　·　
+                    {article.labels ? '题干和选项可分别收藏' : '段末可逐词读解'}
+                  </div>
                 )}
-              </section>
-            ))}
-            {mode !== '原文' && points.length > 0 && (
-              <div className="links">
-                <small>篇中用法</small>
-                {points.map((x) => (
-                  <button key={anchorKey(x) + tabId(x)} onClick={() => ctx.jump(x)}>
-                    {quote(x)}
-                  </button>
+                {article.snapshot.paragraphs.map((t, p) => (
+                  <section
+                    className={'passage' + (article.labels ? ' questionLine' : '')}
+                    key={p}
+                    id={'para-' + article.snapshot.articleId + '-' + p}
+                  >
+                    {article.labels ? (
+                      <button
+                        aria-label={article.labels[p] + ' 查看译文与词义'}
+                        className="qNumber"
+                        disabled={mode === '原文'}
+                        onClick={() => fullLine(p, t)}
+                      >
+                        {p % 5 || article.labels[p].split(' ')[1]}
+                      </button>
+                    ) : (
+                      <small>{String(p + 1).padStart(2, '0')}</small>
+                    )}
+                    <Paragraph
+                      {...{ p, article, points }}
+                      visible={mode !== '原文'}
+                      focus={mode === '原文' ? null : selectedFocus}
+                      onPick={(r) => {
+                        if (mode !== '原文') pickRange(r, article)
+                      }}
+                    />
+                    {mode === '双语' && <div className="zh">{article.translations[p]}</div>}
+                    {!article.labels && mode !== '原文' && (
+                      <button className="textBtn" onClick={() => fullLine(p, t)}>
+                        {locationLabel(article, p)} · 句解与逐词标注
+                      </button>
+                    )}
+                  </section>
                 ))}
+                {mode !== '原文' && points.length > 0 && (
+                  <div className="links">
+                    <small>篇中用法</small>
+                    {points.map((x) => (
+                      <button key={anchorKey(x) + tabId(x)} onClick={() => ctx.jump(x)}>
+                        {quote(x)}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {(!split || !article.labels) && (
+                  <div className="between foot">
+                    <button
+                      onClick={() =>
+                        choose(library[(library.indexOf(parent) + library.length - 1) % library.length])
+                      }
+                    >
+                      ← 上一篇
+                    </button>
+                    <button onClick={() => choose(library[(library.indexOf(parent) + 1) % library.length])}>
+                      下一篇 →
+                    </button>
+                  </div>
+                )}
+              </div>
+            </article>
+          )
+        })}
+        {mode !== '原文' && (!split || focus) && (
+          <aside id="detail" className="card">
+            {split && (
+              <div className="between">
+                <small>{locationLabel(detailBook, focus.raw[0].p)}</small>
+                <button onClick={() => ctx.pick(null)}>收起讲解</button>
               </div>
             )}
-            <div className="between foot">
-              <button
-                onClick={() =>
-                  choose(library[(library.indexOf(parent) + library.length - 1) % library.length])
-                }
-              >
-                ← 上一篇
-              </button>
-              <button onClick={() => choose(library[(library.indexOf(parent) + 1) % library.length])}>
-                下一篇 →
-              </button>
-            </div>
-          </div>
-        </article>
-        {mode !== '原文' && (
-          <aside id="detail" className="card">
-            <Detail key={JSON.stringify(focus?.raw)} {...{ focus, ctx }} />
-            {focus && <>
-              <Tutor key={JSON.stringify([focus.articleId,focus.raw])} {...{article,focus}}/>
-              <ReadingLinks {...{article,focus,ctx}}/>
-            </>}
+            <Detail key={JSON.stringify([focus?.articleId, focus?.raw])} {...{ focus, ctx }} />
+            {focus && (
+              <>
+                <Tutor
+                  key={JSON.stringify([focus.articleId, focus.raw])}
+                  article={detailBook}
+                  focus={focus}
+                />
+                <ReadingLinks article={detailBook} focus={focus} ctx={ctx} />
+              </>
+            )}
             {focus && (
               <button
                 className="return"
                 onClick={() =>
-                  document.getElementById('para-' + focus.raw[0].p)?.scrollIntoView({ block: 'center' })
+                  document
+                    .getElementById('para-' + focus.articleId + '-' + focus.raw[0].p)
+                    ?.scrollIntoView({ block: 'center' })
                 }
               >
-                ↑ 返回{locationLabel(article,focus.raw[0].p)}
+                ↑ 返回{locationLabel(detailBook, focus.raw[0].p)}
               </button>
             )}
           </aside>
@@ -581,7 +690,7 @@ function Flash({ c, ctx }) {
                         (next) => {
                           const state = next.built.targets.get(c.id)
                           return u.lemma + ' · 下次复习 ' + date(state.card.dueMs)
-                        }
+                        },
                       )
                     }
                   >
@@ -822,20 +931,38 @@ function Backup({ ready, restored }) {
 }
 
 function App() {
+  const initialFocus = (a) =>
+    book(a.parentId) || book(a.snapshot.articleId + '-questions') ? null : (hints(a)[0] ?? null)
   const initialBook = book(location.hash.slice(1)) ?? library[0]
   useEffect(() => {
     function route() {
       const a = book(location.hash.slice(1))
-      setTab(location.hash === '#practice' ? 4 : location.hash==='#library'?1:location.hash==='#notes'?2:0)
+      setTab(
+        location.hash === '#practice'
+          ? 4
+          : location.hash === '#library'
+            ? 1
+            : location.hash === '#notes'
+              ? 2
+              : 0,
+      )
       if (a) choose(a)
     }
     window.addEventListener('hashchange', route)
     return () => window.removeEventListener('hashchange', route)
   }, [])
-  const [tab, setTab] = useState(location.hash === '#practice' ? 4 : location.hash==='#library'?1:location.hash==='#notes'?2:0),
+  const [tab, setTab] = useState(
+      location.hash === '#practice'
+        ? 4
+        : location.hash === '#library'
+          ? 1
+          : location.hash === '#notes'
+            ? 2
+            : 0,
+    ),
     [article, chooseBook] = useState(initialBook),
     [focus, setFocus] = useState(() =>
-      initialBook === library[0] ? defaultHit : (hints(initialBook)[0] ?? null)
+      initialBook === library[0] ? defaultHit : initialFocus(initialBook),
     )
   const [current, setCurrent] = useState(null),
     [data, setData] = useState(empty),
@@ -894,7 +1021,13 @@ function App() {
     }
   }
   function move(t) {
-    history.replaceState(null, '', location.pathname + location.search + (t === 4 ? '#practice' : t===1?'#library':t===2?'#notes':''))
+    history.replaceState(
+      null,
+      '',
+      location.pathname +
+        location.search +
+        (t === 4 ? '#practice' : t === 1 ? '#library' : t === 2 ? '#notes' : ''),
+    )
     setTab(t)
     setCurrent(null)
     window.scrollTo(0, 0)
@@ -902,28 +1035,41 @@ function App() {
   function choose(a) {
     history.replaceState(null, '', location.pathname + location.search + '#' + a.snapshot.articleId)
     chooseBook(a)
-    setFocus(hints(a)[0] ?? null)
+    setFocus(initialFocus(a))
     window.scrollTo(0, 0)
   }
   function jump(a) {
     try {
       const replayed = confirm(a)
       const { p, start, end } = a.raw[0]
-      const note=(a.cardId||a.readingClip)&&nearby(book(a.articleId),p,start,end).find(h=>
-        (!a.cardId||h.card.id===a.cardId)&&a.expanded.length===1&&h.span.start===a.expanded[0].start&&h.span.end===a.expanded[0].end)
-      const hit = note ? contextNote(note,a.raw) : replayed.target && !a.readingClip ? replayed : readingSelection(book(a.articleId), p, start, end)
+      const note =
+        (a.cardId || a.readingClip) &&
+        nearby(book(a.articleId), p, start, end).find(
+          (h) =>
+            (!a.cardId || h.card.id === a.cardId) &&
+            a.expanded.length === 1 &&
+            h.span.start === a.expanded[0].start &&
+            h.span.end === a.expanded[0].end,
+        )
+      const hit = note
+        ? contextNote(note, a.raw)
+        : replayed.target && !a.readingClip
+          ? replayed
+          : readingSelection(book(a.articleId), p, start, end)
       move(0)
       history.replaceState(null, '', location.pathname + location.search + '#' + a.articleId)
       chooseBook(book(a.articleId))
       setFocus(hit)
       requestAnimationFrame(() =>
-        document.getElementById('para-' + a.raw[0].p)?.scrollIntoView({ block: 'center' })
+        document
+          .getElementById('para-' + a.articleId + '-' + a.raw[0].p)
+          ?.scrollIntoView({ block: 'center' }),
       )
     } catch {
       say('原文版本已变化，未自动定位')
     }
   }
-  const notes=useMemo(()=>listNotes(data),[data])
+  const notes = useMemo(() => listNotes(data), [data])
   const ctx = {
     ...state,
     notes,
@@ -935,13 +1081,17 @@ function App() {
     move,
     jump,
     pick: (r) => {
+      if (r && r.articleId !== article.snapshot.articleId) chooseBook(book(r.articleId))
       setFocus(r)
       showPanel()
     },
-    openNote: (id) => {move(2);setCurrent(id)},
+    openNote: (id) => {
+      move(2)
+      setCurrent(id)
+    },
     learn: (id) => {
       move(1)
-      setCurrent(typeof id==='string'?{query:usage(id)?.lemma??id}:id)
+      setCurrent(typeof id === 'string' ? { query: usage(id)?.lemma ?? id } : id)
     },
   }
   return (
@@ -980,7 +1130,7 @@ function App() {
         {tab === 0 ? (
           <Reader {...{ article, focus, ctx, choose }} />
         ) : tab === 1 ? (
-          <Dictionary ctx={ctx} initial={current} {...{Sentence,showPanel}} />
+          <Dictionary ctx={ctx} initial={current} {...{ Sentence, showPanel }} />
         ) : tab === 2 ? (
           <Notebook ctx={ctx} Sentence={Sentence} initial={current} />
         ) : tab === 3 ? (

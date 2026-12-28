@@ -195,3 +195,27 @@ export function searchNotes(notes, query, category, pos) {
         ].some((s) => normalize(s).includes(key))),
   )
 }
+
+export const noteKey = (n) =>
+  JSON.stringify([
+    n.category,
+    n.title.normalize('NFKC').trim(),
+    n.reading.trim(),
+    n.pos.trim(),
+    n.meaning.trim(),
+    n.text.trim(),
+  ])
+export function importNotes(data, items) {
+  check(Array.isArray(items) && items.length > 0 && items.length <= 24)
+  const keys = new Set(listNotes(data).map(noteKey))
+  const ids = new Set(listNotes(data).map((n) => n.id))
+  for (const { id, ...fields } of items) {
+    validateFields(fields)
+    check(/^manual:./.test(id) && !ids.has(id) && !fields.link)
+    check(!keys.has(noteKey(fields)), '有重复笔记，请核对后再导入')
+    keys.add(noteKey(fields))
+    ids.add(id)
+  }
+  ;(data.notebook ??= []).unshift(...items.map((item) => ({ ...item, sources: [] })))
+  validateNotebook(data)
+}

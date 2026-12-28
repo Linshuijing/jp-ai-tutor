@@ -1,4 +1,4 @@
-import { changeNotebook, validateNotebook } from './notebook.mjs'
+import { importNotes, changeNotebook, validateNotebook } from './notebook.mjs'
 import { fsrs, createEmptyCard, FSRSVersion } from 'ts-fsrs'
 import { replay, memoryStatus } from '../../prototypes/r2/review/review.mjs'
 import { validateAnchor, validateApplyMemory } from '../../prototypes/r2/contracts/validate.mjs'
@@ -67,7 +67,8 @@ export function plan(data, now) {
 }
 export function transition(data, action) {
   const next = structuredClone(data)
-  if (['collect', 'editNote', 'discard'].includes(action.type)) changeNotebook(next, action)
+  if(action.type==='importNotes')importNotes(next,action.items)
+  else if (['collect', 'editNote', 'discard'].includes(action.type)) changeNotebook(next, action)
   else if (action.type === 'clip') {
     const a = ref({ ...action.result, expanded: action.result.expanded ?? action.result.raw })
     validateAnchor(a, book(a.articleId).snapshot)

@@ -44,7 +44,7 @@ function startMock(expectedKey) {
     res.end(
       JSON.stringify({
         id: "mock",
-        choices: [{ index: 0, message: { role: "assistant", content: body?.messages?.[0]?.content?.includes("仅使用本段语境") ? JSON.stringify({answer:"指车站。",quote:"駅"}) : '{"ok":true}' } }],
+        choices: [{ index: 0, message: { role: "assistant", content: Array.isArray(body?.messages?.[1]?.content) ? JSON.stringify({notes:[{title:'静か',category:'单词',pos:'形容动词',meaning:'安静',link:'unsafe'}]}) : body?.messages?.[0]?.content?.includes("仅使用本段语境") ? JSON.stringify({answer:"指车站。",quote:"駅"}) : '{"ok":true}' } }],
       })
     );
   });
@@ -390,6 +390,22 @@ test("知読 Chidoku v1.1 服务端安全与配置流程", async (t) => {
     const explanation=await askTutor(tutorBody)
     assert.equal(explanation.status,200)
     assert.deepEqual(await explanation.json(),{answer:'指车站。',quote:'駅'})
+    const image='data:image/jpeg;base64,'+Buffer.concat([Buffer.from([255,216,255]),Buffer.alloc(22000),Buffer.from([255,217])]).toString('base64')
+    const scan=images=>fetch(origin+'/api/edition-practice',{
+     method:'POST',headers:originHeaders(origin,{Cookie:cookie,'X-Chidoku-Input':'images'}),
+     body:JSON.stringify({action:'images',images,instruction:'只要单词'})
+    })
+    assert.equal((await askTutor({action:'images',images:[image],instruction:''})).status,413)
+    const scanned=await scan([image])
+    assert.equal(scanned.status,200)
+    const result=await scanned.json()
+    assert.equal(result.notes[0].title,'静か')
+    assert.equal(result.notes[0].link,'')
+    assert.equal(mock.requests.at(-1).body.messages[1].content[1].image_url.url,image)
+    const imageCount=mock.requests.length
+    assert.equal((await scan(['https://invalid.example/file'])).status,400)
+    assert.equal((await scan(Array(5).fill(image))).status,400)
+    assert.equal(mock.requests.length,imageCount)
     const prior=mock.requests.length
     assert.equal((await askTutor({...tutorBody,articleId:'n2-58'})).status,400)
     assert.equal(mock.requests.length,prior)

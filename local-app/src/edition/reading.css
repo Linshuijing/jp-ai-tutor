@@ -19,7 +19,10 @@ button.selected {
   --paper: #fffefa;
   --jade: #e3f2ec;
   --serif: 'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif CJK JP', 'SimSun', serif;
-  font: 16px/1.65 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  font:
+    16px/1.65 'Microsoft YaHei',
+    'PingFang SC',
+    sans-serif;
   color: var(--ink);
   background: #f1f5f2;
 }
@@ -244,7 +247,8 @@ article {
   overflow: hidden;
 }
 .hero {
-  background: linear-gradient(90deg, #f5f1e4 0%, #f5f1e4cc 25%, transparent 60%),
+  background:
+    linear-gradient(90deg, #f5f1e4 0%, #f5f1e4cc 25%, transparent 60%),
     url(../reader/landscape.svg) right center/cover;
   min-height: 175px;
   padding: 32px 6%;
@@ -275,7 +279,9 @@ article {
   left: 0;
   top: 10px;
   color: #738781;
-  font: 13px/1.7 Georgia, serif;
+  font:
+    13px/1.7 Georgia,
+    serif;
 }
 .paragraph,
 .source span,
@@ -621,8 +627,8 @@ footer {
   .hero {
     background-size: auto 100%;
     background-position: 65% center;
-    background-image: linear-gradient(90deg, #f5f1e4 0%, #f5f1e4cb 40%, transparent 76%),
-      url(../reader/landscape.svg);
+    background-image:
+      linear-gradient(90deg, #f5f1e4 0%, #f5f1e4cb 40%, transparent 76%), url(../reader/landscape.svg);
   }
   .hero h1 {
     font-size: 26px;
@@ -739,8 +745,98 @@ button.backup-open:hover {
   font-weight: 600;
 }
 
-.pages .passage.questionLine {display:block;padding:12px 0}
-.pages .questionLine > small {position:static;display:block;width:auto;white-space:nowrap}
-.pages .questionLine:nth-child(5n+1) {border-top:2px solid currentColor;margin-top:24px}
-.pages .questionLine:nth-child(5n+1) p {font-weight:650}
-.pages .questionLine p {margin:4px 0}
+.paperQuestions .pages {
+  padding: 8px 4% 18px;
+}
+.questionHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 4%;
+  background: #e8f0ea;
+}
+.pages .questionLine {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 2px 8px;
+  margin: 0;
+  padding: 4px 0;
+  align-items: start;
+}
+.questionLine .paragraph {
+  line-height: 1.6;
+  font-size: max(16px, calc(var(--size) - 3px));
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.questionLine .zh {
+  grid-column: 2;
+  margin: 0;
+  line-height: 1.55;
+  font-size: 14px;
+}
+.questionLine .qNumber {
+  min-height: 28px;
+  padding: 2px;
+  font-size: 14px;
+  background: transparent;
+  border-color: var(--border);
+  font-variant-numeric: tabular-nums;
+}
+.questionLine .qNumber:hover {
+  background: var(--jade);
+}
+.pages .questionLine:nth-of-type(5n + 1) {
+  margin: 14px 0 5px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+.pages .questionLine:first-of-type {
+  border: 0;
+  margin-top: 0;
+  padding-top: 6px;
+}
+.questionLine:nth-of-type(5n + 1) .paragraph {
+  font-weight: 700;
+}
+.questionLine:nth-of-type(5n + 1) .qNumber {
+  color: white;
+  background: var(--pine);
+}
+main.shell:has(.paired) {
+  width: min(96%, 1720px);
+}
+.paired {
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+  gap: 14px;
+}
+.paired.withDetail {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) clamp(290px, 25vw, 375px);
+}
+.paired article {
+  max-height: calc(100dvh - 154px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.paired .hero {
+  min-height: 0;
+  padding: 14px 5%;
+}
+.paired .hero h1 {
+  font-size: 24px;
+  margin: 2px 0;
+}
+.paired .paperBody .pages {
+  padding: 16px 4%;
+}
+.paired .card {
+  padding: 16px;
+  max-height: calc(100dvh - 154px);
+}
+.paired .passage:not(.questionLine) {
+  margin: 10px 0;
+}
+.paired .paperBody .paragraph {
+  line-height: 1.85;
+}

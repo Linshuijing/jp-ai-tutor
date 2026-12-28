@@ -1,3 +1,4 @@
+import { ImageNotes } from './ImageNotes.jsx'
 import React, { useState, useEffect, useMemo, useRef } from 'react'
 import { blank, categories, fieldsOf, searchNotes, grammarMatches } from './notebook.mjs'
 import { anchorKey, book, locationLabel } from './lookup.mjs'
@@ -6,7 +7,7 @@ import { loadIndex } from './load-index.mjs'
 import './notebook.css'
 
 const buttonText = (n) => (n.category === '单词' && n.pos ? n.category + ' · ' + n.pos : n.category)
-const sourceName = (a) => book(a.articleId).title + ' · ' + locationLabel(book(a.articleId),a.raw[0].p)
+const sourceName = (a) => book(a.articleId).title + ' · ' + locationLabel(book(a.articleId), a.raw[0].p)
 const linkTerm = (s) =>
   s
     .split(/[.…～〜]+/u)
@@ -70,7 +71,8 @@ function GrammarLink({ value, change }) {
   )
 }
 
-function Editor({ initial, close, submit, heading }) {
+function Editor({ initial, close, submit, heading, scan }) {
+  const [images, toggle] = useState(false)
   const dialog = useRef(null)
   const [draft, set] = useState(initial),
     [error, fail] = useState(''),
@@ -106,8 +108,23 @@ function Editor({ initial, close, submit, heading }) {
         if (!busy) close()
       }}
     >
-      <form onSubmit={save}>
-        <h2>{heading}</h2>
+      <h2>{heading}</h2>
+      {scan && (
+        <>
+          <div className="bookTabs">
+            <button disabled={busy} aria-pressed={!images} onClick={() => toggle(false)}>
+              手动填写
+            </button>
+            <button disabled={busy} aria-pressed={images} onClick={() => toggle(true)}>
+              AI 识图导入
+            </button>
+          </div>
+          <div hidden={!images}>
+            <ImageNotes active={images} {...scan} {...{ close, busy, wait }} />
+          </div>
+        </>
+      )}
+      <form hidden={images} onSubmit={save}>
         <div className="noteFields">
           <label>
             笔记本
@@ -441,6 +458,26 @@ export function Notebook({ ctx, initial, Sentence }) {
           heading={editor.id ? '编辑笔记' : '新建笔记'}
           close={() => open(null)}
           submit={save}
+          scan={
+            editor.id
+              ? null
+              : {
+                  notes,
+                  save: async (items) => {
+                    if (
+                      !(await ctx.save(
+                        { type: 'importNotes', items },
+                        '已导入 ' + items.length + ' 条笔记',
+                      ))
+                    )
+                      return false
+                    reset()
+                    select(items[0].id)
+                    open(null)
+                    return true
+                  },
+                }
+          }
         />
       )}
     </div>
