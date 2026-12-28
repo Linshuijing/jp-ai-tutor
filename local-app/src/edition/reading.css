@@ -738,3 +738,9 @@ button.backup-open:hover {
   background: var(--jade);
   font-weight: 600;
 }
+
+.pages .passage.questionLine {display:block;padding:12px 0}
+.pages .questionLine > small {position:static;display:block;width:auto;white-space:nowrap}
+.pages .questionLine:nth-child(5n+1) {border-top:2px solid currentColor;margin-top:24px}
+.pages .questionLine:nth-child(5n+1) p {font-weight:650}
+.pages .questionLine p {margin:4px 0}

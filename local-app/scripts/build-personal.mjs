@@ -18,7 +18,7 @@ for (const [file, digest] of Object.entries({
 const dir = resolve('.qw-pages/personal')
 await mkdir('.qw-pages', { recursive: true })
 const stage = await mkdtemp(resolve('.qw-pages/stage-'))
-const localOnly = /n2[/\\]sample\.json$/
+const localOnly = /n2[/\\](sample|question-notes)\.json$/
 const empty = resolve('scripts/empty-sample.json')
 const client = await browser({
   configFile: false,
@@ -26,6 +26,7 @@ const client = await browser({
   publicDir: false,
   resolve: {
     alias: [
+      { find: '../n2/question-notes.json', replacement: empty },
       { find: '../n2/sample.json', replacement: empty },
       { find: 'node:util', replacement: resolve('src/edition/equal.mjs') },
     ],

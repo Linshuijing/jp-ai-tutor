@@ -1,5 +1,15 @@
 import React, { useState, useEffect, useMemo, useDeferredValue } from 'react'
-import { core, filters, findCards, forms, nearby, contextNote, normalize } from './catalog.mjs'
+import {
+  core,
+  filters,
+  findCards,
+  forms,
+  nearby,
+  contextNote,
+  groupHeads,
+  heading,
+  passageTerms,
+} from './catalog.mjs'
 import { Collect } from './Notebook.jsx'
 import { fromCard } from './notebook.mjs'
 import { book, hints, usage } from './lookup.mjs'
@@ -9,12 +19,12 @@ import './library.css'
 import { loadIndex } from './load-index.mjs'
 function origin(c) {
   return c.id.startsWith('db:')
-    ? '本地词典'
+    ? '词典释义'
     : c.id.startsWith('sample:')
-      ? 'N2 词注'
+      ? 'N2 原文'
       : c.id.startsWith('text:') || c.id.startsWith('part:')
-        ? '原创词注'
-        : '篇内词注'
+        ? '短文原句'
+        : '原文用法'
 }
 function Forms({ card, onQuery }) {
   const items = Object.entries(forms(card))
@@ -65,7 +75,7 @@ function Sources({ card, ctx, Sentence }) {
 
 function Card({ card, ctx, Sentence, select, query, index }) {
   const peers = useMemo(
-    () => index.filter((x) => x.card.id !== card.id && normalize(x.card.title) === normalize(card.title)),
+    () => index.filter((x) => x.card.id !== card.id && heading(x.card) === heading(card)),
     [index, card],
   )
   return (
@@ -133,15 +143,25 @@ function Card({ card, ctx, Sentence, select, query, index }) {
       )}
       {!!peers.length && (
         <div className="related">
-          <small>同名条目 · 请按语境辨义</small>
+          <small>同一词头下的其他释义与原句</small>
           {peers.map(({ card: c }) => (
             <button key={c.id} onClick={() => select(c.id)}>
-              {origin(c)} · {c.reads?.[0]} {c.senses?.[0] || c.title} ↗
+              {origin(c)} · {c.pos?.join(' / ') || c.kind} {c.reads?.[0]} {c.senses?.[0] || c.title} ↗
             </button>
           ))}
         </div>
       )}
       <Sources {...{ card, ctx, Sentence }} />
+      {peers
+        .filter((x) => x.card.refs?.length)
+        .map(({ card: c }) => (
+          <details key={c.id}>
+            <summary>
+              原文用法 · {c.reads?.[0]} {c.pos?.join('、')} {c.senses?.[0]}（{c.refs.length}）
+            </summary>
+            <Sources card={c} ctx={ctx} Sentence={Sentence} />
+          </details>
+        ))}
     </>
   )
 }
@@ -164,23 +184,14 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
     if (import.meta.env.DEV && location.host === '127.0.0.1:4195') load()
   }, [])
 
-  const [source, setSource] = useState('')
   const term = useDeferredValue(q)
-  const hits = useMemo(() => {
-    const results = findCards(index, term, kind, level, pos)
-    if (source) return results.filter((c) => c.id.startsWith('db:') === (source === '词典'))
-    if (!term.trim() && index !== core)
-      return [
-        ...results.filter((c) => c.id.startsWith('db:')),
-        ...results.filter((c) => !c.id.startsWith('db:')),
-      ]
-    return results
-  }, [index, term, kind, level, pos, source])
-  const linked = !source && !!id && initial?.id === id && !kind && !pos && !level && q === initial?.query
+  const hits = useMemo(() => findCards(index, term, kind, level, pos), [index, term, kind, level, pos])
+  const groups = useMemo(() => groupHeads(hits), [hits])
+  const linked = !!id && initial?.id === id && !kind && !pos && !level && q === initial?.query
   const active =
     hits.find((c) => c.id === id) ??
     (linked ? index.find((x) => x.card.id === id)?.card : undefined) ??
-    hits[0]
+    groups[0]?.[0]
   const missingLink =
     linked && (!import.meta.env.DEV || index !== core || failed) && !index.some((x) => x.card.id === id)
   const positions = filters
@@ -188,7 +199,6 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
     search(value)
     choose(null)
     filter('')
-    setSource('')
 
     setPos('')
     setLevel('')
@@ -206,12 +216,12 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
       <h1>知识库</h1>
       <p>
         <small>
-          篇内词注 {core.length} 条
-          {index !== core
-            ? '　/　本地词典 ' + (index.length - core.length).toLocaleString('zh-CN') + ' 条'
-            : import.meta.env.DEV && location.host === '127.0.0.1:4195' && !failed
-              ? '　正在载入本地词典…'
-              : ''}
+          同一个词只列一次。点开查看不同读音、词义和原文出处。
+          {index === core &&
+            import.meta.env.DEV &&
+            !failed &&
+            location.host === '127.0.0.1:4195' &&
+            ' 正在载入词典…'}
         </small>
       </p>
       {failed && (
@@ -231,21 +241,6 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
             more(40)
           }}
         />
-        {index !== core && (
-          <select
-            aria-label="知识来源"
-            value={source}
-            onChange={(e) => {
-              setSource(e.target.value)
-              setLevel('')
-              more(40)
-            }}
-          >
-            <option value="">全部来源</option>
-            <option value="词典">本地词典</option>
-            <option value="篇内">篇内词注</option>
-          </select>
-        )}
         <select
           aria-label="按类别筛选"
           value={kind}
@@ -277,7 +272,7 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
             ))}
           </select>
         )}
-        {index !== core && source !== '篇内' && (!kind || ['语法', '词汇'].includes(kind)) && (
+        {index !== core && (!kind || ['语法', '词汇'].includes(kind)) && (
           <select
             aria-label="按级别筛选"
             value={level}
@@ -296,34 +291,38 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
       </div>
       {missingLink && <p>当前设备没有原关联条目，以下仅为搜索结果。</p>}
       <p aria-live="polite">
-        <small>{hits.length} 条结果　按词头、原文词形、活用和释义排序</small>
+        <small>{groups.length.toLocaleString()} 个词头　按词头、原文词形、活用和释义排序</small>
       </p>
       {active ? (
         <div className="spread">
-          <div className="card list" key={source + term + kind + level + pos}>
-            {hits.slice(0, limit).map((c) => (
-              <button
-                className="row"
-                key={c.id}
-                aria-pressed={active.id === c.id}
-                onClick={() => {
-                  choose(c.id)
-                  showPanel()
-                }}
-              >
-                <b lang="ja">
-                  {c.title}
-                  <small>{c.reads?.join(' / ')}</small>
-                </b>
-                <span>
-                  {c.senses?.[0] || '待补释义'}
-                  <small>
-                    {origin(c)}　{c.kind}　{c.levels?.join(' / ')}
-                  </small>
-                </span>
-              </button>
-            ))}
-            {limit < hits.length && <button onClick={() => more(limit + 40)}>再看 40 条</button>}
+          <div className="card list" key={term + kind + level + pos}>
+            {groups.slice(0, limit).map((group) => {
+              const c = group[0]
+              return (
+                <button
+                  className="row"
+                  key={c.id}
+                  aria-pressed={heading(active) === heading(c)}
+                  onClick={() => {
+                    choose(c.id)
+                    showPanel()
+                  }}
+                >
+                  <b lang="ja">
+                    {c.title}
+                    <small>{c.reads?.join(' / ')}</small>
+                  </b>
+                  <span>
+                    {c.senses?.[0] || '待补释义'}
+                    <small>
+                      {group.length > 1 ? '含 ' + group.length + ' 条释义或标注' : origin(c)}　{c.kind}　
+                      {c.levels?.join(' / ')}
+                    </small>
+                  </span>
+                </button>
+              )
+            })}
+            {limit < groups.length && <button onClick={() => more(limit + 40)}>再看 40 条</button>}
           </div>
           <aside className="card" id="detail" key={active.id}>
             <Card {...{ ctx, Sentence, select, index }} card={active} query={reset} />
@@ -338,6 +337,17 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
 
 export function ReadingLinks({ article, focus, ctx }) {
   const { p, start, end, quote } = focus.raw[0]
+  const [index, setIndex] = useState(core)
+  useEffect(() => {
+    if (article.labels)
+      loadIndex()
+        .then(setIndex)
+        .catch(() => {})
+  }, [article])
+  const terms = useMemo(
+    () => (article.labels ? passageTerms(index, article.snapshot.paragraphs[p], start, end) : []),
+    [article, p, start, end, index],
+  )
   const hits = nearby(article, p, start, end).sort((a, b) => a.span.start - b.span.start)
   const points = hints(article).filter(
     (h) =>
@@ -361,6 +371,49 @@ export function ReadingLinks({ article, focus, ctx }) {
             关联表达 · {h.expanded.map((x) => x.quote).join('…')} ↗
           </button>
         ))}
+      {!!terms.length && (
+        <details open>
+          <summary>题中查词 · 按字面匹配，请结合语境选义</summary>
+          {terms.map((t) => (
+            <details open={terms.length === 1} key={t.start}>
+              <summary>
+                {t.quote}　{t.cards[0].senses?.[0]} {t.cards.length > 1 ? '（多种用法）' : ''}
+              </summary>
+              {t.cards.map((c) => (
+                <div key={c.id}>
+                  <button
+                    className="wordline"
+                    key={c.id}
+                    onClick={() => ctx.learn({ id: c.id, query: c.title })}
+                  >
+                    <span>
+                      {t.quote}
+                      <small>
+                        {c.reads?.[0]} {c.title !== t.quote ? '← ' + c.title : ''}
+                      </small>
+                    </span>
+                    <span>{c.senses?.[0] || '查看释义'}</span>
+                  </button>
+                  <Collect
+                    ctx={ctx}
+                    item={{
+                      ...fromCard(c),
+                      sources: [
+                        {
+                          articleId: focus.articleId,
+                          articleVersion: focus.articleVersion,
+                          raw: [{ p, start: t.start, end: t.end, quote: t.quote }],
+                          expanded: [{ p, start: t.start, end: t.end, quote: t.quote }],
+                        },
+                      ],
+                    }}
+                  />
+                </div>
+              ))}
+            </details>
+          ))}
+        </details>
+      )}
       {!!hits.length && (
         <details open={focus.paragraphGuide || hits.length > 1}>
           <summary>

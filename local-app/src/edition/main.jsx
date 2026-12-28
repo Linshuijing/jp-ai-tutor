@@ -7,7 +7,7 @@ import { Practice } from './Practice.jsx'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
-  library,
+  library, locationLabel,
   entries,
   book,
   usage,
@@ -174,11 +174,11 @@ function Guide({ article, focus, ctx }) {
   return (
     <>
       <div className="between">
-        <small>第 {p + 1} 段 · 句解</small>
+        <small>{locationLabel(article,p)} · 句解</small>
         <Collect ctx={ctx} item={fromSelection(focus)} />
       </div>
       <blockquote lang="ja">{selected}</blockquote>
-      <h3>整段译文</h3>
+      <h3>参考译文</h3>
       <p>{translation}</p>
       {structure && (
         <>
@@ -219,7 +219,7 @@ function Detail({ focus, ctx }) {
     return (
       <>
         <small>
-          {gloss ? '篇内词注 · 仅供本句参考' : focus.candidates.length ? '需要更多语境' : '暂无对应标注'}
+          {gloss ? '原文用法 · 仅供本句参考' : focus.candidates.length ? '需要更多语境' : '暂无对应标注'}
         </small>
         <h2 lang="ja">{gloss?.lemma || focus.raw[0].quote}</h2>
         {gloss && (
@@ -252,7 +252,7 @@ function Detail({ focus, ctx }) {
           </div>
         ))}
         {!gloss && !focus.candidates.length && (
-          <p>未找到可确认的用法。试试选中带下划线的词，或先把原句存下来。</p>
+          <p>{article.labels?'可在下方核对词典候选，也可以直接保存选区。':'未找到可确认的用法。试试选中带下划线的词，或先把原句存下来。'}</p>
         )}
         <blockquote>
           <Sentence source={a} />
@@ -309,7 +309,7 @@ function Detail({ focus, ctx }) {
         </dl>
         <p>{c.signals.join(' · ')}</p>
         <small>
-          {article.title} · 第 {p + 1} 段 · v{focus.articleVersion} · {id}
+          {article.title} · {locationLabel(article,p)} · v{focus.articleVersion} · {id}
         </small>
       </details>
       {comparison && (
@@ -346,6 +346,8 @@ function Detail({ focus, ctx }) {
 function Reader({ ctx, article, focus, choose }) {
   const [mode, setMode] = useState('精读'),
     [size, resize] = useState(21)
+  const parent=book(article.parentId)??article
+  const questions=book(parent.snapshot.articleId+'-questions')
   const points = hints(article)
   const [selected, setSelected] = useState(null)
   useEffect(() => {
@@ -379,7 +381,7 @@ function Reader({ ctx, article, focus, choose }) {
       <div className="tools">
         <select
           aria-label="切换文章"
-          value={article.snapshot.articleId}
+          value={parent.snapshot.articleId}
           onChange={(e) => choose(book(e.target.value))}
         >
           {['原创短文', 'N2 阅读样本', '专题精读'].map((label, i) => (
@@ -394,6 +396,10 @@ function Reader({ ctx, article, focus, choose }) {
             </optgroup>
           ))}
         </select>
+        {questions && <div className="switch" aria-label="精读范围">
+          <button aria-pressed={!article.parentId} onClick={()=>choose(parent)}>正文</button>
+          <button aria-pressed={!!article.parentId} onClick={()=>choose(questions)}>题目与选项</button>
+        </div>}
         <div className="switch">
           {['原文', '精读', '双语'].map((m) => (
             <button key={m} aria-pressed={m === mode} onClick={() => setMode(m)}>
@@ -426,18 +432,18 @@ function Reader({ ctx, article, focus, choose }) {
         <article>
           <div className="hero">
             <small>
-              {article.source ?? (article.rows ? 'N2 阅读样本' : '知読原创')}　/　
-              {article.snapshot.paragraphs.length} 段
+              {parent.source ?? (parent.rows ? 'N2 阅读样本' : '知読原创')}　/　
+              {article.labels ? article.labels.length/5+' 道题' : article.snapshot.paragraphs.length+' 段'}
             </small>
             <h1 lang="ja">{article.title}</h1>
             <span>{article.zh}</span>
             {!!article.questions?.length && <button onClick={() => ctx.move(4)}>去练习目录</button>}
           </div>
           <div className="pages" style={{ '--size': size + 'px' }}>
-            {mode !== '原文' && <div className="tip">点击或划选查词　·　{points.length} 处关联表达　·　段末可逐词读解</div>}
+            {mode !== '原文' && <div className="tip">点击或划选查词　·　{points.length} 处关联表达　·　{article.labels?'题干和选项可分别收藏':'段末可逐词读解'}</div>}
             {article.snapshot.paragraphs.map((t, p) => (
-              <section className="passage" key={p} id={'para-' + p}>
-                <small>{String(p + 1).padStart(2, '0')}</small>
+              <section className={'passage'+(article.labels?' questionLine':'')} key={p} id={'para-' + p}>
+                <small>{article.labels?.[p] ?? String(p + 1).padStart(2, '0')}</small>
                 <Paragraph
                   {...{ p, article, points }}
                   visible={mode !== '原文'}
@@ -449,7 +455,7 @@ function Reader({ ctx, article, focus, choose }) {
                 {mode === '双语' && <div className="zh">{article.translations[p]}</div>}
                 {mode !== '原文' && (
                   <button className="textBtn" onClick={() => pickRange({ p, a: 0, b: t.length })}>
-                    第 {p + 1} 段 · 句解与逐词标注
+                    {article.labels?'查看译文与词义':locationLabel(article,p)+' · 句解与逐词标注'}
                   </button>
                 )}
               </section>
@@ -467,12 +473,12 @@ function Reader({ ctx, article, focus, choose }) {
             <div className="between foot">
               <button
                 onClick={() =>
-                  choose(library[(library.indexOf(article) + library.length - 1) % library.length])
+                  choose(library[(library.indexOf(parent) + library.length - 1) % library.length])
                 }
               >
                 ← 上一篇
               </button>
-              <button onClick={() => choose(library[(library.indexOf(article) + 1) % library.length])}>
+              <button onClick={() => choose(library[(library.indexOf(parent) + 1) % library.length])}>
                 下一篇 →
               </button>
             </div>
@@ -492,7 +498,7 @@ function Reader({ ctx, article, focus, choose }) {
                   document.getElementById('para-' + focus.raw[0].p)?.scrollIntoView({ block: 'center' })
                 }
               >
-                ↑ 返回第 {focus.raw[0].p + 1} 段
+                ↑ 返回{locationLabel(article,focus.raw[0].p)}
               </button>
             )}
           </aside>

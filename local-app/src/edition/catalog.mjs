@@ -333,3 +333,48 @@ export function findCards(index, query = '', kind = '', level = '', pos = '') {
   }
   return buckets.flat()
 }
+
+// Group spelling for display only. Keep script, reading, senses and saved card IDs distinct.
+export const heading = c => c.title.normalize('NFKC').trim().replace(/^[〜~](?=.)/u,'')
+export function groupHeads(cards) {
+ const groups=new Map()
+ for(const c of cards){
+   const key=heading(c)
+   if(!groups.has(key))groups.set(key,[])
+   const group=groups.get(key)
+   if(c.id.startsWith('db:')&&!group[0]?.id.startsWith('db:'))group.unshift(c)
+   else group.push(c)
+ }
+ return [...groups.values()]
+}
+
+const tables=new WeakMap()
+export function passageTerms(index,text,start,end){
+ let table=tables.get(index)
+ if(!table){
+   table=new Map()
+   for(const {card} of index){
+    if(card.kind==='活用')continue
+    for(const token of new Set([heading(card),...Object.values(forms(card)),...(card.refs??[]).map(r=>r.anchor.raw[0].quote)])){
+      if(!token||token.length<2&&!/\p{Script=Han}/u.test(token))continue
+      if(!table.has(token))table.set(token,[])
+      table.get(token).push(card)
+    }
+   }
+   tables.set(index,table)
+ }
+ const hits=[]
+ for(let i=0;i<text.length;){
+   let found=false
+   for(let j=Math.min(text.length,i+32);j>i;j--){
+    const quote=text.slice(i,j),cards=table.get(quote)
+    if(!cards)continue
+    if(i<end&&j>start)hits.push({start:i,end:j,quote,cards})
+    i=j
+    found=true
+    break
+   }
+   if(!found)i++
+ }
+ return hits
+}

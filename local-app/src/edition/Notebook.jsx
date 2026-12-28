@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react'
 import { blank, categories, fieldsOf, searchNotes, grammarMatches } from './notebook.mjs'
-import { anchorKey, book } from './lookup.mjs'
+import { anchorKey, book, locationLabel } from './lookup.mjs'
 import { core, filters, findCards, normalize } from './catalog.mjs'
 import { loadIndex } from './load-index.mjs'
 import './notebook.css'
 
 const buttonText = (n) => (n.category === '单词' && n.pos ? n.category + ' · ' + n.pos : n.category)
-const sourceName = (a) => book(a.articleId).title + ' · 第 ' + (a.raw[0].p + 1) + ' 段'
+const sourceName = (a) => book(a.articleId).title + ' · ' + locationLabel(book(a.articleId),a.raw[0].p)
 const linkTerm = (s) =>
   s
     .split(/[.…～〜]+/u)

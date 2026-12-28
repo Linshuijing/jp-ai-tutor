@@ -3,8 +3,8 @@ import { validateAnchor } from '../../prototypes/r2/contracts/validate.mjs'
 
 // Explicit selection only. Never forward imported samples, dictionary records, notes or study history.
 export const tutorAllowed = (a) =>
-  a?.snapshot.articleVersion === '1' &&
-  ['rain', 'cup', 'radio', 'photo', 'pack-bakery', 'pack-shelf'].includes(a.snapshot.articleId) &&
+  (a?.snapshot.articleVersion === '1' || (a?.parentId && a.snapshot.articleVersion === '1-q1')) &&
+  ['rain', 'cup', 'radio', 'photo', 'pack-bakery', 'pack-shelf'].includes(a.parentId ?? a.snapshot.articleId) &&
   !a.rows
 const text = (s, n) => typeof s === 'string' && s.trim().length > 0 && s.length <= n
 export function tutorInput({ articleId, articleVersion, raw, question, history }) {

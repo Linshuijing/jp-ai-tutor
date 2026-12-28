@@ -67,11 +67,16 @@ test('all original paragraphs and N2 annotated words expose the teaching layers'
   }
   assert.equal(words, 1746)
 })
-test('a full lexical selection retains the internal grammar as a separate option',()=>{
-  const article=book('n2-60'), result=readingSelection(article,8,0,3)
-  assert.equal(result.gloss.lemma,'世界中')
-  assert.equal(result.target,undefined)
-  assert.ok(hints(article).some(h=>h.target.usageId==='B2'&&h.expanded.some(s=>s.p===8&&s.start===2&&s.end===3)))
+test('a full lexical selection retains the internal grammar as a separate option', () => {
+  const article = book('n2-60'),
+    result = readingSelection(article, 8, 0, 3)
+  assert.equal(result.gloss.lemma, '世界中')
+  assert.equal(result.target, undefined)
+  assert.ok(
+    hints(article).some(
+      (h) => h.target.usageId === 'B2' && h.expanded.some((s) => s.p === 8 && s.start === 2 && s.end === 3),
+    ),
+  )
 })
 
 test('nested verb, phrase, grammar and conjugation remain independently accessible', () => {
@@ -162,4 +167,54 @@ test('tutor only sends the selected original paragraph with bounded conversation
   }
   assert.equal(calls, 0)
   await assert.rejects(exercise(body, async () => ({ answer: '车站', quote: '雨' })))
+})
+
+import { questionPages, locationLabel } from '../src/edition/lookup.mjs'
+import { groupHeads, passageTerms } from '../src/edition/catalog.mjs'
+import { fromSelection } from '../src/edition/notebook.mjs'
+
+test('every question stem and option has its own recoverable source without moving body offsets', async () => {
+  const labels = new Set()
+  let data = empty()
+  for (const page of questionPages) {
+    const { paragraphs, articleId } = page.snapshot
+    assert.equal(book(articleId), page)
+    assert.notEqual(page.snapshot, book(page.parentId).snapshot)
+    assert.equal(tutorAllowed(page), page.parentId.startsWith('pack-'))
+    for (const [p, t] of paragraphs.entries()) {
+      const label = locationLabel(page, p)
+      labels.add(page.snapshot.materialFamilyId + label)
+      assert.match(label, p % 5 ? /选项/ : /题干/)
+      const r = readingSelection(page, p, 0, t.length)
+      const item = fromSelection(r)
+      assert.equal(item.title, t)
+      assert.ok(item.meaning)
+      assert.equal(item.category, '句子')
+      data = transition(data, { type: 'collect', item, id: item.id })
+    }
+  }
+  assert.equal(labels.size, 125)
+  assert.equal(data.notebook.length, 135)
+  assert.deepEqual((await readBackup(await exportBackup(data))).data, data)
+})
+test('group by heading only for display, retain distinct senses, scripts and ids', () => {
+  const cards = ['ある', 'ある', '～そうだ', 'そうだ', 'カキ', 'かき'].map((title, i) => ({
+    title,
+    id: (i === 1 ? 'db:' : 'sample:') + i,
+  }))
+  const groups = groupHeads(cards)
+  assert.equal(groups.length, 4)
+  assert.deepEqual(
+    groups[0].map((x) => x.id),
+    ['db:1', 'sample:0'],
+  )
+  assert.equal(groups.flat().length, cards.length)
+})
+test('question lookup keeps repeated word positions and exact option excerpts', () => {
+  const a = book('n2-55-questions'),
+    text = a.snapshot.paragraphs[4]
+  const hits = passageTerms(core, text, 0, text.length)
+  assert.ok(hits.length)
+  for (const h of hits) assert.equal(text.slice(h.start, h.end), h.quote)
+  assert.deepEqual(passageTerms(core, text, hits[0].start, hits[0].start + 1), [hits[0]])
 })

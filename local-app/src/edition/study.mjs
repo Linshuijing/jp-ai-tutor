@@ -3,10 +3,10 @@ import { fsrs, createEmptyCard, FSRSVersion } from 'ts-fsrs'
 import { replay, memoryStatus } from '../../prototypes/r2/review/review.mjs'
 import { validateAnchor, validateApplyMemory } from '../../prototypes/r2/contracts/validate.mjs'
 import { isDeepStrictEqual as same } from './equal.mjs'
-import { library, book, usage, entries, confirm, ref, anchorKey } from './lookup.mjs'
+import { library, questionPages, book, usage, entries, confirm, ref, anchorKey } from './lookup.mjs'
 
 const scheduler = fsrs({ enable_fuzz: false })
-const snapshots = library.map((a) => a.snapshot)
+const snapshots = library.concat(questionPages).map((a) => a.snapshot)
 const usages = entries.map((e) => e.target)
 const ownerId = 'local-edition'
 export const empty = () => ({ version: 1, scheduler: FSRSVersion, favorites: [], clips: [], rows: [] })

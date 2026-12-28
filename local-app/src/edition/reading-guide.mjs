@@ -44,7 +44,7 @@ const notes = {
 }
 export function guide(article, p, start = 0, end = article.snapshot.paragraphs[p].length) {
   const { articleId, articleVersion } = article.snapshot
-  const structure = article.rows?.[p]?.structure ?? notes[articleId + '@' + articleVersion]?.[p]
+  const structure = article.structures?.[p] ?? article.rows?.[p]?.structure ?? notes[articleId + '@' + articleVersion]?.[p]
   const points = hints(article)
     .filter((h) => h.expanded.some((x) => x.p === p && x.start < end && x.end > start))
     .sort((a, b) => a.expanded[0].start - b.expanded[0].start)

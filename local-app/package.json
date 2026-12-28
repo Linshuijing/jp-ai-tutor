@@ -27,6 +27,7 @@
     "audit:reading": "node scripts/audit-reading.mjs",
     "build:legacy": "vite build && node scripts/prepare-publish.mjs",
     "start:legacy": "node server.mjs",
+    "model:local": "powershell.exe -NoProfile -File scripts/configure-local.ps1",
     "dev:v1.1": "vite --host 127.0.0.1 --port 4195 --strictPort",
     "test:release": "npm run build && node --test tests/personal.test.mjs tests/qw-site.test.mjs"
   },
