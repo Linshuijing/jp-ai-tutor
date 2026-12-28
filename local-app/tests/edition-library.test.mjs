@@ -218,3 +218,53 @@ test('question lookup keeps repeated word positions and exact option excerpts', 
   for (const h of hits) assert.equal(text.slice(h.start, h.end), h.quote)
   assert.deepEqual(passageTerms(core, text, hits[0].start, hits[0].start + 1), [hits[0]])
 })
+
+import { classify } from '../src/edition/taxonomy.mjs'
+import { attachGroups } from '../scripts/local-lexicon.mjs'
+test('cross-filter conjugation, direction and word formation; reverse links are distinct', () => {
+  const cards = [
+    '書く',
+    '書き込む',
+    '込む',
+    '開く',
+    '開ける',
+    '運動',
+    '出来る',
+    '生み出す',
+    '生む',
+    '出す',
+  ].map((title, i) => ({
+    title,
+    id: 'db:' + i,
+    kind: '词汇',
+    pos: [
+      ['v5k,vt', '他动1', 'v5m,vi', '自他动1', '他动2', '名·自动3', '动词', '他动1', '他动1', '他动1'][i],
+    ],
+  }))
+  const index = indexCards(cards),
+    records = classify(index),
+    at = (i) => records.get(cards[i].id)
+  assert.deepEqual(at(1).parts, [{ a: '書く', b: '込む', stem: '書き', sure: true }])
+  assert.ok(at(1).tags.has('一类 · 五段') && at(1).tags.has('他动词'))
+  assert.equal(at(0).relations[0].type, '作前项')
+  assert.equal(at(2).relations[0].type, '作后项')
+  assert.ok(at(3).tags.has('自他均有记录'))
+  assert.equal(at(4).relations[0].title, '開く')
+  assert.ok(at(5).tags.has('サ变名词'))
+  assert.equal(at(6).parts.length, 0)
+  assert.ok(at(7).tags.has('复合候选') && !at(7).tags.has('复合动词'))
+})
+test('legacy comparisons require matching reading and remain separate from study IDs', () => {
+  const cards = ['あく', 'ひらく'].map((r, i) => ({
+    id: 'db:' + i,
+    title: '開く',
+    kind: '词汇',
+    reads: [r],
+    pos: ['动词'],
+  }))
+  attachGroups(cards, [{ title: '開く', reading: 'あく', groups: [{ id: 'g', types: ['form'] }] }])
+  const records = classify(indexCards(cards))
+  assert.ok(records.get('db:0').tags.has('同形异读'))
+  assert.equal(records.get('db:1').groups.length, 0)
+  assert.equal(cards[0].id, 'db:0')
+})

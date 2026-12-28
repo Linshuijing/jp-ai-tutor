@@ -1,3 +1,4 @@
+import { classify } from './taxonomy.mjs'
 import React, { useState, useEffect, useMemo, useDeferredValue } from 'react'
 import {
   core,
@@ -73,6 +74,71 @@ function Sources({ card, ctx, Sentence }) {
   ) : null
 }
 
+function Connections({ record: r, query }) {
+  if (!r) return null
+  return (
+    <section className="connections">
+      <div className="traits">
+        {[...r.tags].map((t) => (
+          <span key={t}>{t}</span>
+        ))}
+      </div>
+      {r.functions.length > 0 && <small>语法功能按释义关键词推荐，待核对。</small>}
+      {r.parts.map(({ a, b, stem, sure }) => (
+        <div className="decompose" key={a + b}>
+          <small>{sure ? '复合动词 · 前项连用形 + 后项' : '可能的构词方式 · 未核实'}</small>
+          <div>
+            <button onClick={() => query(a)}>
+              {a} → {stem}
+            </button>{' '}
+            ＋ <button onClick={() => query(b)}>{b}</button>
+          </div>
+        </div>
+      ))}
+      {r.relations.length > 0 && (
+        <div className="related">
+          {r.relations.map((x) => (
+            <button key={x.type + x.title} onClick={() => query(x.title)}>
+              {x.type} · {x.title}
+            </button>
+          ))}
+        </div>
+      )}
+      {r.loans.map((x, i) => (
+        <p key={i}>
+          {x.origin}　{x.rule}
+        </p>
+      ))}
+      {r.groups.map((g) => (
+        <details key={g.id}>
+          <summary>{g.title}</summary>
+          <small>203 词汇带背 · 按词形与读音关联</small>
+          <p>{g.contrast}</p>
+          {g.members.map((m, i) => (
+            <div className="comparison" key={i}>
+              <button onClick={() => query(m.title)}>
+                {m.title}　{m.reading}
+              </button>{' '}
+              {m.pos}　{m.usage}
+              <div lang="ja">{m.example}</div>
+            </div>
+          ))}
+          <p>{g.tip}</p>
+        </details>
+      ))}
+      {!!r.sounds.length && (
+        <details>
+          <summary>有相同读音的词 · {r.sounds.length}</summary>
+          {r.sounds.map((t) => (
+            <button key={t} onClick={() => query(t)}>
+              {t}
+            </button>
+          ))}
+        </details>
+      )}
+    </section>
+  )
+}
 function Card({ card, ctx, Sentence, select, query, index }) {
   const peers = useMemo(
     () => index.filter((x) => x.card.id !== card.id && heading(x.card) === heading(card)),
@@ -108,6 +174,7 @@ function Card({ card, ctx, Sentence, select, query, index }) {
       ) : (
         <p>暂无独立释义，请结合原句核对。</p>
       )}
+      <Connections record={classify(index).get(card.id)} query={query} />
       <Forms card={card} onQuery={query} />
       {!!card.examples?.length && (
         <details open={!card.patterns?.length}>
@@ -185,9 +252,21 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
   }, [])
 
   const term = useDeferredValue(q)
-  const hits = useMemo(() => findCards(index, term, kind, level, pos), [index, term, kind, level, pos])
+  const taxonomy = classify(index)
+  const [selected, setTags] = useState([])
+  const results = useMemo(() => findCards(index, term, kind, level, pos), [index, term, kind, level, pos])
+  const hits = useMemo(
+    () => results.filter((c) => selected.every((t) => taxonomy.get(c.id).tags.has(t))),
+    [results, selected, taxonomy],
+  )
+  const counts = useMemo(() => {
+    const counts = new Map()
+    for (const c of hits) for (const t of taxonomy.get(c.id).tags) counts.set(t, (counts.get(t) ?? 0) + 1)
+    return counts
+  }, [hits, taxonomy])
   const groups = useMemo(() => groupHeads(hits), [hits])
-  const linked = !!id && initial?.id === id && !kind && !pos && !level && q === initial?.query
+  const linked =
+    !selected.length && !!id && initial?.id === id && !kind && !pos && !level && q === initial?.query
   const active =
     hits.find((c) => c.id === id) ??
     (linked ? index.find((x) => x.card.id === id)?.card : undefined) ??
@@ -196,6 +275,7 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
     linked && (!import.meta.env.DEV || index !== core || failed) && !index.some((x) => x.card.id === id)
   const positions = filters
   function reset(value = '') {
+    setTags([])
     search(value)
     choose(null)
     filter('')
@@ -245,6 +325,7 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
           aria-label="按类别筛选"
           value={kind}
           onChange={(e) => {
+            setTags([])
             filter(e.target.value)
 
             setLevel('')
@@ -289,6 +370,73 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
         )}
         <button onClick={() => reset()}>重置</button>
       </div>
+      <details className="facets" open={selected.length > 0 || undefined}>
+        <summary>
+          按活用、自他、构词和易混关系筛选 {selected.length ? ' · ' + selected.join(' / ') : ''}
+        </summary>
+        <small>
+          多选取交集，数字按来源记录统计。标签只用于检索，不会合并义项。复合候选与语法功能需核对。
+        </small>
+        {Object.entries({
+          动词: [
+            '一类 · 五段',
+            '二类 · 一段',
+            '三类 · 不规则',
+            '自动词',
+            '他动词',
+            '自他均有记录',
+            '自他对应',
+            'サ变名词',
+            '活用待定',
+            '自他待定',
+          ],
+          构词: [
+            '复合动词',
+            '复合候选',
+            '参与构词',
+            '外来语',
+            '片假名表记',
+            '叠词形式',
+            '多词性',
+            '多读音',
+          ],
+          辨析: ['易混辨析', '同音', '近音', '近义', '同形异读', '同读音词头'],
+          语法: [
+            '条件',
+            '原因',
+            '转折让步',
+            '推测判断',
+            '时间顺序',
+            '变化习惯',
+            '比较程度',
+            '目的',
+            '限定强调',
+            '义务禁止',
+            '敬语',
+            '功能待定',
+          ],
+        }).map(([name, options]) => {
+          const visible = options.filter((t) => counts.has(t) || selected.includes(t))
+          return visible.length ? (
+            <div key={name}>
+              <b>{name}</b>
+              {visible.map((t) => (
+                <button
+                  key={t}
+                  aria-pressed={selected.includes(t)}
+                  onClick={() => {
+                    setTags(selected.includes(t) ? selected.filter((x) => x !== t) : [...selected, t])
+                    choose(null)
+                    more(40)
+                  }}
+                >
+                  {t} {counts.get(t) ?? 0}
+                </button>
+              ))}
+            </div>
+          ) : null
+        })}
+      </details>
       {missingLink && <p>当前设备没有原关联条目，以下仅为搜索结果。</p>}
       <p aria-live="polite">
         <small>{groups.length.toLocaleString()} 个词头　按词头、原文词形、活用和释义排序</small>

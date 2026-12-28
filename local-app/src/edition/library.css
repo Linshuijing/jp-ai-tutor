@@ -104,3 +104,12 @@
     display: block;
   }
 }
+
+.facets {border-block:1px solid var(--border);padding:10px 0}
+.facets div,.traits {display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:10px 0}
+.facets b {min-width:46px}
+.facets button,.traits span,.connections button {padding:5px 9px;font-size:14px;min-height:32px}
+.facets button[aria-pressed=true]{background:var(--pine);color:white}
+.traits span {background:var(--jade);border-radius:5px}
+.comparison,.decompose {border-left:3px solid var(--pine);padding-left:10px;margin:12px 0}
+.comparison div {font-family:var(--serif);margin:5px 0}
