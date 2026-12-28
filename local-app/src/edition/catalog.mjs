@@ -133,7 +133,7 @@ const imported = Object.values(sample.nodes ?? {}).map((n) => {
     title: n.title,
     kind: n.kind,
     reads: [n.reading].filter(Boolean),
-    pos: [n.pos].filter(Boolean),
+    pos: n.id === '8f65333a5fcdc8f3' && n.title === '湧き出る' ? ['自动2'] : [n.pos].filter(Boolean),
     senses: distinct([n.desc, supplements[n.title], ...refs.map((r) => r.meaning)]),
     refs,
   }

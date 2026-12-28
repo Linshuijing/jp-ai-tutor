@@ -286,3 +286,26 @@ test('semantic links preserve part of speech, polarity and pending evidence', ()
   assert.ok(at(5).tags.has('自他待定') && !at(5).tags.has('他动词') && at(5).suggestions.includes('他动词'))
   assert.ok(at(6).tags.has('时间顺序') && at(6).tags.has('转折让步'))
 })
+
+test('湧き出る keeps one lexical identity even in attributive use', () => {
+  const card = textCards.find(c => c.id === 'sample:8f65333a5fcdc8f3')
+  const record = classify(core).get(card.id)
+  for (const tag of ['二类 · 一段', '自动词', '复合动词']) assert.ok(record.tags.has(tag))
+  assert.deepEqual(record.parts, [{a:'湧く',stem:'湧き',b:'出る',sure:true}])
+  assert.equal(forms(card).た形, '湧き出た')
+  for (const text of ['湧き出る水','湧き出た水','湧き出ない水']) {
+    const hits = passageTerms(core, text, 1, 2)
+    assert.equal(hits.length, 1)
+    assert.equal(hits[0].quote, text.slice(0,-1))
+    assert.ok(hits[0].cards.includes(card))
+  }
+})
+
+test('dictionary compound classification preserves source and sense IDs', async () => {
+  const { overlay } = await import('../scripts/approved-senses.mjs')
+  const card = { id: 'db:532bd8996854d62a7466', title: '湧き出る', kind: '词汇', pos: ['动词'] }
+  assert.deepEqual(overlay(card), { ...card, pos: ['自动2'] })
+  assert.equal(forms(overlay(card)).ない形, '湧き出ない')
+  assert.deepEqual(card.pos, ['动词'])
+  assert.deepEqual(overlay({...card,id:'db:unknown'}).pos, ['动词'])
+})

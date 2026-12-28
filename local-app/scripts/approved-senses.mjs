@@ -42,6 +42,8 @@ const rows = {
   ],
 }
 export function overlay(card) {
+  if (card.id === 'db:532bd8996854d62a7466' && card.title === '湧き出る' && card.kind === '词汇')
+    return { ...card, pos: ['自动2'] }
   const row = rows[card.id.slice(3)]
   if (!row || card.title !== row[0] || card.kind !== '词汇') return card
   const meanings = row[2].map(([key, reading, pos, meaning, text]) => ({
