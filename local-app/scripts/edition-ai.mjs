@@ -1,6 +1,6 @@
 import { targets, parseGenerated, verifyLesson } from '../src/edition/practice.mjs'
 
-const valid = (x, n) => typeof x === 'string' && x.trim() && x.length <= n
+export const valid = (x, n) => typeof x === 'string' && x.trim() && x.length <= n
 export async function exercise(body, ask) {
   const goals = targets(body.ids)
   if (body.action === 'translate') {

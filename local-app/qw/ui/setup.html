@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d38">
+<meta name="referrer" content="no-referrer">
+<title>知読 Chidoku · 首次初始化</title>
+<link rel="stylesheet" href="/assets/auth.css">
+</head>
+<body data-mode="setup">
+<header><div class="shell"><div class="brand"><strong>知</strong>知読 Chidoku</div><span class="ver">v1.1</span></div></header>
+<main class="wrap">
+  <section class="card">
+    <p class="eyebrow">仅限本人使用 · 首次初始化</p>
+    <h1>设置管理员密码</h1>
+    <p class="lead">首次访问需要验证一次性初始化凭据，然后设置管理员密码。初始化完成后凭据立即失效，只有保管好密码的人才能进入。</p>
+    <form id="auth-form" autocomplete="off" novalidate>
+      <label for="setup-code">一次性初始化凭据<input id="setup-code" name="code" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="200" required autofocus></label>
+      <label for="password">设置管理员密码<input id="password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="200" required></label>
+      <label for="password-confirm">确认管理员密码<input id="password-confirm" name="confirm" type="password" autocomplete="new-password" minlength="12" maxlength="200" required></label>
+      <button type="submit" id="submit">完成初始化并登录</button>
+      <p id="message" class="message" role="alert" aria-live="polite"></p>
+    </form>
+    <div class="tips">
+      <strong>说明</strong>
+      <ul>
+        <li>初始化凭据为一次性使用，管理员创建后本页面自动失效。</li>
+        <li>管理员密码至少 12 位，仅以加盐 scrypt 哈希保存在服务端数据库。</li>
+        <li>AI 模型配置请在登录后的「设置」中填写，无需在聊天或页面外提供 API Key。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>知読 Chidoku v1.1 · 未登录用户无法访问个人学习内容</footer>
+<script type="module" src="/assets/auth.js"></script>
+</body>
+</html>

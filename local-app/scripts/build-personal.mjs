@@ -74,3 +74,26 @@ await rm(dir, { recursive: true, force: true })
 await cp(stage, dir, { recursive: true })
 await rm(stage, { recursive: true, force: true, maxRetries: 5 })
 console.log('知読 v1.1 个人版已生成于', dir)
+
+// Fresh web build + versioned QW adapter. Never copy the delivery tree or production secrets.
+const site=resolve('.qw-pages/chidoku')
+await rm(site,{recursive:true,force:true,maxRetries:5})
+await mkdir(site,{recursive:true})
+await cp(dir+'/web',site+'/web',{recursive:true})
+for(const f of ['login.html','setup.html','assets/auth.js','assets/auth.css','assets/settings.js','assets/settings.css']){
+  await cp('qw/ui/'+f,site+'/web/'+f)
+}
+for(const name of ['auth','config','crypto','http','model-config','store','store-file','store-supabase']){
+  await cp('qw/server/'+name+'.mjs',site+'/server/'+name+'.mjs')
+}
+await cp('qw/start.mjs',site+'/start.mjs')
+await cp(dir+'/package.json',site+'/package.json')
+const html=await readFile(site+'/web/index.html','utf8')
+await writeFile(site+'/web/index.html',html.replace('</head>','<link rel="stylesheet" href="/assets/settings.css"><script type="module" src="/assets/settings.js"></script></head>'))
+const runtime=await server({
+ stdin:{contents:"export { exercise, valid } from './scripts/edition-ai.mjs'; export {targets} from './src/edition/practice.mjs'",resolveDir:process.cwd()},
+ bundle:true,platform:'node',target:'node22',format:'esm',metafile:true,outfile:site+'/practice.mjs',
+ plugins:[{name:'exclude-local',setup(b){b.onResolve({filter:localOnly},()=>({path:empty}))}}]
+})
+if(Object.keys(runtime.metafile.inputs).some(id=>localOnly.test(id)))throw Error('本地样本进入服务端')
+console.log('QW Pages 无密钥更新文件：',site)

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d38">
+<meta name="referrer" content="no-referrer">
+<title>知読 Chidoku · 管理员登录</title>
+<link rel="stylesheet" href="/assets/auth.css">
+</head>
+<body data-mode="login">
+<header><div class="shell"><div class="brand"><strong>知</strong>知読 Chidoku</div><span class="ver">v1.1</span></div></header>
+<main class="wrap">
+  <section class="card">
+    <p class="eyebrow">个人学习平台 · 日语精读与知识管理</p>
+    <h1>管理员登录</h1>
+    <p class="lead">这是个人使用的学习平台。请输入管理员密码继续使用精读、知识库、收藏与练习记录。</p>
+    <form id="auth-form" novalidate>
+      <label for="password">管理员密码<input id="password" name="password" type="password" autocomplete="current-password" maxlength="200" required autofocus></label>
+      <button type="submit" id="submit">登录</button>
+      <p id="message" class="message" role="alert" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+<footer>知読 Chidoku v1.1 · 未登录用户无法访问个人学习内容</footer>
+<script type="module" src="/assets/auth.js"></script>
+</body>
+</html>

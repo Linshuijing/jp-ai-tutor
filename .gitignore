@@ -11,3 +11,9 @@ build/
 .cache/
 local-data/
 private/
+
+# Private QW Pages delivery and credentials
+/chidoku-delivery/
+server-secrets.json
+SETUP_TOKEN.txt
+*.local.zip
