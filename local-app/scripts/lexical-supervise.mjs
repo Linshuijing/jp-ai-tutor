@@ -3,7 +3,8 @@ import { writeFileSync, unlinkSync, existsSync, openSync, closeSync } from 'node
 import assert from 'node:assert/strict'
 const key = process.argv[2]
 assert(/^[a-f0-9]{16}$/.test(key))
-const dir = '.private/lexical/' + key
+const dir = process.argv[3] || '.private/lexical/' + key
+process.env.CHIDOKU_BATCH_DIR = dir
 assert(existsSync(dir + '/manifest.json') && !existsSync(dir + '/PAUSE'))
 const lock = dir + '/supervisor.pid'
 writeFileSync(lock, String(process.pid), { flag: 'wx' })
@@ -33,6 +34,7 @@ function report() {
   if (status.status !== 0) process.exitCode = 1
 }
 try {
+  report()
   const timer = setInterval(report, 120000)
   const results = await Promise.all(['qwen', 'ds', 'sol'].map(run))
   clearInterval(timer)
