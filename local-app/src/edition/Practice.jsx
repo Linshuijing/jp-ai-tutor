@@ -29,7 +29,7 @@ async function request(body) {
     body: JSON.stringify(body),
   })
   if (!res.headers.get('content-type')?.includes('application/json'))
-    throw Error('请在第二版开发服务使用 AI 练习。')
+    throw Error('AI 服务未响应，请检查登录状态和服务配置。')
   const data = await res.json()
   if (!res.ok) throw Error(data.error)
   return data
@@ -38,6 +38,7 @@ async function request(body) {
 export function Practice({ ctx }) {
   const [list, setList] = useState(read),
     [active, open] = useState(null)
+  const [connection, report] = useState('')
   const [available, show] = useState(null)
   useEffect(() => {
     fetch('/api/edition-practice')
@@ -120,7 +121,7 @@ export function Practice({ ctx }) {
     }
     const link = document.createElement('a')
     link.href = URL.createObjectURL(
-      new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' }),
+      new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' })
     )
     link.download = 'chidoku-practice-report.json'
     link.click()
@@ -171,7 +172,24 @@ export function Practice({ ctx }) {
           </div>
           <div className="card">
             <h2>AI 语境阅读</h2>
-            {available === false && <p>此服务未配置模型。可先用原创题练习。</p>}
+            {available === false && <p>模型配置缺失或服务不可用。可先用原创题练习。</p>}
+            {available && (
+              <div>
+                <button
+                  disabled={busy}
+                  onClick={() => {
+                    report('')
+                    run(async () => {
+                      const result = await request({ action: 'ping' })
+                      report(result.ok ? '连接成功，模型已响应。' : '模型响应异常。')
+                    })
+                  }}
+                >
+                  测试模型连接
+                </button>
+                <small role="status">{connection || '发送一次固定测试请求，可能产生少量费用。'}</small>
+              </div>
+            )}
             {ids.length ? (
               <>
                 <p>最近复习的用法排在前面，最多选 5 个。</p>
@@ -283,7 +301,7 @@ export function Practice({ ctx }) {
                           answer: h.draft,
                           ids: paper.items.map((q) => q.id),
                         }),
-                      }),
+                      })
                     )
                   }
                 >

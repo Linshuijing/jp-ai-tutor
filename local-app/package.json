@@ -1,6 +1,6 @@
 {
   "name": "qw-pages-dynamic-starter",
-  "version": "0.1.0",
+  "version": "1.1.0-dev",
   "private": true,
   "type": "module",
   "engines": {
@@ -9,22 +9,26 @@
   "scripts": {
     "edition": "vite build && vite preview --host 127.0.0.1 --port 4194 --strictPort --open /reading.html",
     "test:edition": "node --test tests/edition.test.mjs tests/edition-backup.test.mjs tests/edition-v2.test.mjs tests/reading-guide.test.mjs",
-    "dev": "vite --host 0.0.0.0",
-    "build": "vite build && node scripts/prepare-publish.mjs",
+    "dev": "vite --host 127.0.0.1 --port 4195 --strictPort",
+    "build": "node scripts/build-personal.mjs",
     "preview": "vite preview --host 0.0.0.0",
-    "start": "node server.mjs",
+    "start": "node .qw-pages/personal/start.mjs",
     "typecheck": "tsc --noEmit",
     "lexicon": "node scripts/lexicon/build.mjs",
     "underline:extract": "node scripts/underline/extract.mjs",
     "underline:derive": "node scripts/underline/derive.mjs",
     "underline:apply": "node scripts/underline/apply.mjs",
-    "test": "npm run build && node --test tests/edition.test.mjs tests/edition-backup.test.mjs tests/edition-v2.test.mjs tests/reading-guide.test.mjs tests/retention.test.mjs tests/context-reading.test.mjs tests/reader.test.mjs tests/study.test.mjs tests/accounts.test.mjs tests/jlpt.test.mjs tests/quiz-context.test.mjs tests/points.test.mjs tests/qbank.test.mjs tests/occurrences.test.mjs tests/lexicon.test.mjs tests/chat-focus.test.mjs tests/chat-prompt.test.mjs tests/point-analysis.test.mjs tests/note-stats.test.mjs tests/note-merge.test.mjs tests/note-extract.test.mjs tests/learning-merge.test.mjs tests/note-quiz.test.mjs tests/compound-verbs.test.mjs tests/qrcode.test.mjs tests/handoff.test.mjs tests/api.test.mjs tests/runtime.test.mjs",
+    "test": "npm run build:legacy && npm run build && node --test tests/personal.test.mjs tests/edition.test.mjs tests/edition-backup.test.mjs tests/edition-v2.test.mjs tests/reading-guide.test.mjs tests/retention.test.mjs tests/context-reading.test.mjs tests/reader.test.mjs tests/study.test.mjs tests/accounts.test.mjs tests/jlpt.test.mjs tests/quiz-context.test.mjs tests/points.test.mjs tests/qbank.test.mjs tests/occurrences.test.mjs tests/lexicon.test.mjs tests/chat-focus.test.mjs tests/chat-prompt.test.mjs tests/point-analysis.test.mjs tests/note-stats.test.mjs tests/note-merge.test.mjs tests/note-extract.test.mjs tests/learning-merge.test.mjs tests/note-quiz.test.mjs tests/compound-verbs.test.mjs tests/qrcode.test.mjs tests/handoff.test.mjs tests/api.test.mjs tests/runtime.test.mjs",
     "points:export": "node scripts/point-analyses/export.mjs",
     "points:import": "node scripts/point-analyses/import.mjs",
     "points:batch": "node scripts/point-analyses/run-batch.mjs",
     "dev:v2": "vite --host 127.0.0.1 --port 4195 --strictPort",
     "packs": "node scripts/import-edition.mjs",
-    "audit:reading": "node scripts/audit-reading.mjs"
+    "audit:reading": "node scripts/audit-reading.mjs",
+    "build:legacy": "vite build && node scripts/prepare-publish.mjs",
+    "start:legacy": "node server.mjs",
+    "dev:v1.1": "vite --host 127.0.0.1 --port 4195 --strictPort",
+    "test:release": "npm run build && node --test tests/personal.test.mjs"
   },
   "dependencies": {
     "react": "18.3.1",
@@ -35,6 +39,7 @@
     "@types/react-dom": "18.3.7",
     "@vitejs/plugin-react": "5.2.0",
     "diff": "9.0.0",
+    "esbuild": "0.28.1",
     "kuromoji": "^0.1.2",
     "pdfjs-dist": "4.10.38",
     "ts-fsrs": "5.4.2",

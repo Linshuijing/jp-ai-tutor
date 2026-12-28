@@ -1,4 +1,4 @@
 @echo off
 cd /d "%~dp0"
-node --env-file=.env server.mjs
+call npm.cmd run dev
 pause

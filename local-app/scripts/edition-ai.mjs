@@ -7,7 +7,7 @@ export async function exercise(body, ask) {
     if (!valid(body.text, 1200) || !valid(body.answer, 2400)) throw Error('译文无效')
     const { feedback, items } = await ask(
       '对照日语原文和中文译文检查遗漏和误解，按目标顺序逐项核对用法。只输出 {feedback:中文总评,items:[{id,ok:布尔值,reason:引用日文并给出修改建议}]}。',
-      { goals, text: body.text, answer: body.answer },
+      { goals, text: body.text, answer: body.answer }
     )
     if (
       !valid(feedback, 1200) ||
@@ -21,7 +21,7 @@ export async function exercise(body, ask) {
   if (body.action !== 'generate' || !valid(body.topic, 40)) throw Error('主题无效')
   const output = await ask(
     '写一篇250至400字的原创自然日语N2短文，使用所有指定用法，严格按目标顺序各出一道考查语境的日文四选一。返回 {title,text,zh:全文中译,items:[{id,form:原文中完整目标表形,quote:包含表形的原句,stem,options:[正确答案,干扰项,干扰项,干扰项],reason:不提编号的中文解析}]}。H开头的用法请原样使用词头。',
-    { goals, topic: body.topic },
+    { goals, topic: body.topic }
   )
   const paper = parseGenerated(output, goals)
   const review = await ask(
@@ -31,13 +31,28 @@ export async function exercise(body, ask) {
       text: paper.text,
       zh: paper.zh,
       items: paper.items.map(({ stem, options }) => ({ stem, options })),
-    },
+    }
   )
   return verifyLesson(paper, review)
 }
 
-export function editionAI(env) {
+export function editionAI(env, origin = 'http://127.0.0.1:4195') {
+  const { MODEL_API_KEY: key, MODEL_NAME: model, MODEL_API_URL: url } = env
+  let endpoint
+  try {
+    endpoint = new URL(url)
+  } catch {}
+  const configured = Boolean(
+    key?.trim() &&
+      model?.trim() &&
+      endpoint &&
+      !endpoint.username &&
+      !endpoint.password &&
+      (endpoint.protocol === 'https:' ||
+        (endpoint.protocol === 'http:' && endpoint.hostname === '127.0.0.1'))
+  )
   let running = false
+  let calls = []
   return async (req, res, next) => {
     if (req.url !== '/api/edition-practice') return next()
     const reply = (status, data) => {
@@ -47,19 +62,18 @@ export function editionAI(env) {
       })
       res.end(JSON.stringify(data))
     }
-    const { MODEL_API_KEY: key, MODEL_NAME: model, MODEL_API_URL: url } = env
-    if (req.headers.host === '127.0.0.1:4195' && req.method === 'GET')
-      return reply(200, { configured: Boolean(key && model && url) })
+    if (req.headers.host !== new URL(origin).host) return reply(403, { error: '访问地址不匹配' })
+    if (req.method === 'GET') return reply(200, { configured })
     if (
-      req.headers.host !== '127.0.0.1:4195' ||
-      req.headers.origin !== 'http://127.0.0.1:4195' ||
       req.method !== 'POST' ||
-      req.headers['content-type'] !== 'application/json'
+      req.headers.origin !== origin ||
+      req.headers['content-type']?.split(';')[0] !== 'application/json'
     )
-      return reply(403, { error: '仅限本机开发页' })
-    if (!key || !model || !url)
-      return reply(503, { error: '尚未配置本地模型。可先做原创阅读，或在本地配置模型后重启。' })
-    if (running) return reply(429, { error: '已有练习正在生成，请稍后再试。' })
+      return reply(403, { error: '仅允许本站操作' })
+    if (!configured) return reply(503, { error: '请先检查服务端模型配置。' })
+    calls = calls.filter((t) => Date.now() - t < 3600000)
+    if (running || calls.length >= 30)
+      return reply(429, { error: '正在处理其他请求或达到每小时 30 次上限。' })
     running = true
     try {
       const chunks = []
@@ -69,8 +83,23 @@ export function editionAI(env) {
         if (total > 20000) return reply(413, { error: '请求过长' })
         chunks.push(chunk)
       }
+      let body
+      try {
+        body = JSON.parse(Buffer.concat(chunks).toString())
+        if (body.action !== 'ping') {
+          targets(body.ids)
+          if (
+            !(body.action === 'translate' && valid(body.text, 1200) && valid(body.answer, 2400)) &&
+            !(body.action === 'generate' && valid(body.topic, 40))
+          )
+            throw Error()
+        }
+      } catch {
+        return reply(400, { error: '请求内容无效，请检查目标和文本长度。' })
+      }
+      calls.push(Date.now())
       const ask = async (instruction, data) => {
-        const response = await fetch(url, {
+        const response = await fetch(endpoint, {
           method: 'POST',
           redirect: 'error',
           signal: AbortSignal.timeout(75000),
@@ -84,12 +113,25 @@ export function editionAI(env) {
             response_format: { type: 'json_object' },
           }),
         })
-        if (!response.ok) throw Error('模型不可用')
+        if (!response.ok) throw Object.assign(Error(), { upstream: response.status })
         return JSON.parse((await response.json()).choices[0].message.content)
       }
-      reply(200, await exercise(JSON.parse(Buffer.concat(chunks).toString()), ask))
-    } catch {
-      reply(502, { error: '模型请求或内容核验未通过，本次未记录。请调整主题或减少目标后再试。' })
+      if (body.action === 'ping') {
+        const result = await ask('只返回 {"ok":true}。', { test: 'connection' })
+        if (result.ok !== true) throw Error()
+        return reply(200, { ok: true })
+      }
+      return reply(200, await exercise(body, ask))
+    } catch (e) {
+      const message = {
+        401: '模型密钥无效。',
+        403: '模型访问被拒绝。',
+        402: '模型账户余额不足。',
+        429: '模型限流或额度不足。',
+        404: '请检查模型地址和名称。',
+      }[e?.upstream]
+      if (e?.name === 'TimeoutError') return reply(504, { error: '模型请求超时，请稍后重试。' })
+      return reply(502, { error: message || '模型请求或内容核验未通过，本次未记录。' })
     } finally {
       running = false
     }

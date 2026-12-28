@@ -428,8 +428,8 @@ function Reader({ ctx, article, focus, choose }) {
           value={article.snapshot.articleId}
           onChange={(e) => choose(book(e.target.value))}
         >
-          {['原创短文', 'N2 阅读样本', '第二版 · 专题精读'].map((label, i) => (
-            <optgroup label={label} key={label}>
+          {['原创短文', 'N2 阅读样本', '专题精读'].map((label, i) => (
+            <optgroup label={label} key={label} hidden={i === 1 && !library.some(a => a.rows)}>
               {library
                 .filter((a) => (a.marks ? 2 : a.rows ? 1 : 0) === i)
                 .map((a) => (
@@ -1266,7 +1266,7 @@ function App() {
         ) : (
           <Practice ctx={ctx} />
         )}
-        <footer>知読 · 第二版　/　记录仅保存在此浏览器，与原账户分开。清理网站数据会移除记录。</footer>
+        <footer>知読 · v1.1　/　记录仅保存在此浏览器，与原账户分开。清理网站数据会移除记录。</footer>
       </main>
       {notice && <div role="status">{notice}</div>}
     </>

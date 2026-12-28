@@ -13,6 +13,10 @@ export default defineConfig({
       const own=loadEnv(mode,root,'MODEL_')
       const shared=loadEnv(mode,root,'CHIDOKU_').CHIDOKU_MODEL_DIR
       const config=shared&&!Object.keys(own).length?loadEnv(mode,shared,'MODEL_'):own
+      server.middlewares.use((req, _res, next) => {
+        if (req.url === '/' || req.url?.startsWith('/?')) req.url = '/reading.html' + req.url.slice(1)
+        next()
+      })
       server.middlewares.use(editionAI(config))
     },
   }, {
