@@ -1,5 +1,5 @@
 import { Collect, Notebook } from './Notebook.jsx'
-import { fromSelection, listNotes } from './notebook.mjs'
+import { readingNote, listNotes } from './notebook.mjs'
 import { Dictionary, ReadingLinks, Tutor } from './Library.jsx'
 import { nearby, contextNote } from './catalog.mjs'
 import { guide, contrast, readingSelection } from './reading-guide.mjs'
@@ -177,7 +177,7 @@ function Guide({ article, focus, ctx }) {
     <>
       <div className="between">
         <small>{locationLabel(article, p)} · 句解</small>
-        <Collect ctx={ctx} item={fromSelection(focus)} />
+        <Collect ctx={ctx} item={readingNote(focus)} />
       </div>
       <blockquote lang="ja">{selected}</blockquote>
       <h3>参考译文</h3>
@@ -264,7 +264,7 @@ function Detail({ focus, ctx }) {
           <Sentence source={a} />
         </blockquote>
         <p>{article.translations[p]}</p>
-        <Collect ctx={ctx} item={fromSelection(focus)} />
+        <Collect ctx={ctx} item={readingNote(focus)} />
       </>
     )
   }
@@ -297,7 +297,7 @@ function Detail({ focus, ctx }) {
         <summary>对照本段译文</summary>
         <p>{article.translations[p]}</p>
       </details>
-      <Collect ctx={ctx} item={fromSelection(focus)} focus={focus} />
+      <Collect ctx={ctx} item={readingNote(focus)} focus={focus} />
       <details>
         <summary>查看划选依据</summary>
         <dl>

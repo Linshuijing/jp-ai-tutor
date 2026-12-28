@@ -42,6 +42,73 @@ export function fromCard(c) {
     sources: [],
   }
 }
+// Explicit per-source decisions. A spelling, reading or loose translation alone never binds a note.
+const approvedGloss = new Map([
+  ['sample:492d1dccd0973f94', { '存在，有': 'aru.exist', '有，存在': 'aru.exist', 有: 'aru.exist' }],
+  ['sample:c8a7e7c0b13ecfb2', { '某个，某': 'aru.some', 某个: 'aru.some' }],
+  ['sample:b3f8b5e5bbf81ab3', { '划算的，优惠的': 'otoku.value' }],
+  ['sample:103990d036d9bf70', { 里面: 'naka.inside', 之中: 'naka.inside' }],
+  ['sample:6e37cc7e6ad787bb', { 听说: 'sou.hearsay' }],
+  ['sample:9e25e4c2e6e2390e', { '听说……': 'sou.hearsay' }],
+  ['text:かける:动词:拨打了', { 拨打了: 'kakeru.call' }],
+  ['text:かける:动词:戴上', { 戴上: 'kakeru.wear' }],
+  ['text:かける:动词:花费了', { 花费了: 'kakeru.spend' }],
+  ['text:掛ける:动词:挂上', { 挂上: 'kakeru.hang' }],
+])
+export function senseKey(c, meaning) {
+  const table = approvedGloss.get(c.id)
+  return table && Object.hasOwn(table, meaning) ? 'card:standard:' + table[meaning] : null
+}
+// A source-level sense is not a verified scheduling target. Stable under list reordering.
+export function senseOptions(c) {
+  if (c.meanings?.length)
+    return c.meanings.map(({ key, reading, pos, meaning, text }) => ({
+      ...fromCard(c),
+      id: 'card:standard:' + key,
+      reading,
+      meaning,
+      text,
+      ...(pos === '语法' ? { pos: '', category: '语法' } : { pos }),
+    }))
+  const values = c.patterns?.length
+    ? c.patterns.map((x) => [x[1], x[2]])
+    : (c.senses ?? []).map((s) => [s, ''])
+  const options = new Map()
+  for (const [value, formation] of values) {
+    const meaning = value?.trim()
+    if (!meaning) continue
+    const base = fromCard(c)
+    const id = senseKey(c, meaning) ?? 'card:sense:' + JSON.stringify([c.id, meaning, formation || ''])
+    if (id.length > 2000 || meaning.length > 2000) continue
+    options.set(id, {
+      ...base,
+      id,
+      meaning,
+      text: (formation || '').slice(0, 2000),
+      reading: c.reads?.length === 1 ? base.reading : '',
+    })
+  }
+  if (
+    !approvedGloss.has(c.id) &&
+    options.size === 1 &&
+    (c.senses?.length ?? 0) === 1 &&
+    !c.patterns?.length
+  )
+    return [fromCard(c)]
+  return [...options.values()]
+}
+export function groupNotes(notes) {
+  const groups = new Map()
+  for (const n of notes) {
+    const key =
+      n.category === '句子' || n.category === '待整理'
+        ? n.id
+        : JSON.stringify([n.category, n.title.normalize('NFKC').trim()])
+    if (!groups.has(key)) groups.set(key, [])
+    groups.get(key).push(n)
+  }
+  return [...groups.values()]
+}
 export function fromSelection(r) {
   const a = ref({ ...r, expanded: r.expanded ?? r.raw })
   const article = book(a.articleId),
@@ -218,4 +285,20 @@ export function importNotes(data, items) {
   }
   ;(data.notebook ??= []).unshift(...items.map((item) => ({ ...item, sources: [] })))
   validateNotebook(data)
+}
+
+export function readingNote(result) {
+  const note = fromSelection(result)
+  if (!note.id.startsWith('card:') || !note.meaning) return note
+  const { p, start, end } = result.raw[0]
+  const hit = nearby(book(result.articleId), p, start, end).find(
+    (x) => x.card.id === note.link && same([x.span], note.sources[0].expanded),
+  )
+  if (!hit) return note
+  const fixed = senseKey(hit.card, note.meaning.trim())
+  if (fixed) return { ...note, id: fixed }
+  const matches = senseOptions(hit.card).filter((n) => n.meaning === note.meaning.trim())
+  if (matches.length === 1) return { ...note, id: matches[0].id }
+  // Keep an unlisted gloss attached to its occurrence rather than defaulting to the first sense.
+  return { ...note, id: 'span:' + anchorKey(note.sources[0]) }
 }

@@ -12,7 +12,7 @@ import {
   passageTerms,
 } from './catalog.mjs'
 import { Collect } from './Notebook.jsx'
-import { fromCard } from './notebook.mjs'
+import { fromCard, senseOptions } from './notebook.mjs'
 import { book, hints, usage } from './lookup.mjs'
 import { tutorAllowed } from './tutor.mjs'
 import './library.css'
@@ -83,7 +83,18 @@ function Connections({ record: r, query }) {
           <span key={t}>{t}</span>
         ))}
       </div>
-      {r.functions.length > 0 && <small>语法功能按释义关键词推荐，待核对。</small>}
+      {r.functions.length > 0 && <small>语法功能按形式和释义推荐，待核对。</small>}
+      {!!r.suggestions?.length && <p>同形同读记录建议 · {r.suggestions.join('、')}（待核对）</p>}
+      {r.frames.map((f) => (
+        <div key={f.phrase} className="comparison">
+          <b>{f.phrase}</b>　{f.meaning}
+          {f.others.map((w) => (
+            <button key={w} onClick={() => query(w)}>
+              {w}
+            </button>
+          ))}
+        </div>
+      ))}
       {r.parts.map(({ a, b, stem, sure }) => (
         <div className="decompose" key={a + b}>
           <small>{sure ? '复合动词 · 前项连用形 + 后项' : '可能的构词方式 · 未核实'}</small>
@@ -139,6 +150,33 @@ function Connections({ record: r, query }) {
     </section>
   )
 }
+function SensePicker({ card, ctx, sources = [] }) {
+  const options = senseOptions(card)
+  if (!options.length) return <Collect ctx={ctx} item={{ ...fromCard(card), sources }} />
+  return (
+    <details className="sensePicker" open={options.length === 1 || !!card.meanings}>
+      <summary>选择要收藏的释义 · {options.length}</summary>
+      {options.map((n, i) => (
+        <div key={n.id} className="comparison">
+          <b>
+            {i + 1}. {n.meaning}
+          </b>{' '}
+          <small>
+            {n.reading}　{n.pos}
+          </small>
+          {n.text && <p>{n.text}</p>}
+          <Collect ctx={ctx} item={{ ...n, sources }} />
+        </div>
+      ))}
+      {options.length > 1 && (
+        <details>
+          <summary>收藏整个词条</summary>
+          <Collect ctx={ctx} item={{ ...fromCard(card), sources }} />
+        </details>
+      )}
+    </details>
+  )
+}
 function Card({ card, ctx, Sentence, select, query, index }) {
   const peers = useMemo(
     () => index.filter((x) => x.card.id !== card.id && heading(x.card) === heading(card)),
@@ -155,7 +193,7 @@ function Card({ card, ctx, Sentence, select, query, index }) {
       </div>
       <p>{card.pos?.join(' · ')}</p>
       {card.reason && <p className="pending">待核对 · {card.reason}</p>}
-      {card.patterns?.length ? (
+      {card.meanings?.length ? null : card.patterns?.length ? (
         card.patterns.map(([level, meaning, formation, ja, note], i) => (
           <div className="explain" key={i}>
             <small>{level}</small>
@@ -194,7 +232,7 @@ function Card({ card, ctx, Sentence, select, query, index }) {
           ))}
         </details>
       )}
-      <Collect ctx={ctx} item={fromCard(card)} />
+      <SensePicker card={card} ctx={ctx} />
       {!!card.links?.length && (
         <div className="related">
           <small>相关知识 · {card.links.length}</small>
@@ -378,6 +416,7 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
           多选取交集，数字按来源记录统计。标签只用于检索，不会合并义项。复合候选与语法功能需核对。
         </small>
         {Object.entries({
+          核查: ['已分义', '来源待核', '无独立释义'],
           动词: [
             '一类 · 五段',
             '二类 · 一段',
@@ -387,6 +426,7 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
             '自他均有记录',
             '自他对应',
             'サ变名词',
+            '有分类建议',
             '活用待定',
             '自他待定',
           ],
@@ -400,7 +440,17 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
             '多词性',
             '多读音',
           ],
-          辨析: ['易混辨析', '同音', '近音', '近义', '同形异读', '同读音词头'],
+          辨析: [
+            '反义',
+            '辨析',
+            '搭配与呼应',
+            '易混辨析',
+            '同音',
+            '近音',
+            '近义',
+            '同形异读',
+            '同读音词头',
+          ],
           语法: [
             '条件',
             '原因',
@@ -413,6 +463,8 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
             '限定强调',
             '义务禁止',
             '敬语',
+            '许可请求',
+            '引用传闻',
             '功能待定',
           ],
         }).map(([name, options]) => {
@@ -487,14 +539,16 @@ export function ReadingLinks({ article, focus, ctx }) {
   const { p, start, end, quote } = focus.raw[0]
   const [index, setIndex] = useState(core)
   useEffect(() => {
-    if (article.labels)
-      loadIndex()
-        .then(setIndex)
-        .catch(() => {})
+    loadIndex()
+      .then(setIndex)
+      .catch(() => {})
   }, [article])
   const terms = useMemo(
-    () => (article.labels ? passageTerms(index, article.snapshot.paragraphs[p], start, end) : []),
-    [article, p, start, end, index],
+    () =>
+      article.labels || (!focus.paragraphGuide && !focus.target)
+        ? passageTerms(index, article.snapshot.paragraphs[p], start, end)
+        : [],
+    [article, p, start, end, index, focus.paragraphGuide, focus.target],
   )
   const hits = nearby(article, p, start, end).sort((a, b) => a.span.start - b.span.start)
   const points = hints(article).filter(
@@ -512,6 +566,15 @@ export function ReadingLinks({ article, focus, ctx }) {
           查知识库 · {title} ↗
         </button>
       )}
+      {exact && !focus.paragraphGuide && (
+        <details>
+          <summary>查看构词与关联</summary>
+          <Connections
+            record={classify(index).get(exact.card.id)}
+            query={(query) => ctx.learn({ query })}
+          />
+        </details>
+      )}
       {exact && <Forms card={exact.card} onQuery={(query) => ctx.learn({ query })} />}
       {!focus.paragraphGuide &&
         points.map((h) => (
@@ -521,7 +584,7 @@ export function ReadingLinks({ article, focus, ctx }) {
         ))}
       {!!terms.length && (
         <details open>
-          <summary>题中查词 · 按字面匹配，请结合语境选义</summary>
+          <summary>词典候选 · 请结合语境选义</summary>
           {terms.map((t) => (
             <details open={terms.length === 1} key={t.start}>
               <summary>
@@ -542,19 +605,20 @@ export function ReadingLinks({ article, focus, ctx }) {
                     </span>
                     <span>{c.senses?.[0] || '查看释义'}</span>
                   </button>
-                  <Collect
+                  <SensePicker
+                    card={c}
                     ctx={ctx}
-                    item={{
-                      ...fromCard(c),
-                      sources: [
-                        {
-                          articleId: focus.articleId,
-                          articleVersion: focus.articleVersion,
-                          raw: [{ p, start: t.start, end: t.end, quote: t.quote }],
-                          expanded: [{ p, start: t.start, end: t.end, quote: t.quote }],
-                        },
-                      ],
-                    }}
+                    sources={[
+                      {
+                        articleId: focus.articleId,
+                        articleVersion: focus.articleVersion,
+                        raw:
+                          start >= t.start && end <= t.end
+                            ? focus.raw
+                            : [{ p, start: t.start, end: t.end, quote: t.quote }],
+                        expanded: [{ p, start: t.start, end: t.end, quote: t.quote }],
+                      },
+                    ]}
                   />
                 </div>
               ))}

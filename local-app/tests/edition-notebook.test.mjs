@@ -128,24 +128,107 @@ test('grammar lookup keeps hearsay and appearance separate and recognizes discon
     )
 })
 
-import {extractImages,checkImages,modelResult} from '../scripts/edition-vision.mjs'
-test('image drafts only use editable note fields and a single atomic import keeps separate meanings',async()=>{
- const image='data:image/jpeg;base64,'+Buffer.concat([Buffer.from([255,216,255]),Buffer.alloc(50),Buffer.from([255,217])]).toString('base64')
- const body={action:'images',instruction:'',images:[image]}
- const {notes,skipped}=await extractImages(body,async(_,parts)=>{
-  assert.equal(parts[1].image_url.url,image)
-  return {notes:[{title:'ある',category:'单词',pos:'动词',meaning:'存在',id:'usage:A1',link:'db:x'},{title:'ある',category:'单词',pos:'连体词',meaning:'某个'},{title:'ようになる',category:'语法'},{title:'？',category:'未知'},null]}
- })
- assert.equal(skipped,1)
- assert.equal(notes[3].category,'待整理')
- const items=notes.map((n,i)=>({...n,id:'manual:'+i}))
- const data=transition(empty(),{type:'importNotes',items})
- assert.equal(data.notebook.length,4)
- assert.equal(data.notebook[0].link,'')
- assert.equal(data.rows.length+data.favorites.length,0)
- assert.deepEqual((await readBackup(await exportBackup(data))).data,data)
- assert.throws(()=>transition(data,{type:'importNotes',items:[{...items[0],id:'manual:new',title:'猫'},{...items[1],id:'manual:duplicate'}]}),/重复/)
- assert.equal(data.notebook.length,4)
- for(const images of [[],[image.slice(0,-8)],['http://example.invalid'],Array(5).fill(image)])assert.throws(()=>checkImages({...body,images}))
- assert.deepEqual(modelResult('```json\n{"notes":[]}\n```',true),{notes:[]})
+import { extractImages, checkImages, modelResult } from '../scripts/edition-vision.mjs'
+test('image drafts only use editable note fields and a single atomic import keeps separate meanings', async () => {
+  const image =
+    'data:image/jpeg;base64,' +
+    Buffer.concat([Buffer.from([255, 216, 255]), Buffer.alloc(50), Buffer.from([255, 217])]).toString(
+      'base64',
+    )
+  const body = { action: 'images', instruction: '', images: [image] }
+  const { notes, skipped } = await extractImages(body, async (_, parts) => {
+    assert.equal(parts[1].image_url.url, image)
+    return {
+      notes: [
+        { title: 'ある', category: '单词', pos: '动词', meaning: '存在', id: 'usage:A1', link: 'db:x' },
+        { title: 'ある', category: '单词', pos: '连体词', meaning: '某个' },
+        { title: 'ようになる', category: '语法' },
+        { title: '？', category: '未知' },
+        null,
+      ],
+    }
+  })
+  assert.equal(skipped, 1)
+  assert.equal(notes[3].category, '待整理')
+  const items = notes.map((n, i) => ({ ...n, id: 'manual:' + i }))
+  const data = transition(empty(), { type: 'importNotes', items })
+  assert.equal(data.notebook.length, 4)
+  assert.equal(data.notebook[0].link, '')
+  assert.equal(data.rows.length + data.favorites.length, 0)
+  assert.deepEqual((await readBackup(await exportBackup(data))).data, data)
+  assert.throws(
+    () =>
+      transition(data, {
+        type: 'importNotes',
+        items: [
+          { ...items[0], id: 'manual:new', title: '猫' },
+          { ...items[1], id: 'manual:duplicate' },
+        ],
+      }),
+    /重复/,
+  )
+  assert.equal(data.notebook.length, 4)
+  for (const images of [[], [image.slice(0, -8)], ['http://example.invalid'], Array(5).fill(image)])
+    assert.throws(() => checkImages({ ...body, images }))
+  assert.deepEqual(modelResult('```json\n{"notes":[]}\n```', true), { notes: [] })
+})
+
+import { groupNotes, senseOptions, readingNote } from '../src/edition/notebook.mjs'
+test('sense notes retain identity across reordered glosses, group for display and preserve backup', async () => {
+  const c = {
+    id: 'db:case',
+    title: '中',
+    kind: '词汇',
+    pos: ['名词'],
+    reads: ['なか', 'ちゅう'],
+    senses: ['里面', '期间', '里面'],
+  }
+  const [a, b] = senseOptions(c)
+  assert.notEqual(a.id, b.id)
+  assert.equal(senseOptions({ ...c, senses: ['期间', '里面'] })[1].id, a.id)
+  assert.equal(a.reading, '')
+  const d = add(add(empty(), a), b)
+  assert.equal(groupNotes(listNotes(d)).length, 1)
+  assert.equal(listNotes(d).length, 2)
+  assert.equal(plan(d, 0).cards.length, 0)
+  assert.deepEqual((await readBackup(await exportBackup(d))).data, d)
+})
+test('actual contextual glosses reuse their own dictionary sense and keep sources', () => {
+  let n = 0
+  for (const card of textCards) {
+    const choices = senseOptions(card)
+    for (const ref of card.refs) {
+      const a = ref.anchor,
+        s = a.raw[0]
+      const item = readingNote(contextNote({ card, ref, span: s }))
+      assert.deepEqual(item.sources, [a])
+      if (choices.length > 1 && ref.meaning) {
+        const match = choices.find((x) => x.meaning === ref.meaning.trim())
+        if (match) {
+          assert.equal(item.id, match.id)
+          n++
+        }
+      }
+    }
+  }
+  assert.ok(n > 0)
+})
+
+import { overlay } from '../scripts/approved-senses.mjs'
+test('approved aliases combine dictionary and article sources without losing different senses', async () => {
+  const base = { kind: '词汇', title: 'お得', id: 'db:d7ce49a4ce5ac38874db' }
+  const [n] = senseOptions(overlay(base))
+  const note = readingNote(readingSelection(book('n2-58'), 2, 20, 23))
+  assert.equal(n.id, note.id)
+  const data = add(add(empty(), n), note)
+  assert.equal(listNotes(data).length, 1)
+  assert.equal(listNotes(data)[0].sources.length, 1)
+  const options = senseOptions(overlay({ ...base, title: 'ある', id: 'db:3e73d866c969c91eefd2' }))
+  assert.deepEqual(
+    options.map((n) => n.pos),
+    ['动词', '连体词'],
+  )
+  assert.notEqual(options[0].id, options[1].id)
+  assert.equal(overlay({ ...base, title: '異なる' }).meanings, undefined)
+  assert.deepEqual((await readBackup(await exportBackup(data))).data, data)
 })

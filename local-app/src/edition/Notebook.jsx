@@ -1,3 +1,4 @@
+import { groupNotes } from './notebook.mjs'
 import { ImageNotes } from './ImageNotes.jsx'
 import React, { useState, useEffect, useMemo, useRef } from 'react'
 import { blank, categories, fieldsOf, searchNotes, grammarMatches } from './notebook.mjs'
@@ -210,7 +211,7 @@ export function Collect({ ctx, item, focus }) {
   const [edit, show] = useState(false)
   const existing =
     ctx.notes.find((n) => n.id === item.id) ??
-    (!focus && item.sources.length
+    (!focus && !item.id.startsWith('card:sense:') && item.sources.length
       ? ctx.notes.find(
           (n) =>
             /^(converted:|clip:)/.test(n.id) &&
@@ -273,7 +274,7 @@ function Note({ note, ctx, Sentence, edit }) {
   const scheduled = note.id.startsWith('usage:')
   const [index, setIndex] = useState(core)
   useEffect(() => {
-    if (note.category === '语法')
+    if (note.category !== '句子')
       loadIndex()
         .then(setIndex)
         .catch(() => {})
@@ -303,6 +304,38 @@ function Note({ note, ctx, Sentence, edit }) {
         <button onClick={() => ctx.learn({ id: link || undefined, query: link ? note.title : term })}>
           {link ? '查看关联词条' : '在知识库查找'} ↗
         </button>
+      )}
+      {!link && !scheduled && note.category !== '句子' && (
+        <details>
+          <summary>匹配知识库 · 确认后关联，保留原笔记</summary>
+          {findCards(index, note.title)
+            .filter(
+              (c) =>
+                normalize(c.title) === normalize(note.title) &&
+                (!note.reading || !c.reads?.length || c.reads.includes(note.reading)),
+            )
+            .map((c) => (
+              <div key={c.id}>
+                <button
+                  className="source"
+                  onClick={() =>
+                    ctx.save(
+                      {
+                        type: 'editNote',
+                        id: note.id,
+                        previous: note,
+                        fields: { ...fieldsOf(note), link: c.id },
+                      },
+                      '已关联词条，保留原释义和出处',
+                    )
+                  }
+                >
+                  {c.kind} · {c.title} {c.reads?.join(' / ')}　{c.senses?.[0] || '暂无释义'} · 关联
+                </button>
+              </div>
+            ))}
+          <small>没有合适的条目时可以保持独立。</small>
+        </details>
       )}
       {matches
         .filter((c) => c.id !== link)
@@ -358,6 +391,7 @@ export function Notebook({ ctx, initial, Sentence }) {
   const [editor, open] = useState(null)
   const notes = ctx.notes
   const hits = searchNotes(notes, q, category, pos)
+  const grouped = groupNotes(hits)
   const selected = hits.find((n) => n.id === id) ?? hits[0]
   const classes = [
     ...new Set(
@@ -423,26 +457,43 @@ export function Notebook({ ctx, initial, Sentence }) {
       {selected ? (
         <div className="spread">
           <div className="list card" key={category + pos + q}>
-            {hits.map((n) => (
-              <button
-                key={n.id}
-                className="row"
-                aria-pressed={selected.id === n.id}
-                onClick={() => {
-                  select(n.id)
-                  if (matchMedia('(max-width:830px)').matches)
-                    requestAnimationFrame(() => document.querySelector('.notePage')?.scrollIntoView())
-                }}
-              >
-                <small>
-                  {buttonText(n)}　{n.sources.length ? n.sources.length + ' 处出处' : '无原文出处'}
-                </small>
-                <b lang="ja">{n.title}</b>
-                <span>{n.meaning || n.text || n.reading}</span>
-              </button>
-            ))}
+            {grouped.map((group) => {
+              const n = group.find((x) => x.id === selected.id) ?? group[0]
+              return (
+                <button
+                  key={n.id}
+                  className="row"
+                  aria-pressed={selected.id === n.id}
+                  onClick={() => {
+                    select(n.id)
+                    if (matchMedia('(max-width:830px)').matches)
+                      requestAnimationFrame(() => document.querySelector('.notePage')?.scrollIntoView())
+                  }}
+                >
+                  <small>
+                    {buttonText(n)} {group.length > 1 ? ' · ' + group.length + ' 条笔记' : ''}　
+                    {n.sources.length ? n.sources.length + ' 处出处' : '无原文出处'}
+                  </small>
+                  <b lang="ja">{n.title}</b>
+                  <span>{n.meaning || n.text || n.reading}</span>
+                </button>
+              )
+            })}
           </div>
-          <Note key={selected.id} note={selected} {...{ ctx, Sentence }} edit={() => open(selected)} />
+          <div>
+            {grouped
+              .filter((g) => g.length > 1 && g.includes(selected))
+              .map((g) => (
+                <div key={g[0].id} className="bookTabs">
+                  {g.map((n, i) => (
+                    <button key={n.id} aria-pressed={n === selected} onClick={() => select(n.id)}>
+                      {i + 1} · {(n.meaning || n.text || n.reading || n.title).slice(0, 22)}
+                    </button>
+                  ))}
+                </div>
+              ))}
+            <Note key={selected.id} note={selected} {...{ ctx, Sentence }} edit={() => open(selected)} />
+          </div>
         </div>
       ) : (
         <div className="card">

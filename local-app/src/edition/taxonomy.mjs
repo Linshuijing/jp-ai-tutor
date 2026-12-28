@@ -1,3 +1,4 @@
+import { connect, functionsFor } from './semantics.mjs'
 import { forms, heading } from './catalog.mjs'
 const labels = { near: '近音', form: '同形异读', homophone: '同音', sense: '近义' }
 const grammar = [
@@ -35,11 +36,19 @@ export function classify(index) {
   for (const { card: c, classes } of index) {
     const t = heading(c),
       tags = new Set(),
-      r = { tags, relations: [], groups: [], parts: [], loans: [], functions: [] }
+      r = { tags, frames: [], relations: [], groups: [], parts: [], loans: [], functions: [] }
     records.set(c.id, r)
+    if (c.reason) tags.add('来源待核')
+    if (!c.senses?.some((s) => s?.trim())) tags.add('无独立释义')
+    if (c.meanings?.length) tags.add('已分义')
     if (c.kind === '语法') {
       const text = [t, ...(c.senses ?? [])].join(' ')
-      r.functions = grammar.filter(([, pattern]) => pattern.test(text)).map(([k]) => k)
+      r.functions = [
+        ...new Set([
+          ...functionsFor(t),
+          ...grammar.filter(([, pattern]) => pattern.test(text)).map(([k]) => k),
+        ]),
+      ]
       for (const k of r.functions) tags.add(k)
       if (!r.functions.length) tags.add('功能待定')
       continue
@@ -51,7 +60,10 @@ export function classify(index) {
       add(verbs, t, c.id)
       const first = has(/^v5|动1|五段/),
         second = has(/^v1|动2|一段/),
-        third = has(/^vs|^vk|动3|サ变|カ变/) || ['する', '来る'].includes(t)
+        third =
+          has(/^vs|^vk|动3|サ变|カ变/) ||
+          ['する', '来る'].includes(t) ||
+          (/[一-龯ァ-ヶ]する$/u.test(t) && !first && !second)
       if (first) tags.add('一类 · 五段')
       if (second) tags.add('二类 · 一段')
       if (third) tags.add('三类 · 不规则')
@@ -81,6 +93,27 @@ export function classify(index) {
     }
     if (r.groups.length) tags.add('易混辨析')
   }
+  // Only copy a classification suggestion across identical spellings and single readings.
+  const byId = new Map(index.map(({ card }) => [card.id, card]))
+  for (const ids of verbs.values())
+    for (const id of ids) {
+      const c = byId.get(id),
+        r = records.get(id)
+      r.suggestions = []
+      if (c.reads?.length !== 1 || !c.reads[0]) continue
+      const peers = [...ids].filter(
+        (k) => k !== id && byId.get(k).reads?.length === 1 && byId.get(k).reads[0] === c.reads[0],
+      )
+      for (const [pending, options] of [
+        ['活用待定', ['一类 · 五段', '二类 · 一段', '三类 · 不规则']],
+        ['自他待定', ['自动词', '他动词']],
+      ]) {
+        if (!r.tags.has(pending)) continue
+        const possible = options.filter((o) => peers.some((k) => records.get(k).tags.has(o)))
+        if (possible.length === 1) r.suggestions.push(possible[0])
+      }
+      if (r.suggestions.length) r.tags.add('有分类建议')
+    }
   function relate(a, b, type) {
     if (!verbs.has(b)) return
     for (const id of verbs.get(a) ?? []) {
@@ -157,6 +190,7 @@ export function classify(index) {
     )
     if (r.sounds.length) r.tags.add('同读音词头')
   }
+  connect(index, records, heading)
   cache.set(index, records)
   return records
 }

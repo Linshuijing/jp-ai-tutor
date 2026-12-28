@@ -268,3 +268,21 @@ test('legacy comparisons require matching reading and remain separate from study
   assert.equal(records.get('db:1').groups.length, 0)
   assert.equal(cards[0].id, 'db:0')
 })
+
+test('semantic links preserve part of speech, polarity and pending evidence', () => {
+  const index = indexCards(
+    ['大きい', '小さい', '電話', 'かける', '読む', '読む', 'ながら'].map((title, i) => ({
+      id: 'db:' + i,
+      title,
+      reads: i === 4 || i === 5 ? ['よむ'] : [],
+      kind: i === 6 ? '语法' : '词汇',
+      pos: [['形容词', '形容词', '名词', '动词', 'v5m,vt', '动词', ''][i]],
+    })),
+  )
+  const records = classify(index),
+    at = (i) => records.get('db:' + i)
+  assert.ok(at(0).tags.has('反义') && at(1).relations.some((r) => r.title === '大きい'))
+  assert.ok(at(2).frames.some((f) => f.others.includes('かける')))
+  assert.ok(at(5).tags.has('自他待定') && !at(5).tags.has('他动词') && at(5).suggestions.includes('他动词'))
+  assert.ok(at(6).tags.has('时间顺序') && at(6).tags.has('转折让步'))
+})

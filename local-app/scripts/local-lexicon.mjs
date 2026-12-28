@@ -1,3 +1,4 @@
+import {overlay} from './approved-senses.mjs'
 import { DatabaseSync } from 'node:sqlite'
 import { gzipSync } from 'node:zlib'
 import { existsSync, readFileSync } from 'node:fs'
@@ -55,7 +56,7 @@ export function localLexicon(path) {
         return res.end()
       }
       if (!payload) {
-        const cards = readCards(path)
+        const cards = readCards(path).map(overlay)
         const file = new URL('../.private/legacy-groups.json', import.meta.url)
         if (existsSync(file)) attachGroups(cards, JSON.parse(readFileSync(file, 'utf8')))
         payload = gzipSync(JSON.stringify(cards))

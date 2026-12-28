@@ -8,6 +8,7 @@
   },
   "scripts": {
     "edition": "vite build && vite preview --host 127.0.0.1 --port 4194 --strictPort --open /reading.html",
+    "audit:knowledge": "node scripts/knowledge-review.mjs",
     "test:edition": "node --test tests/edition.test.mjs tests/edition-backup.test.mjs tests/edition-v2.test.mjs tests/reading-guide.test.mjs tests/edition-library.test.mjs tests/edition-notebook.test.mjs",
     "dev": "vite --host 127.0.0.1 --port 4195 --strictPort",
     "build": "node scripts/build-personal.mjs",

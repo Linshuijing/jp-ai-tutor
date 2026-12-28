@@ -8,7 +8,7 @@ export default defineConfig({
     name: 'chidoku-local-practice',
     async configureServer(server) {
       if(server.config.server.port!==4195) return
-      const local = './scripts/local-lexicon.mjs?v=2'
+      const local = './scripts/local-lexicon.mjs?v=3'
       const {localLexicon}=await import(new URL(local,import.meta.url).href)
       const folder=loadEnv(server.config.mode,server.config.root,'CHIDOKU_')
       const base=folder.CHIDOKU_MODEL_DIR || server.config.root
