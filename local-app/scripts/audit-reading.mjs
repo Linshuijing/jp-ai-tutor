@@ -1,7 +1,13 @@
 import { library, entries, hints, example, confirm } from '../src/edition/lookup.mjs'
 import { readingSelection, guide, contrast } from '../src/edition/reading-guide.mjs'
 
+import {textCards,core} from '../src/edition/catalog.mjs'
+
 const report = {
+  searchableTeachingCards:core.length,
+  originalOccurrences:textCards.filter(c=>!c.id.startsWith('sample:')).reduce((n,c)=>n+c.refs.length,0),
+  sampleOccurrences:textCards.filter(c=>c.id.startsWith('sample:')).reduce((n,c)=>n+c.refs.length,0),
+  relatedPairs:textCards.reduce((n,c)=>n+(c.links?.length??0),0)/2,
   articles: library.length,
   paragraphs: 0,
   guided: 0,

@@ -7,6 +7,11 @@ export default defineConfig({
     name: 'chidoku-local-practice',
     async configureServer(server) {
       if(server.config.server.port!==4195) return
+      const local = './scripts/local-lexicon.mjs'
+      const {localLexicon}=await import(new URL(local,import.meta.url).href)
+      const folder=loadEnv(server.config.mode,server.config.root,'CHIDOKU_')
+      const base=folder.CHIDOKU_MODEL_DIR || server.config.root
+      server.middlewares.use(localLexicon(folder.CHIDOKU_DICTIONARY || base+'/../local-data/n2-demo/standard-v1.sqlite3'))
       const entry = './scripts/edition-ai.mjs'
       const {editionAI} = await import(new URL(entry, import.meta.url).href)
       const {mode,root} = server.config

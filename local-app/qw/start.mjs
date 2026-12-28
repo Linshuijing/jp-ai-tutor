@@ -6,7 +6,7 @@ import * as chidokuAuth from "./server/auth.mjs";
 import { getPublicModelConfig, getRuntimeModelConfig, saveModelConfig, testModelConfig, ModelConfigError } from "./server/model-config.mjs";
 import { sendJson, sendText, redirect, isSameOrigin, isJsonRequest, readJsonBody, clientError, clientIp, createLimiter } from "./server/http.mjs";
 
-import { targets, exercise, valid } from "./practice.mjs";
+import { targets, exercise, valid, tutorInput } from "./practice.mjs";
 // ===== Chidoku personal server · QW Pages adapted =====
 if (!secretsLoaded) {
   throw Error("缺少 server-secrets.json（需要 encKey 与 setupTokenSha256），请恢复原站服务端机密文件");
@@ -81,7 +81,8 @@ function createPracticeHandler() {
       let body;
       try {
         body = JSON.parse(Buffer.concat(chunks).toString());
-        if (body.action !== "ping") {
+        if(body.action==="tutor") tutorInput(body);
+        else if (body.action !== "ping") {
           targets(body.ids);
           if (
             !(body.action === "translate" && valid(body.text, 1200) && valid(body.answer, 2400)) &&

@@ -44,7 +44,7 @@ function startMock(expectedKey) {
     res.end(
       JSON.stringify({
         id: "mock",
-        choices: [{ index: 0, message: { role: "assistant", content: '{"ok":true}' } }],
+        choices: [{ index: 0, message: { role: "assistant", content: body?.messages?.[0]?.content?.includes("仅使用本段语境") ? JSON.stringify({answer:"指车站。",quote:"駅"}) : '{"ok":true}' } }],
       })
     );
   });
@@ -382,6 +382,17 @@ test("知読 Chidoku v1.1 服务端安全与配置流程", async (t) => {
     assert.equal(mock.requests.at(-1).body.model, "mock-model-v2");
     assert.equal(mock.requests.at(-1).authorization, "Bearer test-key-123");
 
+    const tutorBody = {action:'tutor', articleId:'rain', articleVersion:'1',
+      raw:[{p:0,start:0,end:1,quote:'駅'}], question:'什么意思？', history:[]}
+    const askTutor = body => fetch(origin+'/api/edition-practice', {
+      method:'POST',headers:originHeaders(origin,{Cookie:cookie}), body:JSON.stringify(body)
+    })
+    const explanation=await askTutor(tutorBody)
+    assert.equal(explanation.status,200)
+    assert.deepEqual(await explanation.json(),{answer:'指车站。',quote:'駅'})
+    const prior=mock.requests.length
+    assert.equal((await askTutor({...tutorBody,articleId:'n2-58'})).status,400)
+    assert.equal(mock.requests.length,prior)
     const before = mock2.requests.length;
     const crossOrigin = await fetch(origin + "/api/settings/model", {
       method: "PUT",

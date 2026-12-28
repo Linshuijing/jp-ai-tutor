@@ -1,6 +1,8 @@
 import { validateAnchor } from '../../prototypes/r2/contracts/validate.mjs'
 import { hints, usage, inspect, library } from './lookup.mjs'
 
+import { nearby,contextNote } from './catalog.mjs'
+
 // Notes are tied to the original paragraph order and article version.
 const notes = {
   'rain@1': [
@@ -90,6 +92,17 @@ export function readingSelection(article, p, start, end) {
   const terminal = /[。！？]$/u.test(quote) || end === text.length || /[。！？]/u.test(text[end])
   if (!full && !(boundary && terminal && quote.length >= 6)) {
     const result = inspect(article, p, start, end)
+    const hits=nearby(article,p,start,end)
+    const exact=hits.find(h=>h.span.start===start&&h.span.end===end)
+    // An explicitly selected word wins over a wider construction. Preserve the latter as a choice.
+    if(exact && result.target && !result.expanded.some(s=>s.start===start&&s.end===end))
+      return contextNote(exact,result.raw)
+    if(!result.target && !result.gloss && result.status!=='ambiguous'){
+      const hit=exact??hits.find(h=>h.span.start<=start&&h.span.end>=end && (h.card.kind!=='语法'||!article.rows||end-start>=2||h.span.end-h.span.start<=6))
+      if(hit)return contextNote(hit,result.raw)
+    }
+    if(!result.target&&!result.gloss&&!article.rows&&exact&&result.status==='ambiguous')
+      return {...contextNote(exact,result.raw),status:'ambiguous',candidates:result.candidates}
     if (result.target || result.gloss || result.status !== 'ambiguous') return result
     const row = article.rows?.[p]
     const matches = row?.words.filter(

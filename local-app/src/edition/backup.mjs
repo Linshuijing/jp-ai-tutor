@@ -1,3 +1,4 @@
+import {nearby} from './catalog.mjs'
 import { readingSelection } from './reading-guide.mjs'
 import { empty, rebuild } from './study.mjs'
 import { anchorKey, book, confirm, usage } from './lookup.mjs'
@@ -46,7 +47,9 @@ function validate(data) {
     const { p, start, end } = a.raw[0]
     const exactGuide =
       same(a.raw, a.expanded) && readingSelection(book(a.articleId), p, start, end).paragraphGuide
-    check(exactGuide || same(a.expanded, hit.expanded ?? hit.raw), '暂存原句与本机文章不一致')
+    const contextual = nearby(book(a.articleId),p,start,end).some(({span})=>
+        span.start<=start && span.end>=end && same([span],a.expanded))
+      check(contextual || exactGuide || same(a.expanded, hit.expanded ?? hit.raw), '暂存原句与本机文章不一致')
   }
   const revisions = new Map()
   for (const row of data.rows) {

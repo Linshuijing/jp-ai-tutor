@@ -1,4 +1,6 @@
-import { guide, contrast, readingSelection, searchGloss } from './reading-guide.mjs'
+import { Dictionary, ReadingLinks, Tutor } from './Library.jsx'
+import { nearby,contextNote } from './catalog.mjs'
+import { guide, contrast, readingSelection } from './reading-guide.mjs'
 import { Practice } from './Practice.jsx'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -7,10 +9,8 @@ import {
   entries,
   book,
   usage,
-  groups,
   family,
   example,
-  examples,
   inspect,
   hints,
   confirm,
@@ -169,9 +169,6 @@ function Guide({ article, focus, ctx }) {
   const { p, start, end, quote: selected } = focus.raw[0]
   const { structure, points, translation } = guide(article, p, start, end)
   const saved = ctx.data.clips.some((x) => anchorKey(x) === anchorKey(focus))
-  const row = article.rows?.[p]
-  const words =
-    row?.words.filter((w) => w.entry && w.start - row.start < end && w.end - row.start > start) ?? []
   return (
     <>
       <div className="between">
@@ -207,16 +204,6 @@ function Guide({ article, focus, ctx }) {
           ))}
         </div>
       )}
-      {!!words.length && (
-        <details>
-          <summary>原有词注 · {words.length} 处</summary>
-          {words.map((w, i) => (
-            <p key={i}>
-              <b lang="ja">{w.text}</b>　{w.entry.reading}　{w.entry.meaning}
-            </p>
-          ))}
-        </details>
-      )}
     </>
   )
 }
@@ -240,7 +227,7 @@ function Detail({ focus, ctx }) {
     return (
       <>
         <small>
-          {gloss ? '原有标注 · 未绑定义项' : focus.candidates.length ? '需要更多语境' : '暂无对应标注'}
+          {gloss ? '篇内词注 · 仅供本句参考' : focus.candidates.length ? '需要更多语境' : '暂无对应标注'}
         </small>
         <h2 lang="ja">{gloss?.lemma || focus.raw[0].quote}</h2>
         {gloss && (
@@ -480,7 +467,7 @@ function Reader({ ctx, article, focus, choose }) {
             {!!article.questions?.length && <button onClick={() => ctx.move(4)}>去练习目录</button>}
           </div>
           <div className="pages" style={{ '--size': size + 'px' }}>
-            {mode !== '原文' && <div className="tip">点击或划选日文查用法　·　{points.length} 处重点</div>}
+            {mode !== '原文' && <div className="tip">点击或划选查词　·　{points.length} 处重点　·　段末可逐词读解</div>}
             {article.snapshot.paragraphs.map((t, p) => (
               <section className="passage" key={p} id={'para-' + p}>
                 <small>{String(p + 1).padStart(2, '0')}</small>
@@ -495,7 +482,7 @@ function Reader({ ctx, article, focus, choose }) {
                 {mode === '双语' && <div className="zh">{article.translations[p]}</div>}
                 {mode !== '原文' && (
                   <button className="textBtn" onClick={() => pickRange({ p, a: 0, b: t.length })}>
-                    查看第 {p + 1} 段句解
+                    第 {p + 1} 段 · 句解与逐词标注
                   </button>
                 )}
               </section>
@@ -527,6 +514,10 @@ function Reader({ ctx, article, focus, choose }) {
         {mode !== '原文' && (
           <aside id="detail" className="card">
             <Detail key={JSON.stringify(focus?.raw)} {...{ focus, ctx }} />
+            {focus && <>
+              <Tutor key={JSON.stringify([focus.articleId,focus.raw])} {...{article,focus}}/>
+              <ReadingLinks {...{article,focus,ctx}}/>
+            </>}
             {focus && (
               <button
                 className="return"
@@ -540,134 +531,6 @@ function Reader({ ctx, article, focus, choose }) {
           </aside>
         )}
       </div>
-    </>
-  )
-}
-
-function GlossResults({ results, ctx, alone }) {
-  const [limit, expand] = useState(8)
-  if (!results.length) return null
-  return (
-    <details className="card" open={alone || undefined}>
-      <summary>N2 原文词注 · {results.length} 处</summary>
-      <small>按原句分别列出。点选回到原文，只有确认用法后才能加入复习。</small>
-      {results.slice(0, limit).map(({ anchor, title, entry }, i) => (
-        <button className="source" key={i} onClick={() => ctx.jump(anchor)}>
-          <small>
-            {title} · 第 {anchor.raw[0].p + 1} 段　{entry.text}（{entry.reading}）　{entry.meaning} ↗
-          </small>
-          <Sentence source={anchor} />
-        </button>
-      ))}
-      {limit < results.length && <button onClick={() => expand(limit + 12)}>查看更多出处</button>}
-    </details>
-  )
-}
-
-function Dictionary({ ctx, initial }) {
-  const [q, search] = useState(''),
-    [group, filter] = useState(''),
-    [id, choose] = useState(initial || 'D2')
-  const norm = (s) => s.normalize('NFKC').toLowerCase().trim()
-  const hits = entries.filter(
-    (u) =>
-      (!group || family(tabId(u)) === group) &&
-      norm(
-        [
-          u.lemma,
-          u.reading,
-          u.meaningZh,
-          u.formation,
-          ...examples.filter((x) => tabId(x) === tabId(u)).map(quote),
-        ].join(' ')
-      ).includes(norm(q))
-  )
-  const glossResults = useMemo(() => (group ? [] : searchGloss(q)), [q, group])
-  const selected = hits.find((u) => tabId(u) === id) ?? hits[0]
-  const active = selected && tabId(selected)
-  return (
-    <>
-      <h1>知识库</h1>
-      <p>
-        {Object.keys(groups).length} 组表达 · {entries.length} 个用法　
-        <small>本地规则验证，释义待人工复核</small>
-      </p>
-      <div className="tools">
-        <input
-          type="search"
-          placeholder="查日文、读音或中文释义"
-          aria-label="搜索用法"
-          value={q}
-          onChange={(e) => search(e.target.value)}
-        />
-        <select value={group} aria-label="按表达筛选" onChange={(e) => filter(e.target.value)}>
-          <option value="">全部表达</option>
-          {Object.entries(groups).map(([k, g]) => (
-            <option value={k} key={k}>
-              {g}
-            </option>
-          ))}
-        </select>
-      </div>
-      <GlossResults key={q + group} results={glossResults} ctx={ctx} alone={!selected} />
-      {selected ? (
-        <div className="spread">
-          <div className="card list">
-            {hits.map((u) => (
-              <button
-                className="row"
-                key={tabId(u)}
-                aria-pressed={active === tabId(u)}
-                onClick={() => {
-                  choose(tabId(u))
-                  showPanel()
-                }}
-              >
-                <b lang="ja">{u.lemma}</b>
-                <small>{u.reading}</small>
-                <span>{u.meaningZh}</span>
-                {ctx.cards.some((c) => c.id === tabId(u)) && <Icon name="收藏" />}
-              </button>
-            ))}
-          </div>
-          <aside className="card" id="detail" key={active}>
-            <Detail
-              ctx={{
-                ...ctx,
-                learn: (id) => {
-                  choose(id)
-                  search('')
-                  filter('')
-                  showPanel()
-                },
-              }}
-              focus={example(active)}
-            />
-            <div className="links">
-              <small>回到原创例句</small>
-              {examples
-                .filter((x) => tabId(x) === active)
-                .map((x) => (
-                  <button key={anchorKey(x)} onClick={() => ctx.jump(x)}>
-                    {book(x.articleId).title} · {x.raw[0].p + 1} ↗
-                  </button>
-                ))}
-            </div>
-          </aside>
-        </div>
-      ) : glossResults.length ? null : (
-        <div className="card">
-          没有匹配的用法。
-          <button
-            onClick={() => {
-              search('')
-              filter('')
-            }}
-          >
-            清除筛选
-          </button>
-        </div>
-      )}
     </>
   )
 }
@@ -1110,13 +973,13 @@ function App() {
   useEffect(() => {
     function route() {
       const a = book(location.hash.slice(1))
-      setTab(location.hash === '#practice' ? 4 : 0)
+      setTab(location.hash === '#practice' ? 4 : location.hash==='#library'?1:0)
       if (a) choose(a)
     }
     window.addEventListener('hashchange', route)
     return () => window.removeEventListener('hashchange', route)
   }, [])
-  const [tab, setTab] = useState(location.hash === '#practice' ? 4 : 0),
+  const [tab, setTab] = useState(location.hash === '#practice' ? 4 : location.hash==='#library'?1:0),
     [article, chooseBook] = useState(initialBook),
     [focus, setFocus] = useState(() =>
       initialBook === library[0] ? defaultHit : (hints(initialBook)[0] ?? null)
@@ -1177,7 +1040,7 @@ function App() {
     }
   }
   function move(t) {
-    history.replaceState(null, '', location.pathname + location.search + (t === 4 ? '#practice' : ''))
+    history.replaceState(null, '', location.pathname + location.search + (t === 4 ? '#practice' : t===1?'#library':''))
     setTab(t)
     setCurrent(null)
     window.scrollTo(0, 0)
@@ -1192,7 +1055,9 @@ function App() {
     try {
       const replayed = confirm(a)
       const { p, start, end } = a.raw[0]
-      const hit = replayed.target && !a.readingClip ? replayed : readingSelection(book(a.articleId), p, start, end)
+      const note=(a.cardId||a.readingClip)&&nearby(book(a.articleId),p,start,end).find(h=>
+        (!a.cardId||h.card.id===a.cardId)&&a.expanded.length===1&&h.span.start===a.expanded[0].start&&h.span.end===a.expanded[0].end)
+      const hit = note ? contextNote(note,a.raw) : replayed.target && !a.readingClip ? replayed : readingSelection(book(a.articleId), p, start, end)
       move(0)
       history.replaceState(null, '', location.pathname + location.search + '#' + a.articleId)
       chooseBook(book(a.articleId))
@@ -1258,7 +1123,7 @@ function App() {
         {tab === 0 ? (
           <Reader {...{ article, focus, ctx, choose }} />
         ) : tab === 1 ? (
-          <Dictionary ctx={ctx} initial={current} />
+          <Dictionary ctx={ctx} initial={current} {...{Detail,Sentence,showPanel}} />
         ) : tab === 2 ? (
           <Saved ctx={ctx} />
         ) : tab === 3 ? (

@@ -1,7 +1,10 @@
 import { targets, parseGenerated, verifyLesson } from '../src/edition/practice.mjs'
 
+import {tutor,tutorInput} from '../src/edition/tutor.mjs'
+export {tutorInput}
 export const valid = (x, n) => typeof x === 'string' && x.trim() && x.length <= n
 export async function exercise(body, ask) {
+  if(body.action==='tutor')return tutor(body,ask)
   const goals = targets(body.ids)
   if (body.action === 'translate') {
     if (!valid(body.text, 1200) || !valid(body.answer, 2400)) throw Error('译文无效')
@@ -86,7 +89,8 @@ export function editionAI(env, origin = 'http://127.0.0.1:4195') {
       let body
       try {
         body = JSON.parse(Buffer.concat(chunks).toString())
-        if (body.action !== 'ping') {
+        if(body.action==='tutor')tutorInput(body)
+        else if (body.action !== 'ping') {
           targets(body.ids)
           if (
             !(body.action === 'translate' && valid(body.text, 1200) && valid(body.answer, 2400)) &&

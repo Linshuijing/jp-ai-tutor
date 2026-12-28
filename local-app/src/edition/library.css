@@ -1,0 +1,106 @@
+.lexicon .tools select {
+  flex: 0 1 148px;
+  min-width: 0;
+}
+.lexicon .tools input {
+  min-width: min(100%, 240px);
+}
+.lexicon .spread {
+  grid-template-columns: minmax(0, 1fr) minmax(330px, 1.05fr);
+}
+.lexicon .row,
+.wordline {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  text-align: left;
+  align-items: start;
+  gap: 14px;
+  overflow-wrap: anywhere;
+  padding: 14px 12px;
+}
+.lexicon .row small,
+.wordline small {
+  display: block;
+  font: 13px/1.6 system-ui;
+  color: var(--sub);
+  margin-top: 4px;
+}
+.lexicon .row[aria-pressed='true'],
+.wordline[aria-pressed='true'] {
+  box-shadow: inset 3px 0 var(--pine);
+}
+.lexicon .list {
+  max-height: calc(100dvh - 40px);
+  overflow: auto;
+}
+.lexicon ol {
+  padding-left: 1.5em;
+}
+.lexicon li::marker {
+  color: var(--sub);
+}
+.lexicon .pending {
+  color: #80421b;
+  font-size: 14px;
+}
+.related,
+.citations,
+.readingLinks {
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
+  padding-top: 14px;
+}
+.related button,
+.formRows button,
+.wordline {
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+}
+.wordline [lang='ja'],
+.formRows b {
+  font: 18px/1.6 var(--serif);
+}
+.citations > div {
+  padding-bottom: 14px;
+}
+.readingLinks > button,
+.tutor form button {
+  margin: 3px 4px 5px 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.tutor p {
+  white-space: pre-wrap;
+}
+.tutor form {
+  margin-top: 12px;
+}
+.tutor textarea {
+  margin-top: 8px;
+  min-height: 88px;
+}
+.tutor form button[type='button'] {
+  font-size: 13px;
+  padding: 5px 9px;
+}
+@media (max-width: 830px) {
+  .lexicon .tools select {
+    flex: 1 1 38%;
+  }
+  .lexicon .tools input {
+    flex-basis: 100%;
+  }
+  .lexicon .list {
+    max-height: 43dvh;
+  }
+  .lexicon .row {
+    padding: 12px 8px;
+  }
+  .lexicon .row small {
+    display: block;
+  }
+}
