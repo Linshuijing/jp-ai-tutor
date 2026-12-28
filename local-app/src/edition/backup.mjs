@@ -1,3 +1,4 @@
+import { readingSelection } from './reading-guide.mjs'
 import { empty, rebuild } from './study.mjs'
 import { anchorKey, book, confirm, usage } from './lookup.mjs'
 import { isDeepStrictEqual as same } from './equal.mjs'
@@ -41,7 +42,11 @@ function validate(data) {
   }
   for (const a of data.clips) {
     const hit = confirm(a)
-    check(same(a.expanded, hit.expanded ?? hit.raw), '暂存原句与本机文章不一致')
+    // A sentence clip can retain the exact user range even when the legacy resolver picks a word.
+    const { p, start, end } = a.raw[0]
+    const exactGuide =
+      same(a.raw, a.expanded) && readingSelection(book(a.articleId), p, start, end).paragraphGuide
+    check(exactGuide || same(a.expanded, hit.expanded ?? hit.raw), '暂存原句与本机文章不一致')
   }
   const revisions = new Map()
   for (const row of data.rows) {

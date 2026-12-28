@@ -1,3 +1,4 @@
+import { guide, contrast, readingSelection, searchGloss } from './reading-guide.mjs'
 import { Practice } from './Practice.jsx'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -66,10 +67,7 @@ function Sentence({ source, mask = false }) {
   let cursor = 0
   const parts = []
   for (const x of ranges) {
-    parts.push(
-      text.slice(cursor, x.start - offset),
-      <mark key={x.start}>{mask ? '　　' : x.quote}</mark>
-    )
+    parts.push(text.slice(cursor, x.start - offset), <mark key={x.start}>{mask ? '　　' : x.quote}</mark>)
     cursor = x.end - offset
   }
   return (
@@ -167,6 +165,62 @@ function Paragraph({ p, article, focus, visible, onPick, points }) {
   )
 }
 
+function Guide({ article, focus, ctx }) {
+  const { p, start, end, quote: selected } = focus.raw[0]
+  const { structure, points, translation } = guide(article, p, start, end)
+  const saved = ctx.data.clips.some((x) => anchorKey(x) === anchorKey(focus))
+  const row = article.rows?.[p]
+  const words =
+    row?.words.filter((w) => w.entry && w.start - row.start < end && w.end - row.start > start) ?? []
+  return (
+    <>
+      <div className="between">
+        <small>第 {p + 1} 段 · 句解</small>
+        <button
+          disabled={!ctx.ready}
+          onClick={() =>
+            ctx.save(
+              { type: 'clip', result: focus },
+              saved ? '已移出暂存' : '已暂存，仅保存选区，不改变复习计划'
+            )
+          }
+        >
+          {saved ? '取消暂存' : '暂存选区'}
+        </button>
+      </div>
+      <blockquote lang="ja">{selected}</blockquote>
+      <h3>整段译文</h3>
+      <p>{translation}</p>
+      {structure && (
+        <>
+          <h3>句子结构</h3>
+          <p>{structure}</p>
+        </>
+      )}
+      {!!points.length && (
+        <div className="compare">
+          <small>选区内的用法 · 选中后可单独收藏</small>
+          {points.map((hit) => (
+            <button key={anchorKey(hit) + tabId(hit)} onClick={() => ctx.pick(hit)}>
+              {quote(hit)}　{usage(tabId(hit)).meaningZh} ↗
+            </button>
+          ))}
+        </div>
+      )}
+      {!!words.length && (
+        <details>
+          <summary>原有词注 · {words.length} 处</summary>
+          {words.map((w, i) => (
+            <p key={i}>
+              <b lang="ja">{w.text}</b>　{w.entry.reading}　{w.entry.meaning}
+            </p>
+          ))}
+        </details>
+      )}
+    </>
+  )
+}
+
 function Detail({ focus, ctx }) {
   const { data, save, move, pick, ready } = ctx
   if (!focus)
@@ -178,6 +232,7 @@ function Detail({ focus, ctx }) {
     )
   const article = book(focus.articleId),
     p = focus.raw[0].p
+  if (focus.paragraphGuide) return <Guide {...{ article, focus, ctx }} />
   if (!focus.target) {
     const gloss = focus.gloss
     const a = { ...focus, expanded: focus.expanded ?? focus.raw }
@@ -201,6 +256,7 @@ function Detail({ focus, ctx }) {
             </div>
           </>
         )}
+        {gloss && !!focus.candidates.length && <small>其他候选尚未确认，不加入复习</small>}
         {focus.candidates.map((c, i) => (
           <div className="option" key={i}>
             <b>{c.lemma}</b>
@@ -239,12 +295,17 @@ function Detail({ focus, ctx }) {
     c = focus.candidates[0]
   const f = data.favorites.find((x) => x.active && tabId(x) === id)
   const exists = f?.sources.some((x) => anchorKey(x) === anchorKey(focus))
-  const related = entries.filter((x) => (family(id) === 'H' ? x.target.entryId===entry.target.entryId : family(tabId(x)) === family(id)) && tabId(x) !== id)
+  const comparison = contrast(id)
+  const related = entries.filter(
+    (x) =>
+      (family(id) === 'H' ? x.target.entryId === entry.target.entryId : family(tabId(x)) === family(id)) &&
+      tabId(x) !== id
+  )
   return (
     <>
       <div className="between">
         <small>本句用法 · {c.pos}</small>
-        <span className="tag">{focus.annotated?'篇章标注':'规则匹配'}</span>
+        <span className="tag">{focus.annotated ? '篇章标注' : '规则匹配'}</span>
       </div>
       <h2 lang="ja">{entry.lemma}</h2>
       <div className="kana">{entry.reading}</div>
@@ -266,10 +327,7 @@ function Detail({ focus, ctx }) {
         onClick={() =>
           exists
             ? move(2)
-            : save(
-                { type: 'save', result: focus },
-                f ? '已补充出处，保留原排期' : '已加入收藏和复习队列'
-              )
+            : save({ type: 'save', result: focus }, f ? '已补充出处，保留原排期' : '已加入收藏和复习队列')
         }
       >
         <Icon name="收藏" />
@@ -300,7 +358,24 @@ function Detail({ focus, ctx }) {
           {article.title} · 第 {p + 1} 段 · v{focus.articleVersion} · {id}
         </small>
       </details>
-      {!!related.length && (
+      {comparison && (
+        <details>
+          <summary>易混辨析 · 对照例句</summary>
+          <p>{comparison.explanation}</p>
+          {comparison.entries.map((u) => {
+            const hit = example(tabId(u))
+            return (
+              <button className="source" key={tabId(u)} onClick={() => ctx.jump(hit)}>
+                <small>
+                  {u.lemma}　{u.meaningZh} ↗
+                </small>
+                <Sentence source={hit} />
+              </button>
+            )
+          })}
+        </details>
+      )}
+      {!comparison && !!related.length && (
         <div className="compare">
           <small>相关用法</small>
           {related.map((x) => (
@@ -340,7 +415,7 @@ function Reader({ ctx, article, focus, choose }) {
     if (!range) return ctx.say('请在同一段中划选')
     const { p, a, b } = range
     try {
-      ctx.pick(inspect(article, p, a, b))
+      ctx.pick(readingSelection(article, p, a, b))
     } catch {
       ctx.say('选区不完整，请重新划选')
     }
@@ -397,16 +472,15 @@ function Reader({ ctx, article, focus, choose }) {
         <article>
           <div className="hero">
             <small>
-              {article.source ?? (article.rows ? 'N2 阅读样本' : '知読原创')}　/　{article.snapshot.paragraphs.length} 段
+              {article.source ?? (article.rows ? 'N2 阅读样本' : '知読原创')}　/　
+              {article.snapshot.paragraphs.length} 段
             </small>
             <h1 lang="ja">{article.title}</h1>
             <span>{article.zh}</span>
-            {!!article.questions?.length && <button onClick={()=>ctx.move(4)}>去练习目录</button>}
+            {!!article.questions?.length && <button onClick={() => ctx.move(4)}>去练习目录</button>}
           </div>
           <div className="pages" style={{ '--size': size + 'px' }}>
-            {mode !== '原文' && (
-              <div className="tip">点击或划选日文查用法　·　{points.length} 处重点</div>
-            )}
+            {mode !== '原文' && <div className="tip">点击或划选日文查用法　·　{points.length} 处重点</div>}
             {article.snapshot.paragraphs.map((t, p) => (
               <section className="passage" key={p} id={'para-' + p}>
                 <small>{String(p + 1).padStart(2, '0')}</small>
@@ -419,11 +493,10 @@ function Reader({ ctx, article, focus, choose }) {
                   }}
                 />
                 {mode === '双语' && <div className="zh">{article.translations[p]}</div>}
-                {mode !== '原文' && article.rows && (
-                  <details>
-                    <summary>句解</summary>
-                    {article.rows[p].structure}
-                  </details>
+                {mode !== '原文' && (
+                  <button className="textBtn" onClick={() => pickRange({ p, a: 0, b: t.length })}>
+                    查看第 {p + 1} 段句解
+                  </button>
                 )}
               </section>
             ))}
@@ -455,7 +528,12 @@ function Reader({ ctx, article, focus, choose }) {
           <aside id="detail" className="card">
             <Detail key={JSON.stringify(focus?.raw)} {...{ focus, ctx }} />
             {focus && (
-              <button className="return" onClick={() => ctx.jump(focus)}>
+              <button
+                className="return"
+                onClick={() =>
+                  document.getElementById('para-' + focus.raw[0].p)?.scrollIntoView({ block: 'center' })
+                }
+              >
                 ↑ 返回第 {focus.raw[0].p + 1} 段
               </button>
             )}
@@ -463,6 +541,26 @@ function Reader({ ctx, article, focus, choose }) {
         )}
       </div>
     </>
+  )
+}
+
+function GlossResults({ results, ctx, alone }) {
+  const [limit, expand] = useState(8)
+  if (!results.length) return null
+  return (
+    <details className="card" open={alone || undefined}>
+      <summary>N2 原文词注 · {results.length} 处</summary>
+      <small>按原句分别列出。点选回到原文，只有确认用法后才能加入复习。</small>
+      {results.slice(0, limit).map(({ anchor, title, entry }, i) => (
+        <button className="source" key={i} onClick={() => ctx.jump(anchor)}>
+          <small>
+            {title} · 第 {anchor.raw[0].p + 1} 段　{entry.text}（{entry.reading}）　{entry.meaning} ↗
+          </small>
+          <Sentence source={anchor} />
+        </button>
+      ))}
+      {limit < results.length && <button onClick={() => expand(limit + 12)}>查看更多出处</button>}
+    </details>
   )
 }
 
@@ -484,13 +582,15 @@ function Dictionary({ ctx, initial }) {
         ].join(' ')
       ).includes(norm(q))
   )
+  const glossResults = useMemo(() => (group ? [] : searchGloss(q)), [q, group])
   const selected = hits.find((u) => tabId(u) === id) ?? hits[0]
   const active = selected && tabId(selected)
   return (
     <>
       <h1>知识库</h1>
       <p>
-        {Object.keys(groups).length} 组表达 · {entries.length} 个用法　<small>本地规则验证，释义待人工复核</small>
+        {Object.keys(groups).length} 组表达 · {entries.length} 个用法　
+        <small>本地规则验证，释义待人工复核</small>
       </p>
       <div className="tools">
         <input
@@ -509,6 +609,7 @@ function Dictionary({ ctx, initial }) {
           ))}
         </select>
       </div>
+      <GlossResults key={q + group} results={glossResults} ctx={ctx} alone={!selected} />
       {selected ? (
         <div className="spread">
           <div className="card list">
@@ -554,7 +655,7 @@ function Dictionary({ ctx, initial }) {
             </div>
           </aside>
         </div>
-      ) : (
+      ) : glossResults.length ? null : (
         <div className="card">
           没有匹配的用法。
           <button
@@ -672,13 +773,11 @@ function Saved({ ctx }) {
           {!data.clips.length && <p>还没有暂存的句子。</p>}
           {data.clips.map((a) => (
             <div key={anchorKey(a)} className="card saved">
-              <button className="source" onClick={() => ctx.jump(a)}>
+              <button className="source" onClick={() => ctx.jump({ ...a, readingClip: true })}>
                 <small>{book(a.articleId).title} ↗</small>
                 <Sentence source={a} />
               </button>
-              <button onClick={() => ctx.save({ type: 'clip', result: a }, '已移出暂存')}>
-                移出暂存
-              </button>
+              <button onClick={() => ctx.save({ type: 'clip', result: a }, '已移出暂存')}>移出暂存</button>
             </div>
           ))}
         </>
@@ -786,7 +885,10 @@ function Review({ ctx }) {
   const { queue, cards, built, now } = ctx
   return (
     <>
-      <div className="between"><h1>今日复习</h1><button onClick={()=>ctx.move(4)}>AI 语境阅读</button></div>
+      <div className="between">
+        <h1>今日复习</h1>
+        <button onClick={() => ctx.move(4)}>AI 语境阅读</button>
+      </div>
       <p>
         待复习 {queue.length} 项　·　已收藏 {cards.length} 项　·　FSRS 6
       </p>
@@ -1004,19 +1106,21 @@ function Backup({ ready, restored }) {
 }
 
 function App() {
-  const initialBook=book(location.hash.slice(1))??library[0]
-  useEffect(()=>{
-    function route(){
-      const a=book(location.hash.slice(1))
-      setTab(location.hash==='#practice'?4:0)
-      if(a)choose(a)
+  const initialBook = book(location.hash.slice(1)) ?? library[0]
+  useEffect(() => {
+    function route() {
+      const a = book(location.hash.slice(1))
+      setTab(location.hash === '#practice' ? 4 : 0)
+      if (a) choose(a)
     }
-    window.addEventListener('hashchange',route)
-    return ()=>window.removeEventListener('hashchange',route)
-  },[])
-  const [tab, setTab] = useState(location.hash==='#practice'?4:0),
+    window.addEventListener('hashchange', route)
+    return () => window.removeEventListener('hashchange', route)
+  }, [])
+  const [tab, setTab] = useState(location.hash === '#practice' ? 4 : 0),
     [article, chooseBook] = useState(initialBook),
-    [focus, setFocus] = useState(()=>initialBook===library[0]?defaultHit:hints(initialBook)[0]??null)
+    [focus, setFocus] = useState(() =>
+      initialBook === library[0] ? defaultHit : (hints(initialBook)[0] ?? null)
+    )
   const [current, setCurrent] = useState(null),
     [data, setData] = useState(empty),
     [now, tick] = useState(Date.now)
@@ -1073,21 +1177,24 @@ function App() {
     }
   }
   function move(t) {
-    history.replaceState(null,'',location.pathname+location.search+(t===4?'#practice':''))
+    history.replaceState(null, '', location.pathname + location.search + (t === 4 ? '#practice' : ''))
     setTab(t)
     setCurrent(null)
     window.scrollTo(0, 0)
   }
   function choose(a) {
-    history.replaceState(null,'',location.pathname+location.search+'#'+a.snapshot.articleId)
+    history.replaceState(null, '', location.pathname + location.search + '#' + a.snapshot.articleId)
     chooseBook(a)
     setFocus(hints(a)[0] ?? null)
     window.scrollTo(0, 0)
   }
   function jump(a) {
     try {
-      const hit = confirm(a)
+      const replayed = confirm(a)
+      const { p, start, end } = a.raw[0]
+      const hit = replayed.target && !a.readingClip ? replayed : readingSelection(book(a.articleId), p, start, end)
       move(0)
+      history.replaceState(null, '', location.pathname + location.search + '#' + a.articleId)
       chooseBook(book(a.articleId))
       setFocus(hit)
       requestAnimationFrame(() =>
@@ -1154,12 +1261,12 @@ function App() {
           <Dictionary ctx={ctx} initial={current} />
         ) : tab === 2 ? (
           <Saved ctx={ctx} />
+        ) : tab === 3 ? (
+          <Review ctx={ctx} />
         ) : (
-          tab === 3 ? <Review ctx={ctx} /> : <Practice ctx={ctx} />
+          <Practice ctx={ctx} />
         )}
-        <footer>
-          知読 · 第二版　/　记录仅保存在此浏览器，与原账户分开。清理网站数据会移除记录。
-        </footer>
+        <footer>知読 · 第二版　/　记录仅保存在此浏览器，与原账户分开。清理网站数据会移除记录。</footer>
       </main>
       {notice && <div role="status">{notice}</div>}
     </>
