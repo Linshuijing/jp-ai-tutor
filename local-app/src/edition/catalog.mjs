@@ -1,5 +1,5 @@
 import sample from '../n2/sample.json' with { type: 'json' }
-import { library, book, entries, examples, groups, family, hints } from './lookup.mjs'
+import { library, book, hints } from './lookup.mjs'
 import { annotations } from './annotations.mjs'
 import { validateAnchor } from '../../prototypes/r2/contracts/validate.mjs'
 
@@ -216,7 +216,7 @@ export function forms(card) {
     礼貌过去: m + 'ました',
     礼貌否定: m + 'ません',
     过去否定: n.slice(0, -1) + 'かった',
-    'ている形': te + 'いる',
+    ている形: te + 'いる',
   })
   if (!/动词|動詞|动[123]|\bv[15sk]/.test(tags)) return {}
   if (t === 'ある') return verb('あり', 'あって', 'ない', 'あれば')
@@ -259,16 +259,6 @@ export function forms(card) {
   )
 }
 
-export const lessons = entries.map((u) => ({
-  id: u.target.usageId,
-  kind: '重点用法',
-  title: u.lemma,
-  reads: [u.reading],
-  group: groups[family(u.target.usageId)],
-  senses: [u.meaningZh],
-  formation: u.formation,
-  refs: examples.filter((x) => x.target.usageId === u.target.usageId).map((anchor) => ({ anchor })),
-}))
 const classes = [
   ['助动词', /助動詞|助动词|aux-v/],
   ['助词', /助詞|助词|prt/],
@@ -307,13 +297,13 @@ export function indexCards(cards) {
       ...(card.senses ?? []),
       ...(card.pos ?? []),
       card.formation,
-      card.group,
+
       ...(card.patterns?.map((x) => x[2]) ?? []),
     ].map(normalize)
     return { card, names, variants, info, classes: wordClasses(card) }
   })
 }
-export const core = indexCards([...lessons, ...textCards])
+export const core = indexCards(textCards)
 export function findCards(index, query = '', kind = '', level = '', pos = '') {
   const key = normalize(query),
     buckets = [[], [], [], [], []]

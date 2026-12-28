@@ -1,3 +1,4 @@
+import { changeNotebook, validateNotebook } from './notebook.mjs'
 import { fsrs, createEmptyCard, FSRSVersion } from 'ts-fsrs'
 import { replay, memoryStatus } from '../../prototypes/r2/review/review.mjs'
 import { validateAnchor, validateApplyMemory } from '../../prototypes/r2/contracts/validate.mjs'
@@ -18,25 +19,23 @@ function schedule(previous, request) {
   const { card } = scheduler.next(
     previous?.native ?? createEmptyCard(now),
     now,
-    request.event.evidence.grade
+    request.event.evidence.grade,
   )
   return { native: card, dueMs: card.due.getTime() }
 }
 export function rebuild(data) {
+  validateNotebook(data)
   requireTrue(data.version === 1 && data.scheduler === FSRSVersion, '记录版本不一致，已保留原记录')
   const ids = new Set()
   for (const f of data.favorites) {
     const id = f.target.usageId
-    requireTrue(
-      !ids.has(id) && same(f.target, usage(id)?.target) && f.sources.length > 0,
-      '收藏身份异常'
-    )
+    requireTrue(!ids.has(id) && same(f.target, usage(id)?.target) && f.sources.length > 0, '收藏身份异常')
     ids.add(id)
     for (const a of f.sources) {
       const source = confirm(a)
       requireTrue(
         same(source.target, f.target) && same(source.expanded, a.expanded),
-        '原文已变化，暂停关联'
+        '原文已变化，暂停关联',
       )
     }
   }
@@ -47,7 +46,7 @@ export function rebuild(data) {
       ids.has(event.target.usageId) &&
         same(source.target, event.target) &&
         same(source.expanded, event.anchor.expanded),
-      '复习来源与义项不一致'
+      '复习来源与义项不一致',
     )
   }
   return replay({ ownerId, usages, snapshots, rows: data.rows, schedule })
@@ -68,7 +67,8 @@ export function plan(data, now) {
 }
 export function transition(data, action) {
   const next = structuredClone(data)
-  if (action.type === 'clip') {
+  if (['collect', 'editNote', 'discard'].includes(action.type)) changeNotebook(next, action)
+  else if (action.type === 'clip') {
     const a = ref({ ...action.result, expanded: action.result.expanded ?? action.result.raw })
     validateAnchor(a, book(a.articleId).snapshot)
     const key = anchorKey(a)
@@ -81,12 +81,19 @@ export function transition(data, action) {
       result.status === 'matched' &&
         same(result.target, action.result.target) &&
         same(result.expanded, action.result.expanded),
-      '未确认唯一义项，请重新划选'
+      '未确认唯一义项，请重新划选',
     )
     const a = ref(result)
     const f = next.favorites.find((x) => same(x.target, result.target))
-    if (!f) next.favorites.unshift({ target: result.target, sources: [a], active: true, note: '' })
-    else {
+    if (!f) {
+      const card = { target: result.target, sources: [a], active: true, note: '' }
+      if (action.fields) {
+        const { text, ...meta } = action.fields
+        card.note = text
+        card.meta = meta
+      }
+      next.favorites.unshift(card)
+    } else {
       f.active = true
       if (!f.sources.some((x) => anchorKey(x) === anchorKey(a))) f.sources.push(a)
     }
@@ -109,7 +116,7 @@ export function transition(data, action) {
             (!action.source || same(prior.event.anchor, action.source)) &&
             prior.expectedRevision === revision &&
             prior.event.occurredAtMs === at,
-          '重复评分冲突'
+          '重复评分冲突',
         )
         return data
       }

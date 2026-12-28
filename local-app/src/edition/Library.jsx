@@ -1,22 +1,12 @@
 import React, { useState, useEffect, useMemo, useDeferredValue } from 'react'
-import { core, filters, findCards, indexCards, forms, nearby, contextNote, normalize } from './catalog.mjs'
-import { book, example, hints, usage, groups } from './lookup.mjs'
+import { core, filters, findCards, forms, nearby, contextNote, normalize } from './catalog.mjs'
+import { Collect } from './Notebook.jsx'
+import { fromCard } from './notebook.mjs'
+import { book, hints, usage } from './lookup.mjs'
 import { tutorAllowed } from './tutor.mjs'
 import './library.css'
 
-let loading
-function loadIndex() {
-  return (loading ??= fetch('/api/local-lexicon', { headers: { 'X-Chidoku': 'library' } })
-    .then((r) => {
-      if (!r.ok) throw Error()
-      return r.json()
-    })
-    .then((rows) => core.concat(indexCards(rows)))
-    .catch((e) => {
-      loading = null
-      throw e
-    }))
-}
+import { loadIndex } from './load-index.mjs'
 function origin(c) {
   return c.id.startsWith('db:')
     ? '本地词典'
@@ -24,7 +14,7 @@ function origin(c) {
       ? 'N2 词注'
       : c.id.startsWith('text:') || c.id.startsWith('part:')
         ? '原创词注'
-        : '重点用法'
+        : '篇内词注'
 }
 function Forms({ card, onQuery }) {
   const items = Object.entries(forms(card))
@@ -73,66 +63,61 @@ function Sources({ card, ctx, Sentence }) {
   ) : null
 }
 
-function Card({ card, ctx, Detail, Sentence, select, query, index }) {
+function Card({ card, ctx, Sentence, select, query, index }) {
   const peers = useMemo(
     () => index.filter((x) => x.card.id !== card.id && normalize(x.card.title) === normalize(card.title)),
     [index, card],
   )
   return (
     <>
-      {card.kind === '重点用法' ? (
-        <Detail ctx={{ ...ctx, learn: select }} focus={example(card.id)} />
-      ) : (
-        <>
-          <small>
-            {origin(card)}　/　{card.kind}　{card.levels?.join('、')}
-          </small>
-          <h2 lang="ja">{card.title}</h2>
-          <div className="kana">
-            {card.reads?.join(' · ')} {card.acc?.join(' ')}
+      <small>
+        {origin(card)}　/　{card.kind}　{card.levels?.join('、')}
+      </small>
+      <h2 lang="ja">{card.title}</h2>
+      <div className="kana">
+        {card.reads?.join(' · ')} {card.acc?.join(' ')}
+      </div>
+      <p>{card.pos?.join(' · ')}</p>
+      {card.reason && <p className="pending">待核对 · {card.reason}</p>}
+      {card.patterns?.length ? (
+        card.patterns.map(([level, meaning, formation, ja, note], i) => (
+          <div className="explain" key={i}>
+            <small>{level}</small>
+            <h3>{meaning}</h3>
+            <p>{formation}</p>
+            <p lang="ja">{ja}</p>
+            {note && <small>{note}</small>}
           </div>
-          <p>{card.pos?.join(' · ')}</p>
-          {card.reason && <p className="pending">待核对 · {card.reason}</p>}
-          {card.patterns?.length ? (
-            card.patterns.map(([level, meaning, formation, ja, note], i) => (
-              <div className="explain" key={i}>
-                <small>{level}</small>
-                <h3>{meaning}</h3>
-                <p>{formation}</p>
-                <p lang="ja">{ja}</p>
-                {note && <small>{note}</small>}
-              </div>
-            ))
-          ) : card.senses?.length ? (
-            <ol>
-              {card.senses.map((s, i) => (
-                <li key={i}>{s}</li>
-              ))}
-            </ol>
-          ) : (
-            <p>暂无独立释义，请结合原句核对。</p>
-          )}
-          <Forms card={card} onQuery={query} />
-          {!!card.examples?.length && (
-            <details open={!card.patterns?.length}>
-              <summary>词典例句 · {card.examples.length}</summary>
-              {card.examples.map((x, i) => (
-                <p key={i} lang="ja">
-                  {Array.isArray(x) ? (
-                    <>
-                      {x[0]}
-                      <br />
-                      <small>{x[1]}</small>
-                    </>
-                  ) : (
-                    x
-                  )}
-                </p>
-              ))}
-            </details>
-          )}
-        </>
+        ))
+      ) : card.senses?.length ? (
+        <ol>
+          {card.senses.map((s, i) => (
+            <li key={i}>{s}</li>
+          ))}
+        </ol>
+      ) : (
+        <p>暂无独立释义，请结合原句核对。</p>
       )}
+      <Forms card={card} onQuery={query} />
+      {!!card.examples?.length && (
+        <details open={!card.patterns?.length}>
+          <summary>词典例句 · {card.examples.length}</summary>
+          {card.examples.map((x, i) => (
+            <p key={i} lang="ja">
+              {Array.isArray(x) ? (
+                <>
+                  {x[0]}
+                  <br />
+                  <small>{x[1]}</small>
+                </>
+              ) : (
+                x
+              )}
+            </p>
+          ))}
+        </details>
+      )}
+      <Collect ctx={ctx} item={fromCard(card)} />
       {!!card.links?.length && (
         <div className="related">
           <small>相关知识 · {card.links.length}</small>
@@ -160,16 +145,14 @@ function Card({ card, ctx, Detail, Sentence, select, query, index }) {
     </>
   )
 }
-export function Dictionary({ ctx, initial, Detail, Sentence, showPanel }) {
+export function Dictionary({ ctx, initial, Sentence, showPanel }) {
   const [index, setIndex] = useState(core),
     [failed, fail] = useState(false)
   const [q, search] = useState(initial?.query ?? ''),
     [kind, filter] = useState(''),
     [level, setLevel] = useState(''),
     [pos, setPos] = useState('')
-  const [id, choose] = useState(
-      typeof initial === 'object' ? (initial?.id ?? (initial?.query ? null : 'D2')) : initial,
-    ),
+  const [id, choose] = useState(typeof initial === 'object' ? (initial?.id ?? null) : initial),
     [limit, more] = useState(40)
   function load() {
     fail(false)
@@ -180,19 +163,33 @@ export function Dictionary({ ctx, initial, Detail, Sentence, showPanel }) {
   useEffect(() => {
     if (import.meta.env.DEV && location.host === '127.0.0.1:4195') load()
   }, [])
-  const [group, setGroup] = useState('')
+
+  const [source, setSource] = useState('')
   const term = useDeferredValue(q)
-  const hits = useMemo(
-    () => findCards(index, term, kind, level, pos).filter((x) => !group || x.group === group),
-    [index, term, kind, level, pos, group],
-  )
-  const active = hits.find((c) => c.id === id) ?? hits[0]
+  const hits = useMemo(() => {
+    const results = findCards(index, term, kind, level, pos)
+    if (source) return results.filter((c) => c.id.startsWith('db:') === (source === '词典'))
+    if (!term.trim() && index !== core)
+      return [
+        ...results.filter((c) => c.id.startsWith('db:')),
+        ...results.filter((c) => !c.id.startsWith('db:')),
+      ]
+    return results
+  }, [index, term, kind, level, pos, source])
+  const linked = !source && !!id && initial?.id === id && !kind && !pos && !level && q === initial?.query
+  const active =
+    hits.find((c) => c.id === id) ??
+    (linked ? index.find((x) => x.card.id === id)?.card : undefined) ??
+    hits[0]
+  const missingLink =
+    linked && (!import.meta.env.DEV || index !== core || failed) && !index.some((x) => x.card.id === id)
   const positions = filters
   function reset(value = '') {
     search(value)
     choose(null)
     filter('')
-    setGroup('')
+    setSource('')
+
     setPos('')
     setLevel('')
     more(40)
@@ -209,7 +206,7 @@ export function Dictionary({ ctx, initial, Detail, Sentence, showPanel }) {
       <h1>知识库</h1>
       <p>
         <small>
-          重点用法与篇内词注 {core.length} 条
+          篇内词注 {core.length} 条
           {index !== core
             ? '　/　本地词典 ' + (index.length - core.length).toLocaleString('zh-CN') + ' 条'
             : import.meta.env.DEV && location.host === '127.0.0.1:4195' && !failed
@@ -234,19 +231,34 @@ export function Dictionary({ ctx, initial, Detail, Sentence, showPanel }) {
             more(40)
           }}
         />
+        {index !== core && (
+          <select
+            aria-label="知识来源"
+            value={source}
+            onChange={(e) => {
+              setSource(e.target.value)
+              setLevel('')
+              more(40)
+            }}
+          >
+            <option value="">全部来源</option>
+            <option value="词典">本地词典</option>
+            <option value="篇内">篇内词注</option>
+          </select>
+        )}
         <select
           aria-label="按类别筛选"
           value={kind}
           onChange={(e) => {
             filter(e.target.value)
-            setGroup('')
+
             setLevel('')
             setPos('')
             more(40)
           }}
         >
           <option value="">全部类别</option>
-          {['重点用法', '词汇', '搭配', '语法', '活用'].map((x) => (
+          {['词汇', '搭配', '语法', '活用'].map((x) => (
             <option key={x}>{x}</option>
           ))}
         </select>
@@ -265,15 +277,7 @@ export function Dictionary({ ctx, initial, Detail, Sentence, showPanel }) {
             ))}
           </select>
         )}
-        {kind === '重点用法' && (
-          <select aria-label="按表达筛选" value={group} onChange={(e) => setGroup(e.target.value)}>
-            <option value="">全部表达</option>
-            {Object.values(groups).map((g) => (
-              <option key={g}>{g}</option>
-            ))}
-          </select>
-        )}
-        {index !== core && (!kind || ['语法', '词汇'].includes(kind)) && (
+        {index !== core && source !== '篇内' && (!kind || ['语法', '词汇'].includes(kind)) && (
           <select
             aria-label="按级别筛选"
             value={level}
@@ -290,12 +294,13 @@ export function Dictionary({ ctx, initial, Detail, Sentence, showPanel }) {
         )}
         <button onClick={() => reset()}>重置</button>
       </div>
+      {missingLink && <p>当前设备没有原关联条目，以下仅为搜索结果。</p>}
       <p aria-live="polite">
         <small>{hits.length} 条结果　按词头、原文词形、活用和释义排序</small>
       </p>
       {active ? (
         <div className="spread">
-          <div className="card list" key={term + kind + level + pos + group}>
+          <div className="card list" key={source + term + kind + level + pos}>
             {hits.slice(0, limit).map((c) => (
               <button
                 className="row"
@@ -321,7 +326,7 @@ export function Dictionary({ ctx, initial, Detail, Sentence, showPanel }) {
             {limit < hits.length && <button onClick={() => more(limit + 40)}>再看 40 条</button>}
           </div>
           <aside className="card" id="detail" key={active.id}>
-            <Card {...{ ctx, Detail, Sentence, select, index }} card={active} query={reset} />
+            <Card {...{ ctx, Sentence, select, index }} card={active} query={reset} />
           </aside>
         </div>
       ) : (
@@ -345,7 +350,7 @@ export function ReadingLinks({ article, focus, ctx }) {
   return (
     <div className="readingLinks">
       {!focus.paragraphGuide && (
-        <button onClick={() => ctx.learn({ id: focus.target?.usageId ?? exact?.card.id, query: title })}>
+        <button onClick={() => ctx.learn({ id: focus.target ? undefined : exact?.card.id, query: title })}>
           查知识库 · {title} ↗
         </button>
       )}
@@ -353,7 +358,7 @@ export function ReadingLinks({ article, focus, ctx }) {
       {!focus.paragraphGuide &&
         points.map((h) => (
           <button key={h.target.usageId + JSON.stringify(h.expanded)} onClick={() => ctx.pick(h)}>
-            重点 · {h.expanded.map((x) => x.quote).join('…')} ↗
+            关联表达 · {h.expanded.map((x) => x.quote).join('…')} ↗
           </button>
         ))}
       {!!hits.length && (

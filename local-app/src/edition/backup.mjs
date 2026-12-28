@@ -1,4 +1,4 @@
-import {nearby} from './catalog.mjs'
+import { nearby } from './catalog.mjs'
 import { readingSelection } from './reading-guide.mjs'
 import { empty, rebuild } from './study.mjs'
 import { anchorKey, book, confirm, usage } from './lookup.mjs'
@@ -22,21 +22,29 @@ function unique(list, key, message) {
 }
 const id = (f) => f.target.usageId
 function validate(data) {
-  shape(data, ['version', 'scheduler', 'favorites', 'clips', 'rows'])
+  shape(data, [
+    'version',
+    'scheduler',
+    'favorites',
+    'clips',
+    'rows',
+    ...(Object.hasOwn(data, 'notebook') ? ['notebook'] : []),
+  ])
+  if (Object.hasOwn(data, 'notebook')) check(Array.isArray(data.notebook))
   const current = empty()
   check(
     data.version === current.version && data.scheduler === current.scheduler,
-    '学习记录或 FSRS 版本不兼容'
+    '学习记录或 FSRS 版本不兼容',
   )
   unique(data.favorites, id, '备份中有重复的收藏')
   unique(data.clips, anchorKey, '备份中有重复的暂存原句')
   unique(data.rows, (r) => r.event.attemptId, '复习尝试编号重复')
   const favorites = new Map()
   for (const f of data.favorites) {
-    shape(f, ['target', 'sources', 'note', 'active'])
+    shape(f, ['target', 'sources', 'note', 'active', ...(Object.hasOwn(f, 'meta') ? ['meta'] : [])])
     check(
       typeof f.active === 'boolean' && typeof f.note === 'string' && f.note.length <= 2000,
-      '收藏状态或笔记异常'
+      '收藏状态或笔记异常',
     )
     unique(f.sources, anchorKey, '收藏出处重复')
     favorites.set(id(f), f)
@@ -47,9 +55,10 @@ function validate(data) {
     const { p, start, end } = a.raw[0]
     const exactGuide =
       same(a.raw, a.expanded) && readingSelection(book(a.articleId), p, start, end).paragraphGuide
-    const contextual = nearby(book(a.articleId),p,start,end).some(({span})=>
-        span.start<=start && span.end>=end && same([span],a.expanded))
-      check(contextual || exactGuide || same(a.expanded, hit.expanded ?? hit.raw), '暂存原句与本机文章不一致')
+    const contextual = nearby(book(a.articleId), p, start, end).some(
+      ({ span }) => span.start <= start && span.end >= end && same([span], a.expanded),
+    )
+    check(contextual || exactGuide || same(a.expanded, hit.expanded ?? hit.raw), '暂存原句与本机文章不一致')
   }
   const revisions = new Map()
   for (const row of data.rows) {
@@ -59,7 +68,7 @@ function validate(data) {
     const key = id(e)
     check(
       favorites.get(key)?.sources.some((a) => anchorKey(a) === anchorKey(e.anchor)),
-      '复习记录缺少对应的收藏出处'
+      '复习记录缺少对应的收藏出处',
     )
     check(row.expectedRevision === (revisions.get(key) ?? 0), '复习历史不连续')
     revisions.set(key, row.expectedRevision + 1)
@@ -77,7 +86,7 @@ async function checksum(payload) {
 function sizeCheck(text) {
   check(
     typeof text === 'string' && encoder.encode(text).length <= MAX_BYTES,
-    '请选择不超过 16 MB 的备份文件'
+    '请选择不超过 16 MB 的备份文件',
   )
 }
 export async function exportBackup(data) {
@@ -114,6 +123,7 @@ function appendDistinct(list, incoming) {
 }
 function counts(data) {
   return {
+    ...(data.notebook?.length ? { notebook: data.notebook.length } : {}),
     favorites: data.favorites.length,
     paused: data.favorites.filter((f) => !f.active).length,
     notes: data.favorites.filter((f) => f.note).length,
@@ -138,8 +148,21 @@ export function mergeBackup(current, incoming, expected) {
     const label = usage(id(f)).lemma + ' · ' + usage(id(f)).meaningZh
     check(local.active === f.active, label + ' 的收藏状态冲突')
     check(!local.note || !f.note || local.note === f.note, label + ' 有两份不同的笔记')
+    check(!local.meta || !f.meta || same(local.meta, f.meta), label + ' 的笔记分类或内容冲突')
+    if (f.meta && !local.meta) local.meta = structuredClone(f.meta)
     local.note ||= f.note
     appendDistinct(local.sources, f.sources)
+  }
+  const notes = new Map((merged.notebook ?? []).map((n) => [n.id, n]))
+  for (const n of incoming.notebook ?? []) {
+    const prior = notes.get(n.id)
+    if (!prior) (merged.notebook ??= []).push(structuredClone(n))
+    else {
+      const { sources, ...fields } = n
+      const { sources: localSources, ...localFields } = prior
+      check(same(fields, localFields), n.title + ' 有两份不同的笔记')
+      appendDistinct(localSources, sources)
+    }
   }
   appendDistinct(merged.clips, incoming.clips)
   const histories = new Map()

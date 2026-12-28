@@ -1,0 +1,134 @@
+.bookTabs {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  margin: 12px 0 20px;
+}
+.bookTabs button {
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  padding: 12px 16px;
+}
+.bookTabs button[aria-pressed='true'] {
+  border-color: var(--pine);
+  font-weight: 700;
+}
+.notebook .spread {
+  grid-template-columns: minmax(270px, 2fr) minmax(0, 3fr);
+}
+.notebook .list {
+  max-height: 74dvh;
+  overflow: auto;
+}
+.notebook .row {
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  gap: 3px;
+  overflow-wrap: anywhere;
+  padding: 14px;
+}
+.notebook .row small {
+  display: block;
+}
+.notebook .row b,
+.notebook .row span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.notePage p,
+.notePage h2 {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.notePage h2 {
+  font-size: clamp(23px, 3vw, 32px);
+  margin: 18px 0 8px;
+}
+.myMemo {
+  border-left: 3px solid var(--pine);
+  background: var(--jade);
+  padding: 12px 16px;
+  margin: 16px 0;
+}
+.myMemo p {
+  margin: 4px 0;
+}
+.noteRemove {
+  border-top: 1px solid var(--border);
+  margin-top: 24px;
+  padding-top: 16px;
+}
+.noteRemove button {
+  color: #884330;
+}
+.capture {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 8px 0;
+}
+.capture button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.noteEditor {
+  width: min(540px, 94vw);
+  max-height: 90dvh;
+  padding: 22px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--ink);
+  overflow: auto;
+}
+.noteEditor::backdrop {
+  background: #102d2b77;
+}
+.noteEditor input,
+.noteEditor textarea,
+.noteEditor select {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  margin: 4px 0 10px;
+  font-size: 16px;
+}
+.noteEditor label {
+  display: block;
+  color: var(--sub);
+  font-size: 14px;
+}
+.noteFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.indexPicker {
+  max-height: 220px;
+  overflow: auto;
+}
+.indexPicker button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  margin-bottom: 4px;
+}
+@media (max-width: 830px) {
+  .notebook .list {
+    max-height: 35dvh;
+  }
+  .bookTabs button {
+    padding: 8px;
+  }
+  .notebook .tools select {
+    flex: 1 1 120px;
+  }
+  .notebook .tools input {
+    flex: 1 1 180px;
+  }
+}

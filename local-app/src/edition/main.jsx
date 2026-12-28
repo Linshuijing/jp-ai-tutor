@@ -1,3 +1,5 @@
+import {Collect,Notebook} from './Notebook.jsx'
+import {fromSelection,listNotes} from './notebook.mjs'
 import { Dictionary, ReadingLinks, Tutor } from './Library.jsx'
 import { nearby,contextNote } from './catalog.mjs'
 import { guide, contrast, readingSelection } from './reading-guide.mjs'
@@ -22,7 +24,7 @@ import { transact } from './store.mjs'
 import { exportBackup, previewBackup, MAX_BYTES } from './backup.mjs'
 import './reading.css'
 
-const tabs = ['精读', '知识库', '收藏', '复习', '练习']
+const tabs = ['精读', '知识库', '笔记', '复习', '练习']
 const grades = ['忘了', '困难', '记得', '轻松']
 const date = (t) =>
   new Date(t).toLocaleString('zh-CN', {
@@ -40,7 +42,7 @@ function Icon({ name }) {
   const paths = {
     精读: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
     知识库: 'M4 4v16M9 4v16M14 5l5-1 3 15-5 1Z',
-    收藏: 'M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z',
+    笔记: 'M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z',
     练习: 'M4 3h16v18H4zM8 8h8M8 12h8M8 16h4',
     复习: 'M4 10a8 8 0 1 1 1 7M4 4v6h6m2-3v6l3 2',
   }
@@ -168,22 +170,12 @@ function Paragraph({ p, article, focus, visible, onPick, points }) {
 function Guide({ article, focus, ctx }) {
   const { p, start, end, quote: selected } = focus.raw[0]
   const { structure, points, translation } = guide(article, p, start, end)
-  const saved = ctx.data.clips.some((x) => anchorKey(x) === anchorKey(focus))
+
   return (
     <>
       <div className="between">
         <small>第 {p + 1} 段 · 句解</small>
-        <button
-          disabled={!ctx.ready}
-          onClick={() =>
-            ctx.save(
-              { type: 'clip', result: focus },
-              saved ? '已移出暂存' : '已暂存，仅保存选区，不改变复习计划'
-            )
-          }
-        >
-          {saved ? '取消暂存' : '暂存选区'}
-        </button>
+        <Collect ctx={ctx} item={fromSelection(focus)} />
       </div>
       <blockquote lang="ja">{selected}</blockquote>
       <h3>整段译文</h3>
@@ -209,7 +201,7 @@ function Guide({ article, focus, ctx }) {
 }
 
 function Detail({ focus, ctx }) {
-  const { data, save, move, pick, ready } = ctx
+  const { pick } = ctx
   if (!focus)
     return (
       <>
@@ -223,7 +215,7 @@ function Detail({ focus, ctx }) {
   if (!focus.target) {
     const gloss = focus.gloss
     const a = { ...focus, expanded: focus.expanded ?? focus.raw }
-    const saved = data.clips.some((x) => anchorKey(x) === anchorKey(a))
+
     return (
       <>
         <small>
@@ -266,22 +258,13 @@ function Detail({ focus, ctx }) {
           <Sentence source={a} />
         </blockquote>
         <p>{article.translations[p]}</p>
-        <button
-          disabled={!ready}
-          className="primary"
-          onClick={() => save({ type: 'clip', result: a }, saved ? '已移出暂存' : '已暂存原句')}
-        >
-          {saved ? '取消暂存' : '暂存原句'}
-        </button>
-        <p className="muted">暂存原句不参与复习。</p>
+        <Collect ctx={ctx} item={fromSelection(focus)} />
       </>
     )
   }
   const id = tabId(focus),
     entry = usage(id),
     c = focus.candidates[0]
-  const f = data.favorites.find((x) => x.active && tabId(x) === id)
-  const exists = f?.sources.some((x) => anchorKey(x) === anchorKey(focus))
   const comparison = contrast(id)
   const related = entries.filter(
     (x) =>
@@ -308,23 +291,7 @@ function Detail({ focus, ctx }) {
         <summary>对照本段译文</summary>
         <p>{article.translations[p]}</p>
       </details>
-      <button
-        disabled={!ready}
-        className="primary"
-        onClick={() =>
-          exists
-            ? move(2)
-            : save({ type: 'save', result: focus }, f ? '已补充出处，保留原排期' : '已加入收藏和复习队列')
-        }
-      >
-        <Icon name="收藏" />
-        {exists ? '已收藏 · 去查看' : f ? '补充这处例句' : '收藏并加入复习'}
-      </button>
-      {exists && (
-        <button className="textBtn" onClick={() => move(3)}>
-          去复习 →
-        </button>
-      )}
+      <Collect ctx={ctx} item={fromSelection(focus)} focus={focus}/>
       <details>
         <summary>查看划选依据</summary>
         <dl>
@@ -467,7 +434,7 @@ function Reader({ ctx, article, focus, choose }) {
             {!!article.questions?.length && <button onClick={() => ctx.move(4)}>去练习目录</button>}
           </div>
           <div className="pages" style={{ '--size': size + 'px' }}>
-            {mode !== '原文' && <div className="tip">点击或划选查词　·　{points.length} 处重点　·　段末可逐词读解</div>}
+            {mode !== '原文' && <div className="tip">点击或划选查词　·　{points.length} 处关联表达　·　段末可逐词读解</div>}
             {article.snapshot.paragraphs.map((t, p) => (
               <section className="passage" key={p} id={'para-' + p}>
                 <small>{String(p + 1).padStart(2, '0')}</small>
@@ -535,132 +502,11 @@ function Reader({ ctx, article, focus, choose }) {
   )
 }
 
-function SavedItem({ c, ctx }) {
-  const [text, set] = useState(c.note)
-  const [original, remember] = useState(c.note)
-  useEffect(() => {
-    if (text === original || text === c.note) {
-      set(c.note)
-      remember(c.note)
-    }
-  }, [c.note, text, original])
-  const u = usage(c.id)
-  const [removing, ask] = useState(false)
-  return (
-    <section className="card saved">
-      <div className="between">
-        <small>
-          {u.reading}　·　{c.sources.length} 处出处
-        </small>
-        <span className="tag">{due(c, ctx.now)}</span>
-      </div>
-      <h2 lang="ja">{u.lemma}</h2>
-      <p>{u.meaningZh}</p>
-      {c.sources.map((a) => (
-        <button className="source" key={anchorKey(a)} onClick={() => ctx.jump(a)}>
-          <small>
-            {book(a.articleId).title} · 第 {a.raw[0].p + 1} 段 ↗
-          </small>
-          <Sentence source={a} />
-        </button>
-      ))}
-      <details>
-        <summary>{c.note ? '我的笔记' : '写一条笔记'}</summary>
-        <textarea
-          aria-label="个人笔记"
-          placeholder="记下你容易混淆的地方…"
-          maxLength={2000}
-          value={text}
-          onChange={(e) => set(e.target.value)}
-        />
-        {c.note !== original && (
-          <p>
-            另一个窗口已修改笔记。当前草稿仍保留，可复制后再
-            <button
-              onClick={() => {
-                set(c.note)
-                remember(c.note)
-              }}
-            >
-              读取新版
-            </button>
-          </p>
-        )}
-        <button
-          disabled={!ctx.ready || text === c.note || c.note !== original}
-          onClick={() => ctx.save({ type: 'note', id: c.id, text, previous: original }, '笔记已保存')}
-        >
-          保存笔记
-        </button>
-      </details>
-      <div className="between">
-        <button onClick={() => ctx.learn(c.id)}>查看知识卡</button>
-        <button onClick={() => ask(!removing)}>{removing ? '保留收藏' : '移出收藏'}</button>
-      </div>
-      {removing && (
-        <div>
-          暂停复习并保留笔记与历史。
-          <button
-            disabled={!ctx.ready}
-            onClick={() => ctx.save({ type: 'remove', id: c.id }, '已移出，重新收藏可恢复')}
-          >
-            确认移出
-          </button>
-        </div>
-      )}
-    </section>
-  )
-}
-function Saved({ ctx }) {
-  const { cards, data } = ctx
-  const [clips, change] = useState(!cards.length && !!data.clips.length)
-  return (
-    <>
-      <h1>收藏</h1>
-      <div className="tools">
-        <div className="switch">
-          <button aria-pressed={!clips} onClick={() => change(false)}>
-            知识卡 · {cards.length}
-          </button>
-          <button aria-pressed={clips} onClick={() => change(true)}>
-            暂存原句 · {data.clips.length}
-          </button>
-        </div>
-        <button className="primary" onClick={() => ctx.move(3)}>
-          去复习 →
-        </button>
-      </div>
-      {clips ? (
-        <>
-          <p>未确认义项的片段单独保留，不改变复习安排。</p>
-          {!data.clips.length && <p>还没有暂存的句子。</p>}
-          {data.clips.map((a) => (
-            <div key={anchorKey(a)} className="card saved">
-              <button className="source" onClick={() => ctx.jump({ ...a, readingClip: true })}>
-                <small>{book(a.articleId).title} ↗</small>
-                <Sentence source={a} />
-              </button>
-              <button onClick={() => ctx.save({ type: 'clip', result: a }, '已移出暂存')}>移出暂存</button>
-            </div>
-          ))}
-        </>
-      ) : cards.length ? (
-        <div className="grid">
-          {cards.map((c) => (
-            <SavedItem key={c.id} c={c} ctx={ctx} />
-          ))}
-        </div>
-      ) : (
-        <Empty ctx={ctx} />
-      )}
-    </>
-  )
-}
 function Empty({ ctx }) {
   return (
     <section className="card empty">
       <h2>从一句原文开始</h2>
-      <p>收藏一个有明确用法的表达，它会出现在今日复习里。</p>
+      <p>精读中已确认用法的收藏会进入今日复习。普通笔记单独保留。</p>
       <button className="primary" onClick={() => ctx.move(0)}>
         打开精读
       </button>{' '}
@@ -753,7 +599,7 @@ function Review({ ctx }) {
         <button onClick={() => ctx.move(4)}>AI 语境阅读</button>
       </div>
       <p>
-        待复习 {queue.length} 项　·　已收藏 {cards.length} 项　·　FSRS 6
+        待复习 {queue.length} 项　·　复习卡 {cards.length} 项　·　FSRS 6
       </p>
       {!cards.length ? (
         <Empty ctx={ctx} />
@@ -937,18 +783,19 @@ function Backup({ ready, restored }) {
                 </thead>
                 <tbody>
                   {Object.entries({
-                    favorites: '全部收藏',
+                    notebook: '分类笔记',
+                    favorites: '原有学习卡',
                     paused: '其中暂停',
                     sources: '出处',
-                    notes: '笔记',
-                    clips: '暂存原句',
+                    notes: '学习卡批注',
+                    clips: '旧版暂存',
                     rows: '回忆评分',
                   }).map(([k, v]) => (
                     <tr key={k}>
                       <th scope="row">{v}</th>
-                      <td>{preview.before[k]}</td>
-                      <td>{preview.incoming[k]}</td>
-                      <td>{preview.after[k]}</td>
+                      <td>{preview.before[k] ?? 0}</td>
+                      <td>{preview.incoming[k] ?? 0}</td>
+                      <td>{preview.after[k] ?? 0}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -973,13 +820,13 @@ function App() {
   useEffect(() => {
     function route() {
       const a = book(location.hash.slice(1))
-      setTab(location.hash === '#practice' ? 4 : location.hash==='#library'?1:0)
+      setTab(location.hash === '#practice' ? 4 : location.hash==='#library'?1:location.hash==='#notes'?2:0)
       if (a) choose(a)
     }
     window.addEventListener('hashchange', route)
     return () => window.removeEventListener('hashchange', route)
   }, [])
-  const [tab, setTab] = useState(location.hash === '#practice' ? 4 : location.hash==='#library'?1:0),
+  const [tab, setTab] = useState(location.hash === '#practice' ? 4 : location.hash==='#library'?1:location.hash==='#notes'?2:0),
     [article, chooseBook] = useState(initialBook),
     [focus, setFocus] = useState(() =>
       initialBook === library[0] ? defaultHit : (hints(initialBook)[0] ?? null)
@@ -1033,6 +880,7 @@ function App() {
       fail('')
       channel.current?.postMessage('reload')
       say(typeof message === 'function' ? message(plan(updated, at)) : message)
+      return true
     } catch (e) {
       fail('保存失败。' + e.message)
     } finally {
@@ -1040,7 +888,7 @@ function App() {
     }
   }
   function move(t) {
-    history.replaceState(null, '', location.pathname + location.search + (t === 4 ? '#practice' : t===1?'#library':''))
+    history.replaceState(null, '', location.pathname + location.search + (t === 4 ? '#practice' : t===1?'#library':t===2?'#notes':''))
     setTab(t)
     setCurrent(null)
     window.scrollTo(0, 0)
@@ -1069,8 +917,10 @@ function App() {
       say('原文版本已变化，未自动定位')
     }
   }
+  const notes=useMemo(()=>listNotes(data),[data])
   const ctx = {
     ...state,
+    notes,
     data,
     ready,
     now,
@@ -1082,9 +932,10 @@ function App() {
       setFocus(r)
       showPanel()
     },
+    openNote: (id) => {move(2);setCurrent(id)},
     learn: (id) => {
       move(1)
-      setCurrent(id)
+      setCurrent(typeof id==='string'?{query:usage(id)?.lemma??id}:id)
     },
   }
   return (
@@ -1123,9 +974,9 @@ function App() {
         {tab === 0 ? (
           <Reader {...{ article, focus, ctx, choose }} />
         ) : tab === 1 ? (
-          <Dictionary ctx={ctx} initial={current} {...{Detail,Sentence,showPanel}} />
+          <Dictionary ctx={ctx} initial={current} {...{Sentence,showPanel}} />
         ) : tab === 2 ? (
-          <Saved ctx={ctx} />
+          <Notebook ctx={ctx} Sentence={Sentence} initial={current} />
         ) : tab === 3 ? (
           <Review ctx={ctx} />
         ) : (

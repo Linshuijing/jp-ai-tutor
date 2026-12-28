@@ -1,0 +1,129 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { book, example, entries, library } from '../src/edition/lookup.mjs'
+import { readingSelection } from '../src/edition/reading-guide.mjs'
+import { core, contextNote, textCards, nearby, indexCards } from '../src/edition/catalog.mjs'
+import {
+  fieldsOf,
+  fromCard,
+  fromSelection,
+  listNotes,
+  searchNotes,
+  grammarMatches,
+  blank,
+  validateFields,
+} from '../src/edition/notebook.mjs'
+import { transition, empty, plan } from '../src/edition/study.mjs'
+import { exportBackup, readBackup, mergeBackup } from '../src/edition/backup.mjs'
+
+const add = (data, item) => transition(data, { type: 'collect', item, id: item.id })
+const edit = (data, n, patch) =>
+  transition(data, { type: 'editNote', previous: n, id: n.id, fields: { ...fieldsOf(n), ...patch } })
+const save = (data, id) => transition(data, { type: 'save', result: example(id) })
+const remove = (data, n) => transition(data, { type: 'discard', id: n.id, previous: n })
+const roundtrip = async (d) => (await readBackup(await exportBackup(d))).data
+test('the dictionary contains no teaching exercise identities or curated demonstration section', () => {
+  assert.equal(core.length, textCards.length)
+  assert.ok(core.every((x) => !entries.some((u) => u.target.usageId === x.card.id)))
+  assert.deepEqual(new Set(core.map((x) => x.card.kind)), new Set(['词汇', '语法', '活用', '搭配']))
+})
+test('classify all annotated passages, dictionary entries, and old usage identities', () => {
+  for (const card of textCards) {
+    validateFields(fieldsOf(fromCard(card)))
+    for (const { anchor } of card.refs) {
+      const a = book(anchor.articleId),
+        s = anchor.raw[0]
+      const hit = nearby(a, s.p, s.start, s.end).find(
+        (x) => x.card === card && x.span.start === s.start && x.span.end === s.end,
+      )
+      assert.equal(fromSelection(contextNote(hit)).id, fromCard(card).id)
+    }
+  }
+  for (const a of library)
+    for (const [p, t] of a.snapshot.paragraphs.entries()) {
+      assert.equal(fromSelection(readingSelection(a, p, 0, t.length)).category, '句子')
+    }
+  for (const u of entries) validateFields(fieldsOf(fromSelection(example(u.target.usageId))))
+  const n = fromSelection(readingSelection(book('n2-58'), 2, 20, 23))
+  assert.deepEqual([n.title, n.category, n.pos], ['お得', '单词', '形容动词'])
+  assert.equal(fromSelection(example('H2')).pos, '接续词')
+  assert.equal(fromSelection(example('F1')).category, '词组')
+  assert.equal(fromSelection(example('A4')).category, '语法')
+  assert.equal(fromSelection(example('C2')).title, '電話をかける')
+})
+test('add another occurrence, preserve manual changes, filter notes and reject stale edits', async () => {
+  const c = textCards.find((c) => c.title === '写真' && c.refs.length > 1)
+  const item = fromCard(c)
+  let d = add(empty(), item)
+  d = edit(d, listNotes(d)[0], { text: '照片的用法', pos: '名词' })
+  for (const r of [...c.refs, c.refs[0]]) d = add(d, { ...item, sources: [r.anchor] })
+  const [n] = listNotes(d)
+  assert.equal(n.sources.length, c.refs.length)
+  assert.equal(n.text, '照片的用法')
+  assert.equal(searchNotes([n], '照片', '单词', '名词').length, 1)
+  assert.equal(searchNotes([n], '', '单词', '副词').length, 0)
+  assert.throws(() => remove(d, item), /其他窗口/)
+  assert.deepEqual(await roundtrip(d), d)
+  assert.equal(listNotes(remove(d, n)).length, 0)
+  assert.deepEqual(plan(d, 0).queue, [])
+})
+test('legacy clips and active notes stay editable and keep original FSRS history', async () => {
+  let d = save(empty(), 'D1')
+  const hit = readingSelection(book('rain'), 0, 0, book('rain').snapshot.paragraphs[0].length)
+  d = transition(d, { type: 'clip', result: hit })
+  d = transition(d, {
+    type: 'rate',
+    id: 'D1',
+    attempt: 'a',
+    revision: 0,
+    at: 100000,
+    grade: 3,
+    phase: 'grade',
+  })
+  const before = plan(d, 100000).cards[0].due
+  const old = await roundtrip(d)
+  const [n, clip] = listNotes(old)
+  d = edit(old, n, { text: '消息来源', link: 'db:grammar', title: 'そうだ（传闻）' })
+  d = edit(d, clip, { text: '原句批注' })
+  assert.equal(d.clips.length, 0)
+  assert.equal(listNotes(d).length, 2)
+  assert.deepEqual(d.rows, old.rows)
+  assert.equal(plan(d, 100000).cards[0].due, before)
+  assert.deepEqual(await roundtrip(d), d)
+  const merged = mergeBackup(empty(), d, empty())
+  assert.deepEqual(listNotes(merged), listNotes(d))
+  assert.equal(mergeBackup(merged, d, merged), merged)
+  const paused = remove(
+    d,
+    listNotes(d).find((x) => x.id === n.id),
+  )
+  assert.equal(plan(paused, 100000).cards.length, 0)
+  assert.equal(listNotes(save(paused, 'D1')).find((x) => x.id === n.id).text, '消息来源')
+})
+test('free notes and unmapped selections remain separate and never bind by identical title', async () => {
+  const item = { ...blank, id: 'manual:abc', title: 'ある', category: '待整理', sources: [] }
+  const d = add(save(save(empty(), 'A1'), 'A2'), item)
+  assert.equal(listNotes(d).length, 3)
+  assert.equal(d.favorites.length, 2)
+  const next = edit(d, item, { category: '单词', pos: '连体词' })
+  assert.throws(() => mergeBackup(d, next, d), /不同的笔记/)
+  assert.throws(() => edit(d, item, { category: 'other' }))
+  assert.deepEqual(await roundtrip(next), next)
+  const unknown = fromSelection(readingSelection(book('rain'), 0, 0, 4))
+  assert.equal(unknown.category, '待整理')
+  assert.equal(unknown.title, '駅の裏に')
+})
+test('grammar lookup keeps hearsay and appearance separate and recognizes discontinuous forms', () => {
+  const index = indexCards(
+    ['そうだ（传闻）', 'そうだ（样态）', '〜ば〜ほど'].map((title, i) => ({
+      title,
+      id: 'db:' + i,
+      kind: '语法',
+    })),
+  )
+  for (const [i, id] of ['D1', 'D2', 'G1'].entries())
+    assert.deepEqual(
+      grammarMatches(index, fromSelection(example(id))).map((c) => c.id),
+      ['db:' + i],
+    )
+})
