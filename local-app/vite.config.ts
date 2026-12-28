@@ -7,12 +7,14 @@ export default defineConfig({
   plugins: [react(), {
     name: 'chidoku-local-practice',
     async configureServer(server) {
-      if(server.config.server.port!==4195) return
+      const port = server.config.server.port
+      if (port !== 4195 && port !== 4196) return
+      const origin = 'http://127.0.0.1:' + port
       const local = './scripts/local-lexicon.mjs?v=3'
       const {localLexicon}=await import(new URL(local,import.meta.url).href)
       const folder=loadEnv(server.config.mode,server.config.root,'CHIDOKU_')
       const base=folder.CHIDOKU_MODEL_DIR || server.config.root
-      server.middlewares.use(localLexicon(folder.CHIDOKU_DICTIONARY || base+'/../local-data/n2-demo/standard-v1.sqlite3'))
+      server.middlewares.use(localLexicon(folder.CHIDOKU_DICTIONARY || base+'/../local-data/n2-demo/standard-v1.sqlite3', origin, folder.CHIDOKU_LEGACY_GROUPS))
       const {mode,root} = server.config
       const own=loadEnv(mode,root,'MODEL_')
       const shared=loadEnv(mode,root,'CHIDOKU_').CHIDOKU_MODEL_DIR
@@ -21,7 +23,7 @@ export default defineConfig({
         if (req.url === '/' || req.url?.startsWith('/?')) req.url = '/reading.html' + req.url.slice(1)
         next()
       })
-      server.middlewares.use(editionAI(config))
+      server.middlewares.use(editionAI(config, origin))
     },
   }, {
     name: 'chidoku-browser-json-equality',

@@ -7,6 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "dev:knowledge": "vite --host 127.0.0.1 --port 4196 --strictPort",
     "edition": "vite build && vite preview --host 127.0.0.1 --port 4194 --strictPort --open /reading.html",
     "audit:lexical": "node scripts/lexical-local.mjs",
     "test:lexical": "node --test tests/lexical-batches.test.mjs tests/review-qwen.test.mjs tests/review-sol.test.mjs",

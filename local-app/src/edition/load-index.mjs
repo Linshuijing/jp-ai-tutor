@@ -1,7 +1,8 @@
 import { core, indexCards } from './catalog.mjs'
+export const localLibrary = import.meta.env.DEV && ['127.0.0.1:4195', '127.0.0.1:4196'].includes(location.host)
 let loading
 export function loadIndex() {
-  if (!import.meta.env.DEV || location.host !== '127.0.0.1:4195') return Promise.resolve(core)
+  if (!localLibrary) return Promise.resolve(core)
   return (loading ??= fetch('/api/local-lexicon', { headers: { 'X-Chidoku': 'library' } })
     .then((r) => {
       if (!r.ok) throw Error()

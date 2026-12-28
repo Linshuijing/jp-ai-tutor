@@ -17,7 +17,7 @@ import { book, hints, usage } from './lookup.mjs'
 import { tutorAllowed } from './tutor.mjs'
 import './library.css'
 
-import { loadIndex } from './load-index.mjs'
+import { loadIndex, localLibrary } from './load-index.mjs'
 function origin(c) {
   return c.id.startsWith('db:')
     ? '词典释义'
@@ -286,7 +286,7 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
       .catch(() => fail(true))
   }
   useEffect(() => {
-    if (import.meta.env.DEV && location.host === '127.0.0.1:4195') load()
+    if (localLibrary) load()
   }, [])
 
   const term = useDeferredValue(q)
@@ -338,7 +338,7 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
           {index === core &&
             import.meta.env.DEV &&
             !failed &&
-            location.host === '127.0.0.1:4195' &&
+            localLibrary &&
             ' 正在载入词典…'}
         </small>
       </p>
