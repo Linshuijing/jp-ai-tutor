@@ -13,7 +13,12 @@ export default defineConfig({
       const local = './scripts/local-lexicon.mjs?v=3'
       const {localLexicon}=await import(new URL(local,import.meta.url).href)
       const folder=loadEnv(server.config.mode,server.config.root,'CHIDOKU_')
-      const base=folder.CHIDOKU_MODEL_DIR || server.config.root
+      if (port === 4196 && folder.CHIDOKU_REVIEW_DIR) {
+          const preview = './scripts/knowledge-preview.mjs'
+          const {knowledgePreview} = await import(new URL(preview,import.meta.url).href)
+          server.middlewares.use(knowledgePreview(folder.CHIDOKU_REVIEW_DIR))
+        }
+        const base=folder.CHIDOKU_MODEL_DIR || server.config.root
       server.middlewares.use(localLexicon(folder.CHIDOKU_DICTIONARY || base+'/../local-data/n2-demo/standard-v1.sqlite3', origin, folder.CHIDOKU_LEGACY_GROUPS))
       const {mode,root} = server.config
       const own=loadEnv(mode,root,'MODEL_')
