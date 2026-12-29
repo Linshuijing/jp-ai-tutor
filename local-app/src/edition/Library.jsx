@@ -7,14 +7,16 @@ import React, { useState, useEffect, useMemo, useDeferredValue } from 'react'
 import {
   core,
   filters,
+  wordClasses,
   findCards,
   forms,
   nearby,
   contextNote,
   groupHeads,
   heading,
-  passageTerms,
 } from './catalog.mjs'
+import { readingTerms, sourceOf, formGuide } from './reading-terms.mjs'
+import { PaperExamples } from './PaperExamples.jsx'
 import { linkedNotes, mentions } from './note-routing.mjs'
 import { Collect } from './Notebook.jsx'
 import { fromCard, senseOptions } from './notebook.mjs'
@@ -192,7 +194,8 @@ function SensePicker({ card, ctx, sources = [] }) {
     </details>
   )
 }
-function Card({ card, ctx, Sentence, select, query, index, families, solo }) {
+function Card({ card, ctx, Sentence, select, query, index, families, solo, initial, term }) {
+  const form = formGuide(card, initial?.source?.expanded[0]?.quote ?? term.trim())
   const saved = linkedNotes(ctx.notes, card)
   const backlinks = useMemo(
     () => mentions(ctx.notes, card.title).filter((n) => !saved.includes(n)),
@@ -212,7 +215,13 @@ function Card({ card, ctx, Sentence, select, query, index, families, solo }) {
       <div className="kana">
         {card.reads?.join(' · ')} {card.acc?.join(' ')}
       </div>
-      <p>{card.pos?.join(' · ')}</p>
+      <p>{learnerLabels(card, index)}</p>
+      {form && (
+        <div className="formGuide">
+          <span lang="ja">{form.path.join(' → ')}</span>
+          {form.note && <small>{form.note}</small>}
+        </div>
+      )}
       {card.reason && <p className="pending">待核对 · {card.reason}</p>}
       {card.meanings?.length ? null : card.patterns?.length ? (
         card.patterns.map(([level, meaning, formation, ja, note], i) => (
@@ -253,6 +262,7 @@ function Card({ card, ctx, Sentence, select, query, index, families, solo }) {
           ))}
         </section>
       )}
+      <PaperExamples key={card.id} {...{ ctx, card, Sentence }} initial={initial?.examples} origin={initial} />
       <Compare review={families.byId.get(card.id)} record={classify(index).get(card.id)} card={card} />
       {!solo && <WordMap card={card} index={index} select={select} />}
       <Connections compact record={classify(index).get(card.id)} query={query} />
@@ -275,7 +285,8 @@ function Card({ card, ctx, Sentence, select, query, index, families, solo }) {
           ))}
         </details>
       )}
-      <SensePicker card={card} ctx={ctx} />
+      {initial?.source && <p className="attachedQuote">收藏将附上本句　<Sentence source={initial.source} /></p>}
+      <SensePicker card={card} ctx={ctx} sources={initial?.source ? [initial.source] : []} />
       {!!peers.length && (
         <div className="related">
           <small>同一词头下的其他释义与原句</small>
@@ -376,6 +387,9 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
     hits.find((c) => c.id === id) ??
     (linked ? index.find((x) => x.card.id === id)?.card : undefined) ??
     groups[0]?.[0]
+  useEffect(() => {
+    if (initial?.id && active?.id === initial.id) showPanel()
+  }, [initial, active?.id])
   const missingLink =
     linked && (!import.meta.env.DEV || index !== core || failed) && !index.some((x) => x.card.id === id)
   const solo = active && groups.length === 1 && neighborhood(index)(active).length > 0
@@ -693,7 +707,7 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
                 {initial?.returnTo && <button onClick={() => ctx.jump(initial.returnTo)}>回到原句</button>}
               </div>
             )}
-            <Card {...{ ctx, Sentence, select, index, families, solo }} card={active} query={reset} />
+            <Card {...{ ctx, Sentence, select, index, families, solo, term }} card={active} query={reset} initial={initial?.id === active.id ? initial : null} />
           </aside>
           {solo && <WordMap key={'map:' + active.id} card={active} index={index} select={select} />}
         </div>
@@ -704,21 +718,150 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
   )
 }
 
-export function ReadingLinks({ article, focus, ctx }) {
-  const { p, start, end, quote } = focus.raw[0]
-  const [index, setIndex] = useState(core)
-  useEffect(() => {
-    loadIndex()
-      .then(setIndex)
-      .catch(() => {})
-  }, [article])
-  const terms = useMemo(
-    () =>
-      article.jlpt || article.labels || (!focus.paragraphGuide && !focus.target)
-        ? passageTerms(index, article.snapshot.paragraphs[p], start, end)
-        : [],
-    [article, p, start, end, index, focus.paragraphGuide, focus.target],
+function learnerLabels(card, index) {
+  if (card.kind !== '词汇') return card.kind
+  const tags = classify(index).get(card.id)?.tags ?? []
+  const labels = wordClasses(card).filter((x) => x !== '其他或待定')
+  const attrs = [...tags].filter((x) => /五段|一段|不规则|^自动词$|^他动词$|^复合动词$|^サ变名词$/.test(x))
+  const result = attrs.length ? labels.filter((x) => x !== '动词') : labels
+  return [...new Set([...result, ...attrs])].join(' · ') || card.pos?.join(' · ') || '词性待定'
+}
+
+function TermDetails({ summary, initial, children }) {
+  const [shown, setShown] = useState(initial)
+  return (
+    <details className="termEntry" open={shown} onToggle={(e) => setShown(e.currentTarget.open)}>
+      {summary}
+      {shown && children()}
+    </details>
   )
+}
+
+function CandidateList({ hits, name, focus, ctx, article, index }) {
+  if (!hits.length) return null
+  const raw = focus.raw[0]
+  return (
+    <section className="termList">
+      <h3>
+        {name} <small>· {hits.length} 处</small>
+      </h3>
+      {hits.map((hit, i) => {
+        const source = sourceOf(article.snapshot, raw.p, hit, raw)
+        const groups = groupHeads(hit.cards)
+        const [first] = groups[0]
+        const label = hit.labels.get(first)
+        const guide = formGuide(first, hit.quote)
+        const expanded = source.raw[0].quote !== hit.quote
+        function row(card) {
+          return (
+            <div className="termSource" key={card.id}>
+              <button
+                className="wordline"
+                onClick={() =>
+                  ctx.learn({
+                    id: card.id,
+                    query: card.title,
+                    returnTo: focus,
+                    source,
+                  })
+                }
+              >
+                <span lang="ja">
+                  {card.title} ↗
+                  <small>
+                    {card.reads?.join(' / ')}　{learnerLabels(card, index)}
+                  </small>
+                </span>
+                <span>
+                  {card.senses?.[0] || card.patterns?.[0]?.[1] || '查看释义'}
+                  <small>
+                    {origin(card)}
+                    {card.reason ? ' · 待核对' : ''}
+                  </small>
+                </span>
+              </button>
+              <SensePicker card={card} ctx={ctx} sources={[source]} />
+            </div>
+          )
+        }
+        return (
+          <TermDetails
+            initial={hits.length === 1 || (!focus.paragraphGuide && i === 0)}
+            key={hit.start + '-' + hit.end + '-' + first.id}
+            summary={
+              <summary>
+                <span lang="ja">
+                  {hit.quote}
+                  {hit.quote !== heading(first) && ' → ' + first.title}
+                </span>
+                <small>
+                  {[expanded && '补全选区', label, groups.length > 1 && groups.length + ' 个候选词头']
+                    .filter(Boolean)
+                    .join(' · ')}
+                </small>
+              </summary>
+            }
+          >
+            {() => (
+              <>
+                {guide && guide.path.length > 2 && (
+                  <div className="formGuide">
+                    <span lang="ja">{guide.path.join(' → ')}</span>
+                    {guide.note && <small>{guide.note}</small>}
+                  </div>
+                )}
+                {hit.markers && <p>「ば」和「ほど」前后呼应，表示程度随前项一起变化。</p>}
+                {groups.map(([primary, ...other]) => (
+                  <React.Fragment key={primary.id}>
+                    {row(primary)}
+                    {!!other.length && (
+                      <details className="otherForms">
+                        <summary>同一词头的其他来源 · {other.length}</summary>
+                        {other.map(row)}
+                      </details>
+                    )}
+                  </React.Fragment>
+                ))}
+              </>
+            )}
+          </TermDetails>
+        )
+      })}
+    </section>
+  )
+}
+
+export function useReadingTerms(article, focus) {
+  const [index, setIndex] = useState(core)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    if (!focus) return
+    let current = true
+    loadIndex()
+      .then((data) => {
+        if (current) {
+          setIndex(data)
+          setFailed(false)
+        }
+      })
+      .catch(() => {
+        if (current) setFailed(true)
+      })
+    return () => {
+      current = false
+    }
+  }, [article, !!focus])
+  const raw = focus?.raw[0]
+  const terms = useMemo(() => {
+    if (!raw || !(article.jlpt || article.labels || (!focus.paragraphGuide && !focus.target)))
+      return { words: [], expressions: [] }
+    return readingTerms(index, article.snapshot.paragraphs[raw.p], raw.start, raw.end)
+  }, [article, raw, index, focus?.paragraphGuide, focus?.target])
+  return { index, failed, ...terms }
+}
+export function ReadingLinks({ article, focus, ctx, lookup }) {
+  const { p, start, end, quote } = focus.raw[0]
+  const { index, words, expressions, failed } = lookup
   const hits = nearby(article, p, start, end).sort((a, b) => a.span.start - b.span.start)
   const points = hints(article).filter(
     (h) =>
@@ -727,14 +870,25 @@ export function ReadingLinks({ article, focus, ctx }) {
   )
   const exact =
     hits.find((x) => x.card.id === focus.cardId) ?? hits.find((x) => x.card.title === focus.gloss?.lemma)
-  const related = exact && !focus.paragraphGuide ? neighborhood(index)(exact.card).slice(0, 3) : []
+  const primary =
+    !exact &&
+    !focus.target &&
+    !focus.gloss &&
+    !focus.paragraphGuide &&
+    [...words, ...expressions].find((h) => h.start <= start && h.end >= end)
+  const selected = primary && groupHeads(primary.cards)[0][0]
+  const relatedCard = exact?.card ?? selected
+  const related = relatedCard && !focus.paragraphGuide ? neighborhood(index)(relatedCard).slice(0, 3) : []
   const title = focus.target ? usage(focus.target.usageId).lemma : focus.gloss?.lemma || quote
   return (
     <div className="readingLinks">
-      {!focus.paragraphGuide && (
+      {failed && <small role="status">本地词典未连接，仅显示已载入的篇内资料。</small>}
+      <CandidateList index={index} hits={words} name="词汇与搭配" {...{ focus, ctx, article }} />
+      <CandidateList index={index} hits={expressions} name="语法候选" {...{ focus, ctx, article }} />
+      {!focus.paragraphGuide && !primary && (
         <button
           onClick={() =>
-            ctx.learn({ id: focus.target ? undefined : exact?.card.id, query: title, returnTo: focus })
+            ctx.learn({ id: focus.target ? undefined : relatedCard?.id, query: title, returnTo: focus })
           }
         >
           查知识库 · {title} ↗
@@ -752,71 +906,22 @@ export function ReadingLinks({ article, focus, ctx }) {
           ))}
         </div>
       )}
-      {exact && !focus.paragraphGuide && (
+      {relatedCard && !focus.paragraphGuide && (
         <details>
           <summary>查看构词与关联</summary>
           <Connections
-            record={classify(index).get(exact.card.id)}
+            record={classify(index).get(relatedCard.id)}
             query={(query) => ctx.learn({ query, returnTo: focus })}
           />
         </details>
       )}
-      {exact && <Forms card={exact.card} onQuery={(query) => ctx.learn({ query })} />}
+      {relatedCard && <Forms card={relatedCard} onQuery={(query) => ctx.learn({ query, returnTo: focus })} />}
       {!focus.paragraphGuide &&
         points.map((h) => (
           <button key={h.target.usageId + JSON.stringify(h.expanded)} onClick={() => ctx.pick(h)}>
             关联表达 · {h.expanded.map((x) => x.quote).join('…')} ↗
           </button>
         ))}
-      {!!terms.length && (
-        <details open>
-          <summary>词典候选 · 请结合语境选义</summary>
-          {terms.map((t) => (
-            <details open={terms.length === 1} key={t.start}>
-              <summary>
-                {t.quote}　{t.cards[0].senses?.[0]} {t.cards.length > 1 ? '（多种用法）' : ''}
-              </summary>
-              {t.cards.map((c) => (
-                <div key={c.id}>
-                  <button
-                    className="wordline"
-                    key={c.id}
-                    onClick={() => ctx.learn({ id: c.id, query: c.title, returnTo: focus })}
-                  >
-                    <span>
-                      {t.quote}
-                      <small>
-                        {c.reads?.[0]} {c.title !== t.quote ? '← ' + c.title : ''}
-                      </small>
-                    </span>
-                  <span>
-                    {c.senses?.[0] || '查看释义'}
-                    <small className={c.reason ? 'sourceBadge pending' : 'sourceBadge'}>
-                      {evidenceLabel(c)}
-                    </small>
-                  </span>
-                  </button>
-                  <SensePicker
-                    card={c}
-                    ctx={ctx}
-                    sources={[
-                      {
-                        articleId: focus.articleId,
-                        articleVersion: focus.articleVersion,
-                        raw:
-                          start >= t.start && end <= t.end
-                            ? focus.raw
-                            : [{ p, start: t.start, end: t.end, quote: t.quote }],
-                        expanded: [{ p, start: t.start, end: t.end, quote: t.quote }],
-                      },
-                    ]}
-                  />
-                </div>
-              ))}
-            </details>
-          ))}
-        </details>
-      )}
       {!!hits.length && (
         <details open={focus.paragraphGuide || hits.length > 1}>
           <summary>

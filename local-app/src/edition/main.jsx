@@ -1,6 +1,6 @@
 import { Collect, Notebook } from './Notebook.jsx'
 import { readingNote, listNotes } from './notebook.mjs'
-import { Dictionary, ReadingLinks, Tutor } from './Library.jsx'
+import { Dictionary, ReadingLinks, Tutor, useReadingTerms } from './Library.jsx'
 import { nearby, contextNote } from './catalog.mjs'
 import { guide, contrast, readingSelection, readingLayers } from './reading-guide.mjs'
 import { Practice, startLocalPaper } from './Practice.jsx'
@@ -416,6 +416,18 @@ function Reader({ ctx, article, focus, choose }) {
     remember(parent.snapshot.articleId)
   }, [parent])
   const detailBook = book(focus?.articleId) ?? article
+  const lookup = useReadingTerms(detailBook, focus)
+  const raw = focus?.raw[0]
+  const unannotated = detailBook.jlpt && raw && !focus.gloss && !focus.target && !focus.paragraphGuide
+  const containing = (hit) => hit.start <= raw.start && hit.end >= raw.end
+  const expression = unannotated && lookup.expressions.find((hit) => hit.markers && containing(hit))
+  const full = unannotated && (lookup.words.find(containing) ?? lookup.expressions.find(containing))
+  const emphasis = expression || full
+  const displayed = emphasis ? {
+    ...focus,
+    scope: [{ p: raw.p, start: emphasis.start, end: emphasis.end }],
+    markers: emphasis.markers?.map((part) => ({ ...part, p: raw.p })),
+  } : focus
   const [selected, setSelected] = useState(null)
   useEffect(() => {
     function track() {
@@ -535,7 +547,7 @@ function Reader({ ctx, article, focus, choose }) {
         >
           {(split ? [parent, questions] : [article]).map((article) => {
             const points = hints(article)
-            const selectedFocus = focus?.articleId === article.snapshot.articleId ? focus : null
+            const selectedFocus = focus?.articleId === article.snapshot.articleId ? displayed : null
             const fullLine = (p, t) => pickRange({ p, a: 0, b: t.length }, article)
             return (
               <article
@@ -662,18 +674,25 @@ function Reader({ ctx, article, focus, choose }) {
                     <button onClick={() => ctx.pick(null)}>收起讲解</button>
                   </div>
                 )}
-                <Layers article={detailBook} {...{ focus, ctx }} />
-                <Detail key={JSON.stringify([focus?.articleId, focus?.raw])} {...{ focus, ctx }} />
-                {focus && (
-                  <>
-                    <Tutor
-                      key={JSON.stringify([focus.articleId, focus.raw])}
-                      article={detailBook}
-                      focus={focus}
-                    />
-                    <ReadingLinks article={detailBook} focus={focus} ctx={ctx} />
-                  </>
+                {focus.examples && (
+                  <button className="returnExamples" onClick={() => ctx.learn({
+                    id: focus.examples.id, query: focus.examples.query, examples: focus.examples,
+                    source: focus.examples.source, returnTo: focus.examples.source,
+                  })}>← 返回「{focus.examples.query}」真题用例</button>
                 )}
+                <Layers article={detailBook} {...{ focus, ctx }} />
+                {!(unannotated && full) &&
+                  <Detail key={'detail-' + JSON.stringify([focus.articleId, focus.raw])} {...{ focus, ctx }} />}
+                <ReadingLinks key={'links-' + JSON.stringify([focus.articleId, focus.raw])}
+                  article={detailBook} {...{ focus, ctx, lookup }} />
+                {unannotated && full && (
+                  <details className="rawNote">
+                    <summary>只保存我划的「{raw.quote}」</summary>
+                    <Collect ctx={ctx} item={readingNote(focus)} />
+                  </details>
+                )}
+                <Tutor key={'tutor-' + JSON.stringify([focus.articleId, focus.raw])}
+                  article={detailBook} focus={focus} />
                 {focus && (
                   <button
                     className="return"
@@ -1182,7 +1201,10 @@ function App() {
       move(0)
       history.replaceState(null, '', location.pathname + location.search + '#' + a.articleId)
       chooseBook(book(a.articleId))
-      setFocus(hit)
+      const rememberSurface = book(a.articleId).jlpt && a.cardId && a.expanded?.length && !hit.target
+      setFocus(rememberSurface ? {
+        ...hit, expanded: a.expanded, examples: a.examples, markers: a.markers ?? hit.markers,
+      } : a.examples ? { ...hit, examples: a.examples } : hit)
       requestAnimationFrame(() => {
         document.getElementById('para-' + a.articleId + '-' + a.raw[0].p)?.scrollIntoView({ block: 'center' })
         showPanel()

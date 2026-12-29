@@ -142,3 +142,72 @@
 .familyIndex button[aria-pressed=true]{background:var(--pine);color:white}
 .familyIndex button[aria-pressed=true] small{color:inherit}
 .familyIndex button small{font:12px system-ui}
+
+/* Keep the example, its source and its match in one reading column. */
+.paperExamples {
+  margin: 16px 0;
+  border-block: 1px solid var(--border);
+  padding-bottom: 2px;
+}
+.paperExamples .openExamples,
+.paperExamples .exampleLine {
+  display: flex;
+  width: 100%;
+  text-align: left;
+  padding: 11px 4px;
+  border: 0;
+  border-radius: 0;
+  color: var(--ink);
+}
+.paperExamples .openExamples {
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--pine);
+  font-size: 14px;
+}
+.openExamples span { font-size: 17px; font-weight: 600 }
+.paperExamples .exampleLine {
+  align-items: flex-start;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+  margin-top: 10px;
+  gap: 5px;
+}
+.exampleLine span[lang=ja], .attachedQuote span[lang=ja] {
+  font: 17px/1.85 var(--serif);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  max-width: 100%;
+}
+.exampleFilters { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 6px 8px }
+.exampleFilters select { flex: 1 1 5.5em; min-width: 0; font-size: 14px; padding-inline: 4px }
+.exampleFilters select:last-child:nth-child(4) { flex-basis: 8em }
+@media(max-width:620px) { .exampleFilters select { flex-basis: 42% } }
+.termList h3 { margin-block: 14px 4px; font-size: 17px }
+.termList h3 small { font-weight: 400 }
+.termList details { margin: 0; padding: 0; border: 0 }
+.termList .termEntry { border-top: 1px solid var(--border) }
+.termList .termEntry > summary { margin: 0; min-height: 44px; padding: 10px 0 }
+.termEntry summary span { font: 18px/1.6 var(--serif); overflow-wrap: anywhere }
+.termEntry summary small:not(:empty) { display: block; padding-left: 1.2em }
+.termEntry .wordline { padding: 8px 4px; background: transparent; margin: 0; border: 0 }
+.termEntry .wordline:hover { background: var(--jade) }
+.termEntry .otherForms > summary, .termEntry .sensePicker > summary { font-size: 14px; min-height: 44px; padding: 10px 0 }
+.termEntry .capture { margin-bottom: 10px }
+.attachedQuote { border-left: 3px solid var(--pine); padding-left: 12px }
+.attachedQuote span { display: block }
+
+.formGuide {
+  padding: 10px 12px;
+  background: var(--jade);
+  border-left: 2px solid var(--pine);
+  margin: 0 0 6px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.formGuide span { font: 16px/1.65 var(--serif) }
+.formGuide small { display: block; margin-top: 3px }
+.termEntry[open] > summary { color: var(--ink) }
+.rawNote { margin-top: 18px; overflow-wrap: anywhere }
+#detail .readingLinks:has(.termList) { border-top: 0; margin-top: 4px; padding-top: 0 }
+#detail .termList:first-child h3 { margin-top: 3px; font-size: 14px; color: var(--sub) }
