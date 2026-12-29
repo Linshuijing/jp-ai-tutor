@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { Article } from "../types";
 import "./exam-picker.css";
 import { ReadingReview } from "./ReadingTraining";
+import { DataAuditCard } from "./DataAuditCard";
 
 type Exam = {
   id: string;
@@ -122,6 +123,7 @@ export default function JlptExamPicker({
           </select>
         </label>
       </div>
+      <DataAuditCard exam={id} />
       <ReadingReview units={group} onRead={onRead} />
       {selected ? (
         <section className="jlpt-exam-reader">

@@ -1,0 +1,7 @@
+.jlpt-audit-card{margin-top:14px;background:rgba(255,255,255,.82);border:1px solid #d8e5dd;border-radius:14px;padding:14px 16px;color:#203e36}
+.jlpt-audit-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.jlpt-audit-head div{display:grid;gap:3px}.jlpt-audit-head small{color:#6b8179;font-size:12px}.jlpt-audit-head strong{font-size:15px}
+.jlpt-audit-head button{border:1px solid #cbded6;border-radius:8px;background:#fff;color:#2d6254;min-height:44px;padding:0 12px;cursor:pointer}
+.jlpt-audit-counts{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px}.jlpt-audit-count{display:grid;gap:2px;color:#637a72;font-size:12px}.jlpt-audit-count b{color:#203e36;font-size:18px;font-weight:700}
+.jlpt-audit-detail{border-top:1px solid #e3ece7;margin-top:12px;padding-top:10px;color:#536d63;font-size:13px;line-height:1.7}.jlpt-audit-detail p{margin:0 0 6px}.jlpt-audit-detail ul{margin:0 0 8px;padding-left:20px}
+@media (max-width:620px){.jlpt-audit-card{padding:12px}.jlpt-audit-counts{gap:12px 18px}.jlpt-audit-head button{min-height:44px}}

@@ -16,7 +16,12 @@ test('V1.3 JLPT source files pass structural validation', () => {
 
 test('V1.3 review report keeps review gaps explicit', () => {
   assert.equal(report.pending.ocrNeedsReview.length, 26);
-  assert.ok(report.pending.annotationGaps.length > 0);
+  assert.equal(report.pending.sourceFlags.length, 3);
+  assert.equal(report.summary.archivedPlaceholders, 26);
+  assert.equal(report.summary.runtimeReading.withTables, 59);
+  assert.equal(report.summary.runtimeReading.withFootnotes, 357);
+  assert.equal(report.summary.runtimeReading.totalArticles, 720);
+  assert.equal(report.summary.runtimeReading.totalQuestions, 1435);
   assert.ok(report.pending.qualityFlags.length > 0);
   assert.ok(report.summary.qualityPaperCount >= 64);
 });

@@ -1,6 +1,6 @@
 ﻿import { useEffect, useRef, useState } from "react";
 import type { Article, QuestionItem, Selection } from "../types";
-import { questionLayout } from "../../shared/explain-text.mjs";
+import { explainText, questionLayout } from "../../shared/explain-text.mjs";
 import { account } from "../account/store";
 import { loadProgress, saveProgress } from "./progress";
 import { diagnosis, evidence, grade, questionId } from "./paper-review.mjs";
@@ -149,7 +149,27 @@ function Feedback({
   );
 }
 
+function labelFor(article: Article, mark: Selection) {
+  if (!Number.isSafeInteger(mark?.start) || !Number.isSafeInteger(mark.end) ||
+      mark.start < 0 || mark.end <= mark.start || !mark.text?.trim() ||
+      explainText(article).slice(mark.start,mark.end) !== mark.text ||
+      /^[\uDC00-\uDFFF]|[\uD800-\uDBFF]$/.test(mark.text)) return null;
+  const contains = (base: number, text: string) => mark.start >= base && mark.end <= base + text.length;
+  let offset = 0;
+  for (const [p,text] of article.paragraphs.entries()) {
+    if (contains(offset,text)) return '正文第 ' + (p+1) + ' 段';
+    offset += text.length + 2;
+  }
+  for (const q of questionLayout(article).questions) {
+    if (contains(q.stemBase,q.stem)) return '第 '+q.number+' 题题干';
+    for (const option of q.options)
+      if (contains(option.textBase,option.text)) return '第 '+q.number+' 题选项 '+option.label;
+  }
+  return null;
+}
+
 type Session = {
+  marks?: Selection[];
   start: number;
   end: number;
   choices: Record<number, number>;
@@ -168,10 +188,14 @@ function load(key: string): Session | null {
 export function ReadingTraining({
   article,
   expand,
+  readSelection,
+  onRunning,
   locate,
 }: {
   article: Article;
   expand: () => void;
+  readSelection: () => Selection | null;
+  onRunning: (running:boolean) => void;
   locate: (s: Selection) => void;
 }) {
   const qs = article.readingQuestions!.filter((q) => q.answer);
@@ -181,7 +205,20 @@ export function ReadingTraining({
   const [now, tick] = useState(Date.now);
   const [error, setError] = useState("");
   const submitted = useRef(false);
-  const running = session && !session.result;
+  const running = !!session && !session.result;
+  const [selection, setSelection] = useState<Selection | null>(null);
+  const marks = session?.marks ?? [];
+  useEffect(()=>{
+    onRunning(running);
+    setSelection(null);
+    if (!running) return;
+    const pick = () => setSelection(readSelection());
+    document.addEventListener('selectionchange',pick);
+    return () => {
+      document.removeEventListener('selectionchange',pick);
+      onRunning(false);
+    };
+  }, [running, onRunning, readSelection]);
   function save(s: Session | null) {
     setSession(s);
     try {
@@ -313,6 +350,38 @@ export function ReadingTraining({
             交卷并判分
           </button>
         </>
+      )}
+      {session && (
+        <div className="timed-marks">
+          {running && selection && (
+            <button type="button" className="timed-save" onMouseDown={e=>e.preventDefault()} onClick={()=>{
+              if (session.end && Date.now() >= session.end) return finish(session);
+              if (!labelFor(article,selection)) {
+                setError("请在同一段、题干或选项中划选。");
+                return;
+              }
+              if (!marks.some(m=>m.start===selection.start && m.end===selection.end)) {
+                setError("");
+                save({...session,marks:[...marks,selection]});
+              }
+              window.getSelection()?.removeAllRanges();
+              setSelection(null);
+            }}>标记存疑 · {selection.text.slice(0,18)}</button>
+          )}
+          <details open={!!session.result && !!marks.length}>
+            <summary>{running ? '存疑词句' : '词句复盘'} · {marks.length} 处</summary>
+            {marks.map((mark,i)=>{
+              const label = labelFor(article,mark);
+              return <div key={i}>
+                <button disabled={!label} onClick={()=>locate(mark)}>
+                  {label || "原文已变动，保留原标记"}　<span lang="ja">{mark.text}</span>
+                </button>
+                {running && <button onClick={()=>save({...session,marks:marks.filter((_,j)=>j!==i)})}>取消标记</button>}
+              </div>;
+            })}
+          </details>
+          {running && <small>划选正文、题干或选项标记存疑。交卷后点标记回看原句。</small>}
+        </div>
       )}
       {session?.result && (
         <>

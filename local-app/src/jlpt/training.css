@@ -66,3 +66,8 @@
     padding: 12px;
   }
 }
+
+.timed-marks { margin:12px 0; overflow-wrap:anywhere }
+.timed-marks summary { cursor:pointer; padding:10px 0 }
+.timed-marks button { min-height:44px; text-align:left; white-space:normal; max-width:100%; overflow-wrap:anywhere }
+.reading-training .timed-save { position:fixed; bottom:calc(24px + env(safe-area-inset-bottom)); left:50%; transform:translateX(-50%); z-index:80; max-width:90vw; width:max-content; background:#174e42; color:white; box-shadow:0 6px 24px #10393830; padding:12px 18px }

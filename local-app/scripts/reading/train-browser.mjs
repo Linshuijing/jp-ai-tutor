@@ -7,6 +7,19 @@ export async function train(page, base, article) {
   await page.goto(base + "/?view=read&passage=" + article.id);
   await page.locator(".reading-training select").selectOption("1");
   await button("开始作答").click();
+  await page.locator(".training-row").first().waitFor();
+  const option = page.locator(".quiz-options .opt-text").first();
+  const picked = await option.evaluate(el=>{
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    return range.toString();
+  });
+  await page.locator(".timed-save").click();
+  await page.getByText("存疑词句 · 1 处").waitFor();
+  assert.equal(await page.locator(".explain-fab,.chat-fab,.translate-fab").count(),0);
   await button(q.number + " 选 " + "ABCD"[q.answer % 4]).click();
   await page.reload();
   await page.locator(".training-row").first().waitFor();
@@ -16,6 +29,8 @@ export async function train(page, base, article) {
   );
   await button("交卷并判分").click();
   await page.getByText(/答对 0\/1/).waitFor();
+  await page.locator(".timed-marks details button").first().click();
+  await page.waitForFunction(t => window.getSelection()?.toString() === t,picked);
   await button("定位相关原句").click();
   const selected = await page.evaluate(() => window.getSelection().toString());
   assert.ok(selected && article.paragraphs.join("\n\n").includes(selected));

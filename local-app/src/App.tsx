@@ -68,6 +68,7 @@ import {
 import { splitUnderlines } from "./lib/underline";
 import { clearExplains, loadExplains, newExplainId, saveExplain, type ExplainRecord } from "./lib/explainStore";
 import { buildHistoryEntries, type HistoryEntry } from "./lib/history";
+import { articleStatusLabel, articleStatusNotice, articleStatusTone } from "./jlpt/article-status";
 
 
 type YearKey = string; // "2009"..."2026" | "demo"
@@ -145,7 +146,8 @@ export function App() {
   const [examAnswers, setExamAnswers] = useState<ExamAnswersData | null>(null);
   const [examFailed, setExamFailed] = useState(false);
   const examStore = useExamRecords();
-  const examItems = useMemo(() => articles && examAnswers ? buildExamItems(articles, examAnswers) : [], [articles, examAnswers]);
+  const articles203 = useMemo(() => (articles ?? []).filter((a) => !a.id.startsWith("jlpt-")), [articles]);
+  const examItems = useMemo(() => examAnswers ? buildExamItems(articles203, examAnswers) : [], [articles203, examAnswers]);
   const examYears = useMemo(() => [...new Set(examItems.map(item => item.article.year))], [examItems]);
   const [examYear, setExamYear] = useState<number | null>(null);
   const selectedYear = examYear ?? examYears[0];
@@ -209,6 +211,7 @@ export function App() {
 
   const [classic, setClassic] = useState(false);
   const [section, setSection] = useState<SectionKey>("reading");
+  const [training, setTraining] = useState(false);
   const [savedSelection, setSavedSelection] = useState<Selection | null>(null);
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   const [quizOpen, setQuizOpen] = useState(false);
@@ -760,6 +763,11 @@ export function App() {
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | null = null;
+    if (training) {
+      setSavedSelection(null); setWordCard(null); setChatOpen(false); setSelectionHint(null);
+      latestSelectionRef.current = null;
+      return;
+    }
     const onSelectionChange = () => {
       // 先同步记下选区：点「问 AI／讲解本句」可能就在防抖等待期内
       const s = readSelection();
@@ -772,7 +780,7 @@ export function App() {
       document.removeEventListener("selectionchange", onSelectionChange);
       if (timer) clearTimeout(timer);
     };
-  }, [readSelection, updateSelectionFromBrowser]);
+  }, [training, readSelection, updateSelectionFromBrowser]);
 
 
   /** 划词卡片：点空白、按 Esc、滚动页面都收起（卡片用视口坐标定位，滚动后会脱位）；展开「历年出现」后例外 */
@@ -821,7 +829,7 @@ export function App() {
 
 
   /** 可讲解文本偏移 → DOM 文本位置（题目区折叠时先展开） */
-  const locateOffset = useCallback((offset: number): { node: Text; offset: number } | null => {
+  const locateOffset = useCallback((offset: number, edge: "start" | "end"): { node: Text; offset: number } | null => {
     const bodyEl = bodyRef.current;
     const art = articleRef.current;
     if (!bodyEl || !art) return null;
@@ -836,7 +844,7 @@ export function App() {
       while (walker.nextNode()) {
         const node = walker.currentNode as Text;
         const length = node.data.length;
-        if (offset <= acc + length) return { node, offset: Math.max(0, offset - acc) };
+        if (offset < acc + length || (edge === "end" && offset === acc + length)) return { node, offset: Math.max(0, offset - acc) };
         acc += length;
         last = { node, offset: length };
       }
@@ -851,7 +859,7 @@ export function App() {
       if (!Number.isFinite(base) || !textNode || textNode.nodeType !== Node.TEXT_NODE) continue;
       const length = (textNode as Text).data.length;
       if (offset < base) break;
-      if (offset <= base + length) return { node: textNode as Text, offset: offset - base };
+      if (offset < base + length || (edge === "end" && offset === base + length)) return { node: textNode as Text, offset: offset - base };
       fallback = { node: textNode as Text, offset: length };
     }
     return fallback;
@@ -864,8 +872,10 @@ export function App() {
       const art = articleRef.current;
       if (!art) return;
       const apply = () => {
-        const head = locateOffset(s.start);
-        const tail = locateOffset(s.end);
+        // An option label ends at the same offset where its text begins. Anchor the start
+        // in the text node to avoid copying a layout newline from the preceding label.
+        const head = locateOffset(s.start,"start");
+        const tail = locateOffset(s.end,"end");
         if (!head || !tail) return;
         try {
           const r = document.createRange();
@@ -1195,12 +1205,12 @@ setChatOpen(true);
    */
   const statContext = useMemo<StatContext>(
     () => ({
-      articles: articles ?? [],
+      articles: articles203,
       lexicon,
       pointsVersion: pointVersion,
       articleId: article && !article.isDemo ? article.id : undefined,
     }),
-    [articles, lexicon, pointVersion, article],
+    [articles203, lexicon, pointVersion, article],
   );
 
   const dataStamp = useMemo(() => stampOf(statContext), [statContext]);
@@ -1220,9 +1230,9 @@ setChatOpen(true);
       const trimmed = text.trim();
       let forms = art && lexicon ? lexicon.formsOf(trimmed, lexContextOf(art, selection)) : [];
       if (forms.length === 0 && trimmed.length >= 2) forms = [trimmed];
-      return findOccurrences(articles, forms, { articleId: art?.id, textOf: explainText });
+      return findOccurrences(art?.readingKind ? articles.filter((a) => a.readingKind && a.id.slice(0,7) === art.id.slice(0,7)) : articles203, forms, { articleId: art?.id, textOf: explainText });
     },
-    [articles, lexContextOf, lexicon],
+    [articles, articles203, lexContextOf, lexicon],
   );
 
 
@@ -1396,8 +1406,8 @@ setChatOpen(true);
 
 
   const showDemoNotice = article?.isDemo === true;
-  const showReviewNotice = article?.verificationStatus === "needs_review";
-  const showVerifiedBadge = article?.verificationStatus === "verified";
+  const statusTone = article ? articleStatusTone(article) : "unknown";
+  const statusNotice = article && !article.isDemo ? articleStatusNotice(article) : null;
   const currentCounts = sectionCounts.get(year);
 
   useEffect(() => {
@@ -1453,7 +1463,7 @@ setChatOpen(true);
 
   /** 选区起点落在哪道题里；正文里划到含空位的句子也会关联到对应完型题 */
   const selectedQuestion = useMemo(() => {
-    if (view !== "read" || !article || article.isDemo || !savedSelection) return null;
+    if (view !== "read" || !article || article.readingKind || article.isDemo || !savedSelection) return null;
 
     if (layout.questions.length > 0 && savedSelection.start >= layout.start) {
       const index = layout.questions.findIndex((q, i) => {
@@ -1529,7 +1539,7 @@ setChatOpen(true);
   useEffect(()=>{setOldScreen(false)},[view])
   const fujiPoints=useMemo(()=>Array.from(pointIndex.values()),[pointIndex])
   if((view==="203"||view==="map")&&!oldScreen) return <Suspense fallback={<p>正在打开知読…</p>}>
-    <Fuji key={view} map={view==="map"} points={fujiPoints} articles={articles??[]} go={openView}
+    <Fuji key={view} map={view==="map"} points={fujiPoints} articles={articles203} go={openView}
       read={art=>{setYear(String(art.year));setSection("reading");switchArticle(art.id);setClassic(true);openView("read")}}
       error={loadError} request={mapRequest?.id} jump={handlePointJump} drill={p=>drillPoint(p)}
       classic={()=>{setMapRequest(null);setOldScreen(true)}}/>
@@ -1538,7 +1548,7 @@ setChatOpen(true);
   return (
     <CollectEnvContext.Provider value={collectEnv}>
     <div className="fuji trailNav"><TrailHeader noteCount={notebookCount} track={is203} active={active} go={key=>{if(oldScreen&&key===view)setOldScreen(false);else openView(key)}} extra={<>
-    {!is203&&<button onClick={()=>location.assign('./reading.html')}>精读验证版</button>}
+    {!jlptPassage&&<button onClick={()=>location.assign('./reading.html')}>四主题精读</button>}
     <button aria-pressed={night} onClick={()=>setNight(!night)}>{night?'浅色阅读':'深色阅读'}</button>
     </>}/></div>
     <div data-view={view} className={`page ${chatOpen ? "chat-open" : ""} ${readingSample ? "zd-page" : ""}`}>
@@ -1567,8 +1577,9 @@ setChatOpen(true);
         {view === "read" && (
           <>
             {jlptPassage ? <>
-              <button className="chip" onClick={() => openView("jlpt")}>????</button>
-              <select className="picker" aria-label={"?? " + articleId.slice(5, 7).toUpperCase() + " ????"} value={articleId} onChange={(e) => switchArticle(e.target.value)}>
+              <button className="chip" onClick={() => openView("jlpt")}>返回选卷</button>
+              {!training && <a className="chip" href={"/reading.html#"+articleId}>四主题精读与收藏</a>}
+              <select className="picker" aria-label={"选择 " + articleId.slice(5, 7).toUpperCase() + " 阅读篇目"} value={articleId} onChange={(e) => switchArticle(e.target.value)}>
                 {jlptUnits.filter((a) => a.paperId === article?.paperId).map((a) => <option key={a.id} value={a.id}>{a.title}</option>)}
               </select>
             </> : <>
@@ -1684,7 +1695,7 @@ setChatOpen(true);
       {sectionKey && view!=="notes" && <Suspense fallback={<p>正在加载学习内容…</p>}>
         <StudyWorkspace page={view as Exclude<StudyPage,"notes">} navigate={openView} showNote={n=>{openView("notes");focusNote(n)}}/>
       </Suspense>}
-      {view === "jlpt" && <Suspense fallback={<p>?????????</p>}>
+      {view === "jlpt" && <Suspense fallback={<p>正在加载真题…</p>}>
         <JlptExamPicker units={jlptUnits} current={article} onRead={(a) => {
           setYear(String(a.year)); setSection("reading"); switchArticle(a.id);
           openView("read"); window.scrollTo(0, 0);
@@ -1723,7 +1734,7 @@ setChatOpen(true);
         <PointMap onJump={handlePointJump} request={mapRequest} onDrill={(id, name) => drillPoint({ id, name })} />
       )}
 
-      {view==="quiz"&&articles&&<Passages owner={trailUser?.id??"guest"} articles={articles} items={examItems} records={examStore.records} open={a=>{setYear(String(a.year));setSection(a.section as SectionKey);switchArticle(a.id);setClassic(true);openView("read");setQuizOpen(true)}}/>}
+      {view==="quiz"&&articles&&<Passages owner={trailUser?.id??"guest"} articles={articles203} items={examItems} records={examStore.records} open={a=>{setYear(String(a.year));setSection(a.section as SectionKey);switchArticle(a.id);setClassic(true);openView("read");setQuizOpen(true)}}/>}
       {view === "quiz" && (
         <QuizView
           focusPoint={quizPoint}
@@ -1752,19 +1763,14 @@ setChatOpen(true);
           <div className="meta">
             <h2>{article.title}</h2>
             {showDemoNotice && <span className="badge demo">演示文章 · 非真题</span>}
-            {showVerifiedBadge && <span className="badge verified">已校对</span>}
-            {showReviewNotice && <span className="badge needs_review">未校对资料</span>}
+            {article && statusTone !== "unknown" && <span className={`badge ${statusTone === "review" ? "needs_review" : statusTone}`}>{articleStatusLabel(article)}</span>}
           </div>
           {showDemoNotice && (
             <div className="notice demo">
               这是演示用的原创短文，不是考研真题。演示模式下只有固定例句有预置讲解；配置模型密钥后可对任意句子进行真实讲解。
             </div>
           )}
-          {showReviewNotice && (
-            <div className="notice warn">
-              本文本整理自网络 OCR / 转录来源，未经清晰试卷逐字校对，可能存在错字；讲解时如发现可疑字符会在备注中指出。
-            </div>
-          )}
+          {statusNotice && <div className={`notice ${statusTone === "review" || statusTone === "unknown" ? "warn" : "machine"}`}>{statusNotice}</div>}
           <div ref={textRef} className="explain-text">
             <div ref={bodyRef} className="article-body" data-testid="article-body">
               {renderArticleBody(article)}
@@ -1779,7 +1785,7 @@ setChatOpen(true);
                   onClick={() => setQuizOpen((v) => !v)}
                   data-testid="quiz-toggle"
                 >
-                  ???{questions.length} ??? {jlptPassage ? "????????????" : "???????????"}
+                  共 {questions.length} 道题 · {training ? "划选题干或选项可标记" : jlptPassage ? "题干和选项均可划选精读" : "展开题目可划选讲解"}
                 </button>
                 {quizOpen && (
                   <div className="quiz-list" id="quiz-list" data-testid="quiz-list">
@@ -1826,16 +1832,18 @@ setChatOpen(true);
               带下划线处为原卷设问所指的句子或短语（日译汉为待译句子），可直接划选讲解。
             </p>
           )}
-          {questions.length > 0 && quizOpen && (
+          {!training && questions.length > 0 && quizOpen && (
             <p className="quiz-note">
               题干与选项可直接划选，点击「讲解本句」获得拆解。
             </p>
           )}
-          {jlptPassage && <ReadingTraining key={article.id} article={article} expand={() => setQuizOpen(true)}
+          {jlptPassage && <ReadingTraining key={article.id} article={article} readSelection={readSelection} onRunning={setTraining} expand={() => setQuizOpen(true)}
             locate={(hit) => {
               restoreHighlight(hit);
+              requestAnimationFrame(()=>{
               const sel = window.getSelection();
               if (sel?.rangeCount) window.scrollBy({ top: sel.getRangeAt(0).getBoundingClientRect().top - innerHeight * 0.35, behavior: "smooth" });
+              });
             }} />}
           {quizOpen && !jlptPassage && !article.isDemo && examAnswers && questions.length > 0 && (
             <ExamAnswerPanel
@@ -1849,11 +1857,11 @@ setChatOpen(true);
             />
           )}
           <div className="hint">
-            用鼠标或长按划选正文中的日语句子（展开题目后也可划选题干与选项），然后点击「讲解本句」。
+            {jlptPassage ? (training ? "作答中仅可标记词句，交卷后可以划选精读。" : "划选正文、题干和选项，或在四主题精读中收藏词句。") : <>用鼠标或长按划选正文中的日语句子（展开题目后也可划选题干与选项），然后点击「讲解本句」。
             只划一个词或短语（≤{MAX_WORD_CHARS} 字）时，会先弹出本地词表的读音与释义，无需等待 AI。
             想追问某个词或句子，点右下角「问 AI」，选区会作为引文带进提问。
             讲解与问答都会按时间记入「AI 答疑」，可随时回看。
-            划到题目区的某道题，会弹出它的考点提示：考了哪个考点、同考点还考过哪里，可直接去刷题。
+            划到题目区的某道题，会弹出它的考点提示：考了哪个考点、同考点还考过哪里，可直接去刷题。</>}
           </div>
           {!article.isDemo&&<ReadSeal owner={trailUser?.id??"guest"} id={article.id}/>}
         </article>
@@ -1877,7 +1885,7 @@ setChatOpen(true);
       )}
 
 
-      {view === "read" && phase.kind === "loading" && (
+      {view === "read" && !training && phase.kind === "loading" && (
         <div className="result-panel" data-testid="loading-panel">
           <div className="loading-box">
             <span className="spinner" />
@@ -1891,7 +1899,7 @@ setChatOpen(true);
       )}
 
 
-      {view === "read" && phase.kind === "error" && (
+      {view === "read" && !training && phase.kind === "error" && (
         <div className="result-panel">
           <div className="error-box">
             <div>讲解失败：{phase.message}</div>
@@ -1913,7 +1921,7 @@ setChatOpen(true);
       )}
 
 
-      {view === "read" && phase.kind === "success" && (
+      {view === "read" && !training && phase.kind === "success" && (
         <ResultPanel
           response={phase.response}
           onClose={() => setPhase({ kind: "idle" })}
@@ -1928,7 +1936,7 @@ setChatOpen(true);
         </div>
       )}
 
-      {view === "read" && (
+      {view === "read" && !training && (
         <div className="fab-stack">
           {savedSelection && wordPreview && (
             <button
@@ -2001,7 +2009,7 @@ setChatOpen(true);
         </div>
       )}
 
-      {view !== "n2" && view !== "jlpt" && view !== "home" && view !== "insights" && <ChatDock
+      {!training && view !== "n2" && view !== "jlpt" && view !== "home" && view !== "insights" && <ChatDock
         article={article}
         open={chatOpen}
         onOpenChange={setChatOpen}

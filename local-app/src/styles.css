@@ -293,6 +293,11 @@ article.paper {
   color: var(--ok);
 }
 
+.badge.machine {
+  background: #e9f0f4;
+  color: #31566a;
+}
+
 
 .badge.demo {
   background: var(--demo-bg);
@@ -317,6 +322,11 @@ article.paper {
 .notice.demo {
   background: var(--demo-bg);
   color: var(--demo-ink);
+}
+
+.notice.machine {
+  background: #e9f0f4;
+  color: #31566a;
 }
 
 

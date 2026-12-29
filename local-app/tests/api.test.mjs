@@ -256,6 +256,25 @@ test("API contract: articles list, demo mode, selection validation, error codes"
     assert.equal(articlesResponse.headers.get("content-encoding"), "gzip");
     assert.equal(articlesResponse.headers.get("vary"), "accept-encoding");
     const { articles: allArticles } = await articlesResponse.json();
+    const audit = await (await fetch(base + "/api/jlpt-audit")).json();
+    assert.equal(audit.ok, true);
+    assert.equal(audit.flaggedPapers, 21);
+    assert.deepEqual(audit.flags['N2-2011-12'].referenceQuestions,[55]);
+    assert.equal(audit.reading.totalArticles,720);
+    assert.equal(audit.reading.totalQuestions,1435);
+    const local = await (await fetch(base + "/api/edition-jlpt")).json();
+    assert.deepEqual(local.audit, audit);
+    const byId = new Map(allArticles.filter(a=>a.readingKind).map(a=>[a.id,a]));
+    assert.equal(byId.size,720);
+    for (const u of local.units) {
+      const a = byId.get(u.id);
+      assert.ok(a && byId.delete(u.id));
+      assert.deepEqual(u.paragraphs, a.paragraphs);
+      assert.equal(u.sources,undefined);
+      assert.match(u.version,/^[a-f0-9]{64}$/);
+      assert.deepEqual(u.questions, a.readingQuestions.map(({number,stem,options,answer})=>({number,stem,options,answer})));
+    }
+    assert.equal(byId.size,0);
     const n2 = allArticles.filter(a => a.id.startsWith("jlpt-n2-"));
     assert.equal(new Set(n2.map(a=>a.exam)).size, 32);
     const catalog = await (await fetch(base + "/api/jlpt-exams?level=N2")).json();

@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { readingUnits, examKey } from '../shared/jlpt-corpus.mjs';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
@@ -19,7 +20,7 @@ function text(value) {
 }
 
 function countQuestions(articles) {
-  return articles.reduce((total, article) => total + article.readingQuestions.length, 0);
+  return articles.reduce((total, article) => total + (Array.isArray(article.readingQuestions) ? article.readingQuestions.length : 0), 0);
 }
 
 function countBy(items, keyOf) {
@@ -52,8 +53,9 @@ function validateRange(range, paragraphs, report, scope) {
     issue(report, 'errors', 'RANGE_BAD_PARAGRAPH', scope, '段落下标超出范围', { range });
     return;
   }
-  const length = paragraphs[p].length;
-  if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || end <= start || end > length) {
+  const length = paragraphs[p]?.length ?? 0;
+  const split = i => /[\uDC00-\uDFFF]/.test(paragraphs[p]?.[i] ?? '');
+  if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || end <= start || end > length || split(start) || split(end)) {
     issue(report, 'errors', 'RANGE_BAD_OFFSET', scope, 'UTF-16 半开区间非法', { range, paragraphLength: length });
   }
 }
@@ -64,9 +66,7 @@ function validateArticle(article, fileLabel, report, seenArticleIds, seenQuestio
   const incompleteLegacyPlaceholder = fileLabel === 'n2-reading.json'
     && article?.verificationStatus === 'ocr-needs-review'
     && (!text(article?.paperId) || !text(article?.readingKind) || !Array.isArray(article?.readingQuestions) || article.readingQuestions.length === 0);
-  if (incompleteLegacyPlaceholder) {
-    issue(report, 'warnings', 'ARTICLE_LEGACY_PLACEHOLDER', scope, '旧 N2 占位文章保留段落但尚未补齐可训练题目字段');
-  }
+
   if (!text(id)) issue(report, 'errors', 'ARTICLE_ID_MISSING', scope, '文章缺少 id');
   if (id && seenArticleIds.has(id)) issue(report, 'errors', 'ARTICLE_ID_DUPLICATE', scope, '文章 id 重复');
   if (id) seenArticleIds.add(id);
@@ -94,17 +94,17 @@ function validateArticle(article, fileLabel, report, seenArticleIds, seenQuestio
     if (!incompleteLegacyPlaceholder) issue(report, 'errors', 'ARTICLE_QUESTIONS_MISSING', scope, '文章缺少 readingQuestions');
   }
   const questionNumbers = new Set();
-  for (const question of article?.readingQuestions ?? []) {
+  for (const question of Array.isArray(article?.readingQuestions) ? article.readingQuestions : []) {
     const questionScope = `${scope}#${question?.number ?? '<missing-number>'}`;
-    if (!Number.isInteger(question?.number)) issue(report, 'errors', 'QUESTION_NUMBER_INVALID', questionScope, '题号必须是整数');
+    if (!Number.isInteger(question?.number) || question.number < 1) issue(report, 'errors', 'QUESTION_NUMBER_INVALID', questionScope, '题号必须是整数');
     if (questionNumbers.has(question?.number)) issue(report, 'errors', 'QUESTION_NUMBER_DUPLICATE', questionScope, '同一文章内题号重复');
     questionNumbers.add(question?.number);
-    const key = `${id}#${question?.number}`;
-    if (seenQuestionKeys.has(key)) issue(report, 'errors', 'QUESTION_KEY_DUPLICATE', questionScope, '题目键重复');
+    const key = `${article?.paperId}#${question?.number}`;
+    if (seenQuestionKeys.has(key)) issue(report, 'errors', 'QUESTION_KEY_DUPLICATE', questionScope, '同一场次跨篇题号重复');
     seenQuestionKeys.add(key);
     if (!text(question?.stem)) issue(report, 'errors', 'QUESTION_STEM_MISSING', questionScope, '题干为空');
-    if (!Array.isArray(question?.options) || question.options.length < 2 || question.options.length > 4 || question.options.some((option) => !text(option))) {
-      issue(report, 'errors', 'QUESTION_OPTIONS_INVALID', questionScope, '选项必须是 2—4 个非空字符串');
+    if (!Array.isArray(question?.options) || question.options.length !== 4 || question.options.some((option) => !text(option))) {
+      issue(report, 'errors', 'QUESTION_OPTIONS_INVALID', questionScope, '每道阅读题须有四个非空选项');
     }
     if (!Number.isInteger(question?.answer) || question.answer < 1 || question.answer > (question.options?.length ?? 0)) {
       issue(report, 'errors', 'QUESTION_ANSWER_INVALID', questionScope, '答案下标超出选项范围');
@@ -125,18 +125,21 @@ function validateArticle(article, fileLabel, report, seenArticleIds, seenQuestio
     report.pending.statusUnknown.push(id);
   }
   if (article?.verificationStatus === 'ocr-needs-review') report.pending.ocrNeedsReview.push(id);
-  if (!Array.isArray(article?.annotations) || article.annotations.length === 0) report.pending.annotationGaps.push(id);
-  if (!Array.isArray(article?.underlines) || article.underlines.length === 0) report.pending.underlineGaps.push(id);
-
-  for (const [index, range] of (article?.underlines ?? []).entries()) {
-    validateRange(range, safeParagraphs, report, `${scope}.underlines[${index}]`);
+  for (const key of ['annotations','underlines','tables']) {
+    if (article?.[key] != null && !Array.isArray(article[key]))
+      issue(report,'errors','LAYOUT_INVALID',scope,'版面数据须为数组', {key});
   }
-  if (Array.isArray(article?.annotations)) {
-    for (const [index, annotation] of article.annotations.entries()) {
-      for (const field of ['range', 'anchor', 'span']) {
-        if (annotation?.[field]) validateRange(annotation[field], safeParagraphs, report, `${scope}.annotations[${index}].${field}`);
-      }
-    }
+  const rows = key => Array.isArray(article?.[key]) ? article[key] : [];
+  for (const range of rows('underlines')) validateRange(range, safeParagraphs, report, scope);
+  for (const p of rows('annotations')) {
+    if (!Number.isInteger(p) || p < 0 || p >= safeParagraphs.length)
+      issue(report,'errors','FOOTNOTE_INVALID',scope,'原卷注释段落越界', {p});
+  }
+  for (const table of rows('tables')) {
+    const lines = String(safeParagraphs[table?.p] ?? '').split('\n');
+    if (!Number.isInteger(table?.p) || table.p < 0 || table.p >= safeParagraphs.length ||
+        lines.length !== table.rows || lines.some(line => line.split('\t').length !== table.columns))
+      issue(report,'errors','TABLE_INVALID',scope,'表格段落或行列尺寸与原文不符');
   }
 }
 
@@ -145,25 +148,25 @@ function collectQualityPending(quality, report) {
     const issues = Array.isArray(paper?.issues) ? paper.issues : [];
     const conflicts = Array.isArray(paper?.conflicts) ? paper.conflicts : [];
     const corrections = Array.isArray(paper?.corrections) ? paper.corrections : [];
-    if (issues.length || conflicts.length) {
-      report.pending.qualityFlags.push({ paperId, issues, conflicts });
+    const referenceDifferences = paper.referenceDifferences ?? [];
+    if (issues.length || conflicts.length || referenceDifferences.length) {
+      report.pending.qualityFlags.push({ paperId, issues, conflicts, referenceDifferences });
     }
     if (corrections.length) report.pending.qualityCorrections.push({ paperId, count: corrections.length });
   }
 }
 
-export function validateJlptData({ root = APP_ROOT } = {}) {
+export function validateJlptData({ root = APP_ROOT, readInput = readJson } = {}) {
   const dataDir = path.join(root, 'data');
   const report = {
-    schemaVersion: 1,
+    schemaVersion: 2,
     generatedBy: 'scripts/validate-jlpt-v13.mjs',
     ok: false,
     errors: [],
     warnings: [],
     pending: {
       ocrNeedsReview: [],
-      annotationGaps: [],
-      underlineGaps: [],
+      sourceFlags: [],
       sourceMissing: [],
       sourceIncomplete: [],
       statusUnknown: [],
@@ -178,11 +181,13 @@ export function validateJlptData({ root = APP_ROOT } = {}) {
   let reading;
   let legacyN2;
   let quality;
+  let source;
   try {
-    exams = readJson(path.join(dataDir, 'jlpt-exams.json'));
-    reading = readJson(path.join(dataDir, 'jlpt-reading.json'));
-    legacyN2 = readJson(path.join(dataDir, 'n2-reading.json'));
-    quality = readJson(path.join(dataDir, 'jlpt-quality.json'));
+    exams = readInput(path.join(dataDir, 'jlpt-exams.json'));
+    reading = readInput(path.join(dataDir, 'jlpt-reading.json'));
+    legacyN2 = readInput(path.join(dataDir, 'n2-reading.json'));
+    quality = readInput(path.join(dataDir, 'jlpt-quality.json'));
+    source = readInput(path.join(dataDir, 'jlpt-source-audit.json'));
   } catch (error) {
     issue(report, 'errors', 'DATA_LOAD_FAILED', 'data', error.message);
     report.ok = false;
@@ -221,12 +226,43 @@ export function validateJlptData({ root = APP_ROOT } = {}) {
     }
   }
 
+  const units = readingUnits(legacyRows,readingRows);
+  const byExam = Object.groupBy(units, examKey);
+  for (const a of units) {
+    if (!examIds.has(examKey(a)) || a.paperId !== a.id.slice(0,-3) ||
+        articleSession(a)?.slice(0,4) !== String(a.year))
+      issue(report,'errors','ARTICLE_EXAM_MISMATCH',a.id,'分篇与试卷编号或年份不一致');
+  }
+  for (const exam of examRows) {
+    const group = byExam[exam.id] ?? [];
+    const check = quality.papers?.[exam.id];
+    if (exam.id !== [exam.level,exam.year,String(exam.month).padStart(2,'0')].join('-') ||
+        !group.length || group.length !== check?.units || countQuestions(group) !== check?.questions)
+      issue(report,'errors','PAPER_COVERAGE',exam.id,'试卷编号、分篇数或题数与质量报告不一致');
+  }
+  const archived = report.pending.incompleteLegacy.filter(id => units.some(a=>a.paperId===id));
+  for (const id of report.pending.incompleteLegacy)
+    if (!archived.includes(id)) issue(report,'errors','UNCOVERED_PLACEHOLDER',id,'旧卷没有可训练分篇');
+  for (const article of readingRows) {
+    const review = source.units?.[article.id];
+    if (!review) issue(report,'errors','SOURCE_AUDIT_MISSING',article.id,'未找到分篇来源检查记录');
+    if (review?.review?.startsWith('WARN'))
+      report.pending.sourceFlags.push({articleId:article.id, page:review.page, message:review.review.slice(5)});
+  }
+  const runtimeLevels = Object.fromEntries(['N1','N2'].map(level=>{
+    const rows = units.filter(a=>articleLevel(a)===level);
+    return [level,{articles:rows.length,questions:countQuestions(rows)}];
+  }));
   collectQualityPending(quality, report);
   const levels = countBy(examRows, (exam) => exam.level);
   const readingLevels = countBy(readingRows, (article) => articleLevel(article) ?? 'unknown');
-  const readingKinds = countBy([...readingRows, ...legacyRows], (article) => article.readingKind ?? 'unknown');
+  const readingKinds = countBy(readingRows, (article) => article.readingKind ?? 'unknown');
   report.summary = {
     exams: { total: examRows.length, byLevel: levels },
+    runtimeReading: { totalArticles: units.length, totalQuestions: countQuestions(units), byLevel: runtimeLevels,
+      kinds: countBy(units, a => a.readingKind), withFootnotes: units.filter(a=>a.annotations?.length).length,
+      withUnderlines: units.filter(a=>a.underlines?.length).length, withTables: units.filter(a=>a.tables?.length).length },
+    archivedPlaceholders: archived.length,
     structuredReading: {
       totalArticles: readingRows.length,
       totalQuestions: countQuestions(readingRows),
@@ -252,12 +288,6 @@ export function validateJlptData({ root = APP_ROOT } = {}) {
     },
     crossFileArticleIds: seenArticleIds.size,
     crossFileQuestionKeys: seenQuestionKeys.size,
-    annotationCoverage: {
-      jlptReadingArticles: readingRows.filter((article) => (article.annotations ?? []).length > 0).length,
-      jlptReadingTotal: readingRows.length,
-      legacyN2Articles: legacyRows.filter((article) => (article.annotations ?? []).length > 0).length,
-      legacyN2Total: legacyRows.length
-    },
     qualityPaperCount: Object.keys(quality?.papers ?? {}).length,
     qualityBenchmark: quality?.benchmark ?? null
   };
@@ -273,93 +303,59 @@ function list(items, mapper = (item) => item) {
 export function renderReviewMarkdown(report) {
   const s = report.summary;
   const pending = report.pending;
-  const qualityFlags = pending.qualityFlags
-    .map((entry) => `- **${entry.paperId}**：${entry.issues.length} 条问题，${entry.conflicts.length} 条答案冲突`)
-    .join('\n') || '- 无';
-  const qualityCorrections = pending.qualityCorrections
-    .map((entry) => `- **${entry.paperId}**：${entry.count} 条自动修正，建议抽查原卷`)
-    .join('\n') || '- 无';
-  return `# JLPT N1/N2 V1.3 数据校验与待复核清单
+  const r = s.runtimeReading;
+  const key = pending.qualityFlags.flatMap(x=>x.referenceDifferences.map(q=>x.paperId+' 第 '+q.number+' 题'));
+  return `# 知読 V1.3 阅读数据与复核清单
 
-生成脚本：local-app/scripts/validate-jlpt-v13.mjs
+本清单由 local-app/scripts/validate-jlpt-v13.mjs 生成。在 local-app 中运行 npm run jlpt:validate 可重复检查五份本地文件，不改原文与答案。
 
-## 校验结论
+结构校验${report.ok ? '通过' : '未通过'}，${report.errors.length} 个错误，${report.warnings.length} 个警告。结构可读不代表内容已人工校对。
 
-- 结构校验：${report.ok ? '通过' : '未通过'}
-- 阻塞错误：${report.errors.length}
-- 非阻塞警告：${report.warnings.length}
-- 原始试卷：${s.exams.total} 份，N1 ${s.exams.byLevel.N1 ?? 0} 份，N2 ${s.exams.byLevel.N2 ?? 0} 份
-- 结构化阅读：${s.structuredReading.totalArticles} 篇，${s.structuredReading.totalQuestions} 道题
-- N1：${s.structuredReading.byLevel.N1.articles} 篇，${s.structuredReading.byLevel.N1.questions} 道题
-- N2 新数据：${s.structuredReading.byLevel.N2.articles} 篇，${s.structuredReading.byLevel.N2.questions} 道题
-- N2 2010—2012 补充数据：${s.legacyN2.articles} 篇，${s.legacyN2.questions} 道题，其中 verified ${s.legacyN2.verified} 篇，OCR 待复核 ${s.legacyN2.ocrNeedsReview} 篇
+| 学习入口 | 场次 | 分篇 | 阅读题 |
+| --- | ---: | ---: | ---: |
+${['N1','N2'].map(l=>'| '+l+' | '+s.exams.byLevel[l]+' | '+r.byLevel[l].articles+' | '+r.byLevel[l].questions+' |').join('\n')}
+| 合计 | ${s.exams.total} | ${r.totalArticles} | ${r.totalQuestions} |
+
+实际阅读合并了新版 ${s.structuredReading.totalArticles} 篇与早期 N2 的 ${s.legacyN2.verified} 篇。另有 ${s.archivedPlaceholders} 条旧 OCR 整卷记录已由分篇覆盖，不重复计入。原卷注释段落见于 ${r.withFootnotes} 篇，下划线见于 ${r.withUnderlines} 篇，表格见于 ${r.withTables} 篇。这些字段描述原卷排版，无法衡量词汇或语法标注覆盖率。
 
 ## 阻塞错误
 
-${list(report.errors, (entry) => `${entry.code} ${entry.scope} ${entry.message}`)}
+${list(report.errors,x=>[x.code,x.scope,x.message].join(' '))}
 
-## 需要优先复核的文章
+## 先对照原卷和可靠答案
 
-### OCR 待复核
+### 保留答案与答案表不一致
 
-${list(pending.ocrNeedsReview)}
+${list(key)}
 
-### 来源缺失或不完整
+### 分篇来源复查仍有差异
 
-${list([...pending.sourceMissing, ...pending.sourceIncomplete])}
+${list(pending.sourceFlags,x=>x.articleId+'，第 '+x.page+' 页，'+x.message)}
 
-### 状态未登记
+### 质量报告标记
 
-${list(pending.statusUnknown)}
+提取冲突指不同数据来源有分歧。已保留原选择，未经复核不改答案。以下项目与前两组可能重叠。
 
-### 旧 N2 占位文章
+${list(pending.qualityFlags,x=>x.paperId+' · 问题 '+x.issues.length+' 条，提取冲突 '+x.conflicts.length+' 条，保留答案差异 '+x.referenceDifferences.length+' 条')}
 
-这些记录保留了原始段落，但题目和篇型字段还没有补齐，暂不计入可训练题目。
+### 来源或状态缺失
+
+${list([...pending.sourceMissing,...pending.sourceIncomplete,...pending.statusUnknown])}
+
+## 建议抽查自动修正
+
+${list(pending.qualityCorrections,x=>x.paperId+' · '+x.count+' 条')}
+
+## 已归档的整卷占位
 
 ${list(pending.incompleteLegacy)}
-
-## 质量报告中的问题
-
-以下问题来自 jlpt-quality.json，不会被静默改写。
-
-${qualityFlags}
-
-## 已发生自动修正的试卷
-
-这些试卷已有 OCR 或版面修正，建议抽样对照原卷。
-
-${qualityCorrections}
-
-## 精读标注覆盖缺口
-
-没有标注不代表文章不可读，只表示还没有完成逐句或逐词精读层的标注。
-
-- jlpt-reading.json 有标注文章：${s.annotationCoverage.jlptReadingArticles}/${s.annotationCoverage.jlptReadingTotal}
-- n2-reading.json 有标注文章：${s.annotationCoverage.legacyN2Articles}/${s.annotationCoverage.legacyN2Total}
-- 未标注文章完整 ID 已写入校验 JSON 的 pending.annotationGaps
-- 没有原卷下划线的文章完整 ID 已写入校验 JSON 的 pending.underlineGaps
-
-## 复核顺序
-
-1. 先处理 OCR 待复核和答案冲突。
-2. 再抽查质量报告中有自动修正的文章。
-3. 最后按学习使用频率补逐句、词汇、语法和搭配标注。
-
-## 运行方式
-
-~~~bash
-cd local-app
-npm run jlpt:validate
-~~~
-
-脚本只读四份数据文件，生成校验 JSON 和本清单，不会修改原始题目数据。
 `;
 }
-
 function main() {
   const report = validateJlptData();
   const outputDir = path.join(APP_ROOT, 'data');
   const docsDir = path.resolve(APP_ROOT, '..', 'docs');
+  if (!report.summary.exams) { console.error(report.errors); process.exitCode = 1; return; }
   const reviewMarkdown = renderReviewMarkdown(report).replace(/\n+$/, '');
   fs.writeFileSync(path.join(outputDir, 'jlpt-v13-validation.json'), `${JSON.stringify(report, null, 2)}\n`, 'utf8');
   fs.mkdirSync(docsDir, { recursive: true });
@@ -369,13 +365,12 @@ function main() {
     errors: report.errors.length,
     warnings: report.warnings.length,
     exams: report.summary.exams,
-    reading: report.summary.structuredReading,
+    reading: report.summary.runtimeReading,
     legacyN2: report.summary.legacyN2,
     pending: {
       ocrNeedsReview: report.pending.ocrNeedsReview.length,
       qualityFlags: report.pending.qualityFlags.length,
-      annotationGaps: report.pending.annotationGaps.length,
-      underlineGaps: report.pending.underlineGaps.length
+      sourceFlags: report.pending.sourceFlags.length
     }
   }, null, 2));
   if (!report.ok) process.exitCode = 1;

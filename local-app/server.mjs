@@ -2,6 +2,7 @@ import {task as readingTask,prompt as readingPrompt,verifyReading,parseLesson} f
 import { existsSync } from "node:fs";
 import { createServer } from "node:http";
 import { randomBytes } from "node:crypto";
+import { readingUnits, editionUnit, auditSummary } from "./shared/jlpt-corpus.mjs";
 import { readFile, stat } from "node:fs/promises";
 import { readFileSync } from "node:fs";
 import { extname, resolve, sep } from "node:path";
@@ -11,9 +12,16 @@ const jlptExamData = (() => {
   try { return JSON.parse(readFileSync(new URL("./data/jlpt-exams.json", import.meta.url), "utf8")); }
   catch { return { version: 1, count: 0, exams: [] }; }
 })();
+const jlptAuditData = (() => {
+  try {
+    const report = JSON.parse(readFileSync(new URL("./data/jlpt-v13-validation.json", import.meta.url), "utf8"));
+    return auditSummary(report);
+  } catch {
+    return null;
+  }
+})();
 const automaticFile = new URL("./data/jlpt-reading.json", import.meta.url);
 const automatic = existsSync(automaticFile) ? JSON.parse(readFileSync(automaticFile,"utf8")).articles : [];
-const convertedPapers = new Set(automatic.map(a=>a.paperId));
 const n2ReadingData = (() => {
   try { return JSON.parse(readFileSync(new URL("./data/n2-reading.json", import.meta.url), "utf8")); }
   catch { return { articles: [] }; }
@@ -153,8 +161,10 @@ const indexPath = resolve(clientRoot, "index.html");
 let cachedArticles = null;
 
 
+const jlptUnits = readingUnits(n2ReadingData.articles, automatic);
+let editionCorpus;
 async function getArticles() {
-  return [...await get203Articles(), ...n2ReadingData.articles.filter(a=>!convertedPapers.has(a.id)), ...automatic];
+  return [...await get203Articles(), ...jlptUnits];
 }
 
 async function get203Articles() {
@@ -1301,7 +1311,7 @@ async function handleNoteQuiz(request, response) {
     return;
   }
 
-  const examSentences = findNoteExamSentences(notes, await getArticles());
+  const examSentences = findNoteExamSentences(notes, await get203Articles());
   const focus = body?.focus === "difficult" ? "difficult" : "general";
   const quizOptions = { examSentences, focus };
   const messages = buildNoteQuizMessages(notes, avoid, quizOptions);
@@ -2299,7 +2309,7 @@ async function resolveClientFile(pathname) {
 }
 
 
-const server = createServer(async (request, response) => {
+export async function handleRequest(request, response) {
   try {
     const url = new URL(request.url ?? "/", "http://qwenwork.local");
     if (url.pathname.startsWith("/api/account/")) {
@@ -2349,6 +2359,25 @@ const server = createServer(async (request, response) => {
       const level = (url.searchParams.get("level") || "").toUpperCase();
       const exams = level === "N1" || level === "N2" ? jlptExamData.exams.filter(x => x.level === level) : jlptExamData.exams;
       jsonReply(response, 200, { version: jlptExamData.version, count: exams.length, exams: exams.map(({ markdown, ...meta }) => meta) });
+      return;
+    }
+    if (url.pathname === "/api/edition-jlpt") {
+      if (request.method !== "GET") return jsonReply(response,405,{error:"METHOD_NOT_ALLOWED"});
+      editionCorpus ??= { units: jlptUnits.map(editionUnit), audit: jlptAuditData };
+      jsonReply(response, 200, editionCorpus);
+      return;
+    }
+    if (url.pathname === "/api/jlpt-audit") {
+      if (request.method !== "GET" && request.method !== "HEAD") {
+        response.setHeader("allow", "GET, HEAD");
+        apiError(response, 405, "INVALID_REQUEST", "Method Not Allowed");
+        return;
+      }
+      if (!jlptAuditData) {
+        apiError(response, 404, "JLPT_AUDIT_NOT_AVAILABLE", "JLPT 数据校验报告不可用");
+        return;
+      }
+      jsonReply(response, 200, jlptAuditData);
       return;
     }
     if (url.pathname.startsWith("/api/jlpt-exams/")) {
@@ -2628,10 +2657,9 @@ const server = createServer(async (request, response) => {
     console.error("Request failed", error);
     send(response, 500, "Internal Server Error", "text/plain; charset=utf-8");
   }
-});
+}
 
-
-server.listen(port, host, () => {
+if (!new URL(import.meta.url).searchParams.has("middleware")) createServer(handleRequest).listen(port, host, () => {
   console.log(`QW Page server listening on http://${host}:${port}`);
 });
 
