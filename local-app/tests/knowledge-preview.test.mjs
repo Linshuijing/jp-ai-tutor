@@ -61,6 +61,9 @@ test('括号中的义项说明未发送，不误报版本变化', () => {
 })
 test('恢复可解释格式，拒绝动二与重复行', () => {
   assert.deepEqual(canonical('1|名·ナ形|-', rows).items[0].labels.sort(), ['ナ', '名'].sort())
+  const variant = canonical('1|形イ組|形イ組', rows).items[0]
+  assert.deepEqual(variant.labels, ['形', '组'])
+  assert.equal(variant.remark, '形イ組')
   assert.throws(() => canonical('1|动二他|-', rows))
   assert.throws(() => canonical('1|名|-\n1|名|-', [...rows, ...rows]))
 })
