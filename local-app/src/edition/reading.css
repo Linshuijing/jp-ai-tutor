@@ -527,7 +527,7 @@ footer {
   margin-top: 30px;
   text-align: center;
 }
-[role='status'] {
+.editionNotice {
   position: fixed;
   z-index: 5;
   bottom: 20px;
@@ -658,7 +658,7 @@ footer {
   .passage > small {
     top: 7px;
   }
-  [role='status'] {
+  .editionNotice {
     width: max-content;
     text-align: center;
   }

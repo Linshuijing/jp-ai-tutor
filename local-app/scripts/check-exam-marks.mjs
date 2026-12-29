@@ -89,6 +89,10 @@ try {
     const start = fresh.locator('.booklet button').first()
     await start.waitFor()
     assert(await start.isDisabled())
+    assert.notEqual(
+      await fresh.locator('.practice > [role=status]').evaluate((el) => getComputedStyle(el).position),
+      'fixed',
+    )
     const remove = fresh.locator('.attemptRow .textBtn').first()
     fresh.once('dialog', (d) => d.dismiss())
     await remove.click()

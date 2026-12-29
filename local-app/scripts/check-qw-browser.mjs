@@ -76,6 +76,10 @@ try {
       await page.waitForFunction(() =>
         document.querySelector('.settings-state')?.textContent.includes('未配置'),
       )
+      assert.notEqual(
+        await page.locator('#model-message').evaluate((el) => getComputedStyle(el).position),
+        'fixed',
+      )
       const overflow = await page.evaluate(() =>
         [document.documentElement, document.querySelector('.settings-dialog')].map(
           (el) => el.scrollWidth - el.clientWidth,

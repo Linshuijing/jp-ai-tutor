@@ -1289,7 +1289,7 @@ function App() {
         )}
         <footer>知読 · v1.1　/　记录仅保存在此浏览器，与原账户分开。清理网站数据会移除记录。</footer>
       </main>
-      {notice && <div role="status">{notice}</div>}
+      {notice && <div className="editionNotice" role="status">{notice}</div>}
     </>
   )
 }

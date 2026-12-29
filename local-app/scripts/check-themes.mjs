@@ -13,6 +13,10 @@ try {
     p.setDefaultTimeout(10000)
     p.setDefaultNavigationTimeout(30000)
     p.on('pageerror', (err) => errors.push(err.message))
+    // Configured state only. Never call the model during browser checks.
+    await p.route('**/api/edition-practice', (route) =>
+      route.request().method() === 'GET' ? route.fulfill({ json: { configured: true } }) : route.abort(),
+    )
     const q = (s) => p.locator(s).first()
     const click = async (s) => q(s).click()
     const theme = async (t) => {
@@ -79,6 +83,15 @@ try {
       await theme(t)
       for (const tab of ['知识库', '笔记', '复习', '练习']) {
         await click('header nav button:has-text("' + tab + '")')
+        if (tab === '练习') {
+          const tip = q('.practice small[role=status]')
+          await tip.waitFor()
+          assert.notEqual(
+            await tip.evaluate((el) => getComputedStyle(el).position),
+            'fixed',
+            '模型提示遮挡页面',
+          )
+        }
         await shot(t + tab)
       }
     }
