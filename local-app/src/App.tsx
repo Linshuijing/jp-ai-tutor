@@ -1,4 +1,8 @@
 import "./platform.css";
+import {TrailHeader,season} from "./fuji/TrailHeader";
+import {account as trailUser} from "./account/store";
+import {Passages,ReadSeal} from "./fuji/Journey";
+import "./fuji/site.css";
 import "./n2/platform-extension.css";
 import {sectionOf,sections,sharedPage,type StudyPage} from "./studyRoutes";
 import {Settings,defaultTarget} from "./account/Settings";
@@ -187,9 +191,9 @@ export function App() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [year, setYear] = useState<YearKey>("2014");
   const [articleId, setArticleId] = useState<string>(sampleId);
-  const [night,setNight]=useState(()=>localStorage.getItem("study.night")==="yes");
-  useEffect(()=>{document.documentElement.classList.toggle("night",night);localStorage.setItem("study.night",night?"yes":"no")},[night]);
-  const [menu,setMenu]=useState(false);
+  const [night,setNight]=useState(()=>localStorage.getItem("fuji.dark")!=="no");
+  useEffect(()=>{document.documentElement.classList.toggle("night",night);document.documentElement.dataset.season=season;localStorage.setItem("fuji.dark",night?"yes":"no")},[night]);
+
   const [classic, setClassic] = useState(false);
   const [section, setSection] = useState<SectionKey>("reading");
   const [savedSelection, setSavedSelection] = useState<Selection | null>(null);
@@ -1385,7 +1389,7 @@ setChatOpen(true);
   function openView(key: ViewKey) {
     if(key==="map")setMapRequest(null);
     focusNote(undefined);
-    setMenu(false);
+
     if(key!=="n2" && location.hash==="#reading")history.replaceState(null,"",location.pathname+location.search);
     if (key === "exam" && view === "read" && !examTarget && examYears.includes(Number(year))) {
       setExamYear(Number(year));
@@ -1514,39 +1518,10 @@ setChatOpen(true);
   const readingSample = view === "read" && article?.id === sampleId && !classic;
   return (
     <CollectEnvContext.Provider value={collectEnv}>
-    {!readingSample&&<div className={menu?"rail expanded":"rail"} onKeyDown={e=>{if(e.key==="Escape")setMenu(false)}}>
-      <button type="button" className="navToggle" aria-expanded={menu} aria-controls="studyNav" onClick={()=>setMenu(!menu)}>{menu?"关闭":"☰  目录"}</button>
-      {menu&&<button className="shade" aria-label="关闭目录" onClick={()=>setMenu(false)}/>}
-        <nav id="studyNav" className="studyNav" aria-label="切换视图">
-          <div className="brandBook"><b>読</b> 知読</div>
-          {([
-            ...(is203 ? [
-              ["203","考研首页"],["read","真题精读"],["exam","整卷批改"],
-              ["analysis","考情分析"],["map","考点地图"],["quiz","专项刷题"]
-            ] : [
-              ["home","学习首页"],["n2","N2 精读"],["jlpt","分级精读"],["insights","学情诊断"]
-            ]),
-            ["library","知识库"],["notes",notebookCount ? "笔记 "+notebookCount : "笔记"],["review","复习"],
-            ["settings","设置"]
-          ] as [ViewKey,string][]).map(([key,label])=>(
-            <button
-              key={key}
-              type="button"
-              aria-current={active===key?"page":undefined}
-
-              className={active === key ? "on" : ""}
-              onClick={() => {
-                openView(key);window.scrollTo(0,0);
-              }}
-              data-testid={key === "notes" ? "notes-chip" : `view-${key}`}
-            >
-              <span className="navGlyph" aria-hidden="true">{{settings:"设",library:"知",network:"图",cards:"卡",mock:"试",reading:"読",mastery:"析",review:"習",home:"日",insights:"析",jlpt:"級",n2:"読",read:"文","203":"研",exam:"試",analysis:"考",map:"図",quiz:"練",notes:"記"}[key]}</span>{label}
-            </button>
-          ))}
-          {!is203 && <button onClick={() => location.assign('./reading.html')}><span className="navGlyph" aria-hidden="true">試</span>精读验证版</button>}
-          <button aria-pressed={night} onClick={()=>setNight(!night)}><span className="navGlyph">{night?"晴":"月"}</span>{night?"浅色模式":"深色模式"}</button>
-        </nav>
-</div>}
+    <div className="fuji trailNav"><TrailHeader noteCount={notebookCount} track={is203} active={active} go={key=>{if(oldScreen&&key===view)setOldScreen(false);else openView(key)}} extra={<>
+    {!is203&&<button onClick={()=>location.assign('./reading.html')}>精读验证版</button>}
+    <button aria-pressed={night} onClick={()=>setNight(!night)}>{night?'浅色阅读':'深色阅读'}</button>
+    </>}/></div>
     <div data-view={view} className={`page ${chatOpen ? "chat-open" : ""} ${readingSample ? "zd-page" : ""}`}>
       {readingSample && article ? <Suspense fallback={<p>正在打开精读样篇…</p>}>
         <Reader article={article} ask={handleAsk}
@@ -1563,7 +1538,7 @@ setChatOpen(true);
           }}/>
       </Suspense> : <>
       {oldScreen&&<button className="chip" onClick={()=>setOldScreen(false)}>返回登山版</button>}
-      <AccountBar><span className="pageLabel">{sectionKey?sections[sectionKey].title:({home:"学习首页","203":"考研首页",jlpt:"分级精读",insights:"学情诊断",settings:"设置",read:"真题精读",exam:"整卷批改",analysis:"考情分析",map:"考点地图",quiz:"专项刷题"} as Record<string,string>)[view]}</span></AccountBar>
+      <AccountBar><span className="pageLabel">{sectionKey?sections[sectionKey].title:({home:"学习首页","203":"考研首页",jlpt:"分级精读",insights:"学习报告",settings:"设置",read:"真题精读",exam:"考研日语 203",analysis:"考研日语 203",map:"考点地图",quiz:"专项刷题"} as Record<string,string>)[view]}</span></AccountBar>
 
       <div className="toolbar">
         {view==="read"&&<button className="chip active" onClick={()=>{
@@ -1718,6 +1693,7 @@ setChatOpen(true);
         <PointMap onJump={handlePointJump} request={mapRequest} onDrill={(id, name) => drillPoint({ id, name })} />
       )}
 
+      {view==="quiz"&&articles&&<Passages owner={trailUser?.id??"guest"} articles={articles} items={examItems} records={examStore.records} open={a=>{setYear(String(a.year));setSection(a.section as SectionKey);switchArticle(a.id);setClassic(true);openView("read");setQuizOpen(true)}}/>}
       {view === "quiz" && (
         <QuizView
           focusPoint={quizPoint}
@@ -1843,6 +1819,7 @@ setChatOpen(true);
             讲解与问答都会按时间记入「AI 答疑」，可随时回看。
             划到题目区的某道题，会弹出它的考点提示：考了哪个考点、同考点还考过哪里，可直接去刷题。
           </div>
+          {!article.isDemo&&<ReadSeal owner={trailUser?.id??"guest"} id={article.id}/>}
         </article>
       )}
 

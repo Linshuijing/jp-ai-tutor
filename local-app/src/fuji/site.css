@@ -1,0 +1,627 @@
+/* Shared exterior; the reading surface can switch to paper independently. */
+html body:has(.trailNav) {
+  background: #122535;
+  line-height: 1.75;
+}
+body:has(.trailNav)::before {
+  opacity: 1;
+  background:
+    linear-gradient(#071729b8, #0b1c2ca3 44%, #0b1b2be0),
+    var(--view) center/cover;
+  z-index: 0;
+}
+.fuji.trailNav {
+  overflow: visible;
+  min-height: 0;
+  z-index: 40;
+  background: transparent;
+}
+.trailNav header {
+  height: 76px;
+}
+.trailNav:before,
+.trailNav:after {
+  display: none;
+}
+.trailNav + .page {
+  width: min(90%, 1320px);
+  max-width: none;
+  margin: auto;
+  padding: 22px 0 100px;
+  background: none;
+  --serif-jp: 'Noto Serif JP', 'MS Mincho', serif;
+  --serif-zh: var(--bookface);
+  --sans: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  --shadow-1: none;
+  --shadow-2: 0 12px 44px #030a181f;
+  --radius-lg: 16px;
+  --accent: var(--fire);
+  --accent-soft: #fce9e3;
+  --accent-ink: #a93223;
+}
+.trailNav + .page:has(.paper) {
+  max-width: 1000px;
+}
+.trailNav + .page > .hi-bar {
+  background: none;
+  color: white;
+  padding: 0 0 18px;
+  border: 0;
+  gap: 12px;
+  align-items: center;
+  margin: 0;
+  flex-wrap: wrap;
+}
+.trailNav + .page > .hi-bar .pageLabel {
+  font: 600 clamp(23px, 2.25vw, 34px) / 1.5 var(--serif-zh);
+  color: white;
+  letter-spacing: 0.07em;
+}
+.trailNav + .page > .hi-bar :is(.hi-identity, .hi-sync, .hi-person) {
+  color: #e2edf8;
+}
+.page .hi-bar .hi-person {
+  background: #12273cac;
+  border: var(--hair);
+  border-radius: 24px;
+  padding: 7px 16px;
+}
+.trailNav + .page > .toolbar {
+  margin: 0 0 20px;
+  padding: 10px 12px;
+  border: var(--hair);
+  border-radius: 12px;
+  gap: 8px;
+  background: var(--paper);
+  top: 6px;
+  box-shadow: var(--shadow-2);
+}
+.trailNav + .page > .toolbar:not(:has(> *)) {
+  display: none;
+}
+.trailNav + .page .sectionTabs {
+  margin: 0 0 20px;
+  border-bottom: var(--hair);
+  gap: 28px;
+}
+.trailNav + .page .sectionTabs button {
+  font-size: 16px;
+  color: var(--cloud);
+  box-shadow: none;
+  min-height: 44px;
+}
+.trailNav + .page .sectionTabs button[aria-current] {
+  border-color: #ff7458;
+  box-shadow: none;
+  color: white;
+}
+.trailNav + .page .zd > nav {
+  display: none;
+}
+.trailNav + .page.zd-page {
+  background: none;
+  min-height: 0;
+}
+.trailNav + .page .zd-inner {
+  width: 100%;
+  padding-top: 0;
+}
+.trailNav + .page .n2grid section {
+  max-height: calc(100dvh - 263px);
+  min-height: 420px;
+}
+.trailNav + .page .focused .n2grid section {
+  max-height: none;
+}
+.trailNav
+  + .page
+  :is(
+    .st-panel,
+    .jr-paper,
+    .notes,
+    .drill-card,
+    .exam-block,
+    .preferences,
+    .paper,
+    .map-main,
+    .map-side,
+    .zd-paper,
+    .zd aside,
+    .n2study section
+  ) {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-2);
+}
+.trailNav + .page :is(.notes, .drill, .preferences) {
+  padding: clamp(18px, 2vw, 32px);
+  background: var(--paper);
+  border-radius: 16px;
+}
+.trailNav + .page .drill {
+  max-width: 1100px;
+  margin: auto;
+}
+.trailNav + .page .preferences {
+  margin: 4vh auto;
+}
+.trailNav + .page .n2entry {
+  width: calc(100% - 8px);
+  margin: 4px;
+  min-height: 48px;
+}
+.trailNav + .page .n2study .readingScale {
+  gap: 6px;
+  position: relative;
+}
+.trailNav + .page .n2jp {
+  margin: 22px 0 8px;
+}
+.trailNav + .page .st-banner,
+.trailNav + .page .zd-hero {
+  background:
+    linear-gradient(90deg, #081d30ee 0%, #0d2336a8 43%, transparent 100%),
+    var(--view) center 37% / cover;
+  min-height: 230px;
+  border: var(--hair);
+  color: white;
+}
+.trailNav + .page .st-banner {
+  border-radius: 16px;
+  margin-bottom: 24px;
+  padding: clamp(25px, 3.5vw, 56px);
+}
+.trailNav + .page .st-banner :is(h1, p, .st-date),
+.trailNav + .page .zd-hero :is(h1, div, button) {
+  color: white;
+  background: none;
+  text-shadow: 0 1px 6px #051323;
+}
+.trailNav + .page .st-banner h1 {
+  font: 600 clamp(28px, 3.05vw, 47px) / 1.5 var(--serif-zh);
+  margin: 18px 0 10px;
+}
+.trailNav + .page .st-banner p {
+  max-width: 580px;
+  font-size: 15px;
+}
+.trailNav + .page .st-banner:after {
+  display: none;
+}
+.trailNav + .page .st-actions button,
+.trailNav + .page .zd-hero button {
+  color: white;
+  background: #132b3cc9;
+  border: var(--hair);
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 8px;
+}
+.trailNav + .page .st-actions button.st-primary {
+  background: var(--fire);
+  color: white;
+}
+.trailNav + .page :is(.st-panel h2, .exam-heading h2, .drill h2) {
+  font-family: var(--bookface);
+  font-size: 22px;
+}
+.trailNav + .page .article-body {
+  font: 21px/2.15 var(--serif-jp);
+  letter-spacing: 0.02em;
+}
+.trailNav + .page .paper {
+  padding: clamp(24px, 4.5vw, 66px);
+}
+.trailNav
+  + .page
+  :is(.notes, .n2study, .st-center, .drill, .jr, .preferences, .exam-block, .paper, .zd)
+  :is(button, select, input:not([type='radio'], [type='checkbox'])) {
+  min-height: 44px;
+}
+.trailNav + .page .n2study .n2jp button {
+  min-height: 0;
+}
+.trailNav + .page .zd .zd-sentence button,
+.trailNav + .page .zd-body button {
+  min-height: 0;
+}
+.trailNav + .page .n2study :is(button, select) {
+  margin: 2px;
+}
+.trailNav + .page .drill-card {
+  padding: clamp(16px, 2vw, 34px);
+}
+.trailNav + .page .drill-opt {
+  text-align: left;
+  min-height: 58px;
+}
+.trailNav + .page .n2quiz {
+  max-width: 900px;
+}
+.trailNav + .page .n2quiz h2 {
+  font-weight: 500;
+  margin: 26px 0;
+}
+.trailNav + .page .exam-answer-row {
+  padding-block: 13px;
+}
+.trailNav + .page .exam-answer-letter {
+  min-width: 44px;
+}
+.trailNav + .page .sheet button {
+  min-width: 44px;
+}
+.trailNav + .page .st-grid {
+  gap: 24px;
+}
+.trailNav + .page .hi-bar .hi-person:hover {
+  background: #263b4e;
+}
+.trailNav + .page .n2study .n2entry.chosen {
+  border-left: 4px solid #ef775d;
+}
+.trailNav + .page .sectionTabs button:hover {
+  color: #ffb9ab;
+}
+.trailNav + .page :focus-visible {
+  outline: 2px solid #ff967e;
+  outline-offset: 3px;
+}
+html.night {
+  color-scheme: dark;
+}
+html.night body {
+  --bg: #102231;
+  --paper: #112638;
+  --paper-2: #1b3447;
+  --ink: #f6f8fa;
+  --ink-soft: #cfdae2;
+  --ink-faint: #bdccd9;
+  --line: #405567;
+  --line-soft: #304657;
+  --warn-bg: #48382b;
+  --warn-ink: #ffdaae;
+  --err-bg: #45282c;
+  --err-ink: #ffb5a8;
+  --ok: #b6e8d1;
+  --ok-bg: #23443c;
+  --demo-bg: #223a50;
+  --demo-ink: #d4edff;
+  color: var(--ink);
+}
+.night .trailNav + .page {
+  --leaf: #ffae9b;
+  --dusk: #eef5ff;
+  --accent-ink: #ffb39e;
+  --accent-soft: #532e2e;
+  --hi-red: #ffb09d;
+  color: var(--ink);
+}
+.night
+  .page
+  :is(
+    .st-panel,
+    .jr-paper,
+    .jr nav,
+    .notes,
+    .drill,
+    .exam-block,
+    .preferences,
+    .paper,
+    .map-main,
+    .map-side,
+    .zd-paper,
+    .zd aside,
+    .n2study section,
+    .stations,
+    .toolbar
+  ) {
+  background: var(--glass);
+  border: var(--hair);
+}
+.night .page :is(.st-center, .zd, .preferences, .n2study, .exam-block, .drill, .notes, .paper, .map, .jr) {
+  color: var(--ink);
+  --green: #ffae98;
+  --muted: #b9ccdb;
+  --rule: #405567;
+  --mint: #263f52;
+}
+.night
+  .page
+  :is(.st-center, .zd, .preferences, .n2study, .exam-block, .drill, .notes, .paper, .map, .jr)
+  :where(
+    h1,
+    h2,
+    h3,
+    h4,
+    p,
+    span,
+    label,
+    small,
+    strong,
+    b,
+    li,
+    div,
+    td,
+    th,
+    summary,
+    button,
+    header,
+    section,
+    aside,
+    time,
+    em,
+    a
+  ) {
+  border-color: var(--line);
+  color: inherit;
+}
+.night
+  .page
+  :is(.n2study, .st-center, .zd, .exam-block, .drill, .preferences, .jr, .notes, .paper, .map)
+  :is(small, .muted, .zd-hint, .st-date, .st-label, .st-muted, .kicker) {
+  color: var(--ink-soft);
+}
+.night
+  .page
+  :is(.st-center, .zd, .preferences, .n2study, .exam-block, .drill, .notes, .paper, .map, .jr)
+  :is(button, input, select, textarea),
+.night .page .toolbar :is(button, select) {
+  background: #20394d;
+  color: #f4f7fa;
+  border: 1px solid #455c6f;
+  border-radius: 8px;
+}
+.night
+  .page
+  :is(.st-center, .zd, .preferences, .n2study, .exam-block, .drill, .notes, .paper, .map, .jr)
+  button:not(:disabled):hover,
+.night .page .toolbar button:hover {
+  background: #324d64;
+  color: white;
+}
+.night
+  .page
+  :is(.st-center, .zd, .preferences, .n2study, .exam-block, .drill, .notes, .paper, .map, .jr, .toolbar)
+  :is(
+    .st-primary,
+    button.primary,
+    button.btn-primary,
+    button.active,
+    button.on,
+    .picked,
+    .chosen,
+    button[aria-pressed='true'],
+    button[aria-current='true'],
+    .zd-exam,
+    .exam-check,
+    button.drill-start,
+    .preferences button
+  ) {
+  color: white;
+  background: #b93d2c;
+  border-color: #de705b;
+}
+.night
+  .page
+  :is(.n2study, .st-center, .zd, .exam-block, .drill, .jr, .notes, .paper, .map)
+  :is(.correct, .right, .right-text, [data-state='good']) {
+  background: #21463e;
+  color: #caf9e2;
+  border-color: #75ad9c;
+}
+.night
+  .page
+  :is(.n2study, .st-center, .zd, .exam-block, .drill, .jr, .notes, .paper, .map)
+  :is(.wrong, .wrong-text, [data-state='bad']) {
+  background: #583235;
+  color: #ffcec3;
+  border-color: #e1897b;
+}
+.night
+  .page
+  :is(
+    .zd-sentence.current,
+    .n2jp .n2hit,
+    .n2jp span:hover,
+    mark,
+    .drill-target,
+    .zd-sentence [data-word]:hover
+  ) {
+  background: #804332;
+  color: #fff5ea;
+  box-shadow: none;
+}
+.night .page .n2card p[lang='ja'] {
+  border-left-color: #ec7158;
+}
+.night
+  .page
+  .zd
+  :is(.zd-tools, .zd-tools > div, .zd-tabs, .zd-top, .zd-scroll, .zd-actions, footer, .zd-body, .zd-hint) {
+  background: var(--paper);
+  color: var(--ink);
+  text-shadow: none;
+}
+.night .page .zd :is(.zd-body button, .zd-sentence button) {
+  background: none;
+  padding: 0;
+  border: 0;
+}
+.night .page .n2study :is(.atlas, .atlasBar, .atlasKey, .atlasFoot) {
+  color: var(--ink);
+}
+.night .page .n2study .atlas .atlasBar button {
+  background: #253d50;
+}
+.night .page .st-center progress {
+  accent-color: #ee775b;
+}
+.night .page .ascent strong {
+  color: white;
+}
+.night .page .ascent span {
+  color: #ffb6a6;
+}
+.night .page .n2study .n2entry {
+  background: #192f41;
+}
+.night .page .n2study .n2entry.chosen {
+  background: #354659;
+}
+.night .page .n2study .n2jp {
+  color: white;
+}
+.night
+  .page
+  :is(
+    .badge,
+    .exam-answer-panel,
+    .drill-feedback,
+    .drill-nq,
+    .drill-focus,
+    .st-card,
+    .st-stats > div,
+    .st-row,
+    .st-cell,
+    .jr-selection,
+    .jr-stats div
+  ) {
+  color: var(--ink);
+  background: var(--paper-2);
+  border-color: var(--line);
+}
+.night .page .st-center .st-banner,
+.night .page .zd .zd-hero {
+  background:
+    linear-gradient(90deg, #081d30f7 5%, #0a1b2e9e 48%, #081a2d30),
+    var(--view) center 37% / cover;
+}
+@media (max-width: 979px) {
+  .trailNav + .page {
+    width: calc(100% - 36px);
+  }
+  .trailNav + .page .n2grid {
+    grid-template-columns: 1fr;
+  }
+  .trailNav + .page .n2grid section {
+    max-height: none;
+    min-height: 0;
+  }
+  .trailNav + .page .n2grid:has(.n2card) section:first-child {
+    max-height: 52svh;
+  }
+  .trailNav + .page .st-grid {
+    gap: 14px;
+  }
+}
+@media (max-width: 680px) {
+  .trailNav + .page {
+    padding-top: 15px;
+  }
+  .trailNav header {
+    height: 62px;
+  }
+  .trailNav + .page > .hi-bar .hi-sync:not(.error) {
+    display: none;
+  }
+  .trailNav + .page .hi-bar .hi-person {
+    font-size: 13px;
+    padding: 5px 12px;
+    min-height: 44px;
+  }
+  .trailNav + .page > .hi-bar {
+    padding-bottom: 12px;
+  }
+  .trailNav + .page .st-banner {
+    padding: 22px 16px;
+  }
+  .trailNav + .page .st-actions {
+    max-width: 100%;
+  }
+  .trailNav + .page .st-actions button {
+    padding: 8px 11px;
+  }
+  .trailNav + .page .paper {
+    padding: 18px;
+  }
+  .trailNav + .page .article-body {
+    font-size: 18px;
+    line-height: 2;
+  }
+  .trailNav + .page > .toolbar {
+    position: static;
+  }
+  .trailNav + .page .sectionTabs {
+    gap: 19px;
+    margin-bottom: 12px;
+  }
+  .trailNav + .page :is(.notes, .drill, .exam-block, .preferences, .st-panel, .n2study section) {
+    padding: 16px;
+    max-width: 100%;
+  }
+  .trailNav + .page .n2study .n2entry {
+    margin-inline: 0;
+    width: 100%;
+  }
+  .trailNav + .page .zd :is(.zd-tools, .zd-top, .zd-actions) {
+    flex-wrap: wrap;
+  }
+  .trailNav + .page .drill-opts {
+    grid-template-columns: 1fr;
+  }
+  .trailNav + .page .st-grid > * {
+    min-width: 0;
+  }
+  .trailNav + .page .n2study .readingScale {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .trailNav + .page .sectionTabs button {
+    font-size: 15px;
+  }
+  .trailNav + .page .n2study :is(input, select) {
+    max-width: 100%;
+  }
+}
+
+.night .page .jr .jr-banner {
+  background:
+    linear-gradient(90deg, #081d30f7 5%, #0a1b2eaa 55%, #081a2d40),
+    var(--view) center 36% / cover;
+  color: white;
+}
+.night .page .jr button small,
+.night .page .jr button[aria-current] small {
+  color: inherit;
+}
+.night .page .n2study .atlasInfo,
+.night .page .zd .zd-scroll .zd-original,
+.night .page .drill .drill-card {
+  background: #172e41;
+  color: #eff6ff;
+}
+.night .page .chat-fab,
+.night .page .chat-fab span {
+  background: #ac3424;
+  color: white;
+}
+.night .page .preferences input[type='checkbox'] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--fire);
+  margin: 0 12px;
+  min-height: 0;
+}
+.page .preferences label {
+  min-height: 44px;
+}
+
+.night .page input::placeholder, .night .page textarea::placeholder {
+  color: #b8cbda;
+  opacity: 1;
+}
+.trailNav + .page:is([data-view='exam'],[data-view='analysis'],[data-view='insights']) > .hi-bar .pageLabel {
+  font: 500 14px/1.75 var(--sans);
+  color: #d5e3ed;
+}

@@ -29,7 +29,9 @@ async function start(t, env) {
 }
 test('private artifact contains only the personal runtime, no local N2 passages or legacy web', async () => {
   const files = (await readdir(root, { recursive: true })).map((x) => x.replaceAll('\\', '/'))
-  assert.equal(files.length, 7)
+  const photos = files.filter(f => /^web\/assets\/(dawn|spring|summer|fall)-[\w-]+\.webp$/.test(f))
+  assert.deepEqual(photos.map(f => f.split('/').pop().split('-')[0]).sort(), ['dawn','fall','spring','summer'])
+  assert.equal(files.length - photos.length, 7)
   const sample = JSON.parse(await readFile(new URL('../src/n2/sample.json', import.meta.url)))
   for (const name of files.filter((f) => /\.m?js$/.test(f))) {
     const code = await readFile(new URL(name, root), 'utf8')
@@ -48,6 +50,11 @@ test('private home and assets require login, local-only endpoints absent, AI opt
   const get = await start(t, { CHIDOKU_PASSWORD: password })
   assert.equal((await get('/', {})).status, 401)
   const html = await (await get('/')).text()
+  for (const photo of (await readdir(new URL('web/assets/', root))).filter(f=>f.endsWith('.webp'))) {
+    const url='/assets/'+photo
+    assert.equal((await get(url, {})).status, 401)
+    assert.match((await get(url)).headers.get('content-type'), /^image\/webp/)
+  }
   assert.match(html, /知読 · v1.1/)
   assert.equal(await (await get('/reading.html')).text(), html)
   for (const [, path] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {

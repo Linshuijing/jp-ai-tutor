@@ -38,3 +38,14 @@ footer { padding: 18px 0 26px; text-align: center; color: var(--sub); font-size:
   .brand { font-size: 20px; }
   .brand strong { width: 30px; line-height: 30px; font-size: 19px; }
 }
+
+
+:root{color-scheme:dark;--paper:#142d41;--ink:#f5f8fc;--sub:#d6e0ea;--pine:#ffb49f;--border:#ffffff38;--jade:#1c374d;line-height:1.75}
+body{background:linear-gradient(95deg,#0b203252,#061523c2),var(--summit,none) center/cover fixed,#0d2032}
+header{background:none;border-bottom:1px solid var(--border)}
+.brand strong,button{background:#b63826;color:white}
+button:hover{background:#98301e}
+main.wrap{width:min(460px,calc(100% - 36px));display:grid;align-content:center}
+.card{background:#0b2032ed;backdrop-filter:blur(18px)}
+.message{color:#ffb19f}
+footer,.tips{color:var(--sub)}

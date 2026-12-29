@@ -84,6 +84,10 @@ await cp(dir+'/web',site+'/web',{recursive:true})
 for(const f of ['login.html','setup.html','assets/auth.js','assets/auth.css','assets/settings.js','assets/settings.css']){
   await cp('qw/ui/'+f,site+'/web/'+f)
 }
+// The public sign-in screen cannot request the authenticated reading assets.
+const cover = await readFile('src/fuji/dawn.webp')
+await writeFile(site+'/web/assets/auth.css', (await readFile('qw/ui/assets/auth.css','utf8')) +
+  '\n:root{--summit:url(data:image/webp;base64,'+cover.toString('base64')+')}\n')
 for(const name of ['auth','config','crypto','http','model-config','store','store-file','store-supabase']){
   await cp('qw/server/'+name+'.mjs',site+'/server/'+name+'.mjs')
 }
