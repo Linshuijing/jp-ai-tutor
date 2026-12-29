@@ -1,0 +1,3 @@
+import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs'; import {readFile,readdir} from 'node:fs/promises'; import {join} from 'node:path';
+async function walk(d){let a=[];for(const e of await readdir(d,{withFileTypes:true})){const p=join(d,e.name);if(e.isDirectory())a.push(...await walk(p));else if(e.name.includes('2010')&&e.name.includes('N2')&&e.name.endsWith('.pdf'))a.push(p)}return a}
+const p=(await walk('D:/JLPT')).find(x=>!x.includes('答案')&&!x.includes('解析')); console.log(p);const doc=await pdfjs.getDocument({data:new Uint8Array(await readFile(p)),useWorkerFetch:false,isEvalSupported:false}).promise;for(let n=7;n<=9;n++){const c=await (await doc.getPage(n)).getTextContent();console.log('PAGE',n,c.items.map(x=>x.str).join(' ').slice(0,2000));}

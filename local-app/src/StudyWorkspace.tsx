@@ -127,6 +127,11 @@ export default function StudyWorkspace({page,navigate,showNote}:{page:keyof type
  const r=example(n),s=r&&sentence(r)
  return {id:n.id,title:n.title,form:s?s.text.slice(r.start-s.start,r.end-s.start):n.title,saved:book.has(key(n)),at:latest(progress[key(n)])?.at??0}
  }).sort((a,b)=>Number(b.saved)-Number(a.saved)||b.at-a.at)}
+ record={attempts=>{
+   const before=loadProgress(),at=Date.now();
+   const after=attempts.reduce((p,a)=>recordAttempt(p,'n2:'+a.id,'语境阅读',a.ok?3:1,at,'choice'),before);
+   saveProgress(before,after);setProgress(after);tick(at);
+ }}
  lookup={viewCard}
  />:tab==='复习'?<section className="n2quiz">
  <Ascent waiting={queue.length} hasCards={saved.length>0} late={queue.filter(n=>!!due(n)&&due(n)!<now).length}/>

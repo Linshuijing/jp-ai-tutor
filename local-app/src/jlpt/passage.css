@@ -1,0 +1,56 @@
+﻿.jlpt-units {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.jlpt-units button {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  text-align: left;
+  background: #f6faf7;
+  color: #183e34;
+  border: 1px solid #cfdfd8;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.jlpt-units button:hover,
+.jlpt-units button:focus-visible {
+  border-color: #26735a;
+  background: #e9f5ee;
+}
+.jlpt-units small {
+  color: #406754;
+}
+.article-body .passage-note {
+  font-size: 0.88em;
+  opacity: 0.84;
+}
+.article-body .passage-table {
+  display: block;
+  overflow-x: auto;
+  white-space: normal;
+  line-height: 1.65;
+  font-size: 0.92em;
+}
+.passage-table [role="row"] {
+  display: flex;
+  align-items: stretch;
+}
+.passage-table [role="cell"] {
+  flex: 1 0 7em;
+  overflow-wrap: anywhere;
+  padding: 0.5em;
+  border: 1px solid #859d9480;
+  white-space: pre-wrap;
+}
+.passage-table [role="row"]:first-child,
+.passage-table [role="cell"]:first-child {
+  background: #63968018;
+  font-weight: 600;
+}
+.passage-table [role="cell"]:only-child,
+.passage-table [role="cell"]:nth-child(2):last-child {
+  flex-grow: 3;
+}

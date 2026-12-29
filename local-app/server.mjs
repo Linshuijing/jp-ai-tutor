@@ -3,9 +3,21 @@ import { existsSync } from "node:fs";
 import { createServer } from "node:http";
 import { randomBytes } from "node:crypto";
 import { readFile, stat } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
+const jlptExamData = (() => {
+  try { return JSON.parse(readFileSync(new URL("./data/jlpt-exams.json", import.meta.url), "utf8")); }
+  catch { return { version: 1, count: 0, exams: [] }; }
+})();
+const automaticFile = new URL("./data/jlpt-reading.json", import.meta.url);
+const automatic = existsSync(automaticFile) ? JSON.parse(readFileSync(automaticFile,"utf8")).articles : [];
+const convertedPapers = new Set(automatic.map(a=>a.paperId));
+const n2ReadingData = (() => {
+  try { return JSON.parse(readFileSync(new URL("./data/n2-reading.json", import.meta.url), "utf8")); }
+  catch { return { articles: [] }; }
+})();
 import { accountApi } from "./server/account-api.mjs";
 import { lessons, lookup } from "./shared/jlpt.mjs";
 import { bodyLength, canonicalText, explainText, isQuizOffset, isWordSelection } from "./shared/explain-text.mjs";
@@ -142,6 +154,10 @@ let cachedArticles = null;
 
 
 async function getArticles() {
+  return [...await get203Articles(), ...n2ReadingData.articles.filter(a=>!convertedPapers.has(a.id)), ...automatic];
+}
+
+async function get203Articles() {
   if (!cachedArticles) {
     const file = fileURLToPath(new URL("./data/articles.json", import.meta.url));
     const raw = JSON.parse(await readFile(file, "utf8"));
@@ -242,7 +258,7 @@ async function getPoints() {
 
 async function getPointIndex() {
   if (!cachedPointIndex) {
-    const [data, articles] = await Promise.all([getPoints(), getArticles()]);
+    const [data, articles] = await Promise.all([getPoints(), get203Articles()]);
     cachedPointIndex = buildPointIndex(articles, data);
   }
   return cachedPointIndex;
@@ -277,7 +293,7 @@ async function getPointAnalyses() {
 
 async function getCorpusHash() {
   if (!cachedCorpusHash) {
-    cachedCorpusHash = corpusFingerprint(await getArticles());
+    cachedCorpusHash = corpusFingerprint(await get203Articles());
   }
   return cachedCorpusHash;
 }
@@ -1831,7 +1847,7 @@ async function handlePoints(response) {
   const data = await getPoints();
   const index = await getPointIndex();
   const { sections, ranked } = buildPointListView(data, index);
-  const articles = await getArticles();
+  const articles = await get203Articles();
   const analyses = await getPointAnalyses();
   const quizIndex = await getQbankIndex();
   const { free } = indexUsageQuestions(articles, data);
@@ -2321,6 +2337,26 @@ const server = createServer(async (request, response) => {
         return;
       }
       await handleArticles(response);
+      return;
+    }
+
+    if (url.pathname === "/api/jlpt-exams") {
+      if (request.method !== "GET" && request.method !== "HEAD") {
+        response.setHeader("allow", "GET, HEAD");
+        apiError(response, 405, "INVALID_REQUEST", "Method Not Allowed");
+        return;
+      }
+      const level = (url.searchParams.get("level") || "").toUpperCase();
+      const exams = level === "N1" || level === "N2" ? jlptExamData.exams.filter(x => x.level === level) : jlptExamData.exams;
+      jsonReply(response, 200, { version: jlptExamData.version, count: exams.length, exams: exams.map(({ markdown, ...meta }) => meta) });
+      return;
+    }
+    if (url.pathname.startsWith("/api/jlpt-exams/")) {
+      if (request.method !== "GET" && request.method !== "HEAD") { response.setHeader("allow", "GET, HEAD"); apiError(response,405,"INVALID_REQUEST","Method Not Allowed"); return; }
+      const id = decodeURIComponent(url.pathname.slice("/api/jlpt-exams/".length));
+      const exam = jlptExamData.exams.find(x => x.id === id);
+      if (!exam) { apiError(response,404,"JLPT_EXAM_NOT_FOUND","JLPT exam not found"); return; }
+      jsonReply(response, 200, exam);
       return;
     }
 

@@ -8,7 +8,9 @@ export interface ArticleSource {
 
 /** 单题：题干 + 四个选项，只读展示，不含答案。完型与阅读共用。 */
 export interface QuestionItem {
-  number: number; // 完型 1..20；阅读 21..40
+  number: number; // 203 完型 1..20、阅读 21..40，JLPT 按场次编号
+  evidence?: string;
+  answer?: 1 | 2 | 3 | 4;
   stem: string;
   options: string[]; // 恒 4 项，顺序对应 A/B/C/D
 }
@@ -64,6 +66,10 @@ export interface Article {
   exam: string;
   year: number;
   section: string;
+  paperId?: string;
+  readingKind?: string;
+  annotations?: number[];
+  tables?: { p:number; columns:number; rows:number }[];
   passageIndex: number;
   title: string;
   paragraphs: string[];
@@ -76,7 +82,7 @@ export interface Article {
   readingQuestions?: QuestionItem[];
   underlines?: UnderlineRange[];
   /** pdf-vector：原卷 PDF 矢量下划线；stem-quote：题干引用还原；section-b：日译汉整句 */
-  underlineSource?: "pdf-vector" | "stem-quote" | "section-b";
+  underlineSource?: "manual" | "pdf-vector" | "stem-quote" | "section-b";
 }
 
 

@@ -1,3 +1,5 @@
+import "./jlpt/passage.css";
+import { ReadingTraining } from "./jlpt/ReadingTraining";
 import "./platform.css";
 import {TrailHeader,season} from "./fuji/TrailHeader";
 import {account as trailUser} from "./account/store";
@@ -76,6 +78,7 @@ const sampleId = "203-2014-reading-04";
 const StudyWorkspace = lazy(() => import("./StudyWorkspace"));
 const GradedReading = lazy(() => import("./jlpt/GradedReading"));
 const LearningCenter = lazy(() => import("./jlpt/LearningCenter"));
+const JlptExamPicker = lazy(() => import("./jlpt/JlptExamPicker"));
 type ViewKey = StudyPage | "settings" | "read" | "map" | "quiz" | "notes" | "exam" | "analysis" | "203" | "n2" | "jlpt" | "home" | "insights";
 const MAX_SELECTION_CHARS = 500;
 /** 语法点的形式长度上限：超过这个长度或带句读的标题是句子，不是语法点 */
@@ -107,20 +110,26 @@ function renderArticleBody(article: Article) {
     list.push({ start: u.start, end: u.end });
     byParagraph.set(u.p, list);
   }
-  return article.paragraphs.map((text, pi) => (
-    <Fragment key={pi}>
-      {pi > 0 ? "\n\n" : null}
-      {splitUnderlines(text, byParagraph.get(pi) ?? []).map((seg, i) =>
-        seg.marked ? (
-          <u key={i} className="orig-underline">
-            {seg.text}
-          </u>
-        ) : (
-          <Fragment key={i}>{seg.text}</Fragment>
-        ),
-      )}
-    </Fragment>
-  ));
+  return article.paragraphs.map((text, pi) => {
+    const ranges = byParagraph.get(pi) ?? [];
+    const marked = (part: string, base = 0) =>
+      splitUnderlines(part, ranges.filter(r => r.start >= base && r.end <= base + part.length)
+        .map(r => ({ start: r.start - base, end: r.end - base }))).map((seg, i) =>
+          seg.marked ? <u key={i} className="orig-underline">{seg.text}</u> : <Fragment key={i}>{seg.text}</Fragment>);
+    const table = article.tables?.find(t => t.p === pi);
+    let cursor = 0;
+    const content = table ? <span role="table" className="passage-table">
+      {text.split("\n").map((row, r) => <Fragment key={r}>{r > 0 && "\n"}<span role="row">
+        {row.split("\t").map((cell, c) => {
+          const base = cursor;
+          cursor += cell.length + 1;
+          return <Fragment key={c}>{c > 0 && "\t"}<span role="cell">{marked(cell, base)}</span></Fragment>;
+        })}
+      </span></Fragment>)}
+    </span> : article.annotations?.includes(pi)
+      ? <span className="passage-note">{marked(text)}</span> : marked(text);
+    return <Fragment key={pi}>{pi > 0 && "\n\n"}{content}</Fragment>;
+  });
 }
 
 
@@ -159,7 +168,12 @@ export function App() {
     return track?track==="203":defaultTarget()==="203";
   });
   const shared=sharedPage(view)||view==="settings";
-  const is203=shared?track203:["203","read","exam","analysis","map","quiz"].includes(view);
+  const [articleId, setArticleId] = useState<string>(() => {
+    const id = new URLSearchParams(location.search).get("passage") ?? "";
+    return view === "read" && /^jlpt-n[12]-20\d{2}-(07|12)-reading-\d{2}$/.test(id) ? id : sampleId;
+  });
+  const jlptPassage = view === "read" && articleId.startsWith("jlpt-n");
+  const is203=jlptPassage ? false : shared?track203:["203","read","exam","analysis","map","quiz"].includes(view);
   useEffect(()=>{if(!shared)setTrack203(is203)},[shared,is203]);
   const sectionKey=sectionOf(view);
   const active=sectionKey??view;
@@ -189,8 +203,7 @@ export function App() {
   /** 用户关掉的考点提示（换一道题后重新出现） */
   const [dismissedQuestion, setDismissedQuestion] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [year, setYear] = useState<YearKey>("2014");
-  const [articleId, setArticleId] = useState<string>(sampleId);
+  const [year, setYear] = useState<YearKey>(jlptPassage ? articleId.slice(8, 12) : "2014");
   const [night,setNight]=useState(()=>localStorage.getItem("fuji.dark")!=="no");
   useEffect(()=>{document.documentElement.classList.toggle("night",night);document.documentElement.dataset.season=season;localStorage.setItem("fuji.dark",night?"yes":"no")},[night]);
 
@@ -258,8 +271,8 @@ export function App() {
   const toastTimerRef = useRef<number | null>(null);
   savedSelectionRef.current = savedSelection;
   wordCardPinnedRef.current = wordCardPinned;
-  const [load203,enable203]=useState(is203||view==="notes");
-  useEffect(()=>{if(is203||view==="notes")enable203(true)},[is203,view]);
+  const [load203,enable203]=useState(is203||view==="notes"||view==="jlpt"||view==="read");
+  useEffect(()=>{if(is203||view==="notes"||view==="jlpt"||view==="read")enable203(true)},[is203,view]);
   articleRef.current = articles?.find((a) => a.id === articleId) ?? null;
 
 
@@ -302,6 +315,8 @@ export function App() {
       if (view === "home" && defaultTarget()!=="203") url.searchParams.delete("view");
       else url.searchParams.set("view", view);
       if (view !== "jlpt") url.searchParams.delete("lesson");
+      if (jlptPassage) url.searchParams.set("passage", articleId);
+      else url.searchParams.delete("passage");
       if (view !== "read" || classic || articleId!==sampleId) url.searchParams.delete("grammar");
       window.history.replaceState(null, "", url);
     } catch {
@@ -381,6 +396,7 @@ export function App() {
     const map = new Map<YearKey, Article[]>();
     map.set("demo", []);
     for (const a of articles ?? []) {
+      if (a.id.startsWith("jlpt-")) continue;
       if (a.isDemo) {
         map.get("demo")!.push(a);
         continue;
@@ -423,6 +439,9 @@ export function App() {
     () => articles?.find((a) => a.id === articleId) ?? null,
     [articles, articleId],
   );
+
+
+  const jlptUnits = useMemo(() => (articles ?? []).filter((a) => Boolean(a.readingKind)), [articles]);
 
 
   const articleById = useMemo(() => {
@@ -1541,12 +1560,18 @@ setChatOpen(true);
       <AccountBar><span className="pageLabel">{sectionKey?sections[sectionKey].title:({home:"学习首页","203":"考研首页",jlpt:"分级精读",insights:"学习报告",settings:"设置",read:"真题精读",exam:"考研日语 203",analysis:"考研日语 203",map:"考点地图",quiz:"专项刷题"} as Record<string,string>)[view]}</span></AccountBar>
 
       <div className="toolbar">
-        {view==="read"&&<button className="chip active" onClick={()=>{
+        {view==="read"&&!jlptPassage&&<button className="chip active" onClick={()=>{
           setYear("2014"); setSection("reading"); switchArticle(sampleId);
           setChatOpen(false); openView("read"); window.scrollTo(0,0);
         }}>知読 · 精读样篇</button>}
         {view === "read" && (
           <>
+            {jlptPassage ? <>
+              <button className="chip" onClick={() => openView("jlpt")}>????</button>
+              <select className="picker" aria-label={"?? " + articleId.slice(5, 7).toUpperCase() + " ????"} value={articleId} onChange={(e) => switchArticle(e.target.value)}>
+                {jlptUnits.filter((a) => a.paperId === article?.paperId).map((a) => <option key={a.id} value={a.id}>{a.title}</option>)}
+              </select>
+            </> : <>
             <select
               className="picker"
               value={year}
@@ -1597,6 +1622,7 @@ setChatOpen(true);
                 ))}
               </select>
             )}
+            </>}
             <button
               className={`chip lexicon-chip ${lexiconOn ? "active" : ""}`}
               onClick={toggleLexicon}
@@ -1658,10 +1684,14 @@ setChatOpen(true);
       {sectionKey && view!=="notes" && <Suspense fallback={<p>正在加载学习内容…</p>}>
         <StudyWorkspace page={view as Exclude<StudyPage,"notes">} navigate={openView} showNote={n=>{openView("notes");focusNote(n)}}/>
       </Suspense>}
-      {view === "jlpt" && <Suspense fallback={<p>正在加载分级材料…</p>}>
+      {view === "jlpt" && <Suspense fallback={<p>?????????</p>}>
+        <JlptExamPicker units={jlptUnits} current={article} onRead={(a) => {
+          setYear(String(a.year)); setSection("reading"); switchArticle(a.id);
+          openView("read"); window.scrollTo(0, 0);
+        }} />
         <GradedReading modelConfigured={modelConfigured} diagnose={()=>openView("insights")} />
       </Suspense>}
-      {is203 && !shared && loadError && <div className="error-box">{loadError}</div>}
+      {(is203 || jlptPassage || view === "jlpt") && !shared && loadError && <div className="error-box">{loadError}</div>}
       {view === "read" && !articles && !loadError && (
         <div className="empty-years">正在加载文章列表……</div>
       )}
@@ -1749,7 +1779,7 @@ setChatOpen(true);
                   onClick={() => setQuizOpen((v) => !v)}
                   data-testid="quiz-toggle"
                 >
-                  题目（{questions.length} 题）· 展开后可核对答案和批改
+                  ???{questions.length} ??? {jlptPassage ? "????????????" : "???????????"}
                 </button>
                 {quizOpen && (
                   <div className="quiz-list" id="quiz-list" data-testid="quiz-list">
@@ -1801,7 +1831,13 @@ setChatOpen(true);
               题干与选项可直接划选，点击「讲解本句」获得拆解。
             </p>
           )}
-          {quizOpen && !article.isDemo && examAnswers && questions.length > 0 && (
+          {jlptPassage && <ReadingTraining key={article.id} article={article} expand={() => setQuizOpen(true)}
+            locate={(hit) => {
+              restoreHighlight(hit);
+              const sel = window.getSelection();
+              if (sel?.rangeCount) window.scrollBy({ top: sel.getRangeAt(0).getBoundingClientRect().top - innerHeight * 0.35, behavior: "smooth" });
+            }} />}
+          {quizOpen && !jlptPassage && !article.isDemo && examAnswers && questions.length > 0 && (
             <ExamAnswerPanel
               key={article.id}
               items={examItems.filter(item => item.article.id === article.id)}

@@ -12,7 +12,7 @@ async function ask(payload:object){
  if(!response.ok)throw new Error(x.error?.message||'服务暂不可用')
  return x
 }
-export default function Context({pool,lookup}:{pool:Target[];lookup:(id:string)=>void}){
+export default function Context({pool,record,lookup}:{pool:Target[];record:(attempts:{id:string;ok:boolean}[])=>void;lookup:(id:string)=>void}){
  const storage='n2.reading.1.'+(account?.id??'guest')
  const key='jp203.reading.v1'
  const [initial]=useState(()=>{
@@ -99,11 +99,11 @@ export default function Context({pool,lookup}:{pool:Target[];lookup:(id:string)=
  {v.options.map((o,j)=><button key={j} disabled={s.done} aria-pressed={s.answers[i]===j} className={'n2entry '+(s.done?(j===v.answer?'correct':s.answers[i]===j?'wrong':''):s.answers[i]===j?'chosen':'')} onClick={()=>save({...s,answers:{...s.answers,[i]:j}})}>{s.done&&j===v.answer?'✓ ':s.done&&s.answers[i]===j?'× ':''}{j+1}　{o}</button>)}
  {s.done&&<div><b>{s.answers[i]===v.answer?'正确':'需巩固'} · {get(s.ids[i]).title}</b><p>「{v.quote}」</p>{v.reason}<p><button disabled={!index.has(s.ids[i])} onClick={()=>lookup(s.ids[i])}>回看知识卡</button></p></div>}<hr/></div>)}
  {!s.done?<button className="chosen" disabled={Object.keys(s.answers).length!==l.items.length} onClick={()=>save({...s,done:true})}>提交阅读题 · {Object.keys(s.answers).length}/{l.items.length}</button>:<>
- <small>语境答题和翻译仅供诊断。请在复习页独立回忆后评分，更新排期。</small></>}
+ <small>只记录已收藏的目标。答错按忘了，答对按记得。翻译建议不自动改动排期。</small>
+ <p><button disabled={s.recorded||!s.ids.some(id=>get(id).saved)} onClick={()=>{try{record(s.ids.flatMap((id,i)=>get(id).saved?[{id,ok:s.answers[i]===l.items[i].answer}]:[]));save({...s,recorded:true})}catch{fail('复习进度保存失败')}}}>{s.recorded?'已更新复习计划':'更新已收藏目标的 FSRS 计划'}</button></p></>}
  </>:<>
  <textarea style={{width:'100%',padding:12,font:'inherit'}} rows={10} maxLength={2400} placeholder="用中文翻译左侧文章…" value={s.translation} disabled={!!busy} onChange={e=>save({...s,translation:e.target.value,grade:undefined})}/>
  <button className="chosen" disabled={!!busy||!s.translation.trim()} onClick={()=>run('批改')}>AI 批改翻译</button>
  {s.grade&&<><p>{s.grade.feedback}</p>{s.grade.items.map((v,i)=><p key={i}><b>{get(s.ids[i]).title} · {v.ok?'表达准确':'需检查'}</b><br/>{v.reason}</p>)}</>}
  </>}</section></div>
 }
-
