@@ -67,6 +67,7 @@ import { buildHistoryEntries, type HistoryEntry } from "./lib/history";
 type YearKey = string; // "2009"..."2026" | "demo"
 type SectionKey = "reading" | "translation" | "cloze";
 const Reader = lazy(() => import("./reader/Reader"));
+const Fuji = lazy(() => import("./fuji/Fuji"));
 const sampleId = "203-2014-reading-04";
 const StudyWorkspace = lazy(() => import("./StudyWorkspace"));
 const GradedReading = lazy(() => import("./jlpt/GradedReading"));
@@ -1382,6 +1383,7 @@ setChatOpen(true);
   }, [view]);
 
   function openView(key: ViewKey) {
+    if(key==="map")setMapRequest(null);
     focusNote(undefined);
     setMenu(false);
     if(key!=="n2" && location.hash==="#reading")history.replaceState(null,"",location.pathname+location.search);
@@ -1500,6 +1502,15 @@ setChatOpen(true);
   }, [selectedQuestion, dismissedQuestion]);
 
 
+  const [oldScreen,setOldScreen]=useState(false)
+  useEffect(()=>{setOldScreen(false)},[view])
+  const fujiPoints=useMemo(()=>Array.from(pointIndex.values()),[pointIndex])
+  if((view==="203"||view==="map")&&!oldScreen) return <Suspense fallback={<p>正在打开知読…</p>}>
+    <Fuji key={view} map={view==="map"} points={fujiPoints} articles={articles??[]} go={openView}
+      read={art=>{setYear(String(art.year));setSection("reading");switchArticle(art.id);setClassic(true);openView("read")}}
+      error={loadError} request={mapRequest?.id} jump={handlePointJump} drill={p=>drillPoint(p)}
+      classic={()=>{setMapRequest(null);setOldScreen(true)}}/>
+  </Suspense>
   const readingSample = view === "read" && article?.id === sampleId && !classic;
   return (
     <CollectEnvContext.Provider value={collectEnv}>
@@ -1551,6 +1562,7 @@ setChatOpen(true);
             else window.scrollTo(0,0);
           }}/>
       </Suspense> : <>
+      {oldScreen&&<button className="chip" onClick={()=>setOldScreen(false)}>返回登山版</button>}
       <AccountBar><span className="pageLabel">{sectionKey?sections[sectionKey].title:({home:"学习首页","203":"考研首页",jlpt:"分级精读",insights:"学情诊断",settings:"设置",read:"真题精读",exam:"整卷批改",analysis:"考情分析",map:"考点地图",quiz:"专项刷题"} as Record<string,string>)[view]}</span></AccountBar>
 
       <div className="toolbar">
