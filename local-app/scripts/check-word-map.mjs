@@ -24,6 +24,8 @@ try {
       await page.screenshot({ path: '.private/theme-shots/' + theme + 'Link' + width + '.png' })
       assert.equal(await page.locator('#detail').count(), 1)
       assert.equal(await page.locator('.localWeb').count(), 1)
+      assert(await page.locator('#detail .sourceBadge').count() >= 1)
+      assert(await page.locator('.localWeb em').count() >= 1)
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
       await q('.localWeb button:has-text("書く")').click()
       await q('.localWeb strong:text-is("書く")').waitFor()
