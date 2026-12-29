@@ -118,24 +118,28 @@ async function review(id) {
     writeFileSync(file, JSON.stringify({ model, reviewer: 'alternate', digest, selection, items: [] }))
     return { id, skipped: false, items: 0 }
   }
-  let raw = ''
-  let items
-  let lastError
-  for (let attempt = 0; attempt < 3; attempt++) {
-    try {
-      raw = await request(
-        input +
-          (attempt
-            ? '\n上一版格式不合格。请重新完整输出，严格使用 行号|标签串|备注，每行一条，备注禁止竖线。'
-            : ''),
-      )
-      items = canonical(raw, target).items
-      break
-    } catch (error) {
-      lastError = error
+  const strictInput = (subset, attempt = 0) =>
+    prompt(subset) +
+    '\n格式补充：每行只能有三个字段，使用两个竖线分隔；备注中禁止出现竖线、换行或表头，不要输出代码块。' +
+    (attempt ? '\n上一版格式不合格。请重新完整输出，严格使用 行号|标签串|备注，每行一条。无法确定时只用疑标签。' : '')
+  async function recover(subset, depth = 0) {
+    let lastError
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const raw = await request(strictInput(subset, attempt))
+        return canonical(raw, subset).items
+      } catch (error) {
+        lastError = error
+      }
     }
+    if (subset.length === 1)
+      return [{ labels: ['疑'], remark: '模型格式异常，待人工复核', parts: null }]
+    if (depth >= 6) throw lastError
+    const half = Math.ceil(subset.length / 2)
+    return [...(await recover(subset.slice(0, half), depth + 1)), ...(await recover(subset.slice(half), depth + 1))]
   }
-  if (!items) throw lastError
+  const items = await recover(target)
+  const raw = items.map((item, i) => [i + 1, item.labels.join(''), item.remark].join('|')).join('\n')
   writeFileSync(join(outDir, id + '.txt'), raw)
   const tmp = file + '.tmp'
   writeFileSync(
