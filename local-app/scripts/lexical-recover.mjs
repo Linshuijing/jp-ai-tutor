@@ -11,7 +11,7 @@ export function canonical(text, rows) {
   const normalized = lines
     .map((line) => {
       const fields = line.split('|')
-      if (fields.length === 4 && fields[3] === '') fields.pop()
+      while (fields.length > 3 && fields.at(-1) === '') fields.pop()
       assert.equal(fields.length, 3)
       fields[1] = fields[1]
         .replace(/[·・]/g, '')
