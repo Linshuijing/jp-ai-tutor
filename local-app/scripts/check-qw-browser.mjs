@@ -1,0 +1,102 @@
+// Run after npm run build. Uses a temporary account and local storage only.
+import { chromium } from '../.private/node_modules/playwright-core/index.mjs'
+import { spawn } from 'node:child_process'
+import { createHash, randomBytes } from 'node:crypto'
+import { mkdtempSync, writeFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { once } from 'node:events'
+import net from 'node:net'
+import assert from 'node:assert/strict'
+const probe = net.createServer().listen(0, '127.0.0.1')
+await once(probe, 'listening')
+const port = String(probe.address().port)
+const origin = 'http://127.0.0.1:' + port
+probe.close()
+await once(probe, 'close')
+const temp = mkdtempSync(join(tmpdir(), 'chidoku-web-'))
+const file = join(temp, 'config.json')
+const token = randomBytes(24).toString('hex'),
+  password = randomBytes(18).toString('hex')
+writeFileSync(
+  file,
+  JSON.stringify({
+    publicOrigin: origin,
+    schemaName: 'tenant_test',
+    encKey: randomBytes(32).toString('base64'),
+    setupTokenSha256: createHash('sha256').update(token).digest('hex'),
+  }),
+)
+const app = spawn(process.execPath, ['start.mjs'], {
+  cwd: '.qw-pages/chidoku',
+  env: {
+    SystemRoot: process.env.SystemRoot,
+    PORT: port,
+    HOST: '127.0.0.1',
+    CHIDOKU_DEV: '1',
+    CHIDOKU_ORIGIN: origin,
+    CHIDOKU_SECRETS_FILE: file,
+    CHIDOKU_LOCAL_DATA: join(temp, 'data.json'),
+  },
+  stdio: 'ignore',
+})
+let browser
+try {
+  browser = await chromium.launch({ channel: 'chrome' })
+  const page = await browser.newPage()
+  page.setDefaultTimeout(8000)
+  const errors = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.route('**/*', (route) =>
+    new URL(route.request().url()).origin === origin ? route.continue() : route.abort(),
+  )
+  for (let n = 0; n < 40; n++) {
+    if (
+      await fetch(origin + '/api/health')
+        .then((r) => r.ok)
+        .catch(() => false)
+    )
+      break
+    await page.waitForTimeout(100)
+  }
+  await page.goto(origin)
+  await page.fill('#setup-code', token)
+  await page.fill('#password', password)
+  await page.fill('#password-confirm', password)
+  await page.click('#submit')
+  await page.waitForSelector('.cover')
+  for (const width of [1366, 390, 320]) {
+    await page.setViewportSize({ width, height: 800 })
+    for (const theme of ['study', 'journal', 'desk', 'fuji']) {
+      await page.click('.spaceOpen')
+      await page.click('.look.' + theme)
+      await page.waitForSelector('html[data-theme=' + theme + ']')
+      await page.click('.chidoku-settings-btn')
+      await page.waitForSelector('.settings-dialog[open]')
+      await page.waitForFunction(() =>
+        document.querySelector('.settings-state')?.textContent.includes('未配置'),
+      )
+      const overflow = await page.evaluate(() =>
+        [document.documentElement, document.querySelector('.settings-dialog')].map(
+          (el) => el.scrollWidth - el.clientWidth,
+        ),
+      )
+      console.log(width, theme, overflow)
+      if (overflow.some((n) => n > 1)) errors.push([width, theme, overflow])
+      await page.keyboard.press('Escape')
+    }
+  }
+  for (const label of ['精读', '知识库', '笔记', '复习', '练习']) {
+    await page.locator('header nav button').filter({ hasText: label }).click()
+    await page.waitForSelector('main footer')
+    assert(await page.locator('main').innerText())
+  }
+  assert.deepEqual(errors, [])
+} finally {
+  await browser?.close()
+  if (app.exitCode === null) {
+    app.kill()
+    await once(app, 'exit')
+  }
+  rmSync(temp, { recursive: true, force: true, maxRetries: 5 })
+}

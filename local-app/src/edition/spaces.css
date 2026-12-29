@@ -745,3 +745,6 @@ html body .readerFrame .questionLine .qNumber {
   min-height: 44px;
   margin-bottom: 16px;
 }
+
+.passage .placeBtn { min-height: 44px; margin-inline-start: 8px; }
+.passage .placeBtn[aria-pressed='true'] { text-decoration: underline; text-underline-offset: 5px; font-weight: 700; }

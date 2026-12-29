@@ -33,7 +33,7 @@ try {
       if (more) errors.push(name + width + ' overflow ' + more)
       await p.screenshot({ path: dir + name + width + '.png' })
     }
-    await p.goto('http://127.0.0.1:4195/reading.html')
+    await p.goto('http://127.0.0.1:' + (process.argv[2] ?? 4195) + '/reading.html')
     await p.waitForSelector('.cover')
     const names = ['study', 'desk', 'journal', 'fuji']
     for (const t of names) {
@@ -90,6 +90,16 @@ try {
     assert(id, 'N2 question material is missing')
     if (id) {
       await q('.readerBar select').selectOption(id)
+      const mark = p.locator('.paperBody .placeBtn').last()
+      await mark.click()
+      const snippet = await p.locator('.paperBody .paragraph').last().textContent()
+      await click('header nav button:has-text("首页")')
+      assert.equal(await q('.intro p').textContent(), snippet)
+      await p.reload()
+      await click('.intro button')
+      await p.waitForSelector('.placeBtn[aria-pressed=true]')
+      assert.equal(await mark.getAttribute('aria-pressed'), 'true')
+      await mark.click()
       if (width < 1000) await click('.readerBar button:has-text("题目")')
       await click('.qNumber')
       for (const t of names) {

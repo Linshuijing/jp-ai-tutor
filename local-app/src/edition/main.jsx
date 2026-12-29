@@ -26,7 +26,7 @@ import { exportBackup, previewBackup, MAX_BYTES } from './backup.mjs'
 import './reading.css'
 import { ReadSeal, Ascent, useMotion } from '../fuji/Journey'
 import './summit.css'
-import { Home, ThemeSettings, useSpace, Annotation, Shelf, recent, remember } from './Spaces.jsx'
+import { Home, ThemeSettings, useSpace, Annotation, Shelf, recent, remember, bookmark } from './Spaces.jsx'
 import './spaces.css'
 document.documentElement.dataset.season = ['winter', 'spring', 'summer', 'fall'][
   Math.floor(((new Date().getMonth() + 1) % 12) / 3)
@@ -379,6 +379,20 @@ function Reader({ ctx, article, focus, choose }) {
     localStorage.setItem('edition.size', String(size))
   }, [size])
   const parent = book(article.parentId) ?? article
+  const [, refreshPlace] = useState(0)
+  const place = bookmark(parent.snapshot)
+  function savePlace(p) {
+    const { articleId, articleVersion } = parent.snapshot
+    const key = 'edition.place.' + articleId
+    try {
+      if (place === p) localStorage.removeItem(key)
+      else localStorage.setItem(key, JSON.stringify({ version: articleVersion, p }))
+      refreshPlace((n) => n + 1)
+      ctx.say(place === p ? '已移除书签' : '已保存书签，可从首页继续阅读')
+    } catch {
+      ctx.say('浏览器存储不可用，未能保存书签')
+    }
+  }
   const questions = book(parent.snapshot.articleId + '-questions')
   const [wide, setWide] = useState(
     () => typeof matchMedia !== 'undefined' && matchMedia('(min-width: 1000px)').matches,
@@ -578,6 +592,16 @@ function Reader({ ctx, article, focus, choose }) {
                       {!article.labels && mode !== '原文' && (
                         <button className="textBtn" onClick={() => fullLine(p, t)}>
                           {locationLabel(article, p)} · 句解与逐词标注
+                        </button>
+                      )}
+                      {!article.labels && (
+                        <button
+                          className="textBtn placeBtn"
+                          aria-pressed={place === p}
+                          aria-label={(place === p ? '移除' : '添加') + '第' + (p + 1) + '段书签'}
+                          onClick={() => savePlace(p)}
+                        >
+                          {place === p ? '已加书签' : '读到这里'}
                         </button>
                       )}
                       <div className="marginSlot" />
@@ -924,7 +948,8 @@ function Backup({ ready, restored }) {
           导出备份 · 格式 v1
         </button>
         <p className="muted">
-          包含已保存的收藏、笔记、出处、暂存原句和复习历史。答卷和存疑标记请在「练习 → 最近练习」单独备份。文件未加密，请妥善保管，只导入自己的备份。
+          包含已保存的收藏、笔记、出处、暂存原句和复习历史。答卷和存疑标记请在「练习 →
+          最近练习」单独备份。文件未加密，请妥善保管，只导入自己的备份。
         </p>
         <label>
           选择备份并预检
@@ -1241,7 +1266,14 @@ function App() {
             {...{ ctx, article }}
             open={(a) => {
               move(0)
-              if (a !== article) choose(a)
+              choose(a)
+              const p = bookmark(a.snapshot)
+              if (p !== null)
+                requestAnimationFrame(() => {
+                  document
+                    .getElementById('para-' + a.snapshot.articleId + '-' + p)
+                    ?.scrollIntoView({ block: 'center' })
+                })
             }}
           />
         ) : tab === 0 ? (

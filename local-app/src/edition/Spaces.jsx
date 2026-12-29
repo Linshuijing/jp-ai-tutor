@@ -161,21 +161,35 @@ export function Shelf({ parent, choose }) {
     </div>
   )
 }
+export function bookmark({ articleId, articleVersion, paragraphs }) {
+  try {
+    const saved = JSON.parse(localStorage.getItem('edition.place.' + articleId))
+    if (saved?.version === articleVersion && Number.isInteger(saved.p) && paragraphs[saved.p]) return saved.p
+  } catch {}
+  return null
+}
+
 export function Home({ ctx, article, open }) {
-  const history = recent().map(book)
+  const history = recent().map(book).filter(Boolean)
   const a = book(article.parentId) ?? article
+  const place = bookmark(a.snapshot)
   const rows = [...new Set([...history, ...library])].filter((x) => x !== a)
   return (
     <div className="spaceHome">
       <section className="cover">
         <div className="intro">
           <small>
-            {history.includes(a) ? '上次读到' : '今日精读'}　/　{a.snapshot.paragraphs.length} 段
+            {place !== null
+              ? '书签 · 第 ' + (place + 1) + ' 段'
+              : history.includes(a)
+                ? '最近阅读'
+                : '今日精读'}
+            　/　{a.snapshot.paragraphs.length} 段
           </small>
           <h1 lang="ja">{a.title}</h1>
           <span>{a.zh}</span>
-          <p lang="ja">{a.snapshot.paragraphs[0]}</p>
-          <button className="primary" onClick={() => open(article)}>
+          <p lang="ja">{a.snapshot.paragraphs[place ?? 0]}</p>
+          <button className="primary" onClick={() => open(a)}>
             {history.includes(a) ? '继续阅读' : '开始阅读'}　→
           </button>
         </div>

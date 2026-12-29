@@ -102,7 +102,7 @@ button.chidoku-settings-btn {
 }
 
 
-body .settings-dialog .settings-msg.error{color:#ffb2a1}
+[data-theme=fuji] body .settings-dialog .settings-msg.error{color:#ffb2a1}
 body .settings-dialog .settings-actions button{min-height:44px}
 body header .chidoku-settings-btn{padding:6px 10px;font-size:13px}
 @media(max-width:540px){body header .shell:has(.chidoku-settings-btn) .brand svg{display:none}body header .shell .chidoku-settings-btn{padding:4px 6px;font-size:12px}}
