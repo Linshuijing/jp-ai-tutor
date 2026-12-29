@@ -31,11 +31,12 @@ const staticFiles = new Map();
   staticFiles.set("/login", ["text/html", readFileSync(new URL("login.html", webRoot)), "login"]);
   staticFiles.set("/setup", ["text/html", readFileSync(new URL("setup.html", webRoot)), "setup"]);
   for (const name of readdirSync(new URL("assets/", webRoot))) {
-    const seasonal = /^(dawn|spring|summer|fall)-[\w-]+\.webp$/.test(name)
-  if (!seasonal && !/^[\w.-]+\.(js|css)$/.test(name)) throw Error("非预期静态资源");
+    const font = /^(Serif|Sans)-[\w-]+\.woff2$/.test(name)
+    const seasonal = /^(dawn|spring|summer|fall|study|journal)-[\w-]+\.webp$/.test(name)
+    if (!font && !seasonal && !/^[\w.-]+\.(js|css)$/.test(name)) throw Error("非预期静态资源");
     const kind = name === "auth.js" || name === "auth.css" ? "public-asset" : "asset";
     staticFiles.set("/assets/" + name, [
-      seasonal ? "image/webp" : name.endsWith(".js") ? "text/javascript" : "text/css",
+      font ? "font/woff2" : seasonal ? "image/webp" : name.endsWith(".js") ? "text/javascript" : "text/css",
       readFileSync(new URL("assets/" + name, webRoot)),
       kind,
     ]);

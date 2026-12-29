@@ -24,11 +24,14 @@ import { plan, empty } from './study.mjs'
 import { transact } from './store.mjs'
 import { exportBackup, previewBackup, MAX_BYTES } from './backup.mjs'
 import './reading.css'
-import {ReadSeal,Ascent,useMotion} from '../fuji/Journey'
+import { ReadSeal, Ascent, useMotion } from '../fuji/Journey'
 import './summit.css'
-document.documentElement.dataset.season=['winter','spring','summer','fall'][Math.floor(((new Date().getMonth()+1)%12)/3)]
-document.documentElement.toggleAttribute('data-still',localStorage.getItem('fuji.still')==='1')
-
+import { Home, ThemeSettings, useSpace, Annotation, Shelf, recent, remember } from './Spaces.jsx'
+import './spaces.css'
+document.documentElement.dataset.season = ['winter', 'spring', 'summer', 'fall'][
+  Math.floor(((new Date().getMonth() + 1) % 12) / 3)
+]
+document.documentElement.toggleAttribute('data-still', localStorage.getItem('fuji.still') === '1')
 
 const tabs = ['精读', '知识库', '笔记', '复习', '练习']
 const grades = ['忘了', '困难', '记得', '轻松']
@@ -43,9 +46,9 @@ const due = (c, t) => (!c.due ? '新卡' : c.due <= t ? '已到期' : date(c.due
 const quote = (a) => a.expanded.map((s) => s.quote).join('…')
 const overlaps = (spans, p, i) => spans?.some((x) => x.p === p && x.start <= i && i < x.end)
 const tabId = (id) => id.target.usageId
-const defaultHit = hints(library[0]).find((h) => tabId(h) === 'D2')
 function Icon({ name }) {
   const paths = {
+    首页: 'M3 11 12 3 21 11 M5 10V21H19V10 M10 21V14H14V21',
     精读: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
     知识库: 'M4 4v16M9 4v16M14 5l5-1 3 15-5 1Z',
     笔记: 'M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z',
@@ -90,7 +93,7 @@ function Paragraph({ p, article, focus, visible, onPick, points }) {
   const text = article.snapshot.paragraphs[p]
   const dragged = useRef(false)
   const segments = []
-  for (let i = 0; i < text.length; ) {
+  for (let i = 0; i < text.length;) {
     const ch = String.fromCodePoint(text.codePointAt(i))
     const range = focus?.expanded ?? focus?.raw
     const css = [
@@ -133,10 +136,7 @@ function Paragraph({ p, article, focus, visible, onPick, points }) {
       if (r.startContainer.nodeType === 3 && r.startOffset > 0) {
         dot.setStart(r.startContainer, r.startOffset - 1)
         dot.setEnd(r.startContainer, r.startOffset)
-        if (
-          e.clientX <= dot.getBoundingClientRect().right &&
-          e.clientY <= dot.getBoundingClientRect().bottom
-        )
+        if (e.clientX <= dot.getBoundingClientRect().right && e.clientY <= dot.getBoundingClientRect().bottom)
           a--
       }
       if (a >= text.length) return
@@ -248,11 +248,8 @@ function Detail({ focus, ctx }) {
             <b>{c.lemma}</b>
             <p>{c.binding.basis[0]}</p>
             {c.expanded.length > 0 &&
-              (focus.raw[0].start !== c.expanded[0].start ||
-                focus.raw[0].end !== c.expanded.at(-1).end) && (
-                <button
-                  onClick={() => pick(inspect(article, p, c.expanded[0].start, c.expanded.at(-1).end))}
-                >
+              (focus.raw[0].start !== c.expanded[0].start || focus.raw[0].end !== c.expanded.at(-1).end) && (
+                <button onClick={() => pick(inspect(article, p, c.expanded[0].start, c.expanded.at(-1).end))}>
                   查看「{quote(c)}」
                 </button>
               )}
@@ -356,7 +353,10 @@ function Detail({ focus, ctx }) {
 
 function Reader({ ctx, article, focus, choose }) {
   const [mode, setMode] = useState('精读'),
-    [size, resize] = useState(21)
+    [size, resize] = useState(() => Number(localStorage.getItem('edition.size')) || 21)
+  useEffect(() => {
+    localStorage.setItem('edition.size', String(size))
+  }, [size])
   const parent = book(article.parentId) ?? article
   const questions = book(parent.snapshot.articleId + '-questions')
   const [wide, setWide] = useState(
@@ -370,6 +370,9 @@ function Reader({ ctx, article, focus, choose }) {
     m.addEventListener('change', sync)
     return () => m.removeEventListener('change', sync)
   }, [])
+  useEffect(() => {
+    remember(parent.snapshot.articleId)
+  }, [parent])
   const detailBook = book(focus?.articleId) ?? article
   const [selected, setSelected] = useState(null)
   useEffect(() => {
@@ -405,7 +408,7 @@ function Reader({ ctx, article, focus, choose }) {
   }
   return (
     <>
-      <div className="tools">
+      <div className="tools readerBar">
         <select
           aria-label="切换文章"
           value={parent.snapshot.articleId}
@@ -478,145 +481,156 @@ function Reader({ ctx, article, focus, choose }) {
           查选区
         </button>
       )}
-      <div
-        className={
-          split
-            ? 'spread paired' + (focus && mode !== '原文' ? ' withDetail' : '')
-            : 'spread ' + (mode === '原文' ? 'solo' : '')
-        }
-      >
-        {(split ? [parent, questions] : [article]).map((article) => {
-          const points = hints(article)
-          const selectedFocus = focus?.articleId === article.snapshot.articleId ? focus : null
-          const fullLine = (p, t) => pickRange({ p, a: 0, b: t.length }, article)
-          return (
-            <article
-              key={article.snapshot.articleId}
-              className={article.labels ? 'paperQuestions' : 'paperBody'}
-              aria-label={article.labels ? '题目与选项' : '阅读正文'}
-            >
-              {article.labels ? (
-                <div className="questionHeader">
-                  <b>题目与选项</b>
-                  <small>
-                    {article.labels.length / 5} 题　{mode !== '原文' && '点题号或序号看译文'}
-                  </small>
-                </div>
-              ) : (
-                <div className="hero">
-                  <small>
-                    {parent.source ?? (parent.rows ? 'N2 阅读样本' : '知読原创')}　/　
-                    {article.labels
-                      ? article.labels.length / 5 + ' 道题'
-                      : article.snapshot.paragraphs.length + ' 段'}
-                  </small>
-                  <h1 lang="ja">{article.title}</h1>
-                  <span>{article.zh}</span>
-                  {!!article.questions?.length && <button onClick={() => ctx.move(4)}>去练习目录</button>}
-                </div>
-              )}
-              <div className="pages" style={{ '--size': size + 'px' }}>
-                {!article.labels && mode !== '原文' && (
-                  <div className="tip">
-                    点击或划选查词　·　{points.length} 处关联表达　·　
-                    {article.labels ? '题干和选项可分别收藏' : '段末可逐词读解'}
-                  </div>
-                )}
-                {article.snapshot.paragraphs.map((t, p) => (
-                  <section
-                    className={'passage' + (article.labels ? ' questionLine' : '')}
-                    key={p}
-                    id={'para-' + article.snapshot.articleId + '-' + p}
-                  >
-                    {article.labels ? (
-                      <button
-                        aria-label={article.labels[p] + ' 查看译文与词义'}
-                        className="qNumber"
-                        disabled={mode === '原文'}
-                        onClick={() => fullLine(p, t)}
-                      >
-                        {p % 5 || article.labels[p].split(' ')[1]}
-                      </button>
-                    ) : (
-                      <small>{String(p + 1).padStart(2, '0')}</small>
-                    )}
-                    <Paragraph
-                      {...{ p, article, points }}
-                      visible={mode !== '原文'}
-                      focus={mode === '原文' ? null : selectedFocus}
-                      onPick={(r) => {
-                        if (mode !== '原文') pickRange(r, article)
-                      }}
-                    />
-                    {mode === '双语' && <div className="zh">{article.translations[p]}</div>}
-                    {!article.labels && mode !== '原文' && (
-                      <button className="textBtn" onClick={() => fullLine(p, t)}>
-                        {locationLabel(article, p)} · 句解与逐词标注
-                      </button>
-                    )}
-                  </section>
-                ))}
-                {mode !== '原文' && points.length > 0 && (
-                  <div className="links">
-                    <small>篇中用法</small>
-                    {points.map((x) => (
-                      <button key={anchorKey(x) + tabId(x)} onClick={() => ctx.jump(x)}>
-                        {quote(x)}
-                      </button>
-                    ))}
-                  </div>
-                )}
-                {(!split || !article.labels) && (
-                  <><ReadSeal id={parent.snapshot.articleId}/><div className="between foot">
-                    <button
-                      onClick={() =>
-                        choose(library[(library.indexOf(parent) + library.length - 1) % library.length])
-                      }
-                    >
-                      ← 上一篇
-                    </button>
-                    <button onClick={() => choose(library[(library.indexOf(parent) + 1) % library.length])}>
-                      下一篇 →
-                    </button>
-                  </div></>
-                )}
-              </div>
-            </article>
-          )
-        })}
-        {mode !== '原文' && (!split || focus) && (
-          <aside id="detail" className="card">
-            {split && (
-              <div className="between">
-                <small>{locationLabel(detailBook, focus.raw[0].p)}</small>
-                <button onClick={() => ctx.pick(null)}>收起讲解</button>
-              </div>
-            )}
-            <Detail key={JSON.stringify([focus?.articleId, focus?.raw])} {...{ focus, ctx }} />
-            {focus && (
-              <>
-                <Tutor
-                  key={JSON.stringify([focus.articleId, focus.raw])}
-                  article={detailBook}
-                  focus={focus}
-                />
-                <ReadingLinks article={detailBook} focus={focus} ctx={ctx} />
-              </>
-            )}
-            {focus && (
-              <button
-                className="return"
-                onClick={() =>
-                  document
-                    .getElementById('para-' + focus.articleId + '-' + focus.raw[0].p)
-                    ?.scrollIntoView({ block: 'center' })
-                }
+      <div className="readerFrame">
+        <div
+          className={
+            split
+              ? 'spread paired' + (focus && mode !== '原文' ? ' withDetail' : '')
+              : 'spread ' + (mode === '原文' ? 'solo' : '')
+          }
+        >
+          {(split ? [parent, questions] : [article]).map((article) => {
+            const points = hints(article)
+            const selectedFocus = focus?.articleId === article.snapshot.articleId ? focus : null
+            const fullLine = (p, t) => pickRange({ p, a: 0, b: t.length }, article)
+            return (
+              <article
+                key={article.snapshot.articleId}
+                className={article.labels ? 'paperQuestions' : 'paperBody'}
+                aria-label={article.labels ? '题目与选项' : '阅读正文'}
               >
-                ↑ 返回{locationLabel(detailBook, focus.raw[0].p)}
-              </button>
-            )}
-          </aside>
-        )}
+                {article.labels ? (
+                  <div className="questionHeader">
+                    <b>题目与选项</b>
+                    <small>
+                      {article.labels.length / 5} 题　{mode !== '原文' && '点题号或序号看译文'}
+                    </small>
+                  </div>
+                ) : (
+                  <div className="hero">
+                    <small>
+                      {parent.source ?? (parent.rows ? 'N2 阅读样本' : '知読原创')}　/　
+                      {article.labels
+                        ? article.labels.length / 5 + ' 道题'
+                        : article.snapshot.paragraphs.length + ' 段'}
+                    </small>
+                    <h1 lang="ja">{article.title}</h1>
+                    <span>{article.zh}</span>
+                    {!!article.questions?.length && <button onClick={() => ctx.move(4)}>去练习目录</button>}
+                  </div>
+                )}
+                <div className="pages" style={{ '--size': size + 'px' }}>
+                  {!article.labels && mode !== '原文' && (
+                    <div className="tip">
+                      点击或划选查词　·　{points.length} 处关联表达　·　
+                      {article.labels ? '题干和选项可分别收藏' : '段末可逐词读解'}
+                    </div>
+                  )}
+                  {article.snapshot.paragraphs.map((t, p) => (
+                    <section
+                      className={'passage' + (article.labels ? ' questionLine' : '')}
+                      key={p}
+                      data-active={selectedFocus?.raw[0].p === p || undefined}
+                      id={'para-' + article.snapshot.articleId + '-' + p}
+                    >
+                      {article.labels ? (
+                        <button
+                          aria-label={article.labels[p] + ' 查看译文与词义'}
+                          className="qNumber"
+                          disabled={mode === '原文'}
+                          onClick={() => fullLine(p, t)}
+                        >
+                          {p % 5 || article.labels[p].split(' ')[1]}
+                        </button>
+                      ) : (
+                        <small>{String(p + 1).padStart(2, '0')}</small>
+                      )}
+                      <Paragraph
+                        {...{ p, article, points }}
+                        visible={mode !== '原文'}
+                        focus={mode === '原文' ? null : selectedFocus}
+                        onPick={(r) => {
+                          if (mode !== '原文') pickRange(r, article)
+                        }}
+                      />
+                      {mode === '双语' && <div className="zh">{article.translations[p]}</div>}
+                      {!article.labels && mode !== '原文' && (
+                        <button className="textBtn" onClick={() => fullLine(p, t)}>
+                          {locationLabel(article, p)} · 句解与逐词标注
+                        </button>
+                      )}
+                      <div className="marginSlot" />
+                    </section>
+                  ))}
+                  {mode !== '原文' && points.length > 0 && (
+                    <div className="links">
+                      <small>篇中用法</small>
+                      {points.map((x) => (
+                        <button key={anchorKey(x) + tabId(x)} onClick={() => ctx.jump(x)}>
+                          {quote(x)}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  {(!split || !article.labels) && (
+                    <>
+                      <ReadSeal id={parent.snapshot.articleId} />
+                      <div className="between foot">
+                        <button
+                          onClick={() =>
+                            choose(library[(library.indexOf(parent) + library.length - 1) % library.length])
+                          }
+                        >
+                          ← 上一篇
+                        </button>
+                        <button
+                          onClick={() => choose(library[(library.indexOf(parent) + 1) % library.length])}
+                        >
+                          下一篇 →
+                        </button>
+                      </div>
+                    </>
+                  )}
+                </div>
+              </article>
+            )
+          })}
+          {mode !== '原文' && focus && (
+            <Annotation theme={ctx.space} focus={focus} split={split}>
+              <aside id="detail" className="card">
+                {focus && (
+                  <div className="between">
+                    <small>{locationLabel(detailBook, focus.raw[0].p)}</small>
+                    <button onClick={() => ctx.pick(null)}>收起讲解</button>
+                  </div>
+                )}
+                <Detail key={JSON.stringify([focus?.articleId, focus?.raw])} {...{ focus, ctx }} />
+                {focus && (
+                  <>
+                    <Tutor
+                      key={JSON.stringify([focus.articleId, focus.raw])}
+                      article={detailBook}
+                      focus={focus}
+                    />
+                    <ReadingLinks article={detailBook} focus={focus} ctx={ctx} />
+                  </>
+                )}
+                {focus && (
+                  <button
+                    className="return"
+                    onClick={() =>
+                      document
+                        .getElementById('para-' + focus.articleId + '-' + focus.raw[0].p)
+                        ?.scrollIntoView({ block: 'center' })
+                    }
+                  >
+                    ↑ 返回{locationLabel(detailBook, focus.raw[0].p)}
+                  </button>
+                )}
+              </aside>
+            </Annotation>
+          )}
+        </div>
       </div>
     </>
   )
@@ -718,10 +732,14 @@ function Review({ ctx }) {
         <h1>今日复习</h1>
         <button onClick={() => ctx.move(4)}>AI 语境阅读</button>
       </div>
-      <p>
-        复习卡 {cards.length} 项　·　FSRS 6
-      </p>
-      <Ascent waiting={queue.length} late={queue.filter(c=>c.due&&c.due<now).length} hasCards={!!cards.length}/>
+      <p>复习卡 {cards.length} 项　·　FSRS 6</p>
+      {ctx.space === 'fuji' && (
+        <Ascent
+          waiting={queue.length}
+          late={queue.filter((c) => c.due && c.due < now).length}
+          hasCards={!!cards.length}
+        />
+      )}
       {!cards.length ? (
         <Empty ctx={ctx} />
       ) : (
@@ -782,7 +800,20 @@ function showPanel() {
     const panel = document.getElementById('detail')
     if (!panel) return
     panel.scrollTop = 0
-    if (matchMedia('(max-width: 830px)').matches) panel.scrollIntoView({ block: 'start' })
+    if (panel.closest('.marginSlot')) {
+      const line = panel.closest('.passage')
+      if (panel.getBoundingClientRect().top > innerHeight * 0.72) line.scrollIntoView({ block: 'start' })
+    } else if (getComputedStyle(panel).position === 'fixed') {
+      const word =
+        document.querySelector('.passage[data-active] .picked') ??
+        document.querySelector('.passage[data-active]')
+      if (word) {
+        const r = word.getBoundingClientRect()
+        if (r.bottom > panel.getBoundingClientRect().top - 12 || r.top < 0)
+          window.scrollBy(0, r.top - innerHeight * 0.24)
+      }
+    } else if (matchMedia('(max-width: 830px)').matches && getComputedStyle(panel).position !== 'fixed')
+      panel.scrollIntoView({ block: 'start' })
   })
 }
 function Backup({ ready, restored }) {
@@ -850,7 +881,7 @@ function Backup({ ready, restored }) {
           modal.current.showModal()
         }}
       >
-        本机保存 · 备份与恢复
+        备份
       </button>
       <dialog
         className="backup"
@@ -937,21 +968,24 @@ function Backup({ ready, restored }) {
 }
 
 function App() {
-  const motion=useMotion()
-  const initialFocus = (a) =>
-    book(a.parentId) || book(a.snapshot.articleId + '-questions') ? null : (hints(a)[0] ?? null)
-  const initialBook = book(location.hash.slice(1)) ?? library[0]
+  const motion = useMotion()
+  const [space, changeSpace] = useSpace()
+  const initialBook = book(location.hash.slice(1)) ?? book(recent()[0]) ?? library[0]
   useEffect(() => {
     function route() {
       const a = book(location.hash.slice(1))
       setTab(
-        location.hash === '#review'?3:location.hash === '#practice'
-          ? 4
-          : location.hash === '#library'
-            ? 1
-            : location.hash === '#notes'
-              ? 2
-              : 0,
+        !location.hash || location.hash === '#home'
+          ? 5
+          : location.hash === '#review'
+            ? 3
+            : location.hash === '#practice'
+              ? 4
+              : location.hash === '#library'
+                ? 1
+                : location.hash === '#notes'
+                  ? 2
+                  : 0,
       )
       if (a) choose(a)
     }
@@ -959,18 +993,20 @@ function App() {
     return () => window.removeEventListener('hashchange', route)
   }, [])
   const [tab, setTab] = useState(
-      location.hash === '#review'?3:location.hash === '#practice'
-        ? 4
-        : location.hash === '#library'
-          ? 1
-          : location.hash === '#notes'
-            ? 2
-            : 0,
+      !location.hash || location.hash === '#home'
+        ? 5
+        : location.hash === '#review'
+          ? 3
+          : location.hash === '#practice'
+            ? 4
+            : location.hash === '#library'
+              ? 1
+              : location.hash === '#notes'
+                ? 2
+                : 0,
     ),
     [article, chooseBook] = useState(initialBook),
-    [focus, setFocus] = useState(() =>
-      initialBook === library[0] ? defaultHit : initialFocus(initialBook),
-    )
+    [focus, setFocus] = useState(null)
   const [current, setCurrent] = useState(null),
     [data, setData] = useState(empty),
     [now, tick] = useState(Date.now)
@@ -1033,7 +1069,17 @@ function App() {
       '',
       location.pathname +
         location.search +
-        (t === 3?'#review':t === 4 ? '#practice' : t === 1 ? '#library' : t === 2 ? '#notes' : ''),
+        (t === 5
+          ? '#home'
+          : t === 3
+            ? '#review'
+            : t === 4
+              ? '#practice'
+              : t === 1
+                ? '#library'
+                : t === 2
+                  ? '#notes'
+                  : '#' + article.snapshot.articleId),
     )
     setTab(t)
     setCurrent(null)
@@ -1042,7 +1088,7 @@ function App() {
   function choose(a) {
     history.replaceState(null, '', location.pathname + location.search + '#' + a.snapshot.articleId)
     chooseBook(a)
-    setFocus(initialFocus(a))
+    setFocus(null)
     window.scrollTo(0, 0)
   }
   function jump(a) {
@@ -1078,6 +1124,7 @@ function App() {
   }
   const notes = useMemo(() => listNotes(data), [data])
   const ctx = {
+    space,
     ...state,
     notes,
     data,
@@ -1106,18 +1153,43 @@ function App() {
       <header>
         <div className="shell">
           <div className="brand">
-            <svg width="48" height="36" viewBox="0 0 52 36" aria-hidden><circle fill="#f15b40" cx="35" cy="10" r="7"/><path d="M1 30Q13 25 21 10L28 10Q36 25 51 30H1M13 24L21 19 24 22 28 18 38 24" stroke="white" strokeWidth="1.8" fill="none"/></svg>知読
+            {space === 'fuji' ? (
+              <svg width="48" height="36" viewBox="0 0 52 36" aria-hidden>
+                <circle fill="#f15b40" cx="35" cy="10" r="7" />
+                <path
+                  d="M1 30Q13 25 21 10L28 10Q36 25 51 30H1M13 24L21 19 24 22 28 18 38 24"
+                  stroke="white"
+                  strokeWidth="1.8"
+                  fill="none"
+                />
+              </svg>
+            ) : (
+              <Icon name="精读" />
+            )}
+            知読
           </div>
           <nav aria-label="学习导航">
-            {tabs.map((t, i) => (
-              <button key={t} aria-current={tab === i ? 'page' : undefined} onClick={() => move(i)}>
-                <Icon name={t} />
-                {t}
-                {i === 3 && !!state.queue.length && <sup>{state.queue.length}</sup>}
-              </button>
-            ))}
+            {[5, 0, 1, 2, 3, 4].map((i) => {
+              const t = tabs[i] ?? '首页'
+              return (
+                <button key={t} aria-current={tab === i ? 'page' : undefined} onClick={() => move(i)}>
+                  <Icon name={t} />
+                  {t}
+                  {i === 3 && !!state.queue.length && <sup>{state.queue.length}</sup>}
+                </button>
+              )
+            })}
           </nav>
-          <button className="motionChoice" aria-pressed={!motion.still} disabled={motion.reduce} onClick={motion.toggle}>{motion.reduce?'系统静态':motion.still?'开启动效':'关闭动效'}</button>
+          {space === 'desk' && (
+            <Shelf
+              parent={book(article.parentId) ?? article}
+              choose={(a) => {
+                move(0)
+                choose(a)
+              }}
+            />
+          )}
+          <ThemeSettings {...{ space, changeSpace, motion }} />
           <Backup
             ready={ready}
             restored={(next) => {
@@ -1135,7 +1207,15 @@ function App() {
             {error} <button onClick={reload}>重新读取</button>
           </div>
         )}
-        {tab === 0 ? (
+        {tab === 5 ? (
+          <Home
+            {...{ ctx, article }}
+            open={(a) => {
+              move(0)
+              if (a !== article) choose(a)
+            }}
+          />
+        ) : tab === 0 ? (
           <Reader {...{ article, focus, ctx, choose }} />
         ) : tab === 1 ? (
           <Dictionary ctx={ctx} initial={current} {...{ Sentence, showPanel }} />

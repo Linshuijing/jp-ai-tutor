@@ -19,10 +19,11 @@ files.set('/', ['text/html', readFileSync(new URL('index.html', web))])
 files.set('/index.html', files.get('/'))
 files.set('/reading.html', files.get('/'))
 for (const name of readdirSync(new URL('assets/', web))) {
-  const seasonal = /^(dawn|spring|summer|fall)-[\w-]+\.webp$/.test(name)
-  if (!seasonal && !/^[\w.-]+\.(js|css)$/.test(name)) throw Error('非预期静态资源')
+  const font = /^(Serif|Sans)-[\w-]+\.woff2$/.test(name)
+  const seasonal = /^(dawn|spring|summer|fall|study|journal)-[\w-]+\.webp$/.test(name)
+  if (!font && !seasonal && !/^[\w.-]+\.(js|css)$/.test(name)) throw Error('非预期静态资源')
   files.set('/assets/' + name, [
-    seasonal ? "image/webp" : name.endsWith('.js') ? 'text/javascript' : 'text/css',
+    font ? "font/woff2" : seasonal ? "image/webp" : name.endsWith('.js') ? 'text/javascript' : 'text/css',
     readFileSync(new URL('assets/' + name, web)),
   ])
 }
