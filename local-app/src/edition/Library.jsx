@@ -789,7 +789,12 @@ export function ReadingLinks({ article, focus, ctx }) {
                         {c.reads?.[0]} {c.title !== t.quote ? '← ' + c.title : ''}
                       </small>
                     </span>
-                    <span>{c.senses?.[0] || '查看释义'}</span>
+                  <span>
+                    {c.senses?.[0] || '查看释义'}
+                    <small className={c.reason ? 'sourceBadge pending' : 'sourceBadge'}>
+                      {evidenceLabel(c)}
+                    </small>
+                  </span>
                   </button>
                   <SensePicker
                     card={c}
@@ -831,7 +836,10 @@ export function ReadingLinks({ article, focus, ctx }) {
               <span>
                 {ref.meaning}
                 <small>
-                  {card.kind}　{card.title !== span.quote ? '← ' + card.title : card.pos?.[0]}
+                  {card.kind}　{card.title !== span.quote ? '← ' + card.title : card.pos?.[0]}　
+                  <span className={card.reason ? 'sourceBadge pending' : 'sourceBadge'}>
+                    {evidenceLabel(card)}
+                  </span>
                 </small>
               </span>
             </button>
