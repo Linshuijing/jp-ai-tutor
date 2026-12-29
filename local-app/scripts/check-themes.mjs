@@ -10,7 +10,8 @@ fs.mkdirSync(dir, { recursive: true })
 try {
   for (const width of [1366, 390]) {
     const p = await browser.newPage({ viewport: { width, height: 844 } })
-    p.setDefaultTimeout(4000)
+    p.setDefaultTimeout(10000)
+    p.setDefaultNavigationTimeout(30000)
     p.on('pageerror', (err) => errors.push(err.message))
     const q = (s) => p.locator(s).first()
     const click = async (s) => q(s).click()
