@@ -3,7 +3,7 @@ import { readFileSync, existsSync, writeFileSync, renameSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const key = process.argv[2]
 assert(/^[a-f0-9]{16}$/.test(key))
-const dir = '.private/lexical/' + key
+const dir = process.env.CHIDOKU_BATCH_DIR || '.private/lexical/' + key
 const read = (p) => JSON.parse(readFileSync(p, 'utf8'))
 const { rows, version } = read(dir + '/manifest.json')
 assert.equal(hash(rows), version)

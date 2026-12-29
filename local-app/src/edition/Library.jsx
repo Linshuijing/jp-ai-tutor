@@ -1,3 +1,5 @@
+import { buildFamilies } from './families.mjs'
+import { FamilyLinks, Compare, AuditBar } from './KnowledgeCompare.jsx'
 import { classify } from './taxonomy.mjs'
 import React, { useState, useEffect, useMemo, useDeferredValue } from 'react'
 import {
@@ -18,7 +20,7 @@ import { book, hints, usage } from './lookup.mjs'
 import { tutorAllowed } from './tutor.mjs'
 import './library.css'
 
-import { loadIndex } from './load-index.mjs'
+import { loadIndex, localLibrary } from './load-index.mjs'
 function origin(c) {
   return c.id.startsWith('db:')
     ? '词典释义'
@@ -178,7 +180,7 @@ function SensePicker({ card, ctx, sources = [] }) {
     </details>
   )
 }
-function Card({ card, ctx, Sentence, select, query, index }) {
+function Card({ card, ctx, Sentence, select, query, index, families }) {
   const saved = linkedNotes(ctx.notes, card)
   const peers = useMemo(
     () => index.filter((x) => x.card.id !== card.id && heading(x.card) === heading(card)),
@@ -224,7 +226,9 @@ function Card({ card, ctx, Sentence, select, query, index }) {
           ))}
         </section>
       )}
+      <Compare review={families.byId.get(card.id)} record={classify(index).get(card.id)} card={card} />
       <Connections record={classify(index).get(card.id)} query={query} />
+      <FamilyLinks families={families} card={card} record={classify(index).get(card.id)} select={select} />
       <Forms card={card} onQuery={query} />
       {!!card.examples?.length && (
         <details open={!card.patterns?.length}>
@@ -298,16 +302,44 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
       .catch(() => fail(true))
   }
   useEffect(() => {
-    if (import.meta.env.DEV && location.host === '127.0.0.1:4195') load()
+    if (localLibrary) load()
   }, [])
 
   const term = useDeferredValue(q)
   const taxonomy = classify(index)
+  const [snapshot, setSnapshot] = useState(null)
+  const [family, setFamily] = useState('')
+  const [audit, setAudit] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState(false)
+  async function refresh() {
+    setBusy(true)
+    try {
+      const response = await fetch('/api/knowledge-preview', {
+        headers: { 'X-Chidoku': 'library' },
+        redirect: 'error',
+      })
+      if (!response.ok) throw Error()
+      setSnapshot(await response.json())
+      setError(false)
+    } catch {
+      setError(true)
+    } finally {
+      setBusy(false)
+    }
+  }
+  const families = useMemo(() => buildFamilies(index, taxonomy, snapshot), [index, taxonomy, snapshot])
   const [selected, setTags] = useState([])
   const results = useMemo(() => findCards(index, term, kind, level, pos), [index, term, kind, level, pos])
   const hits = useMemo(
-    () => results.filter((c) => selected.every((t) => taxonomy.get(c.id).tags.has(t))),
-    [results, selected, taxonomy],
+    () =>
+      results.filter(
+        (c) =>
+          (!family || families.labelsById.get(c.id).has(family)) &&
+          (!audit || families.labelsById.get(c.id)?.has(audit)) &&
+          selected.every((t) => taxonomy.get(c.id).tags.has(t)),
+      ),
+    [results, selected, taxonomy, families, audit, family],
   )
   const counts = useMemo(() => {
     const counts = new Map()
@@ -316,7 +348,15 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
   }, [hits, taxonomy])
   const groups = useMemo(() => groupHeads(hits), [hits])
   const linked =
-    !selected.length && !!id && initial?.id === id && !kind && !pos && !level && q === initial?.query
+    !family &&
+    !audit &&
+    !selected.length &&
+    !!id &&
+    initial?.id === id &&
+    !kind &&
+    !pos &&
+    !level &&
+    q === initial?.query
   const active =
     hits.find((c) => c.id === id) ??
     (linked ? index.find((x) => x.card.id === id)?.card : undefined) ??
@@ -325,6 +365,8 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
     linked && (!import.meta.env.DEV || index !== core || failed) && !index.some((x) => x.card.id === id)
   const positions = filters
   function reset(value = '') {
+    setFamily('')
+    setAudit('')
     setTags([])
     search(value)
     choose(null)
@@ -347,11 +389,7 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
       <p>
         <small>
           同一个词只列一次。点开查看不同读音、词义和原文出处。
-          {index === core &&
-            import.meta.env.DEV &&
-            !failed &&
-            location.host === '127.0.0.1:4195' &&
-            ' 正在载入词典…'}
+          {index === core && import.meta.env.DEV && !failed && localLibrary && ' 正在载入词典…'}
         </small>
       </p>
       {failed && (
@@ -420,6 +458,48 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
         )}
         <button onClick={() => reset()}>重置</button>
       </div>
+      {import.meta.env.DEV && location.host === '127.0.0.1:4196' && index !== core && (
+        <AuditBar
+          {...{ snapshot, refresh, error, busy }}
+          value={audit}
+          close={() => {
+            setAudit('')
+            setSnapshot(null)
+            setError(false)
+          }}
+          onChange={(v) => {
+            setAudit(v)
+            choose(null)
+            more(40)
+          }}
+        />
+      )}
+      <details className="familyIndex" open={family ? true : undefined}>
+        <summary>复合动词 · 按前项和后项查找 {family && ' / ' + family}</summary>
+        <small>选择一个构词成分查看整词。只列已确认的组合，数字按词头去重。</small>
+        {['前项', '后项'].map((side) => (
+          <div key={side}>
+            <b>{side}</b>
+            <div>
+              {[...families.family]
+                .filter(([key]) => key.startsWith(side))
+                .sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0], 'ja'))
+                .map(([key, members]) => (
+                  <button
+                    key={key}
+                    aria-pressed={family === key}
+                    onClick={() => {
+                      reset()
+                      setFamily(family === key ? '' : key)
+                    }}
+                  >
+                    <span lang="ja">{key.slice(3)}</span> <small>{members.size}</small>
+                  </button>
+                ))}
+            </div>
+          </div>
+        ))}
+      </details>
       <details className="facets" open={selected.length > 0 || undefined}>
         <summary>
           按活用、自他、构词和易混关系筛选 {selected.length ? ' · ' + selected.join(' / ') : ''}
@@ -488,7 +568,7 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
       </p>
       {active ? (
         <div className="spread">
-          <div className="card list" key={term + kind + level + pos}>
+          <div className="card list" key={term + kind + level + pos + family + audit + selected.join('/')}>
             {groups.slice(0, limit).map((group) => {
               const c = group[0]
               return (
@@ -518,7 +598,7 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
             {limit < groups.length && <button onClick={() => more(limit + 40)}>再看 40 条</button>}
           </div>
           <aside className="card" id="detail" key={active.id}>
-            <Card {...{ ctx, Sentence, select, index }} card={active} query={reset} />
+            <Card {...{ ctx, Sentence, select, index, families }} card={active} query={reset} />
           </aside>
         </div>
       ) : (

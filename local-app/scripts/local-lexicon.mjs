@@ -35,7 +35,8 @@ export function readCards(path) {
     db.close()
   }
 }
-export function localLexicon(path) {
+export function localLexicon(path, origin = 'http://127.0.0.1:4195', groupsPath) {
+  const host = new URL(origin).host
   let payload
   return (req, res, next) => {
     if (req.url !== '/api/local-lexicon') return next()
@@ -43,9 +44,9 @@ export function localLexicon(path) {
     res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
     if (
       req.method !== 'GET' ||
-      req.headers.host !== '127.0.0.1:4195' ||
+      req.headers.host !== host ||
       req.headers['x-chidoku'] !== 'library' ||
-      (req.headers.origin && req.headers.origin !== 'http://127.0.0.1:4195')
+      (req.headers.origin && req.headers.origin !== origin)
     ) {
       res.writeHead(403)
       return res.end()
@@ -57,7 +58,7 @@ export function localLexicon(path) {
       }
       if (!payload) {
         const cards = readCards(path).map(overlay)
-        const file = new URL('../.private/legacy-groups.json', import.meta.url)
+        const file = groupsPath || new URL('../.private/legacy-groups.json', import.meta.url)
         if (existsSync(file)) attachGroups(cards, JSON.parse(readFileSync(file, 'utf8')))
         payload = gzipSync(JSON.stringify(cards))
       }

@@ -113,3 +113,28 @@
 .traits span {background:var(--jade);border-radius:5px}
 .comparison,.decompose {border-left:3px solid var(--pine);padding-left:10px;margin:12px 0}
 .comparison div {font-family:var(--serif);margin:5px 0}
+
+.wordFamily, .kbCompare {
+  margin-block: 16px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.wordFamily h3, .kbCompare h3 {font-size: 16px; margin: 0 0 8px}
+.wordFamily div, .kbAudit {display:flex; align-items:center; flex-wrap:wrap; gap:6px}
+.wordFamily button {font: 17px/1.5 var(--serif); padding: 6px 10px}
+.kbAudit {margin: 10px 0; gap: 10px}
+.kbAudit button, .kbAudit select {min-height:38px; font-size:14px}
+.kbCompare {background:var(--jade); border-left: 3px solid var(--pine); padding:14px; overflow-wrap:anywhere}
+.kbCompare dl {display:grid; grid-template-columns:6em 1fr; margin:0 0 10px; font-size:14px}
+.kbCompare dt, .kbCompare dd {padding:7px 0; border-top:1px solid var(--border); margin:0}
+.kbCompare dt {font-weight:600}
+.kbCompare [lang=ja] {font:17px/1.65 var(--serif)}
+@media(max-width:520px){.kbAudit button,.kbAudit select,.wordFamily button{min-height:44px}.kbCompare dl{grid-template-columns:5.5em 1fr}}
+
+.familyIndex{border-top:1px solid var(--border);padding-block:10px}
+.familyIndex>div{display:grid;grid-template-columns:3em minmax(0,1fr);margin:14px 0;align-items:baseline}
+.familyIndex>div>div{display:flex;flex-wrap:wrap;gap:5px;max-height:190px;overflow:auto;padding:3px}
+.familyIndex button{font:16px/1.4 var(--serif);padding:6px 10px;min-height:38px}
+.familyIndex button[aria-pressed=true]{background:var(--pine);color:white}
+.familyIndex button[aria-pressed=true] small{color:inherit}
+.familyIndex button small{font:12px system-ui}
