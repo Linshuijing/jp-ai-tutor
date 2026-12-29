@@ -74,15 +74,17 @@ function GrammarLink({ value, change }) {
 
 function Editor({ initial, close, submit, heading, scan }) {
   const [images, toggle] = useState(false)
-  const [index, setIndex] = useState(core)
-  const routing = useMemo(() => noteIndex(index), [index])
+  const [index, setIndex] = useState(null)
+  const routing = useMemo(() => noteIndex(index ?? []), [index])
   useEffect(() => {
     let mounted = true
     loadIndex()
       .then((rows) => {
         if (mounted) setIndex(rows)
       })
-      .catch(() => {})
+      .catch(() => {
+        if (mounted) setIndex(core)
+      })
     return () => {
       mounted = false
     }
@@ -180,6 +182,7 @@ function Editor({ initial, close, submit, heading, scan }) {
             onChange={(e) => change({ title: e.target.value, link: '' })}
           />
         </label>
+        {!index && <small>正在核对本机词性…</small>}
         {!draft.link && hint && (
           <div className="noteRouting">
             {suggestion ? (

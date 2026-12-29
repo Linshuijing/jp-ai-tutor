@@ -24,10 +24,9 @@ export function suggestNote(index, draft) {
   )
   if (!cards.length) return /[。！？!?]$/u.test(title) ? { category: '句子', pos: '', cards: [] } : null
   const kinds = new Set(cards.map((c) => fromCard(c).category))
-  const positions = new Set(cards.flatMap(wordClasses))
+  const positions = new Set(cards.flatMap(wordClasses).filter((pos) => pos !== '其他或待定'))
   const category = kinds.size === 1 ? [...kinds][0] : ''
-  const pos =
-    category === '单词' && positions.size === 1 && !positions.has('其他或待定') ? [...positions][0] : ''
+  const pos = category === '单词' && positions.size === 1 ? [...positions][0] : ''
   return { category, pos, cards }
 }
 export function fillNote(index, draft) {

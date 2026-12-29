@@ -264,3 +264,12 @@ test('phrases, grammar and sentences stay whole and explicit categories survive 
   }
   assert.equal(fillNote(new Map(), { ...blank, title: '雪が降る。', category: '待整理' }).category, '句子')
 })
+
+test('missing labels do not contradict an attested word class; actual conflicts stay undecided', () => {
+  const draft = { ...blank, title: '図書室' }
+  const lookup = (positions) =>
+    noteIndex(positions.map((pos, i) => ({ card: { id: 'db:' + i, kind: '词汇', title: draft.title, pos } })))
+  assert.equal(fillNote(lookup([['名词'], []]), draft).pos, '名词')
+  assert.equal(fillNote(lookup([[], []]), draft).pos, '')
+  assert.equal(fillNote(lookup([['名词'], ['副词'], []]), draft).pos, '')
+})
