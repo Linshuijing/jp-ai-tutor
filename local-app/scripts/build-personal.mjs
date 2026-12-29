@@ -1,8 +1,8 @@
 ﻿import { build as browser } from 'vite'
 import { build as server } from 'esbuild'
 import { createHash } from 'node:crypto'
-import { readFile, writeFile, rename, mkdir, cp, mkdtemp, rm } from 'node:fs/promises'
-import { resolve } from 'node:path'
+import { readdir, readFile, writeFile, rename, mkdir, cp, mkdtemp, rm } from 'node:fs/promises'
+import { resolve, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)))
@@ -101,4 +101,18 @@ const runtime=await server({
  plugins:[{name:'exclude-local',setup(b){b.onResolve({filter:localOnly},()=>({path:empty}))}}]
 })
 if(Object.keys(runtime.metafile.inputs).some(id=>localOnly.test(id)))throw Error('本地样本进入服务端')
-console.log('QW Pages 无密钥更新文件：',site)
+// Fingerprint the clean build before the private deployment host supplies its secrets.
+const digest = createHash('sha256')
+const files = (await readdir(site, { recursive: true, withFileTypes: true }))
+  .filter(entry => entry.isFile())
+  .map(entry => relative(site, resolve(entry.parentPath, entry.name)).replaceAll('\\', '/')).sort()
+for (const file of files) {
+  if (!/^(?:web\/|server\/|(?:start|practice)\.mjs$|package\.json$)/.test(file)) throw Error('发布目录存在非预期文件')
+  const bytes = await readFile(resolve(site, file))
+  digest.update(JSON.stringify([file, bytes.length])).update(bytes)
+}
+const buildId = digest.digest('hex').slice(0, 20)
+const entry = await readFile(site + '/start.mjs', 'utf8')
+if (entry.split('__CHIDOKU_BUILD__').length !== 2) throw Error('发布标识占位异常')
+await writeFile(site + '/start.mjs', entry.replace('__CHIDOKU_BUILD__', buildId))
+console.log('QW Pages 无密钥更新文件：',site,'buildId',buildId)

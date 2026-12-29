@@ -223,7 +223,7 @@ async function route(req, res) {
   }
 
   if (path === "/healthz" || path === "/api/health") {
-    return sendJson(res, 200, { ok: true, app: APP_NAME, version: APP_VERSION });
+    return sendJson(res, 200, { ok: true, app: APP_NAME, version: APP_VERSION, buildId: "__CHIDOKU_BUILD__" });
   }
   if (path === "/favicon.ico") {
     res.writeHead(204);

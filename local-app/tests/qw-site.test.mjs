@@ -153,6 +153,7 @@ test("知読 Chidoku v1.1 服务端安全与配置流程", async (t) => {
     const data = await waitHealth(origin);
     assert.equal(data.ok, true);
     assert.equal(data.version, "1.1");
+    assert.match(data.buildId, /^[a-f0-9]{20}$/);
     const h = await fetch(origin + "/healthz");
     assert.equal(h.status, 200);
     assert.equal((await h.json()).version, "1.1");
