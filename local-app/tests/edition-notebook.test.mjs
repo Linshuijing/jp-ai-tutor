@@ -232,3 +232,35 @@ test('approved aliases combine dictionary and article sources without losing dif
   assert.equal(overlay({ ...base, title: '異なる' }).meanings, undefined)
   assert.deepEqual((await readBackup(await exportBackup(data))).data, data)
 })
+
+import { noteIndex, suggestNote, fillNote, linkedNotes } from '../src/edition/note-routing.mjs'
+test('notes can inherit a word class without assuming a meaning or binding homographs', () => {
+  const rows = [
+    { id: 'db:1', title: 'ある', kind: '词汇', pos: ['动词'], reads: ['ある'], senses: ['存在'] },
+    { id: 'db:2', title: 'ある', kind: '词汇', pos: ['连体词'], reads: ['ある'], senses: ['某个'] },
+  ]
+  const index = noteIndex(rows.map((card) => ({ card })))
+  const n = { ...blank, title: 'ある', meaning: '原笔记' }
+  assert.equal(suggestNote(index, n).pos, '')
+  assert.deepEqual(fillNote(index, n), n)
+  const one = noteIndex([{ card: rows[0] }])
+  assert.deepEqual(fillNote(one, n), { ...n, pos: '动词' })
+  assert.equal(fillNote(one, { ...n, pos: '自定义' }).pos, '自定义')
+  assert.deepEqual(linkedNotes([{ ...n, id: 'manual:a' }], rows[0]), [])
+  const linked = { ...n, id: 'manual:a', link: 'db:2' }
+  assert.deepEqual(linkedNotes([linked], rows[1]), [linked])
+  assert.deepEqual(linkedNotes([linked], rows[0]), [])
+})
+test('phrases, grammar and sentences stay whole and explicit categories survive suggestions', () => {
+  for (const [kind, category] of [
+    ['搭配', '词组'],
+    ['语法', '语法'],
+  ]) {
+    const card = { id: 'db:x', title: '風邪を引く', kind, reads: [], pos: [] }
+    const index = noteIndex([{ card }])
+    const n = { ...blank, title: card.title, category: '待整理' }
+    assert.equal(fillNote(index, n).category, category)
+    assert.equal(fillNote(index, { ...n, category: '句子' }).category, '句子')
+  }
+  assert.equal(fillNote(new Map(), { ...blank, title: '雪が降る。', category: '待整理' }).category, '句子')
+})

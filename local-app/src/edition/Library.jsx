@@ -11,6 +11,7 @@ import {
   heading,
   passageTerms,
 } from './catalog.mjs'
+import { linkedNotes } from './note-routing.mjs'
 import { Collect } from './Notebook.jsx'
 import { fromCard, senseOptions } from './notebook.mjs'
 import { book, hints, usage } from './lookup.mjs'
@@ -178,6 +179,7 @@ function SensePicker({ card, ctx, sources = [] }) {
   )
 }
 function Card({ card, ctx, Sentence, select, query, index }) {
+  const saved = linkedNotes(ctx.notes, card)
   const peers = useMemo(
     () => index.filter((x) => x.card.id !== card.id && heading(x.card) === heading(card)),
     [index, card],
@@ -211,6 +213,16 @@ function Card({ card, ctx, Sentence, select, query, index }) {
         </ol>
       ) : (
         <p>暂无独立释义，请结合原句核对。</p>
+      )}
+      {!!saved.length && (
+        <section className="noteRouting">
+          <h3>我的关联笔记 · {saved.length}</h3>
+          {saved.map((n) => (
+            <button key={n.id} onClick={() => ctx.openNote(n.id)}>
+              {n.title}　{(n.meaning || n.text || n.category).slice(0, 50)} ↗
+            </button>
+          ))}
+        </section>
       )}
       <Connections record={classify(index).get(card.id)} query={query} />
       <Forms card={card} onQuery={query} />
@@ -430,27 +442,8 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
             '活用待定',
             '自他待定',
           ],
-          构词: [
-            '复合动词',
-            '复合候选',
-            '参与构词',
-            '外来语',
-            '片假名表记',
-            '叠词形式',
-            '多词性',
-            '多读音',
-          ],
-          辨析: [
-            '反义',
-            '辨析',
-            '搭配与呼应',
-            '易混辨析',
-            '同音',
-            '近音',
-            '近义',
-            '同形异读',
-            '同读音词头',
-          ],
+          构词: ['复合动词', '复合候选', '参与构词', '外来语', '片假名表记', '叠词形式', '多词性', '多读音'],
+          辨析: ['反义', '辨析', '搭配与呼应', '易混辨析', '同音', '近音', '近义', '同形异读', '同读音词头'],
           语法: [
             '条件',
             '原因',
@@ -569,10 +562,7 @@ export function ReadingLinks({ article, focus, ctx }) {
       {exact && !focus.paragraphGuide && (
         <details>
           <summary>查看构词与关联</summary>
-          <Connections
-            record={classify(index).get(exact.card.id)}
-            query={(query) => ctx.learn({ query })}
-          />
+          <Connections record={classify(index).get(exact.card.id)} query={(query) => ctx.learn({ query })} />
         </details>
       )}
       {exact && <Forms card={exact.card} onQuery={(query) => ctx.learn({ query })} />}

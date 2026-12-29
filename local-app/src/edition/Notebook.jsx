@@ -1,7 +1,8 @@
+import { suggestNote, noteIndex, fillNote } from './note-routing.mjs'
 import { groupNotes } from './notebook.mjs'
 import { ImageNotes } from './ImageNotes.jsx'
 import React, { useState, useEffect, useMemo, useRef } from 'react'
-import { blank, categories, fieldsOf, searchNotes, grammarMatches } from './notebook.mjs'
+import { blank, categories, fromCard, fieldsOf, searchNotes, grammarMatches } from './notebook.mjs'
 import { anchorKey, book, locationLabel } from './lookup.mjs'
 import { core, filters, findCards, normalize } from './catalog.mjs'
 import { loadIndex } from './load-index.mjs'
@@ -22,6 +23,7 @@ function GrammarLink({ value, change }) {
       .then(setIndex)
       .catch(() => {})
   }, [])
+  useEffect(() => setQuery(value.title), [value.title])
   const linked = index.find((x) => x.card.id === value.link)?.card
   const matches = useMemo(() => {
     const words = query
@@ -36,9 +38,7 @@ function GrammarLink({ value, change }) {
   }, [query, index])
   return (
     <details className="indexPicker">
-      <summary>
-        {linked ? '已关联 · ' + linked.title : value.link ? '保留原索引' : '关联知识库语法'}
-      </summary>
+      <summary>{linked ? '已关联 · ' + linked.title : value.link ? '保留原索引' : '关联知识库语法'}</summary>
       <input
         type="search"
         aria-label="查找语法索引"
@@ -74,10 +74,26 @@ function GrammarLink({ value, change }) {
 
 function Editor({ initial, close, submit, heading, scan }) {
   const [images, toggle] = useState(false)
+  const [index, setIndex] = useState(core)
+  const routing = useMemo(() => noteIndex(index), [index])
+  useEffect(() => {
+    let mounted = true
+    loadIndex()
+      .then((rows) => {
+        if (mounted) setIndex(rows)
+      })
+      .catch(() => {})
+    return () => {
+      mounted = false
+    }
+  }, [])
   const dialog = useRef(null)
   const [draft, set] = useState(initial),
     [error, fail] = useState(''),
     [busy, wait] = useState(false)
+  const hint = useMemo(() => suggestNote(routing, draft), [routing, draft.title, draft.reading])
+  const suggestion =
+    hint?.category && (hint.category !== draft.category || (hint.pos && hint.pos !== draft.pos))
   const change = (patch) => set((d) => ({ ...d, ...patch }))
   useEffect(() => {
     const node = dialog.current
@@ -88,10 +104,11 @@ function Editor({ initial, close, submit, heading, scan }) {
     e.preventDefault()
     if (!draft.title.trim() || busy) return
     wait(true)
+    const routed = scan && draft.category === '单词' ? fillNote(routing, draft) : draft
     const ok = await submit({
-      ...draft,
+      ...routed,
       title: draft.title.trim(),
-      pos: draft.category === '单词' ? draft.pos.trim() : '',
+      pos: routed.category === '单词' ? routed.pos.trim() : '',
     })
     if (ok) close()
     else {
@@ -121,7 +138,7 @@ function Editor({ initial, close, submit, heading, scan }) {
             </button>
           </div>
           <div hidden={!images}>
-            <ImageNotes active={images} {...scan} {...{ close, busy, wait }} />
+            <ImageNotes routing={routing} active={images} {...scan} {...{ close, busy, wait }} />
           </div>
         </>
       )}
@@ -160,9 +177,54 @@ function Editor({ initial, close, submit, heading, scan }) {
             required
             maxLength={4000}
             value={draft.title}
-            onChange={(e) => change({ title: e.target.value })}
+            onChange={(e) => change({ title: e.target.value, link: '' })}
           />
         </label>
+        {!draft.link && hint && (
+          <div className="noteRouting">
+            {suggestion ? (
+              <button
+                type="button"
+                onClick={() => change({ category: hint.category, pos: hint.pos, link: '' })}
+              >
+                {scan && !draft.pos && hint.pos && draft.category === '单词'
+                  ? '保存时补入词性 · '
+                  : '采用建议 · '}
+                {hint.category} {hint.pos}
+              </button>
+            ) : !hint.category ? (
+              <small>同名词条的分类不同，请核对词性和用法。</small>
+            ) : null}
+            {hint.cards.length > 0 && draft.category !== '语法' && (
+              <details>
+                <summary>选择关联词条 · {hint.cards.length}</summary>
+                {hint.cards.map((c) => (
+                  <button
+                    type="button"
+                    key={c.id}
+                    onClick={() => {
+                      const n = fromCard(c)
+                      change({
+                        category: n.category,
+                        link: c.id,
+                        pos: n.pos,
+                        reading: draft.reading || (c.reads?.length === 1 ? n.reading : ''),
+                      })
+                    }}
+                  >
+                    {c.title}　{c.reads?.join(' / ')} · {c.pos?.join(' / ') || c.kind}　
+                    {c.senses?.join('；').slice(0, 80)}
+                  </button>
+                ))}
+              </details>
+            )}
+          </div>
+        )}
+        {draft.link && draft.category !== '语法' && (
+          <button type="button" onClick={() => change({ link: '' })}>
+            解除词条关联
+          </button>
+        )}
         {draft.category === '语法' && <GrammarLink value={draft} change={change} />}
         {['单词', '词组'].includes(draft.category) && (
           <label>
@@ -229,11 +291,7 @@ export function Collect({ ctx, item, focus }) {
       : { type: 'collect', id: item.id, item: record }
     return ctx.save(
       action,
-      existing
-        ? '已补充原文出处'
-        : paused
-          ? '已恢复原收藏和笔记'
-          : '已收藏到「' + buttonText(record) + '」',
+      existing ? '已补充原文出处' : paused ? '已恢复原收藏和笔记' : '已收藏到「' + buttonText(record) + '」',
     )
   }
   return (
@@ -258,12 +316,7 @@ export function Collect({ ctx, item, focus }) {
         </button>
       )}
       {edit && (
-        <Editor
-          initial={fieldsOf(item)}
-          close={() => show(false)}
-          submit={collect}
-          heading="收藏到笔记本"
-        />
+        <Editor initial={fieldsOf(item)} close={() => show(false)} submit={collect} heading="收藏到笔记本" />
       )}
     </div>
   )
@@ -279,10 +332,7 @@ function Note({ note, ctx, Sentence, edit }) {
         .then(setIndex)
         .catch(() => {})
   }, [note.category])
-  const matches = useMemo(
-    () => (note.category === '语法' ? grammarMatches(index, note) : []),
-    [index, note],
-  )
+  const matches = useMemo(() => (note.category === '语法' ? grammarMatches(index, note) : []), [index, note])
   const link = note.link
   const term = note.category === '语法' ? linkTerm(note.title) : note.title
   return (
@@ -516,10 +566,7 @@ export function Notebook({ ctx, initial, Sentence }) {
                   notes,
                   save: async (items) => {
                     if (
-                      !(await ctx.save(
-                        { type: 'importNotes', items },
-                        '已导入 ' + items.length + ' 条笔记',
-                      ))
+                      !(await ctx.save({ type: 'importNotes', items }, '已导入 ' + items.length + ' 条笔记'))
                     )
                       return false
                     reset()

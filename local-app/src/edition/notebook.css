@@ -202,3 +202,23 @@
   border: 0;
   background: none;
 }
+
+.noteRouting {
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.noteRouting button {
+  min-height: 44px;
+  width: 100%;
+  text-align: left;
+  justify-content: flex-start;
+  margin: 4px 0;
+}
+.noteRouting summary {
+  cursor: pointer;
+  padding: 10px 0;
+  color: var(--pine);
+}
+.noteRouting:empty {
+  display: none;
+}

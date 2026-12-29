@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { fillNote } from './note-routing.mjs'
 import { categories, noteKey } from './notebook.mjs'
 
 async function compress(file) {
@@ -24,7 +25,7 @@ async function compress(file) {
   }
 }
 
-export function ImageNotes({ active, notes, save, close, busy, wait }) {
+export function ImageNotes({ routing, active, notes, save, close, busy, wait }) {
   const [images, setImages] = useState([]),
     [rows, setRows] = useState([]),
     [instruction, write] = useState(''),
@@ -65,7 +66,8 @@ export function ImageNotes({ active, notes, save, close, busy, wait }) {
       if (!data.notes?.length) throw Error('没有识别到笔记，请换一张更清晰的图片。')
       const seen = new Set(notes.map(noteKey))
       setRows(
-        data.notes.map((n) => {
+        data.notes.map((source) => {
+          const n = fillNote(routing, source)
           const key = noteKey(n),
             checked = !seen.has(key)
           seen.add(key)
