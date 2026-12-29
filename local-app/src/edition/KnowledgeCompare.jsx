@@ -10,8 +10,10 @@ export function Compare({ review, card, record }) {
         ? '明确冲突 · ' + conflicts.join('、')
         : '标注差异 · ' + diff.join('、')
       : votes[1] && (votes[0] || votes[2])
-        ? '已返回的标签与拆分一致'
-        : '等待双审'
+        ? '原始复核的标签与拆分一致'
+        : review.alternate && votes[1]
+          ? '仅有 DeepSeek 与替代复核，请逐项对照'
+          : '等待双审'
   return (
     <section className="kbCompare">
       <h3>模型分类候选 · 只读</h3>
@@ -40,7 +42,10 @@ export function Compare({ review, card, record }) {
         {review.alternate && (
           <>
             <dt>Qwen3.8 Max（替代复核）</dt>
-            <dd>{describe(review.alternate)}</dd>
+            <dd>
+              {describe(review.alternate)}
+              {review.alternate.parts && <div lang="ja">{review.alternate.parts.join(' / ')}</div>}
+            </dd>
           </>
         )}
       </dl>
@@ -53,7 +58,7 @@ export function Compare({ review, card, record }) {
         </p>
       )}
       <small>
-        这是本机审核快照，不是已发布词典。替代复核只补齐原 Sol 未返回的批次，不与原 Sol 混称。明确冲突指活用或自他标签互斥，或给出了不同的完整拆分。模型只看词头、假名和词性。结果不改变词典释义、划词或收藏。
+        本机候选仅供对照。千问 3.8 Max 的替代复核单列，未计入原始结果的分歧和一致判断。明确冲突指活用或自他标签互斥，或给出了不同的完整拆分。模型只看词头、假名和词性。结果不改变词典释义、划词或收藏。
       </small>
     </section>
   )
@@ -61,14 +66,16 @@ export function Compare({ review, card, record }) {
 export function AuditBar({ snapshot, refresh, error, busy, value, onChange, close }) {
   const stats = React.useMemo(() => {
     if (!snapshot) return null
-    const paired = snapshot.coverage?.paired ?? snapshot.rows.filter((r) => r.votes[1] && (r.votes[0] || r.votes[2])).length
-    const available = snapshot.coverage?.available ?? snapshot.rows.length
-    const missing = snapshot.coverage?.missing ?? Math.max(0, snapshot.total - available)
-    const alternate = snapshot.rows.filter((r) => r.alternate).length
+    const original = (r) => r.votes[1] && (r.votes[0] || r.votes[2])
+    const { coverage = {}, rows } = snapshot
+    const paired = coverage.paired ?? rows.filter(original).length
+    const sol = coverage.sol ?? rows.filter((r) => r.votes[2]).length
+    const alternate = coverage.alternate ?? rows.filter((r) => r.alternate).length
+    const total = coverage.crossChecked ?? rows.filter((r) => original(r) || (r.votes[1] && r.alternate)).length
     return (
       <span>
-        已返回 {available.toLocaleString()} / {snapshot.total.toLocaleString()} 组　双审 {paired.toLocaleString()}　替代复核 {alternate.toLocaleString()}　缺失 {missing.toLocaleString()}　
-        {new Date(snapshot.updatedAt).toLocaleTimeString('zh-CN')} 更新
+        至少两方复核 {total.toLocaleString()} / {snapshot.total.toLocaleString()} 组　原始双审 {paired.toLocaleString()}　Sol {sol.toLocaleString()}　千问替代复核 {alternate.toLocaleString()}　{new Date(snapshot.updatedAt).toLocaleTimeString('zh-CN')} 更新
+        <br />各来源有重叠。原始双审统计 DeepSeek 与千问 4 或 Sol，替代复核单列。分歧与一致筛选只比较原始结果。
       </span>
     )
   }, [snapshot])
@@ -82,6 +89,9 @@ export function AuditBar({ snapshot, refresh, error, busy, value, onChange, clos
           <option value="">全部记录</option>
           {[
             '已双审',
+            'Sol 已审',
+            '千问替代复核',
+            '仅替代补齐双审',
             '标签一致',
             '存在分歧',
             '明确冲突',
@@ -96,7 +106,7 @@ export function AuditBar({ snapshot, refresh, error, busy, value, onChange, clos
             '三方同拆',
             '记录已变更',
           ].map((x) => (
-            <option key={x}>{x}</option>
+            <option key={x} value={x}>{x === '已双审' ? '原始双审' : x}</option>
           ))}
         </select>
       )}

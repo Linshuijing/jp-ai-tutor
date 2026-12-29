@@ -75,6 +75,11 @@ export function buildFamilies(index, taxonomy, snapshot) {
       byId.set(c.id, { ...review, stale })
       if (stale) groups.add('记录已变更')
       else {
+        if (review.votes[2]) groups.add('Sol 已审')
+        if (review.alternate) {
+          groups.add('千问替代复核')
+          if (review.votes[1] && !review.votes[0] && !review.votes[2]) groups.add('仅替代补齐双审')
+        }
         if (review.votes[1] && (review.votes[0] || review.votes[2])) {
           groups.add('已双审')
           if (!review.diff.length) groups.add('标签一致')

@@ -1,7 +1,7 @@
 import { readFileSync, statSync, readdirSync, existsSync } from 'node:fs'
-import { join } from 'node:path'
+import { basename, join } from 'node:path'
 import { gzipSync } from 'node:zlib'
-import { hash, tags } from './lexical-batches.mjs'
+import { hash, models, parse, prompt, tags } from './lexical-batches.mjs'
 import assert from 'node:assert/strict'
 
 function vote(v, title) {
@@ -22,30 +22,74 @@ function vote(v, title) {
     )
   return { labels: v.labels.join(''), parts: p || null }
 }
-export function preview(manifest, results, alternate = new Map()) {
+// Both prompt formats exist in the local archive. Bind each batch to the exact
+// manifest slice before combining it with the older read-only report.
+const altModel = 'bailian-token-plan/qwen3.8-max'
+const altSuffix = '\n格式补充：每行只能有三个字段，使用两个竖线分隔；备注中禁止出现竖线、换行或表头，不要输出代码块。'
+const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'))
+function sources(dir, name) {
+  const root = join(dir, name)
+  if (!existsSync(root)) return []
+  return readdirSync(root).filter((f) => /^\d{4}\.json$/.test(f)).sort().map((f) => join(root, f))
+}
+function readBatches(files, manifest, name) {
+  const batches = new Map()
+  for (const path of files) {
+    const id = basename(path, '.json')
+    const offset = Number(id) * 50
+    const batch = manifest.rows.slice(offset, offset + 50)
+    const { selection, items, model, digest, reviewer } = readJson(path)
+    assert.equal(model, name === 'sol' ? models.sol : altModel)
+    assert(batch.length && Array.isArray(selection) && Array.isArray(items))
+    assert.equal(selection.length, items.length)
+    assert.equal(new Set(selection).size, selection.length)
+    assert(selection.every((i) => Number.isSafeInteger(i) && i >= 0 && i < batch.length))
+    const target = selection.map((i) => batch[i])
+    const input = prompt(target)
+    const original = hash([model, input, selection])
+    if (name === 'sol') {
+      assert.equal(digest, original)
+      assert.deepEqual(items, target.length ? parse(readFileSync(path + '.txt', 'utf8'), target) : [])
+    } else {
+      assert.equal(reviewer, 'alternate')
+      assert(digest === original || digest === hash([model, input + altSuffix, selection]))
+    }
+    assert(items.every(Boolean))
+    batches.set(id, { selection, items })
+  }
+  return batches
+}
+function batchVote(batches, index, title) {
+  const batch = batches.get(String(Math.floor(index / 50)).padStart(4, '0'))
+  const n = batch?.selection.indexOf(index % 50) ?? -1
+  return n < 0 ? null : vote(batch.items[n], title)
+}
+export function preview(manifest, results, alternate = new Map(), sol = new Map()) {
   assert.equal(hash(manifest.rows), manifest.version)
   assert.equal(results.length, manifest.rows.length)
   const rows = []
-  const coverage = { qwen: 0, ds: 0, sol: 0, available: 0, missing: 0, paired: 0 }
+  const coverage = { qwen: 0, ds: 0, sol: 0, alternate: 0, available: 0, missing: 0, paired: 0, crossChecked: 0 }
   for (const [i, row] of results.entries()) {
     const { ids, fields } = manifest.rows[i]
     assert.deepEqual(row.ids, ids)
     assert.deepEqual(row.fields, fields)
-    for (const name of ['qwen', 'ds', 'sol']) if (row[name]) coverage[name]++
-    if (!row.qwen && !row.ds && !row.sol) {
+    const [title, reads, pos] = fields
+    const votes = [row.qwen, row.ds, row.sol].map((v) => vote(v, title))
+    const checked = batchVote(sol, i, title)
+    if (checked && votes[2]) assert.deepEqual(checked, votes[2])
+    votes[2] ??= checked
+    const alternateVote = batchVote(alternate, i, title)
+    if (votes[0]) coverage.qwen++
+    if (votes[1]) coverage.ds++
+    if (votes[2]) coverage.sol++
+    if (alternateVote) coverage.alternate++
+    if (!votes.some(Boolean) && !alternateVote) {
       coverage.missing++
       continue
     }
     coverage.available++
-    const [title, reads, pos] = fields
-    const votes = [row.qwen, row.ds, row.sol].map((v) => vote(v, title))
     if (votes[1] && (votes[0] || votes[2])) coverage.paired++
-    const altBatch = alternate.get(String(Math.floor(i / 50)).padStart(4, '0'))
-    let alternateVote = null
-    if (altBatch) {
-      const n = altBatch.selection.indexOf(i % 50)
-      if (n >= 0) alternateVote = vote(altBatch.items[n], title)
-    }
+    if (votes[1] && (votes[0] || votes[2] || alternateVote)) coverage.crossChecked++
     rows.push({ ids, title, reads, pos, votes, alternate: alternateVote })
   }
   return { version: manifest.version, rows, total: results.length, coverage }
@@ -66,30 +110,22 @@ export function knowledgePreview(dir) {
       return res.end()
     }
     try {
-      const path = join(dir, 'results.json')
-      const resultMtime = statSync(path).mtimeMs
-      const altDir = join(dir, 'alt')
-      const altFiles = existsSync(altDir)
-        ? readdirSync(altDir)
-            .filter((name) => /^\d{4}\.json$/.test(name))
-            .map((name) => ({ name, mtime: statSync(join(altDir, name)).mtimeMs }))
-        : []
-      const cacheKey = [resultMtime, ...altFiles.map(({ name, mtime }) => `${name}:${mtime}`)].join('|')
+      const manifestPath = join(dir, 'manifest.json')
+      const resultsPath = join(dir, 'results.json')
+      const sol = sources(dir, 'sol')
+      const alt = sources(dir, 'alt')
+      const paths = [manifestPath, resultsPath, ...sol, ...alt, ...sol.map((p) => p + '.txt').filter((p) => existsSync(p))]
+      const stats = paths.map((p) => statSync(p))
+      const cacheKey = hash(stats.map(({ mtimeMs, size }, i) => [paths[i], mtimeMs, size]))
       if (!cached || cacheKey !== updated) {
-        const alternate = new Map()
-        if (altFiles.length) {
-          for (const { name: id } of altFiles) {
-            try {
-              alternate.set(id.slice(0, 4), JSON.parse(readFileSync(join(altDir, id), 'utf8')))
-            } catch {}
-          }
-        }
+        const manifest = readJson(manifestPath)
         const data = preview(
-          JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8')),
-          JSON.parse(readFileSync(path, 'utf8')),
-          alternate,
+          manifest,
+          readJson(resultsPath),
+          readBatches(alt, manifest, 'alt'),
+          readBatches(sol, manifest, 'sol'),
         )
-        const updatedAt = Math.max(resultMtime, ...altFiles.map(({ mtime }) => mtime))
+        const updatedAt = Math.max(...stats.map((s) => s.mtimeMs))
         cached = gzipSync(JSON.stringify({ ...data, updatedAt }))
         updated = cacheKey
       }

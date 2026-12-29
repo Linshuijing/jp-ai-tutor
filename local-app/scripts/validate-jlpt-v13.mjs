@@ -351,15 +351,20 @@ ${list(pending.qualityCorrections,x=>x.paperId+' · '+x.count+' 条')}
 ${list(pending.incompleteLegacy)}
 `;
 }
+function writeReport(file, content) {
+  if (fs.existsSync(file) && fs.readFileSync(file, 'utf8').replaceAll('\r\n', '\n') === content) return;
+  fs.writeFileSync(file, content, 'utf8');
+}
+
 function main() {
   const report = validateJlptData();
   const outputDir = path.join(APP_ROOT, 'data');
   const docsDir = path.resolve(APP_ROOT, '..', 'docs');
   if (!report.summary.exams) { console.error(report.errors); process.exitCode = 1; return; }
   const reviewMarkdown = renderReviewMarkdown(report).replace(/\n+$/, '');
-  fs.writeFileSync(path.join(outputDir, 'jlpt-v13-validation.json'), `${JSON.stringify(report, null, 2)}\n`, 'utf8');
+  writeReport(path.join(outputDir, 'jlpt-v13-validation.json'), `${JSON.stringify(report, null, 2)}\n`);
   fs.mkdirSync(docsDir, { recursive: true });
-  fs.writeFileSync(path.join(docsDir, 'JLPT-V1.3数据校验与待复核清单.md'), `${reviewMarkdown}\n`, 'utf8');
+  writeReport(path.join(docsDir, 'JLPT-V1.3数据校验与待复核清单.md'), `${reviewMarkdown}\n`);
   console.log(JSON.stringify({
     ok: report.ok,
     errors: report.errors.length,
