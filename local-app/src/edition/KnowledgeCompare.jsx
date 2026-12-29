@@ -55,10 +55,12 @@ export function Compare({ review, card, record }) {
 export function AuditBar({ snapshot, refresh, error, busy, value, onChange, close }) {
   const stats = React.useMemo(() => {
     if (!snapshot) return null
-    const paired = snapshot.rows.filter((r) => r.votes[1] && (r.votes[0] || r.votes[2])).length
+    const paired = snapshot.coverage?.paired ?? snapshot.rows.filter((r) => r.votes[1] && (r.votes[0] || r.votes[2])).length
+    const available = snapshot.coverage?.available ?? snapshot.rows.length
+    const missing = snapshot.coverage?.missing ?? Math.max(0, snapshot.total - available)
     return (
       <span>
-        双审 {paired.toLocaleString()} / {snapshot.total.toLocaleString()} 组　
+        已返回 {available.toLocaleString()} / {snapshot.total.toLocaleString()} 组　双审 {paired.toLocaleString()}　缺失 {missing.toLocaleString()}　
         {new Date(snapshot.updatedAt).toLocaleTimeString('zh-CN')} 更新
       </span>
     )

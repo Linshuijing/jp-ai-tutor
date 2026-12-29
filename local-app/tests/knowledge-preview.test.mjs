@@ -24,6 +24,7 @@ test('对照只发送必要字段，原始备注留在本机服务端', () => {
   assert(!JSON.stringify(snapshot).includes('private'))
   assert.deepEqual(compare(snapshot.rows[0].votes), ['活用'])
   assert.match(describe(snapshot.rows[0].votes[1]), /一段/)
+  assert.deepEqual(snapshot.coverage, { qwen: 1, ds: 1, sol: 1, available: 1, missing: 0, paired: 1 })
 })
 test('拒绝乱序、篡改清单和无法复原整词的拆分', () => {
   assert.throws(() => preview(manifest, [{ ...record, ids: ['different'] }]))

@@ -26,15 +26,23 @@ export function preview(manifest, results) {
   assert.equal(hash(manifest.rows), manifest.version)
   assert.equal(results.length, manifest.rows.length)
   const rows = []
+  const coverage = { qwen: 0, ds: 0, sol: 0, available: 0, missing: 0, paired: 0 }
   for (const [i, row] of results.entries()) {
     const { ids, fields } = manifest.rows[i]
     assert.deepEqual(row.ids, ids)
     assert.deepEqual(row.fields, fields)
-    if (!row.qwen && !row.ds && !row.sol) continue
+    for (const name of ['qwen', 'ds', 'sol']) if (row[name]) coverage[name]++
+    if (!row.qwen && !row.ds && !row.sol) {
+      coverage.missing++
+      continue
+    }
+    coverage.available++
     const [title, reads, pos] = fields
-    rows.push({ ids, title, reads, pos, votes: [row.qwen, row.ds, row.sol].map((v) => vote(v, title)) })
+    const votes = [row.qwen, row.ds, row.sol].map((v) => vote(v, title))
+    if (votes[1] && (votes[0] || votes[2])) coverage.paired++
+    rows.push({ ids, title, reads, pos, votes })
   }
-  return { version: manifest.version, rows, total: results.length }
+  return { version: manifest.version, rows, total: results.length, coverage }
 }
 export function knowledgePreview(dir) {
   let cached, updated
