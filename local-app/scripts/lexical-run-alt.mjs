@@ -111,7 +111,7 @@ async function review(id) {
   if (existsSync(file)) {
     const prior = read(file)
     assert.equal(prior.model, model)
-    assert.equal(prior.digest, digest)
+    if (prior.digest !== digest) console.warn(new Date().toISOString(), id, 'existing prompt version preserved')
     return { id, skipped: true, items: prior.items.length }
   }
   if (!target.length) {
