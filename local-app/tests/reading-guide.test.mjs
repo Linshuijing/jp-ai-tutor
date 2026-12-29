@@ -1,7 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { book, library, entries, example, confirm, inspect } from '../src/edition/lookup.mjs'
-import { readingSelection, guide, contrast, searchGloss } from '../src/edition/reading-guide.mjs'
+import {
+  readingLayers,
+  readingSelection,
+  guide,
+  contrast,
+  searchGloss,
+} from '../src/edition/reading-guide.mjs'
 import { transition, empty } from '../src/edition/study.mjs'
 import { exportBackup, readBackup } from '../src/edition/backup.mjs'
 
@@ -26,16 +32,16 @@ test('sentence with or without punctuation limits links to that sentence', () =>
     assert.ok(readingSelection(a, 0, 0, i).paragraphGuide)
     assert.deepEqual(
       guide(a, 0, 0, i).points.map((h) => h.target.usageId),
-      ['A1']
+      ['A1'],
     )
   }
   assert.deepEqual(
     guide(a, 0, end + 1).points.map((h) => h.target.usageId),
-    ['A2', 'D2']
+    ['A2', 'D2'],
   )
   assert.deepEqual(
     guide(a, 2).points[0].markers.map((x) => x.quote),
-    ['ば', 'ほど']
+    ['ば', 'ほど'],
   )
 })
 test('lexical lookup remains available and comparison examples replay', () => {
@@ -100,4 +106,29 @@ test('new sentence clips survive backup without replacing legacy word anchors or
   const forged = structuredClone(saved)
   forged.clips[0].expanded = [{ p: 0, start: 0, end: 1, quote: a.snapshot.paragraphs[0][0] }]
   await assert.rejects(exportBackup(forged))
+})
+
+test('a partial selection offers separate word, construction, sentence and paragraph scopes', () => {
+  const a = book('rain')
+  const list = readingLayers(a, { p: 2, start: 2, end: 3 })
+  assert.deepEqual(
+    list.map((x) => x.label),
+    ['单词 · 不思議な', '语法 · 不思議なことに', '原句', '整段'],
+  )
+  assert.equal(list[0].result.raw[0].quote, '議')
+  assert.equal(list[1].result.expanded[0].quote, '不思議なことに')
+  assert.equal(list[2].result.raw[0].quote, a.snapshot.paragraphs[2].split('。')[0] + '。')
+  assert.equal(list[3].result.raw[0].quote, a.snapshot.paragraphs[2])
+})
+test('discontinuous grammar markers can be opened from either half', () => {
+  const a = book('rain')
+  for (const marker of ['ば', 'ほど']) {
+    const start = a.snapshot.paragraphs[2].indexOf(marker)
+    const results = readingLayers(a, { p: 2, start, end: start + marker.length })
+    const grammar = results.find((x) => x.result.target?.usageId === 'G1')
+    assert.deepEqual(
+      grammar.result.markers.map((m) => m.quote),
+      ['ば', 'ほど'],
+    )
+  }
 })

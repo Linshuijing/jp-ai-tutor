@@ -2,18 +2,20 @@ import React, { useState, useEffect } from 'react'
 import { library, usage, book } from './lookup.mjs'
 import { evaluate, paperFor, practiceStats, recent, eligible } from './practice.mjs'
 import './practice.css'
+import { ExamText, ExamMarks } from './ExamMarks.jsx'
+import { storyLines, checkMark } from './exam-marks.mjs'
 
 const key = 'chidoku.practice.v1'
 const label = (id) => usage(id).lemma + ' · ' + usage(id).meaningZh
 const papers = library.filter((a) => a.questions?.length)
-const score = (h) =>
-  evaluate(h.paper, h.answers).filter((r) => r.correct).length + '/' + h.paper.items.length
+const score = (h) => evaluate(h.paper, h.answers).filter((r) => r.correct).length + '/' + h.paper.items.length
 function read() {
   try {
     const list = JSON.parse(localStorage.getItem(key) ?? '[]')
     if (!Array.isArray(list)) throw Error()
     for (const h of list) {
       if (!h.paper.items.length || !Array.isArray(h.answers) || !Array.isArray(h.flags)) throw Error()
+      if (h.marks !== undefined) h.marks.forEach((m) => checkMark(h.paper, m))
       if (h.done) evaluate(h.paper, h.answers)
       if (h.paper.source && book(h.paper.source)?.snapshot.articleVersion !== h.paper.version) throw Error()
     }
@@ -36,8 +38,8 @@ async function request(body) {
 }
 
 export function Practice({ ctx }) {
-  const [list, setList] = useState(read),
-    [active, open] = useState(null)
+  const [list, setList] = useState(read)
+  const { attempt: active, setAttempt: open } = ctx
   const [connection, report] = useState('')
   const [available, show] = useState(null)
   useEffect(() => {
@@ -86,7 +88,7 @@ export function Practice({ ctx }) {
     const id = crypto.randomUUID(),
       at = Date.now()
     tick(at)
-    if (store({ id, paper, at, answers: [], flags: [], draft: '', done: false })) open(id)
+    if (store({ id, paper, at, answers: [], flags: [], marks: [], draft: '', done: false })) open(id)
   }
   async function run(work) {
     wait(true)
@@ -110,6 +112,7 @@ export function Practice({ ctx }) {
         .map((x) => ({
           type: x.paper.verified ? 'generated' : 'original',
           elapsedMs: x.end - x.at,
+          markedSpans: x.marks?.length ?? 0,
           assisted: !!x.helped,
           items: evaluate(x.paper, x.answers).map(({ id, correct }, i) => ({
             id,
@@ -120,9 +123,7 @@ export function Practice({ ctx }) {
         })),
     }
     const link = document.createElement('a')
-    link.href = URL.createObjectURL(
-      new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' })
-    )
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' }))
     link.download = 'chidoku-practice-report.json'
     link.click()
     setTimeout(() => URL.revokeObjectURL(link.href), 1000)
@@ -246,7 +247,7 @@ export function Practice({ ctx }) {
         </div>
       </div>
     )
-  const { paper, answers, flags, done } = h
+  const { paper, answers, flags, marks = [], done } = h
   const seconds = Math.max(0, Math.floor(((h.end ?? now) - h.at) / 1000))
   const count = paper.items.filter((_, i) => Number.isInteger(answers[i])).length
   const update = (fields) => store({ ...h, ...fields })
@@ -269,13 +270,14 @@ export function Practice({ ctx }) {
         </b>
       </div>
       {error && <p role="alert">{error}</p>}
+      <ExamMarks key={h.id} {...{ paper, marks, done, update, ctx }} />
       <div className="desk">
         <article className="card">
           <small>{paper.source ? '知読原创' : 'AI 生成 · 已独立复核，仍可能有误'}</small>
           <h1 lang="ja">{paper.title}</h1>
-          {paper.text.split(/\n+/).map((p, i) => (
+          {storyLines(paper).map((p, i) => (
             <p className="story" lang="ja" key={i}>
-              {p}
+              <ExamText field={'p' + i} text={p} marks={marks} />
             </p>
           ))}
           {done && (
@@ -301,7 +303,7 @@ export function Practice({ ctx }) {
                           answer: h.draft,
                           ids: paper.items.map((q) => q.id),
                         }),
-                      })
+                      }),
                     )
                   }
                 >
@@ -343,23 +345,16 @@ export function Practice({ ctx }) {
             <section key={i} className="question">
               <div className="between">
                 <b>第 {i + 1} 题</b>
-                {!done ? (
-                  <button
-                    aria-pressed={flags.includes(i)}
-                    onClick={() =>
-                      update({ flags: flags.includes(i) ? flags.filter((n) => n !== i) : [...flags, i] })
-                    }
-                  >
-                    {flags.includes(i) ? '取消标记' : '标记存疑'}
-                  </button>
-                ) : (
+                {done && (
                   <strong>
-                    {flags.includes(i) ? '已标记 · ' : ''}
+                    {flags.includes(i) ? '旧版题目标记 · ' : ''}
                     {answers[i] === q.answer ? '正确' : '需复盘'}
                   </strong>
                 )}
               </div>
-              <h3 lang="ja">{q.stem}</h3>
+              <h3 lang="ja">
+                <ExamText field={'q' + i + '-0'} text={q.stem} marks={marks} />
+              </h3>
               {!done && q.id && (
                 <label>
                   <input
@@ -371,23 +366,35 @@ export function Practice({ ctx }) {
                 </label>
               )}
               {q.options.map((o, j) => (
-                <button
-                  key={j}
-                  className="choice"
-                  lang="ja"
-                  aria-pressed={answers[i] === j}
-                  disabled={done}
-                  onClick={() => {
-                    const next = [...answers]
-                    next[i] = j
-                    update({ answers: next })
-                  }}
-                >
-                  <b>{j + 1}</b>
-                  {o}
-                  {done && q.answer === j ? ' ✓ 正解' : ''}
-                  {done && answers[i] === j ? ' · 所选' : ''}
-                </button>
+                <div key={j} className="choice" data-chosen={answers[i] === j || undefined}>
+                  <button
+                    disabled={done}
+                    aria-label={'第 ' + (i + 1) + ' 题选项 ' + (j + 1)}
+                    aria-pressed={answers[i] === j}
+                    onClick={() => {
+                      const next = [...answers]
+                      next[i] = j
+                      update({ answers: next })
+                    }}
+                  >
+                    {j + 1}
+                  </button>
+                  <span
+                    lang="ja"
+                    onClick={(e) => {
+                      if (!done && !window.getSelection()?.toString() && e.detail === 1)
+                        e.currentTarget.previousElementSibling.click()
+                    }}
+                  >
+                    <ExamText field={'q' + i + '-' + (j + 1)} text={o} marks={marks} />
+                  </span>
+                  {done && (
+                    <small>
+                      {q.answer === j ? '正解 ' : ''}
+                      {answers[i] === j ? '所选' : ''}
+                    </small>
+                  )}
+                </div>
               ))}
               {done && (
                 <>

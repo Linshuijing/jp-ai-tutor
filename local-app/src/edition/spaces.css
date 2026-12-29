@@ -725,3 +725,23 @@ html body .readerFrame .questionLine .qNumber {
     top: 88px;
   }
 }
+
+.readingLayers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 10px 0 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.readingLayers button {
+  min-height: 44px;
+  max-width: 100%;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  padding: 6px 10px;
+}
+.backAttempt {
+  min-height: 44px;
+  margin-bottom: 16px;
+}

@@ -1,7 +1,7 @@
 import { validateAnchor } from '../../prototypes/r2/contracts/validate.mjs'
 import { hints, usage, inspect, library } from './lookup.mjs'
 
-import { nearby,contextNote } from './catalog.mjs'
+import { nearby, contextNote } from './catalog.mjs'
 
 // Notes are tied to the original paragraph order and article version.
 const notes = {
@@ -44,7 +44,8 @@ const notes = {
 }
 export function guide(article, p, start = 0, end = article.snapshot.paragraphs[p].length) {
   const { articleId, articleVersion } = article.snapshot
-  const structure = article.structures?.[p] ?? article.rows?.[p]?.structure ?? notes[articleId + '@' + articleVersion]?.[p]
+  const structure =
+    article.structures?.[p] ?? article.rows?.[p]?.structure ?? notes[articleId + '@' + articleVersion]?.[p]
   const points = hints(article)
     .filter((h) => h.expanded.some((x) => x.p === p && x.start < end && x.end > start))
     .sort((a, b) => a.expanded[0].start - b.expanded[0].start)
@@ -92,21 +93,28 @@ export function readingSelection(article, p, start, end) {
   const terminal = /[。！？]$/u.test(quote) || end === text.length || /[。！？]/u.test(text[end])
   if (!full && !(boundary && terminal && quote.length >= 6)) {
     const result = inspect(article, p, start, end)
-    const hits=nearby(article,p,start,end)
-    const exact=hits.find(h=>h.span.start===start&&h.span.end===end)
+    const hits = nearby(article, p, start, end)
+    const exact = hits.find((h) => h.span.start === start && h.span.end === end)
     // An explicitly selected word wins over a wider construction. Preserve the latter as a choice.
-    if(exact && result.target && !result.expanded.some(s=>s.start===start&&s.end===end))
-      return contextNote(exact,result.raw)
-    if(!result.target && !result.gloss && result.status!=='ambiguous'){
-      const hit=exact??hits.find(h=>h.span.start<=start&&h.span.end>=end && (h.card.kind!=='语法'||!article.rows||end-start>=2||h.span.end-h.span.start<=6))
-      if(hit)return contextNote(hit,result.raw)
+    if (exact && result.target && !result.expanded.some((s) => s.start === start && s.end === end))
+      return contextNote(exact, result.raw)
+    if (!result.target && !result.gloss && result.status !== 'ambiguous') {
+      const hit =
+        exact ??
+        hits.find(
+          (h) =>
+            h.span.start <= start &&
+            h.span.end >= end &&
+            (h.card.kind !== '语法' || !article.rows || end - start >= 2 || h.span.end - h.span.start <= 6),
+        )
+      if (hit) return contextNote(hit, result.raw)
     }
-    if(!result.target&&!result.gloss&&!article.rows&&exact&&result.status==='ambiguous')
-      return {...contextNote(exact,result.raw),status:'ambiguous',candidates:result.candidates}
+    if (!result.target && !result.gloss && !article.rows && exact && result.status === 'ambiguous')
+      return { ...contextNote(exact, result.raw), status: 'ambiguous', candidates: result.candidates }
     if (result.target || result.gloss || result.status !== 'ambiguous') return result
     const row = article.rows?.[p]
     const matches = row?.words.filter(
-      (w) => w.entry && w.start - row.start === start && w.end - row.start === end && w.text === quote
+      (w) => w.entry && w.start - row.start === start && w.end - row.start === end && w.text === quote,
     )
     if (matches?.length !== 1) return result
     const gloss = matches[0].entry
@@ -163,4 +171,44 @@ export function searchGloss(query) {
     else if (item.terms.some((t) => t.includes(key))) other.push(item)
   }
   return [...exact, ...prefix, ...other]
+}
+
+// Keep the original query separate from the chosen explanation. A click inside
+// a compound may have a lexical, construction and sentence interpretation.
+export function readingLayers(article, raw) {
+  const { p, start, end } = raw
+  const text = article.snapshot.paragraphs[p]
+  const span = { ...raw, quote: text.slice(start, end) }
+  const base = { articleId: article.snapshot.articleId, articleVersion: article.snapshot.articleVersion }
+  validateAnchor({ ...base, raw: [span], expanded: [span] }, article.snapshot)
+  const hits = nearby(article, p, start, end).filter((x) => x.span.start <= start && x.span.end >= end)
+  const choices = []
+  for (const h of hits) {
+    const kind = h.card.kind === '词汇' ? '单词' : h.card.kind === '搭配' ? '词组' : h.card.kind
+    choices.push({ label: kind + ' · ' + h.span.quote, result: contextNote(h, [span]) })
+  }
+  for (const h of hints(article)) {
+    const parts = h.markers?.length ? h.markers : h.expanded
+    if (!parts.some((s) => s.p === p && s.start < end && s.end > start)) continue
+    const label = usage(h.target.usageId).lemma
+    choices.push({ label: (h.candidates[0].pos || '用法') + ' · ' + label, result: h })
+  }
+  const before = text.slice(0, start).search(/[^。！？]*$/u)
+  const punct = text.slice(end).search(/[。！？]/u)
+  const after = /[。！？]$/u.test(span.quote) ? end : punct < 0 ? text.length : end + punct + 1
+  const line = { p, start: before, end: after, quote: text.slice(before, after) }
+  choices.push({
+    label: article.labels ? '整行' : '原句',
+    result: {
+      ...base,
+      raw: [line],
+      expanded: [line],
+      paragraphGuide: true,
+      status: 'reading',
+      candidates: [],
+    },
+  })
+  if (before || after !== text.length)
+    choices.push({ label: '整段', result: readingSelection(article, p, 0, text.length) })
+  return choices
 }

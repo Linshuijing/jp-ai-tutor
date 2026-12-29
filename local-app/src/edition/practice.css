@@ -103,3 +103,68 @@
     font-size: 18px;
   }
 }
+
+.practice .choice {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.practice .choice[data-chosen] {
+  border-color: var(--pine);
+  background: var(--jade);
+}
+.practice .choice > button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.practice .choice > span {
+  flex: 1;
+  min-width: 0;
+  cursor: text;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.practice [data-exam] {
+  user-select: text;
+}
+.practice [data-exam] mark {
+  background: #ffe4a2;
+  color: #402810;
+  border-bottom: 2px solid #995112;
+}
+.practice [data-exam] mark:focus {
+  outline: 2px solid var(--pine);
+}
+.examMarks summary {
+  cursor: pointer;
+  color: var(--pine);
+  padding: 10px 0;
+}
+.examMark {
+  display: flex;
+  gap: 12px;
+  border-top: 1px solid var(--border);
+  align-items: center;
+}
+.examMark button {
+  min-height: 44px;
+}
+.examMark button:first-child {
+  min-width: 0;
+  flex: 1;
+  align-items: start;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+  text-align: left;
+  border: none;
+  background: none;
+}
+.examMarks .selected {
+  max-width: 90vw;
+  min-height: 46px;
+  white-space: nowrap;
+  bottom: max(20px, env(safe-area-inset-bottom));
+}

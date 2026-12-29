@@ -2,7 +2,7 @@ import { Collect, Notebook } from './Notebook.jsx'
 import { readingNote, listNotes } from './notebook.mjs'
 import { Dictionary, ReadingLinks, Tutor } from './Library.jsx'
 import { nearby, contextNote } from './catalog.mjs'
-import { guide, contrast, readingSelection } from './reading-guide.mjs'
+import { guide, contrast, readingSelection, readingLayers } from './reading-guide.mjs'
 import { Practice } from './Practice.jsx'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -185,7 +185,7 @@ function Guide({ article, focus, ctx }) {
         <Collect ctx={ctx} item={readingNote(focus)} />
       </div>
       <blockquote lang="ja">{selected}</blockquote>
-      <h3>参考译文</h3>
+      <h3>{selected === article.snapshot.paragraphs[p] ? '参考译文' : '所在段落译文'}</h3>
       <p>{translation}</p>
       {structure && (
         <>
@@ -207,6 +207,27 @@ function Guide({ article, focus, ctx }) {
   )
 }
 
+function Layers({ focus, ctx, article }) {
+  const seed = focus.layerSeed ?? focus.raw[0]
+  const choices = useMemo(() => readingLayers(article, seed), [article, seed])
+  const first = focus.originalFocus ?? focus
+  return (
+    <div className="readingLayers" aria-label="讲解范围">
+      <button aria-pressed={!focus.originalFocus} onClick={() => ctx.pick(first)}>
+        原选区 · {seed.quote.length > 12 ? seed.quote.slice(0, 12) + '…' : seed.quote}
+      </button>
+      {choices.map(({ label, result }, i) => (
+        <button
+          key={i}
+          aria-pressed={focus.layerIndex === i}
+          onClick={() => ctx.pick({ ...result, layerSeed: seed, originalFocus: first, layerIndex: i })}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  )
+}
 function Detail({ focus, ctx }) {
   const { pick } = ctx
   if (!focus)
@@ -604,6 +625,7 @@ function Reader({ ctx, article, focus, choose }) {
                     <button onClick={() => ctx.pick(null)}>收起讲解</button>
                   </div>
                 )}
+                <Layers article={detailBook} {...{ focus, ctx }} />
                 <Detail key={JSON.stringify([focus?.articleId, focus?.raw])} {...{ focus, ctx }} />
                 {focus && (
                   <>
@@ -1007,6 +1029,7 @@ function App() {
     ),
     [article, chooseBook] = useState(initialBook),
     [focus, setFocus] = useState(null)
+  const [attempt, setAttempt] = useState(null)
   const [current, setCurrent] = useState(null),
     [data, setData] = useState(empty),
     [now, tick] = useState(Date.now)
@@ -1113,17 +1136,18 @@ function App() {
       history.replaceState(null, '', location.pathname + location.search + '#' + a.articleId)
       chooseBook(book(a.articleId))
       setFocus(hit)
-      requestAnimationFrame(() =>
-        document
-          .getElementById('para-' + a.articleId + '-' + a.raw[0].p)
-          ?.scrollIntoView({ block: 'center' }),
-      )
+      requestAnimationFrame(() => {
+        document.getElementById('para-' + a.articleId + '-' + a.raw[0].p)?.scrollIntoView({ block: 'center' })
+        showPanel()
+      })
     } catch {
       say('原文版本已变化，未自动定位')
     }
   }
   const notes = useMemo(() => listNotes(data), [data])
   const ctx = {
+    attempt,
+    setAttempt,
     space,
     ...state,
     notes,
@@ -1206,6 +1230,11 @@ function App() {
           <div role="alert">
             {error} <button onClick={reload}>重新读取</button>
           </div>
+        )}
+        {attempt && tab !== 4 && (
+          <button className="backAttempt" onClick={() => move(4)}>
+            ← 返回练习答卷
+          </button>
         )}
         {tab === 5 ? (
           <Home
