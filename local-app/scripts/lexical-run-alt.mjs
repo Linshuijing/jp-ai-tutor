@@ -103,7 +103,9 @@ async function review(id) {
   assert(batch.length > 0, 'empty batch ' + id)
   const selection = targetFor(id, batch)
   const target = selection.map((i) => batch[i])
-  const input = prompt(target)
+  const input =
+    prompt(target) +
+    '\n格式补充：每行只能有三个字段，使用两个竖线分隔；备注中禁止出现竖线、换行或表头，不要输出代码块。'
   const digest = hash([model, input, selection])
   const file = join(outDir, id + '.json')
   if (existsSync(file)) {
@@ -116,14 +118,24 @@ async function review(id) {
     writeFileSync(file, JSON.stringify({ model, reviewer: 'alternate', digest, selection, items: [] }))
     return { id, skipped: false, items: 0 }
   }
-  let raw = await request(input)
+  let raw = ''
   let items
-  try {
-    items = canonical(raw, target).items
-  } catch {
-    raw = await request(input + '\n严格使用约定的单字标签，格式必须是 行号|标签串|备注，每行一条。')
-    items = canonical(raw, target).items
+  let lastError
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      raw = await request(
+        input +
+          (attempt
+            ? '\n上一版格式不合格。请重新完整输出，严格使用 行号|标签串|备注，每行一条，备注禁止竖线。'
+            : ''),
+      )
+      items = canonical(raw, target).items
+      break
+    } catch (error) {
+      lastError = error
+    }
   }
+  if (!items) throw lastError
   writeFileSync(join(outDir, id + '.txt'), raw)
   const tmp = file + '.tmp'
   writeFileSync(
