@@ -168,3 +168,26 @@
   white-space: nowrap;
   bottom: max(20px, env(safe-area-inset-bottom));
 }
+
+.examBackup {
+  margin-block: 14px;
+  padding: 12px;
+}
+.examBackup summary {
+  cursor: pointer;
+  margin: 0;
+  min-height: 44px;
+  line-height: 44px;
+}
+.examBackup label {
+  display: block;
+  margin-top: 10px;
+}
+.examBackup input {
+  display: block;
+  width: 100%;
+  padding: 8px;
+}
+.examBackup button {
+  min-height: 44px;
+}

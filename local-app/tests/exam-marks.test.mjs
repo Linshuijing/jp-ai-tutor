@@ -47,3 +47,86 @@ test('repeated text, overlap and duplicate selection retain the original coordin
   assert.equal(markFor(paper, 'p1', 0, 2).quote, '𠮷')
   assert.throws(() => markFor(paper, 'q1-1', 0, 1))
 })
+
+import { exportPractice, previewPractice, restorePractice } from '../src/edition/practice-backup.mjs'
+const session = (id = 'a') => ({
+  id,
+  paper: paperFor(exams[0]),
+  at: 1,
+  answers: [],
+  flags: [0],
+  draft: '译文',
+  done: false,
+})
+test('old and new practice backups merge without rewriting an existing answer or losing highlights', async () => {
+  const old = session(),
+    next = session('b')
+  next.marks = [markFor(next.paper, 'q0-1', 0, 1)]
+  next.done = true
+  next.end = 3
+  next.answers = next.paper.items.map((q) => q.answer)
+  let raw = JSON.stringify([old])
+  const storage = {
+    getItem: () => raw,
+    setItem: (_, text) => {
+      raw = text
+    },
+  }
+  const text = await exportPractice([old, next])
+  const pending = await previewPractice([old], text)
+  assert.equal(pending.duplicates, 1)
+  assert.equal(pending.added.length, 1)
+  raw = '[]'
+  assert.throws(() => restorePractice(storage, pending), /预检/)
+  assert.equal(raw, '[]')
+  raw = JSON.stringify([old])
+  const list = restorePractice(storage, pending)
+  assert.deepEqual(list, [old, next])
+  assert.equal((await previewPractice(list, text)).added.length, 0)
+  await assert.rejects(previewPractice([{ ...old, draft: '修改' }], text), /不同内容/)
+  await assert.rejects(previewPractice([], text.replace('译文', '改写')), /校验/)
+  await assert.rejects(
+    previewPractice(
+      Array.from({ length: 40 }, (_, i) => session('n' + i)),
+      text,
+    ),
+    /40/,
+  )
+})
+test('altered question data and invalid marks fail before export', async () => {
+  const altered = session()
+  altered.paper.items[0].answer = 99
+  await assert.rejects(exportPractice([altered]))
+  await assert.rejects(
+    exportPractice([{ ...session(), marks: [{ field: 'p0', start: 0, end: 1, quote: '篡改' }] }]),
+  )
+})
+test('generated papers retain assisted status, guesses and feedback', async () => {
+  const h = {
+    ...session(),
+    done: true,
+    end: 10,
+    answers: [0],
+    helped: true,
+    guesses: { 0: true },
+    paper: {
+      title: '雨',
+      text: '雨が降るそうだ。',
+      zh: '听说会下雨。',
+      verified: true,
+      items: [
+        {
+          id: 'D1',
+          quote: '降るそうだ',
+          answer: 0,
+          options: ['甲', '乙', '丙', '丁'],
+          stem: '意味',
+          reason: '传闻',
+        },
+      ],
+    },
+    feedback: { feedback: '漏译', items: [{ id: 'D1', ok: false, reason: '传闻' }] },
+  }
+  const restored = await previewPractice([], await exportPractice([h]))
+  assert.deepEqual(restored.added, [h])
+})

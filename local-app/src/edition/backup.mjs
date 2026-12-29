@@ -77,7 +77,7 @@ function validate(data) {
   rebuild(data)
 }
 
-async function checksum(payload) {
+export async function checksum(payload) {
   const bytes = encoder.encode(JSON.stringify(payload))
   check(globalThis.crypto?.subtle, '请使用本机地址或 HTTPS 打开知読以校验备份')
   const digest = await crypto.subtle.digest('SHA-256', bytes)

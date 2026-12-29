@@ -44,6 +44,20 @@ try {
       await p.waitForSelector('.examMark')
     }
     await click('button:has-text("练习目录")')
+    await click('.examBackup summary')
+    const [download] = await Promise.all([
+      p.waitForEvent('download'),
+      click('.examBackup button:has-text("导出答卷")'),
+    ])
+    const fresh = await browser.newPage({ viewport: { width, height: 844 } })
+    await fresh.goto(p.url())
+    await fresh.locator('.examBackup summary').click()
+    await fresh.locator('.examBackup input').setInputFiles(await download.path())
+    await fresh.locator('.examBackup button:has-text("确认合并")').click()
+    await fresh.locator('.practice .history').first().click()
+    await fresh.locator('.examMark').first().waitFor()
+    assert.equal(await fresh.locator('.examMark').count(), 3)
+    await fresh.close()
     await p.goto('http://127.0.0.1:' + (process.argv[2] || 4195) + '/reading.html#rain')
     await first('#para-rain-2 .paragraph').evaluate((el) => {
       const range = new Range()

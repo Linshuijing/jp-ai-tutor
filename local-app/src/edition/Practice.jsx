@@ -5,7 +5,8 @@ import './practice.css'
 import { ExamText, ExamMarks } from './ExamMarks.jsx'
 import { storyLines, checkMark } from './exam-marks.mjs'
 
-const key = 'chidoku.practice.v1'
+import { practiceKey as key } from './practice-backup.mjs'
+import { PracticeBackup } from './PracticeBackup.jsx'
 const label = (id) => usage(id).lemma + ' · ' + usage(id).meaningZh
 const papers = library.filter((a) => a.questions?.length)
 const score = (h) => evaluate(h.paper, h.answers).filter((r) => r.correct).length + '/' + h.paper.items.length
@@ -152,6 +153,7 @@ export function Practice({ ctx }) {
               {list.some((x) => x.done) && <button onClick={downloadReport}>导出作答统计</button>}
             </div>
             {list.some((x) => x.done) && <small>统计不含原文、笔记或译文，仅供分析，无法恢复答卷。</small>}
+            <PracticeBackup {...{ list, setList }} />
             {!list.length && <p>开始后自动保存进度，本机保留最近 40 篇。</p>}
             {list.map((item) => (
               <button
