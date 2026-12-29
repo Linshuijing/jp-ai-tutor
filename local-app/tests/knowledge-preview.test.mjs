@@ -1,5 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { mkdtempSync, mkdirSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join as pathJoin } from 'node:path'
+import { gunzipSync } from 'node:zlib'
 import { hash, project } from '../scripts/lexical-batches.mjs'
 import { canonical } from '../scripts/lexical-recover.mjs'
 import { preview, knowledgePreview } from '../scripts/knowledge-preview.mjs'
@@ -98,6 +102,40 @@ test('对照接口拒绝跨端口、无标识与写请求', () => {
       },
     )
     assert.equal(status, 403)
+  }
+})
+
+test('替代批次写入后刷新审核接口会重建快照', () => {
+  const dir = mkdtempSync(pathJoin(tmpdir(), 'chidoku-preview-'))
+  const path = (name) => pathJoin(dir, name)
+  const request = { url: '/api/knowledge-preview', method: 'GET', headers: { host: '127.0.0.1:4196', 'x-chidoku': 'library' } }
+  const readSnapshot = () => {
+    let body, status
+    knowledgePreview(dir)(request, {
+      setHeader() {},
+      writeHead(value) {
+        status = value
+      },
+      end(value) {
+        body = value
+      },
+    })
+    assert.equal(status, 200)
+    return JSON.parse(gunzipSync(body).toString('utf8'))
+  }
+  try {
+    writeFileSync(path('manifest.json'), JSON.stringify(manifest))
+    writeFileSync(path('results.json'), JSON.stringify([record]))
+    assert.equal(readSnapshot().rows[0].alternate, null)
+
+    mkdirSync(path('alt'))
+    const altPath = pathJoin(dir, 'alt', '0000.json')
+    writeFileSync(altPath, JSON.stringify({ selection: [0], items: [{ ...vote, labels: ['动', '五', '自', '复'] }] }))
+    const future = new Date(Date.now() + 2000)
+    utimesSync(altPath, future, future)
+    assert.deepEqual(readSnapshot().rows[0].alternate, { labels: '动五自复', parts: ['湧く', '湧き', '出る'] })
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
   }
 })
 

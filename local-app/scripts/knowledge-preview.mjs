@@ -67,12 +67,18 @@ export function knowledgePreview(dir) {
     }
     try {
       const path = join(dir, 'results.json')
-      const ts = statSync(path).mtimeMs
-      if (!cached || ts !== updated) {
+      const resultMtime = statSync(path).mtimeMs
+      const altDir = join(dir, 'alt')
+      const altFiles = existsSync(altDir)
+        ? readdirSync(altDir)
+            .filter((name) => /^\d{4}\.json$/.test(name))
+            .map((name) => ({ name, mtime: statSync(join(altDir, name)).mtimeMs }))
+        : []
+      const cacheKey = [resultMtime, ...altFiles.map(({ name, mtime }) => `${name}:${mtime}`)].join('|')
+      if (!cached || cacheKey !== updated) {
         const alternate = new Map()
-        const altDir = join(dir, 'alt')
-        if (existsSync(altDir)) {
-          for (const id of readdirSync(altDir).filter((name) => /^\d{4}\.json$/.test(name))) {
+        if (altFiles.length) {
+          for (const { name: id } of altFiles) {
             try {
               alternate.set(id.slice(0, 4), JSON.parse(readFileSync(join(altDir, id), 'utf8')))
             } catch {}
@@ -83,8 +89,9 @@ export function knowledgePreview(dir) {
           JSON.parse(readFileSync(path, 'utf8')),
           alternate,
         )
-        cached = gzipSync(JSON.stringify({ ...data, updatedAt: ts }))
-        updated = ts
+        const updatedAt = Math.max(resultMtime, ...altFiles.map(({ mtime }) => mtime))
+        cached = gzipSync(JSON.stringify({ ...data, updatedAt }))
+        updated = cacheKey
       }
       res.writeHead(200, { 'Content-Type': 'application/json;charset=utf-8', 'Content-Encoding': 'gzip' })
       res.end(cached)
