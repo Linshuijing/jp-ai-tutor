@@ -14,7 +14,7 @@ export function Compare({ review, card, record }) {
         : '等待双审'
   return (
     <section className="kbCompare">
-      <h3>分类对照</h3>
+      <h3>模型分类候选 · 只读</h3>
       <p>{caption}</p>
       <dl>
         <dt>当前词条</dt>
@@ -47,7 +47,7 @@ export function Compare({ review, card, record }) {
         </p>
       )}
       <small>
-        明确冲突指活用或自他标签互斥，或给出了不同的完整拆分。模型只看词头、假名和词性。结果不改变词典释义、划词或收藏。
+        这是本机审核快照，不是已发布词典。明确冲突指活用或自他标签互斥，或给出了不同的完整拆分。模型只看词头、假名和词性。结果不改变词典释义、划词或收藏。
       </small>
     </section>
   )
@@ -66,7 +66,7 @@ export function AuditBar({ snapshot, refresh, error, busy, value, onChange, clos
   return (
     <div className="kbAudit">
       <button aria-pressed={Boolean(snapshot)} disabled={busy} onClick={refresh}>
-        {busy ? '正在载入…' : snapshot ? '刷新审核结果' : '查看分类对照'}
+        {busy ? '正在载入…' : snapshot ? '刷新审核候选' : '查看本机审核候选'}
       </button>
       {snapshot && (
         <select value={value} onChange={(e) => onChange(e.target.value)} aria-label="按模型复核结果筛选">
