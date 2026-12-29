@@ -2,6 +2,14 @@ import React, { useState } from 'react'
 import { neighborhood } from './neighbors.mjs'
 import './word-map.css'
 
+function sourceLabel(card) {
+  if (card.reason) return '待核'
+  if (card.id.startsWith('db:')) return card.refs?.length ? '词典·原句' : '词典'
+  if (card.id.startsWith('sample:')) return '篇内标注'
+  if (card.refs?.length) return '原句'
+  return '待补证据'
+}
+
 export function WordMap({ card, index, select }) {
   const links = neighborhood(index)(card)
   const [over, set] = useState(null)
@@ -25,6 +33,7 @@ export function WordMap({ card, index, select }) {
       >
         <small>{type}</small>
         <b lang="ja">{c.title}</b>
+        <em>{sourceLabel(c)}</em>
       </button>
     )
   }

@@ -25,12 +25,18 @@ import './library.css'
 import { loadIndex, localLibrary } from './load-index.mjs'
 function origin(c) {
   return c.id.startsWith('db:')
-    ? '词典释义'
+    ? '本地词典'
     : c.id.startsWith('sample:')
-      ? 'N2 原文'
+      ? 'N2 篇内标注'
       : c.id.startsWith('text:') || c.id.startsWith('part:')
-        ? '短文原句'
-        : '原文用法'
+        ? '文章原句'
+        : '篇内用法'
+}
+function evidenceLabel(c) {
+  if (c.reason) return '来源待核'
+  if (c.id.startsWith('db:')) return c.refs?.length ? '词典 + 原句' : '词典条目'
+  if (c.refs?.length) return '有原句坐标'
+  return '待补证据'
 }
 function Forms({ card, onQuery }) {
   const items = Object.entries(forms(card))
@@ -198,9 +204,10 @@ function Card({ card, ctx, Sentence, select, query, index, families, solo }) {
   )
   return (
     <>
-      <small>
-        {origin(card)}　/　{card.kind}　{card.levels?.join('、')}
-      </small>
+      <div className="cardMeta">
+        <small>{origin(card)}　/　{card.kind}　{card.levels?.join('、')}</small>
+        <span className={card.reason ? 'sourceBadge pending' : 'sourceBadge'}>{evidenceLabel(card)}</span>
+      </div>
       <h2 lang="ja">{card.title}</h2>
       <div className="kana">
         {card.reads?.join(' · ')} {card.acc?.join(' ')}
