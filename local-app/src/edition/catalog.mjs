@@ -1,3 +1,4 @@
+import { extensions, grammarForms, surfaceLabel } from './inflections.mjs'
 import sample from '../n2/sample.json' with { type: 'json' }
 import { library, book, hints } from './lookup.mjs'
 import { annotations } from './annotations.mjs'
@@ -201,9 +202,9 @@ export function forms(card) {
     stem = t.slice(0, -1)
   if (card.kind !== '词汇') return {}
   if (/助动词|助動詞/.test(tags) && !tags.includes(',')) return {}
-  if (/形容动词|形二|ナ形|adj-na/.test(tags) && t !== '同じ')
+  if (/形容动词|形容動詞|形二|ナ形|adj-na/.test(tags) && t !== '同じ')
     return { 连体: t + 'な', 连用: t + 'に', 否定: t + 'ではない', 过去: t + 'だった', 条件: t + 'なら' }
-  if (/形容词|イ形|adj-i\b/.test(tags) && t.endsWith('い')) {
+  if (/形容词|形容詞|イ形|adj-i\b/.test(tags) && t.endsWith('い')) {
     const b = t === 'いい' ? 'よ' : stem
     return { 连用: b + 'く', 过去: b + 'かった', 否定: b + 'くない', 连接: b + 'くて', 条件: b + 'ければ' }
   }
@@ -309,6 +310,8 @@ export const core = indexCards(textCards)
 export function findCards(index, query = '', kind = '', level = '', pos = '') {
   const key = normalize(query),
     buckets = [[], [], [], [], []]
+  const bySurface = key.length > 1 && /[ぁ-ヿ\p{Script=Han}]/u.test(key)
+    ? matchAt(surfaceTable(index), query.trim(), 0, query.trim().length)?.cards : null
   for (const { card, names, variants, info, classes } of index) {
     if (
       (kind && card.kind !== kind) ||
@@ -322,7 +325,7 @@ export function findCards(index, query = '', kind = '', level = '', pos = '') {
         ? card.kind === '活用' && names[0] !== key
           ? 1
           : 0
-        : variants.includes(key)
+        : variants.includes(key) || bySurface?.includes(card)
           ? 1
           : names.some((n) => n.startsWith(key))
             ? 2
@@ -350,33 +353,120 @@ export function groupHeads(cards) {
  return [...groups.values()]
 }
 
-const tables=new WeakMap()
-export function passageTerms(index,text,start,end){
- let table=tables.get(index)
- if(!table){
-   table=new Map()
-   for(const {card} of index){
-    if(card.kind==='活用')continue
-    for(const token of new Set([heading(card),...Object.values(forms(card)),...(card.refs??[]).map(r=>r.anchor.raw[0].quote)])){
-      if(!token||token.length<2&&!/\p{Script=Han}/u.test(token))continue
-      if(!table.has(token))table.set(token,[])
-      table.get(token).push(card)
+// A surface describes a possible reading in context, never an identity for study.
+export function literalForms(card) {
+  const head = heading(card)
+  const tokens = new Map()
+  const put = (token, label) => {
+    if (!token || tokens.has(token) || (Array.from(token).length < 2 && !/\p{Script=Han}/u.test(token))) return
+    if (!/[\p{Script=Han}ぁ-ヿ]/u.test(token) || /[\s…~〜～/／（）()]/u.test(token)) return
+    tokens.set(token, label)
+  }
+  put(head, '')
+  if (card.kind === '语法') {
+    for (const part of head.split(/\s+[/／]\s+/u)) {
+      const base = part.replace(/^[〜~～]/u, '').replace(/[（(][^）)]+[）)]$/u, '')
+      put(base, '句型')
+      for (const value of grammarForms(base)) put(value, '句型变化')
     }
-   }
-   tables.set(index,table)
- }
- const hits=[]
- for(let i=0;i<text.length;){
-   let found=false
-   for(let j=Math.min(text.length,i+32);j>i;j--){
-    const quote=text.slice(i,j),cards=table.get(quote)
-    if(!cards)continue
-    if(i<end&&j>start)hits.push({start:i,end:j,quote,cards})
-    i=j
-    found=true
-    break
-   }
-   if(!found)i++
- }
- return hits
+  }
+  for (const [label, value] of Object.entries(forms(card))) {
+    if (head !== 'ある' || !value.startsWith('な')) put(value, label)
+  }
+  return tokens
+}
+
+export function wordSurfaces(card) {
+  const all = literalForms(card)
+  for (const rule of extensions(card, forms(card))) {
+    for (const [tail, name] of rule.tails) {
+      const token = rule.base + tail
+      if (!all.has(token)) all.set(token, surfaceLabel(rule, name))
+    }
+  }
+  return all
+}
+
+const tables = new WeakMap()
+function surfaceTable(index) {
+  if (tables.has(index)) return tables.get(index)
+  const lookup = new Map()
+  let max = 0
+  const add = (token, item) => {
+    if (!lookup.has(token)) lookup.set(token, [])
+    lookup.get(token).push(item)
+    max = Math.max(max, token.length)
+  }
+  for (const { card } of index) {
+    if (card.kind === '活用') continue
+    for (const [token, label] of literalForms(card)) add(token, { card, label })
+    for (const rule of extensions(card, forms(card))) add(rule.base, { card, rule })
+    // Only literal word annotations can be used as additional spellings.
+    // Never let a sentence annotated for grammar become a single dictionary word.
+    if (card.kind === '词汇') {
+      for (const token of new Set((card.refs ?? []).map((r) => r.anchor.raw[0].quote))) {
+        if (token.length >= 2 && token.length <= 24 && !/[\s。、！？]/u.test(token))
+          add(token, { card, label: '篇内词形' })
+      }
+    }
+  }
+  const table = { lookup, max }
+  tables.set(index, table)
+  return table
+}
+
+function matchAt(table, text, start, exactEnd) {
+  const { lookup, max } = table
+  let end = start
+  const labels = new Map()
+  const accept = (card, next, label) => {
+    if (next < end || (exactEnd !== undefined && next !== exactEnd)) return
+    if (next > end) labels.clear()
+    end = next
+    if (!labels.has(card)) labels.set(card, label)
+  }
+  for (let j = Math.min(start + max, exactEnd ?? text.length); j > start; j--) {
+    const group = lookup.get(text.slice(start, j))
+    if (!group) continue
+    for (const { card, rule, label } of group) {
+      if (!rule) accept(card, j, label)
+      else for (const [tail, name] of rule.tails) {
+        if (j + tail.length >= end && text.startsWith(tail, j)) accept(card, j + tail.length, surfaceLabel(rule, name))
+      }
+    }
+  }
+  if (!labels.size) return null
+  const cards = [...labels.keys()].sort((a, b) => +b.id.startsWith('db:') - +a.id.startsWith('db:'))
+  return { start, end, quote: text.slice(start, end), cards, labels }
+}
+
+export function passageTerms(index, text, start, end) {
+  const table = surfaceTable(index)
+  const hits = []
+  for (let i = 0; i < end;) {
+    const hit = matchAt(table, text, i)
+    if (!hit) {
+      i += text.codePointAt(i) > 0xffff ? 2 : 1
+      continue
+    }
+    if (hit.end > start) hits.push(hit)
+    i = hit.end
+  }
+  // Keep an intentionally selected word (e.g. 読んで in 読んでいた)
+  // alongside its wider construction. A single tap still expands first.
+  if (end - start > 1 && !hits.some((h) => h.start === start && h.end === end)) {
+    const exact = matchAt(table, text, start, end)
+    if (exact) {
+      const containing = hits.find((h) => h.start <= start && h.end >= end)
+      if (containing && containing.cards.some((c) => exact.cards.includes(c))) hits.unshift(exact)
+      else {
+        // Kana within an inflection (e.g. われ in 使われている) can itself be a dictionary
+        // headword. Don't present it as a second occurrence in this sentence.
+        const fragment = containing && start > containing.start && /^[ぁ-ん]+$/u.test(exact.quote)
+          && containing.cards.some((card) => card.kind === '词汇' && containing.labels.get(card))
+        if (!fragment || exact.cards.some((c) => c.kind === '语法')) hits.push(exact)
+      }
+    }
+  }
+  return hits
 }

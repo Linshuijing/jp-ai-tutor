@@ -188,7 +188,8 @@ export function context(result) {
     text = book(result.articleId).snapshot.paragraphs[p]
   const before = text.slice(0, start).search(/[^。！？]*$/u)
   const tail = text.slice(end).search(/[。！？]/u)
-  return { text: text.slice(before, tail < 0 ? undefined : end + tail + 1), offset: before }
+  const after = /[。！？]/u.test(text[end - 1]) ? end : tail < 0 ? undefined : end + tail + 1
+  return { text: text.slice(before, after), offset: before }
 }
 
 // Discover clickable spans from the actual resolver. Never consult exercise labels.
