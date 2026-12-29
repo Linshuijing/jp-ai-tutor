@@ -37,6 +37,12 @@ export function Compare({ review, card, record }) {
             </dd>
           </React.Fragment>
         ))}
+        {review.alternate && (
+          <>
+            <dt>Qwen3.8 Max（替代复核）</dt>
+            <dd>{describe(review.alternate)}</dd>
+          </>
+        )}
       </dl>
       {consensus && (
         <p>
@@ -47,7 +53,7 @@ export function Compare({ review, card, record }) {
         </p>
       )}
       <small>
-        这是本机审核快照，不是已发布词典。明确冲突指活用或自他标签互斥，或给出了不同的完整拆分。模型只看词头、假名和词性。结果不改变词典释义、划词或收藏。
+        这是本机审核快照，不是已发布词典。替代复核只补齐原 Sol 未返回的批次，不与原 Sol 混称。明确冲突指活用或自他标签互斥，或给出了不同的完整拆分。模型只看词头、假名和词性。结果不改变词典释义、划词或收藏。
       </small>
     </section>
   )
@@ -58,9 +64,10 @@ export function AuditBar({ snapshot, refresh, error, busy, value, onChange, clos
     const paired = snapshot.coverage?.paired ?? snapshot.rows.filter((r) => r.votes[1] && (r.votes[0] || r.votes[2])).length
     const available = snapshot.coverage?.available ?? snapshot.rows.length
     const missing = snapshot.coverage?.missing ?? Math.max(0, snapshot.total - available)
+    const alternate = snapshot.rows.filter((r) => r.alternate).length
     return (
       <span>
-        已返回 {available.toLocaleString()} / {snapshot.total.toLocaleString()} 组　双审 {paired.toLocaleString()}　缺失 {missing.toLocaleString()}　
+        已返回 {available.toLocaleString()} / {snapshot.total.toLocaleString()} 组　双审 {paired.toLocaleString()}　替代复核 {alternate.toLocaleString()}　缺失 {missing.toLocaleString()}　
         {new Date(snapshot.updatedAt).toLocaleTimeString('zh-CN')} 更新
       </span>
     )

@@ -1,4 +1,4 @@
-import { readFileSync, statSync } from 'node:fs'
+import { readFileSync, statSync, readdirSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { hash, tags } from './lexical-batches.mjs'
@@ -22,7 +22,7 @@ function vote(v, title) {
     )
   return { labels: v.labels.join(''), parts: p || null }
 }
-export function preview(manifest, results) {
+export function preview(manifest, results, alternate = new Map()) {
   assert.equal(hash(manifest.rows), manifest.version)
   assert.equal(results.length, manifest.rows.length)
   const rows = []
@@ -40,7 +40,13 @@ export function preview(manifest, results) {
     const [title, reads, pos] = fields
     const votes = [row.qwen, row.ds, row.sol].map((v) => vote(v, title))
     if (votes[1] && (votes[0] || votes[2])) coverage.paired++
-    rows.push({ ids, title, reads, pos, votes })
+    const altBatch = alternate.get(String(Math.floor(i / 50)).padStart(4, '0'))
+    let alternateVote = null
+    if (altBatch) {
+      const n = altBatch.selection.indexOf(i % 50)
+      if (n >= 0) alternateVote = vote(altBatch.items[n], title)
+    }
+    rows.push({ ids, title, reads, pos, votes, alternate: alternateVote })
   }
   return { version: manifest.version, rows, total: results.length, coverage }
 }
@@ -63,9 +69,19 @@ export function knowledgePreview(dir) {
       const path = join(dir, 'results.json')
       const ts = statSync(path).mtimeMs
       if (!cached || ts !== updated) {
+        const alternate = new Map()
+        const altDir = join(dir, 'alt')
+        if (existsSync(altDir)) {
+          for (const id of readdirSync(altDir).filter((name) => /^\d{4}\.json$/.test(name))) {
+            try {
+              alternate.set(id.slice(0, 4), JSON.parse(readFileSync(join(altDir, id), 'utf8')))
+            } catch {}
+          }
+        }
         const data = preview(
           JSON.parse(readFileSync(join(dir, 'manifest.json'), 'utf8')),
           JSON.parse(readFileSync(path, 'utf8')),
+          alternate,
         )
         cached = gzipSync(JSON.stringify({ ...data, updatedAt: ts }))
         updated = ts

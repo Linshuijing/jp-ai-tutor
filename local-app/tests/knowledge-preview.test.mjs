@@ -26,6 +26,15 @@ test('对照只发送必要字段，原始备注留在本机服务端', () => {
   assert.match(describe(snapshot.rows[0].votes[1]), /一段/)
   assert.deepEqual(snapshot.coverage, { qwen: 1, ds: 1, sol: 1, available: 1, missing: 0, paired: 1 })
 })
+test('替代复核单独展示，不冒充原 Sol 结果', () => {
+  const alternate = preview(
+    manifest,
+    [record],
+    new Map([['0000', { selection: [0], items: [{ ...vote, labels: ['动', '五', '自', '复'] }] }]]),
+  )
+  assert.deepEqual(alternate.rows[0].alternate, { labels: '动五自复', parts: ['湧く', '湧き', '出る'] })
+  assert.equal(alternate.rows[0].votes[2].labels, '动一自复')
+})
 test('拒绝乱序、篡改清单和无法复原整词的拆分', () => {
   assert.throws(() => preview(manifest, [{ ...record, ids: ['different'] }]))
   assert.throws(() => preview({ ...manifest, version: 'wrong' }, [record]))
