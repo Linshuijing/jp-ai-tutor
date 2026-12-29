@@ -9,6 +9,7 @@ import { hash, prompt, parse, models, solReview, project } from './lexical-batch
 import assert from 'node:assert/strict'
 const [key, name, limit = '1'] = process.argv.slice(2)
 assert(/^[a-f0-9]{16}$/.test(key) && Object.hasOwn(models, name))
+if (process.env.CHIDOKU_SOL_ONLY === '1') assert.equal(name, 'sol')
 const only = process.env.CHIDOKU_REPAIR_IDS
 if (only) assert(/^\d{4}(,\d{4})*$/.test(only) && name !== 'sol')
 const resume = process.argv[5]
@@ -119,24 +120,40 @@ for (let j = 0; j < rows.length && done < Number(limit); j += 50) {
   const path = (who) => dir + '/' + who + '/' + id + '.json'
   let selection = batch.map((_, i) => i)
   if (name === 'sol' && !batch.every((r) => r.priority <= 2 || r.risk.length)) {
-    while (
-      !['qwen', 'ds'].every((w) => existsSync(path(w))) &&
-      !existsSync(dir + '/PAUSE') &&
-      ['qwen', 'ds'].some((w) => existsSync(dir + '/' + w + '.active')) &&
-      !['qwen', 'ds'].some((w) => !existsSync(path(w)) && !existsSync(dir + '/' + w + '.active'))
-    )
-      await new Promise((r) => setTimeout(r, 10000))
-    if (existsSync(dir + '/PAUSE')) break
-    if (!['qwen', 'ds'].every((w) => existsSync(path(w)))) continue
-    const [a, b] = ['qwen', 'ds'].map((w) => read(path(w)).items)
-    selection = selection.filter((i) => solReview(batch[i], a[i], b[i]))
+    if (process.env.CHIDOKU_SOL_ONLY === '1' && !existsSync(path('qwen'))) {
+      // No new Qwen calls. Sol independently checks DS-only rows.
+      assert(existsSync(path('ds')))
+    } else {
+      while (
+        !['qwen', 'ds'].every((w) => existsSync(path(w))) &&
+        !existsSync(dir + '/PAUSE') &&
+        ['qwen', 'ds'].some((w) => existsSync(dir + '/' + w + '.active')) &&
+        !['qwen', 'ds'].some((w) => !existsSync(path(w)) && !existsSync(dir + '/' + w + '.active'))
+      )
+        await new Promise((r) => setTimeout(r, 10000))
+      if (existsSync(dir + '/PAUSE')) break
+      if (!['qwen', 'ds'].every((w) => existsSync(path(w)))) continue
+      const [a, b] = ['qwen', 'ds'].map((w) => {
+        const { model, selection, digest } = read(path(w))
+        assert.equal(model, models[w])
+        assert.deepEqual(
+          selection,
+          batch.map((_, i) => i),
+        )
+        assert.equal(digest, hash([model, prompt(batch), selection]))
+        return parse(readFileSync(path(w) + '.txt', 'utf8'), batch)
+      })
+      selection = selection.filter((i) => solReview(batch[i], a[i], b[i]))
+    }
   }
   const target = selection.map((i) => batch[i]),
     input = prompt(target),
     digest = hash([models[name], input, selection])
   const file = path(name)
   if (existsSync(file)) {
-    assert.equal(read(file).digest, digest)
+    const prior = read(file)
+    assert.equal(prior.digest, digest)
+    assert.equal(prior.model, models[name])
     continue
   }
 
@@ -233,9 +250,7 @@ for (let j = 0; j < rows.length && done < Number(limit); j += 50) {
         const cache = file + '.repair-' + hash(invalid).slice(0, 12)
         const text = existsSync(cache)
           ? readFileSync(cache, 'utf8')
-          : await request(
-              prompt(subset) + '\n严格使用约定的单字编码，不得使用数字或其他标签。行号从1开始。',
-            )
+          : await request(prompt(subset) + '\n严格使用约定的单字编码，不得使用数字或其他标签。行号从1开始。')
         writeFileSync(cache, text)
         const fixed = await recover({ text, rows: subset }, 0, 1)
         invalid.forEach((row, n) => (items[row] = fixed[n]))

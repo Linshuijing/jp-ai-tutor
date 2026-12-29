@@ -41,3 +41,20 @@ export function linkedNotes(notes, card) {
   const ids = new Set(['card:' + card.id, ...senseOptions(card).map((n) => n.id)])
   return notes.filter((n) => n.link === card.id || (!n.link && ids.has(n.id)))
 }
+
+// Plain text links never modify the note schema or bind an inferred sense.
+export function noteParts(text = '') {
+  const result = []
+  let last = 0
+  for (const match of text.matchAll(/\[\[([^\[\]\r\n]{1,64})\]\]/gu)) {
+    const term = match[1].trim()
+    if (!term) continue
+    result.push({ text: text.slice(last, match.index) }, { term })
+    last = match.index + match[0].length
+  }
+  result.push({ text: text.slice(last) })
+  return result
+}
+export function mentions(notes, title) {
+  return notes.filter((n) => noteParts(n.text ?? '').some((x) => x.term && key(x.term) === key(title)))
+}

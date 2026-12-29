@@ -15,6 +15,8 @@ const totals = {
   ds: 0,
   sol: 0,
   paired: 0,
+  dsSolOnly: 0,
+  parserChanges: [],
   required: 0,
   reviewed: 0,
   disagreement: 0,
@@ -37,13 +39,15 @@ for (let j = 0; j < rows.length; j += 50) {
       if (existsSync(file + '.bad')) totals.invalid.push([name, id])
       continue
     }
-    const { selection, model, digest } = read(file)
+    const { selection, model, digest, items } = read(file)
     assert.equal(model, models[name])
+    assert(selection.every((i) => Number.isSafeInteger(i) && i >= 0 && i < batch.length))
     const target = selection.map((i) => batch[i])
     assert.equal(digest, hash([model, prompt(target), selection]))
     assert.equal(new Set(selection).size, selection.length)
     if (name !== 'sol') assert.equal(selection.length, batch.length)
     const results = target.length ? parse(readFileSync(file + '.txt', 'utf8'), target) : []
+    if (hash(items) !== hash(results)) totals.parserChanges.push([name, id])
     selection.forEach((i, n) => data[name].set(i, results[n]))
     totals[name] += results.length
   }
@@ -51,8 +55,10 @@ for (let j = 0; j < rows.length; j += 50) {
     const a = data.qwen.get(i),
       b = data.ds.get(i),
       c = data.sol.get(i)
-    const diff = a && b ? differences(a, b) : null
-    const need = Boolean(a && b && solReview(row, a, b))
+    const partner = a ?? c
+    const diff = partner && b ? differences(partner, b) : null
+    if (!a && b && c) totals.dsSolOnly++
+    const need = Boolean(b && (!a || solReview(row, a, b)))
     if (need) totals.required++
     if (need && c) totals.reviewed++
     if (diff) {
@@ -71,9 +77,9 @@ for (let j = 0; j < rows.length; j += 50) {
         : diff.length ||
             uncertain ||
             row.risk.length ||
-            a.remark !== '-' ||
+            partner.remark !== '-' ||
             b.remark !== '-' ||
-            (c && (c.remark !== '-' || differences(a, c).length))
+            (a && c && (c.remark !== '-' || differences(a, c).length))
           ? '需核对'
           : '一致候选'
     if (status === '需核对') totals.unresolved++
@@ -81,7 +87,9 @@ for (let j = 0; j < rows.length; j += 50) {
   })
 }
 totals.complete =
-  totals.paired === rows.length && totals.reviewed === totals.required && !totals.invalid.length
+  totals.paired === rows.length &&
+  totals.reviewed === totals.required &&
+  !totals.invalid.some(([name]) => name !== 'qwen')
 totals.updatedAt = new Date().toISOString()
 totals.pairedRecords = audit.reduce((n, r) => n + (r.diff ? r.ids.length : 0), 0)
 const compounds = audit.filter((r) => r.priority === 0)
@@ -113,14 +121,15 @@ const status = [
     三字段去重: totals.groups,
     '千问 4 Max': totals.qwen,
     'DeepSeek V4.1 Flash': totals.ds,
-    两者均已返回: totals.paired,
+    双审覆盖: totals.paired,
+    其中仅DeepSeek和Sol: totals.dsSolOnly,
     已覆盖来源记录: totals.pairedRecords,
     标签与构词一致: totals.same,
     存在分歧: totals.disagreement,
     'Sol 已独立审核': totals.sol,
-    当前双审中须复核: totals.required,
-    当前双审中已复核: totals.reviewed,
-    格式未通过批次: totals.invalid.length,
+    Sol应审核: totals.required,
+    Sol已按需审核: totals.reviewed,
+    原通道格式未通过批次: totals.invalid.length,
     复合候选三方拆分相同: totals.compounds.threeAgree,
   }).map(([k, v]) => '| ' + k + ' | ' + v + ' |'),
   '',
@@ -131,15 +140,17 @@ const status = [
       .map(([k, v]) => k + ' ' + v)
       .join('，'),
 ]
-writeFileSync(dir + '/进度.md.tmp', status.join('\\n').replaceAll('\\n', '\n'))
-renameSync(dir + '/进度.md.tmp', dir + '/进度.md')
-for (const [name, data] of [
-  ['results', audit],
-  ['summary', totals],
-]) {
-  const file = dir + '/' + name + '.json'
-  writeFileSync(file + '.' + process.pid + '.tmp', JSON.stringify(data))
-  renameSync(file + '.' + process.pid + '.tmp', file)
+if (!process.argv.includes('--check')) {
+  writeFileSync(dir + '/进度.md.tmp', status.join('\\n').replaceAll('\\n', '\n'))
+  renameSync(dir + '/进度.md.tmp', dir + '/进度.md')
+  for (const [name, data] of [
+    ['results', audit],
+    ['summary', totals],
+  ]) {
+    const file = dir + '/' + name + '.json'
+    writeFileSync(file + '.' + process.pid + '.tmp', JSON.stringify(data))
+    renameSync(file + '.' + process.pid + '.tmp', file)
+  }
 }
 console.log({
   ...totals,

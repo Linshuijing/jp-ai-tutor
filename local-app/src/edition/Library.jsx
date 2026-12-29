@@ -1,5 +1,7 @@
-import { buildFamilies } from './families.mjs'
-import { FamilyLinks, Compare, AuditBar } from './KnowledgeCompare.jsx'
+﻿import { buildFamilies } from './families.mjs'
+import { WordMap } from './WordMap.jsx'
+import { neighborhood } from './neighbors.mjs'
+import { Compare, AuditBar } from './KnowledgeCompare.jsx'
 import { classify } from './taxonomy.mjs'
 import React, { useState, useEffect, useMemo, useDeferredValue } from 'react'
 import {
@@ -13,7 +15,7 @@ import {
   heading,
   passageTerms,
 } from './catalog.mjs'
-import { linkedNotes } from './note-routing.mjs'
+import { linkedNotes, mentions } from './note-routing.mjs'
 import { Collect } from './Notebook.jsx'
 import { fromCard, senseOptions } from './notebook.mjs'
 import { book, hints, usage } from './lookup.mjs'
@@ -77,14 +79,16 @@ function Sources({ card, ctx, Sentence }) {
   ) : null
 }
 
-function Connections({ record: r, query }) {
+function Connections({ record: r, query, compact = false }) {
   if (!r) return null
   return (
     <section className="connections">
       <div className="traits">
-        {[...r.tags].map((t) => (
-          <span key={t}>{t}</span>
-        ))}
+        {[...r.tags]
+          .filter((t) => !compact || !/待定|来源待核|有分类建议|候选|无独立释义/.test(t))
+          .map((t) => (
+            <span key={t}>{t}</span>
+          ))}
       </div>
       {r.functions.length > 0 && <small>语法功能按形式和释义推荐，待核对。</small>}
       {!!r.suggestions?.length && <p>同形同读记录建议 · {r.suggestions.join('、')}（待核对）</p>}
@@ -98,18 +102,20 @@ function Connections({ record: r, query }) {
           ))}
         </div>
       ))}
-      {r.parts.map(({ a, b, stem, sure }) => (
-        <div className="decompose" key={a + b}>
-          <small>{sure ? '复合动词 · 前项连用形 + 后项' : '可能的构词方式 · 未核实'}</small>
-          <div>
-            <button onClick={() => query(a)}>
-              {a} → {stem}
-            </button>{' '}
-            ＋ <button onClick={() => query(b)}>{b}</button>
+      {r.parts
+        .filter((x) => !compact || !x.sure)
+        .map(({ a, b, stem, sure }) => (
+          <div className="decompose" key={a + b}>
+            <small>{sure ? '复合动词 · 前项连用形 + 后项' : '可能的构词方式 · 未核实'}</small>
+            <div>
+              <button onClick={() => query(a)}>
+                {a} → {stem}
+              </button>{' '}
+              ＋ <button onClick={() => query(b)}>{b}</button>
+            </div>
           </div>
-        </div>
-      ))}
-      {r.relations.length > 0 && (
+        ))}
+      {!compact && r.relations.length > 0 && (
         <div className="related">
           {r.relations.map((x) => (
             <button key={x.type + x.title} onClick={() => query(x.title)}>
@@ -140,7 +146,7 @@ function Connections({ record: r, query }) {
           <p>{g.tip}</p>
         </details>
       ))}
-      {!!r.sounds.length && (
+      {!compact && !!r.sounds.length && (
         <details>
           <summary>有相同读音的词 · {r.sounds.length}</summary>
           {r.sounds.map((t) => (
@@ -180,8 +186,12 @@ function SensePicker({ card, ctx, sources = [] }) {
     </details>
   )
 }
-function Card({ card, ctx, Sentence, select, query, index, families }) {
+function Card({ card, ctx, Sentence, select, query, index, families, solo }) {
   const saved = linkedNotes(ctx.notes, card)
+  const backlinks = useMemo(
+    () => mentions(ctx.notes, card.title).filter((n) => !saved.includes(n)),
+    [ctx.notes, card],
+  )
   const peers = useMemo(
     () => index.filter((x) => x.card.id !== card.id && heading(x.card) === heading(card)),
     [index, card],
@@ -226,9 +236,19 @@ function Card({ card, ctx, Sentence, select, query, index, families }) {
           ))}
         </section>
       )}
+      {backlinks.length > 0 && (
+        <section className="noteRouting">
+          <h3>笔记中提到这个词头</h3>
+          {backlinks.map((n) => (
+            <button key={n.id} onClick={() => ctx.openNote(n.id)}>
+              {n.title}　↗
+            </button>
+          ))}
+        </section>
+      )}
       <Compare review={families.byId.get(card.id)} record={classify(index).get(card.id)} card={card} />
-      <Connections record={classify(index).get(card.id)} query={query} />
-      <FamilyLinks families={families} card={card} record={classify(index).get(card.id)} select={select} />
+      {!solo && <WordMap card={card} index={index} select={select} />}
+      <Connections compact record={classify(index).get(card.id)} query={query} />
       <Forms card={card} onQuery={query} />
       {!!card.examples?.length && (
         <details open={!card.patterns?.length}>
@@ -249,19 +269,6 @@ function Card({ card, ctx, Sentence, select, query, index, families }) {
         </details>
       )}
       <SensePicker card={card} ctx={ctx} />
-      {!!card.links?.length && (
-        <div className="related">
-          <small>相关知识 · {card.links.length}</small>
-          {card.links.map((l) => (
-            <div key={l.id + l.type}>
-              <button onClick={() => select(l.id)}>
-                {l.type} · {l.title} ↗
-              </button>
-              <p>{l.note}</p>
-            </div>
-          ))}
-        </div>
-      )}
       {!!peers.length && (
         <div className="related">
           <small>同一词头下的其他释义与原句</small>
@@ -309,6 +316,7 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
   const taxonomy = classify(index)
   const [snapshot, setSnapshot] = useState(null)
   const [family, setFamily] = useState('')
+  const [trail, trace] = useState([])
   const [audit, setAudit] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(false)
@@ -363,8 +371,10 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
     groups[0]?.[0]
   const missingLink =
     linked && (!import.meta.env.DEV || index !== core || failed) && !index.some((x) => x.card.id === id)
+  const solo = active && groups.length === 1 && neighborhood(index)(active).length > 0
   const positions = filters
   function reset(value = '') {
+    trace([])
     setFamily('')
     setAudit('')
     setTags([])
@@ -380,18 +390,20 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
     const item = index.find((x) => x.card.id === key)
     if (!item) return
     reset(item.card.title)
+    if (active && active.id !== key)
+      trace(
+        [
+          ...trail,
+          { id: active.id, title: active.title, q, kind, level, pos, selected, limit, family, audit },
+        ].slice(-20),
+      )
     choose(key)
     showPanel()
   }
   return (
     <div className="lexicon">
       <h1>知识库</h1>
-      <p>
-        <small>
-          同一个词只列一次。点开查看不同读音、词义和原文出处。
-          {index === core && import.meta.env.DEV && !failed && localLibrary && ' 正在载入词典…'}
-        </small>
-      </p>
+      {index === core && import.meta.env.DEV && !failed && localLibrary && <small>正在载入词典…</small>}
       {failed && (
         <p>
           本地词典未连接，仍可查篇内标注。<button onClick={load}>重试</button>
@@ -404,6 +416,7 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
           aria-label="搜索知识库"
           placeholder="查原形、活用、假名或中文释义"
           onChange={(e) => {
+            trace([])
             search(e.target.value)
             choose(null)
             more(40)
@@ -474,132 +487,208 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
           }}
         />
       )}
-      <details className="familyIndex" open={family ? true : undefined}>
-        <summary>复合动词 · 按前项和后项查找 {family && ' / ' + family}</summary>
-        <small>选择一个构词成分查看整词。只列已确认的组合，数字按词头去重。</small>
-        {['前项', '后项'].map((side) => (
-          <div key={side}>
-            <b>{side}</b>
-            <div>
-              {[...families.family]
-                .filter(([key]) => key.startsWith(side))
-                .sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0], 'ja'))
-                .map(([key, members]) => (
+      <div className="lexMore">
+        {families.family.size > 0 && (
+          <details className="familyIndex" open={family ? true : undefined}>
+            <summary>复合动词 {family && ' / ' + family}</summary>
+            <small>选择一个构词成分查看整词。只列已确认的组合，数字按词头去重。</small>
+            {['前项', '后项'].map((side) => (
+              <div key={side}>
+                <b>{side}</b>
+                <div>
+                  {[...families.family]
+                    .filter(([key]) => key.startsWith(side))
+                    .sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0], 'ja'))
+                    .map(([key, members]) => (
+                      <button
+                        key={key}
+                        aria-pressed={family === key}
+                        onClick={() => {
+                          reset()
+                          setFamily(family === key ? '' : key)
+                        }}
+                      >
+                        <span lang="ja">{key.slice(3)}</span> <small>{members.size}</small>
+                      </button>
+                    ))}
+                </div>
+              </div>
+            ))}
+          </details>
+        )}
+        <details className="facets" open={selected.length > 0 || undefined}>
+          <summary>更多筛选 {selected.length ? ' · ' + selected.join(' / ') : ''}</summary>
+          <small>
+            多选取交集，数字按来源记录统计。标签只用于检索，不会合并义项。复合候选与语法功能需核对。
+          </small>
+          {Object.entries({
+            核查: ['已分义', '来源待核', '无独立释义'],
+            动词: [
+              '一类 · 五段',
+              '二类 · 一段',
+              '三类 · 不规则',
+              '自动词',
+              '他动词',
+              '自他均有记录',
+              '自他对应',
+              'サ变名词',
+              '有分类建议',
+              '活用待定',
+              '自他待定',
+            ],
+            构词: [
+              '复合动词',
+              '复合候选',
+              '参与构词',
+              '外来语',
+              '片假名表记',
+              '叠词形式',
+              '多词性',
+              '多读音',
+            ],
+            辨析: [
+              '反义',
+              '辨析',
+              '搭配与呼应',
+              '易混辨析',
+              '同音',
+              '近音',
+              '近义',
+              '同形异读',
+              '同读音词头',
+            ],
+            语法: [
+              '条件',
+              '原因',
+              '转折让步',
+              '推测判断',
+              '时间顺序',
+              '变化习惯',
+              '比较程度',
+              '目的',
+              '限定强调',
+              '义务禁止',
+              '敬语',
+              '许可请求',
+              '引用传闻',
+              '功能待定',
+            ],
+          }).map(([name, options]) => {
+            const visible = options.filter((t) => counts.has(t) || selected.includes(t))
+            return visible.length ? (
+              <div key={name}>
+                <b>{name}</b>
+                {visible.map((t) => (
                   <button
-                    key={key}
-                    aria-pressed={family === key}
+                    key={t}
+                    aria-pressed={selected.includes(t)}
                     onClick={() => {
-                      reset()
-                      setFamily(family === key ? '' : key)
+                      setTags(selected.includes(t) ? selected.filter((x) => x !== t) : [...selected, t])
+                      choose(null)
+                      more(40)
                     }}
                   >
-                    <span lang="ja">{key.slice(3)}</span> <small>{members.size}</small>
+                    {t} {counts.get(t) ?? 0}
                   </button>
                 ))}
-            </div>
-          </div>
-        ))}
-      </details>
-      <details className="facets" open={selected.length > 0 || undefined}>
-        <summary>
-          按活用、自他、构词和易混关系筛选 {selected.length ? ' · ' + selected.join(' / ') : ''}
-        </summary>
-        <small>
-          多选取交集，数字按来源记录统计。标签只用于检索，不会合并义项。复合候选与语法功能需核对。
-        </small>
-        {Object.entries({
-          核查: ['已分义', '来源待核', '无独立释义'],
-          动词: [
-            '一类 · 五段',
-            '二类 · 一段',
-            '三类 · 不规则',
-            '自动词',
-            '他动词',
-            '自他均有记录',
-            '自他对应',
-            'サ变名词',
-            '有分类建议',
-            '活用待定',
-            '自他待定',
-          ],
-          构词: ['复合动词', '复合候选', '参与构词', '外来语', '片假名表记', '叠词形式', '多词性', '多读音'],
-          辨析: ['反义', '辨析', '搭配与呼应', '易混辨析', '同音', '近音', '近义', '同形异读', '同读音词头'],
-          语法: [
-            '条件',
-            '原因',
-            '转折让步',
-            '推测判断',
-            '时间顺序',
-            '变化习惯',
-            '比较程度',
-            '目的',
-            '限定强调',
-            '义务禁止',
-            '敬语',
-            '许可请求',
-            '引用传闻',
-            '功能待定',
-          ],
-        }).map(([name, options]) => {
-          const visible = options.filter((t) => counts.has(t) || selected.includes(t))
-          return visible.length ? (
-            <div key={name}>
-              <b>{name}</b>
-              {visible.map((t) => (
-                <button
-                  key={t}
-                  aria-pressed={selected.includes(t)}
-                  onClick={() => {
-                    setTags(selected.includes(t) ? selected.filter((x) => x !== t) : [...selected, t])
-                    choose(null)
-                    more(40)
-                  }}
-                >
-                  {t} {counts.get(t) ?? 0}
-                </button>
-              ))}
-            </div>
-          ) : null
-        })}
-      </details>
+              </div>
+            ) : null
+          })}
+        </details>
+      </div>
+      {!q && !selected.length && !family && !kind && !pos && !level && !audit && (
+        <div className="wordTrail examples">
+          <small>试着查</small>
+          {(index === core ? ['図書室', 'ある', '風邪'] : ['湧き出る', '書き直す', 'お得', 'ようになる']).map(
+            (t) => (
+              <button
+                key={t}
+                onClick={() => {
+                  reset(t)
+                  showPanel()
+                }}
+              >
+                {t}
+              </button>
+            ),
+          )}
+        </div>
+      )}
+      {initial?.fromNote && (
+        <div className="wordTrail">
+          <button onClick={() => ctx.openNote(initial.fromNote)}>← 回到笔记</button>
+        </div>
+      )}
       {missingLink && <p>当前设备没有原关联条目，以下仅为搜索结果。</p>}
-      <p aria-live="polite">
-        <small>{groups.length.toLocaleString()} 个词头　按词头、原文词形、活用和释义排序</small>
+      <p className="headCount" aria-live="polite">
+        <small>{groups.length.toLocaleString()} 个词头　同形词保留不同读音与义项</small>
       </p>
       {active ? (
-        <div className="spread">
-          <div className="card list" key={term + kind + level + pos + family + audit + selected.join('/')}>
-            {groups.slice(0, limit).map((group) => {
-              const c = group[0]
-              return (
-                <button
-                  className="row"
-                  key={c.id}
-                  aria-pressed={heading(active) === heading(c)}
-                  onClick={() => {
-                    choose(c.id)
-                    showPanel()
-                  }}
-                >
-                  <b lang="ja">
-                    {c.title}
-                    <small>{c.reads?.join(' / ')}</small>
-                  </b>
-                  <span>
-                    {c.senses?.[0] || '待补释义'}
-                    <small>
-                      {group.length > 1 ? '含 ' + group.length + ' 条释义或标注' : origin(c)}　{c.kind}　
-                      {c.levels?.join(' / ')}
-                    </small>
-                  </span>
-                </button>
-              )
-            })}
-            {limit < groups.length && <button onClick={() => more(limit + 40)}>再看 40 条</button>}
-          </div>
+        <div className={'spread' + (solo ? ' singleHead' : '')}>
+          {!solo && (
+            <div
+              className="card list"
+              key={'list:' + term + kind + level + pos + family + audit + selected.join('/')}
+            >
+              {groups.slice(0, limit).map((group) => {
+                const c = group[0]
+                return (
+                  <button
+                    className="row"
+                    key={c.id}
+                    aria-pressed={heading(active) === heading(c)}
+                    onClick={() => {
+                      trace([])
+                      choose(c.id)
+                      showPanel()
+                    }}
+                  >
+                    <b lang="ja">
+                      {c.title}
+                      <small>{c.reads?.join(' / ')}</small>
+                    </b>
+                    <span>
+                      {c.senses?.[0] || '待补释义'}
+                      <small>
+                        {group.length > 1 ? '含 ' + group.length + ' 条释义或标注' : origin(c)}　{c.kind}　
+                        {c.levels?.join(' / ')}
+                      </small>
+                    </span>
+                  </button>
+                )
+              })}
+              {limit < groups.length && <button onClick={() => more(limit + 40)}>再看 40 条</button>}
+            </div>
+          )}
           <aside className="card" id="detail" key={active.id}>
-            <Card {...{ ctx, Sentence, select, index, families }} card={active} query={reset} />
+            {(trail.length > 0 || initial?.returnTo) && (
+              <div className="wordTrail">
+                {trail.length > 0 && (
+                  <button
+                    onClick={() => {
+                      const prev = trail.at(-1)
+                      search(prev.q)
+                      filter(prev.kind)
+                      setLevel(prev.level)
+                      setPos(prev.pos)
+                      setTags(prev.selected)
+                      setFamily(prev.family)
+                      setAudit(prev.audit)
+                      choose(prev.id)
+                      more(prev.limit)
+                      trace(trail.slice(0, -1))
+                      showPanel()
+                    }}
+                  >
+                    ← {trail.at(-1).title}
+                  </button>
+                )}
+                {initial?.returnTo && <button onClick={() => ctx.jump(initial.returnTo)}>回到原句</button>}
+              </div>
+            )}
+            <Card {...{ ctx, Sentence, select, index, families, solo }} card={active} query={reset} />
           </aside>
+          {solo && <WordMap key={'map:' + active.id} card={active} index={index} select={select} />}
         </div>
       ) : (
         <p>没有匹配项。试试原形，或重置筛选后再查。</p>
@@ -631,18 +720,38 @@ export function ReadingLinks({ article, focus, ctx }) {
   )
   const exact =
     hits.find((x) => x.card.id === focus.cardId) ?? hits.find((x) => x.card.title === focus.gloss?.lemma)
+  const related = exact && !focus.paragraphGuide ? neighborhood(index)(exact.card).slice(0, 3) : []
   const title = focus.target ? usage(focus.target.usageId).lemma : focus.gloss?.lemma || quote
   return (
     <div className="readingLinks">
       {!focus.paragraphGuide && (
-        <button onClick={() => ctx.learn({ id: focus.target ? undefined : exact?.card.id, query: title })}>
+        <button
+          onClick={() =>
+            ctx.learn({ id: focus.target ? undefined : exact?.card.id, query: title, returnTo: focus })
+          }
+        >
           查知识库 · {title} ↗
         </button>
+      )}
+      {related.length > 0 && (
+        <div className="wordTrail">
+          {related.map(({ card, type }) => (
+            <button
+              key={card.id}
+              onClick={() => ctx.learn({ id: card.id, query: card.title, returnTo: focus })}
+            >
+              {type} · {card.title} ↗
+            </button>
+          ))}
+        </div>
       )}
       {exact && !focus.paragraphGuide && (
         <details>
           <summary>查看构词与关联</summary>
-          <Connections record={classify(index).get(exact.card.id)} query={(query) => ctx.learn({ query })} />
+          <Connections
+            record={classify(index).get(exact.card.id)}
+            query={(query) => ctx.learn({ query, returnTo: focus })}
+          />
         </details>
       )}
       {exact && <Forms card={exact.card} onQuery={(query) => ctx.learn({ query })} />}

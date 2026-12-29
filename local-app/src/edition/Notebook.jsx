@@ -1,3 +1,4 @@
+import { noteParts } from './note-routing.mjs'
 import { suggestNote, noteIndex, fillNote } from './note-routing.mjs'
 import { groupNotes } from './notebook.mjs'
 import { ImageNotes } from './ImageNotes.jsx'
@@ -253,7 +254,7 @@ function Editor({ initial, close, submit, heading, scan }) {
           <textarea
             rows={3}
             maxLength={2000}
-            placeholder="补充例句、接续或易错点"
+            placeholder="补充例句，输入 [[書き直す]] 可链接到词头"
             value={draft.text}
             onChange={(e) => change({ text: e.target.value })}
           />
@@ -350,11 +351,30 @@ function Note({ note, ctx, Sentence, edit }) {
       {note.text && (
         <div className="myMemo">
           <small>我的笔记</small>
-          <p>{note.text}</p>
+          <p>
+            {noteParts(note.text).map((part, i) =>
+              part.term ? (
+                <button
+                  key={i}
+                  className="memoLink"
+                  lang="ja"
+                  onClick={() => ctx.learn({ query: part.term, fromNote: note.id })}
+                >
+                  {part.term}
+                </button>
+              ) : (
+                part.text
+              ),
+            )}
+          </p>
         </div>
       )}
       {note.category !== '句子' && (
-        <button onClick={() => ctx.learn({ id: link || undefined, query: link ? note.title : term })}>
+        <button
+          onClick={() =>
+            ctx.learn({ id: link || undefined, query: link ? note.title : term, fromNote: note.id })
+          }
+        >
           {link ? '查看关联词条' : '在知识库查找'} ↗
         </button>
       )}

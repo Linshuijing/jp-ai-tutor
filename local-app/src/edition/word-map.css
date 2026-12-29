@@ -1,0 +1,49 @@
+.wordMap {margin:18px 0; border-block:1px solid var(--border); padding-block:10px; color:var(--ink)}
+.localWeb {position:relative;display:grid;grid-template-columns:42% 16% 42%;grid-template-rows:auto auto auto;align-items:center;isolation:isolate;row-gap:12px;min-height:162px}
+.localWeb svg {position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
+.localWeb path {stroke:var(--sub);stroke-width:1.2;vector-effect:non-scaling-stroke;fill:none;opacity:.46}
+.localWeb path.lit {stroke:var(--pine);opacity:1;stroke-width:2}
+.localWeb strong {grid-area:2/1/3/4;justify-self:center;background:var(--pine);color:var(--paper);padding:5px 16px;font:600 20px/1.6 var(--serif);border-radius:30px;max-width:78%;overflow-wrap:anywhere}
+.wordMap .localWeb button,.wordMap details button {display:flex;flex-direction:column;justify-content:center;gap:1px;background:var(--paper);color:var(--ink);padding:4px 6px;min-height:48px;min-width:0;border:0;box-shadow:none;line-height:1.3;overflow-wrap:anywhere}
+.wordMap button b {font:600 17px/1.4 var(--serif);white-space:normal}
+.wordMap button small {font:12px/1.4 system-ui;color:var(--sub)}
+.wordMap .localWeb button:is(:hover,:focus-visible),.wordMap details button:hover {background:var(--jade);color:var(--ink)}
+.localWeb [data-slot="0"]{grid-area:1/1}
+.localWeb [data-slot="1"]{grid-area:1/3}
+.localWeb [data-slot="2"]{grid-area:3/1}
+.localWeb [data-slot="3"]{grid-area:3/3}
+.linkCaption {font-size:14px;line-height:1.7;overflow-wrap:anywhere;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wordMap details>div,.wordTrail{display:flex;gap:6px;flex-wrap:wrap}
+.wordTrail button {font-size:14px;min-height:44px;max-width:100%;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){
+html:not([data-still]) .localWeb path.lit {animation:drawEdge .35s ease-out}
+@keyframes drawEdge{from{stroke-dasharray:0 400}to{stroke-dasharray:400 0}}
+}
+
+.lexMore {display:flex;flex-wrap:wrap;gap:6px 20px;align-items:start}
+.lexMore details[open] {flex-basis:100%}
+.lexMore details:not([open]) {border:none;margin:0;padding:0}
+.lexMore summary {min-height:44px;line-height:44px;cursor:pointer}
+
+.lexicon .examples {align-items:center}
+.lexicon .examples button {background:transparent;color:var(--pine);border:none;font:600 16px var(--serif)}
+.lexicon .headCount {margin:6px 0 14px}
+[data-theme=fuji] .lexicon .pending {color:#ffcb98}
+.singleHead>.wordMap {background:var(--paper);border:1px solid var(--border);border-radius:16px;margin:0;padding:clamp(16px,2vw,28px)}
+.singleHead .localWeb {row-gap:30px;min-height:245px}
+.singleHead .localWeb button b {font-size:20px}
+.singleHead .localWeb strong {font-size:24px}
+.singleHead .linkCaption {text-align:center}
+@media(min-width:831px){
+.lexicon .singleHead {grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
+.lexicon .singleHead>aside {position:static;overflow:visible;max-height:none}
+}
+@media(max-width:830px){
+.lexicon .singleHead {display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.lexicon .singleHead>aside {margin:0}
+.singleHead .localWeb {row-gap:10px;min-height:155px}
+.singleHead .localWeb button b {font-size:17px}
+.singleHead .localWeb strong {font-size:20px}
+}
+
+.myMemo button.memoLink {display:inline;min-height:44px;font:inherit;color:var(--pine);text-decoration:underline;text-underline-offset:4px;border:0;padding:0 4px;background:transparent}

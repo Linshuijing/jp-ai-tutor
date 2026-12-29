@@ -1,30 +1,5 @@
 import React from 'react'
 import { describe } from './families.mjs'
-export function FamilyLinks({ families, card, record, select }) {
-  const keys = new Set(['前项 ' + card.title, '后项 ' + card.title])
-  for (const part of record.parts.filter((x) => x.sure)) {
-    keys.add('前项 ' + part.a)
-    keys.add('后项 ' + part.b)
-  }
-  return [...keys].map((key) => {
-    const other = [...(families.family.get(key) ?? [])].filter(([word]) => word !== card.title)
-    if (!other.length) return null
-    return (
-      <section className="wordFamily" key={key}>
-        <h3>
-          {key.slice(0, 2)}为「{key.slice(3)}」的复合动词 <small>{other.length}</small>
-        </h3>
-        <div>
-          {other.map(([word, id]) => (
-            <button lang="ja" key={word} onClick={() => select(id)}>
-              {word}
-            </button>
-          ))}
-        </div>
-      </section>
-    )
-  })
-}
 export function Compare({ review, card, record }) {
   if (!review) return null
   const { stale, votes, diff, consensus, conflicts } = review
@@ -34,7 +9,7 @@ export function Compare({ review, card, record }) {
       ? conflicts.length
         ? '明确冲突 · ' + conflicts.join('、')
         : '标注差异 · ' + diff.join('、')
-      : votes[0] && votes[1]
+      : votes[1] && (votes[0] || votes[2])
         ? '已返回的标签与拆分一致'
         : '等待双审'
   return (
@@ -80,7 +55,7 @@ export function Compare({ review, card, record }) {
 export function AuditBar({ snapshot, refresh, error, busy, value, onChange, close }) {
   const stats = React.useMemo(() => {
     if (!snapshot) return null
-    const paired = snapshot.rows.filter((r) => r.votes[0] && r.votes[1]).length
+    const paired = snapshot.rows.filter((r) => r.votes[1] && (r.votes[0] || r.votes[2])).length
     return (
       <span>
         双审 {paired.toLocaleString()} / {snapshot.total.toLocaleString()} 组　
