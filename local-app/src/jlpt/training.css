@@ -1,0 +1,68 @@
+﻿.reading-training {
+  margin: 16px 0;
+  padding: 18px;
+  border: 1px solid #cadfd5;
+  border-radius: 14px;
+  background: #f6faf7;
+  color: #183e34;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.reading-training button,
+.reading-training select {
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  background: white;
+  border: 1px solid #b7cfc3;
+  border-radius: 8px;
+  padding: 7px 12px;
+  margin: 4px;
+  cursor: pointer;
+}
+.reading-training button:hover,
+.reading-training button[aria-pressed="true"],
+.reading-training button.primary {
+  background: #165641;
+  color: white;
+}
+.reading-training small {
+  display: block;
+  color: #4e6c60;
+  font-size: 13px;
+}
+.reading-training details,
+.training-result {
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px solid #d1e2d8;
+}
+.reading-training summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.training-stats,
+.training-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 10px 0;
+}
+.training-stats span {
+  background: #e5f0e9;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.training-reply {
+  white-space: pre-wrap;
+}
+@media (max-width: 520px) {
+  .training-row button {
+    margin: 0;
+    padding: 8px 10px;
+  }
+  .reading-training {
+    padding: 12px;
+  }
+}

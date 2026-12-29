@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>知読 · 精读标注工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f0;color:#243c35;font:15px/1.75 "Microsoft YaHei",system-ui,sans-serif}
+header{background:white;border-bottom:1px solid #dce4dd}header>div,main{width:min(1110px,93%);margin:auto}
+header>div,.row,nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header>div{padding:18px 0}
+strong{font:700 26px serif;letter-spacing:2px}em{margin-left:auto;color:#4c7266;font-style:normal;font-size:13px}
+main{padding:25px 0 60px}section,aside{background:white;border:1px solid #dfe5dc;border-radius:15px;padding:clamp(18px,3vw,32px);min-width:0}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start}aside{position:sticky;top:12px}
+button,select,input,textarea{font:inherit;color:inherit;background:white;border:1px solid #cfdcd4;border-radius:8px;padding:8px 13px;max-width:100%}
+button,select,summary{cursor:pointer}button:hover,button[aria-pressed=true]{background:#e6f1e8;color:#105443;border-color:#aacabd}
+button.primary,nav button[aria-pressed=true]{color:white;background:#1d6052;border-color:#1d6052}
+nav{margin-bottom:20px}nav button{padding:10px 20px}button:disabled{opacity:.4;cursor:default}
+h1,h2,p{margin:0 0 12px}h1{font-size:23px}h2{font-size:18px}h3{font-size:14px;color:#236652;margin:20px 0 5px}
+small,.sub{font-size:13px;color:#5f746b}label{display:block;font-weight:bold;margin:14px 0 6px}
+textarea{width:100%;min-height:160px;font:14px/1.7 Consolas,"Microsoft YaHei",sans-serif;resize:vertical}#answer{min-height:340px}
+#article,.jp{font:20px/2.1 "Yu Mincho","SimSun",serif;letter-spacing:.02em;white-space:pre-wrap;overflow-wrap:anywhere}
+#article{margin:16px 0}.sentence{cursor:pointer}.word:hover,.picked{background:#f6dda7}.marked{border-bottom:1px dashed #297657;color:#185b48}.lit{background:#d9efe0;border-bottom:2px solid #2e7564}
+#explain h2{font:700 24px/1.6 "Yu Mincho","SimSun",serif}#explain{overflow-wrap:anywhere}
+details{margin:18px 0}summary{font-weight:600;color:#256152}.row{margin:14px 0}.callout{background:#f0f5ef;border-radius:10px;padding:14px 18px;margin:14px 0;white-space:pre-wrap}
+#result{white-space:pre-wrap;color:#18624f}#result.error{color:#a83c23}#status{font-size:14px;margin-left:auto}
+hr{border:0;border-top:1px solid #e3e8e2;margin:20px 0}ol{padding-left:22px}li{margin:10px 0}.sentence[data-zh]:after{display:block;content:attr(data-zh);font:15px/1.8 "Microsoft YaHei",sans-serif;color:#4f7164;margin:5px 0 14px}
+[hidden]{display:none!important}@media(max-width:760px){.grid{display:block}aside{margin-top:15px;position:static}nav{gap:5px}nav button{padding:8px;font-size:14px}em{display:none}#explain{position:sticky;bottom:0;max-height:44vh;overflow:auto;box-shadow:0 -6px 14px #173e3412}}
+</style>
+<header><div><strong>知読</strong> 精读标注工作台 <em>本地离线版　/　01</em></div></header>
+<main>
+<nav><button id="step0">1　生成任务</button><button id="step1">2　粘贴校验</button><button id="step2" disabled>3　试读</button><span id="status" role="status"></span></nav>
+<div class="grid" id="page0">
+<section>
+<h1>先选一篇，再把任务发给 AI</h1>
+<label for="lesson">试标材料</label><select id="lesson"></select>
+<div class="row"><small id="count"></small></div>
+<div id="original" class="jp" lang="ja"></div>
+<div id="custom" hidden><textarea id="customText" placeholder="每个自然段一行，保留日文标点。"></textarea></div>
+<label for="batch">本次交给 AI 的范围</label><select id="batch"></select>
+<div class="row"><button class="primary" id="copy">复制完整任务</button><button id="saveTask">下载任务 TXT</button><button id="next">粘贴回答 →</button></div>
+<details id="taskBox"><summary>查看完整提示词</summary><textarea id="task" readonly></textarea></details>
+</section>
+<aside><h2>第一次用，先看示范</h2>
+<p>点击下面的按钮，用已经标好的三句话试一遍。点「も」看分散在句中的语法，划「かけません」看补全。</p>
+<button id="demo">打开完整示范</button><hr>
+<h2>给小模型的建议</h2><ol><li>每次只发一篇，回复太长就按两句一批发。</li><li>保留 S 编号，把同篇各批结果按顺序粘在一起。</li><li>报错时复制修正请求，替换对应句，再校验。</li></ol>
+<small>页面不会联网或写入学习记录。刷新前请下载答案，切换文章时本页暂存已填的回答。</small>
+</aside></div>
+<div class="grid" id="page1" hidden>
+<section><h1 id="answerTitle"></h1>
+<label for="answer">粘贴 AI 返回的所有标注</label><textarea id="answer" spellcheck="false" placeholder="S1|中文翻译|句解"></textarea>
+<div class="row"><button class="primary" id="check">校验并试读</button><button id="saveRaw">下载回答 TXT</button><button id="repair" hidden>复制修正请求</button></div>
+<p id="result" role="alert"></p></section>
+<aside><h2>逐句核对</h2><div id="numbered"></div></aside></div>
+<div class="grid" id="page2" hidden>
+<section><h1 id="readTitle"></h1><small id="stats"></small>
+<div class="row"><button id="plain">原文</button><button id="grammar">语法</button><button id="bilingual">双语</button></div>
+<div id="article" lang="ja"></div><p class="sub">点词查义，点句末看句解。拖选词的一部分可补全；跨多个词时可查看搭配或整句。</p>
+<div class="row"><button id="edit">返回校对</button><button id="saveText" class="primary">下载标注 TXT</button><button id="saveJson">导出试读 JSON</button></div>
+<p id="warnings" class="sub"></p></section>
+<aside id="explain"></aside></div>
+</main>
+<script>/*BUNDLE*/</script></html>

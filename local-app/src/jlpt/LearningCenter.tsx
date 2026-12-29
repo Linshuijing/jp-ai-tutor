@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { lessons } from "../../shared/jlpt.mjs";
+import {defaultTarget} from "../account/Settings";
 import { account, studyStore } from "../account/store";
 import { listNotes } from "../lib/notebook";
 import { loadQuizRecords } from "../lib/quizStore";
@@ -34,19 +35,20 @@ function buildTask(row:Ranked, mode?:Mode):Task {
 }
 
 type Props = {
+  postgraduate:boolean;
   diagnostic:boolean;
-  go:(view:"jlpt"|"notes"|"quiz"|"analysis"|"home"|"insights"|"read", lesson?:string)=>void;
+  go:(view:"exam"|"map"|"n2"|"jlpt"|"notes"|"quiz"|"analysis"|"home"|"insights"|"read", lesson?:string)=>void;
   examItems:ExamItem[];
   examRecords:ExamRecords;
 };
-export default function LearningCenter({diagnostic,go,examItems,examRecords}:Props) {
+export default function LearningCenter({postgraduate,diagnostic,go,examItems,examRecords}:Props) {
   const [now,setNow] = useState(Date.now);
   const [goal,setGoal] = useState(loadPlan);
   const [progress,setProgress] = useState(loadProgress);
   const [notes,setNotes] = useState<Item[]>([]);
   const [bank,setBank] = useState<QuizItem[]>([]);
-  const [generated] = useState(()=>loadNoteQuiz().questions);
-  const [quiz] = useState(loadQuizRecords);
+  const [generated] = useState(()=>postgraduate?loadNoteQuiz().questions:[]);
+  const [quiz] = useState(()=>postgraduate?loadQuizRecords():{} as ReturnType<typeof loadQuizRecords>);
   const [tasks,setTasks] = useState<Task[]>([]);
   const [source,setSource] = useState("all");
   const [mode,setMode] = useState<Mode|"mix">("mix");
@@ -60,10 +62,10 @@ export default function LearningCenter({diagnostic,go,examItems,examRecords}:Pro
   useEffect(()=>{
     const timer = setInterval(()=>setNow(Date.now()),15000);
     let active=true;
-    if (Object.values(quiz).some(q=>q.w) || Object.keys(progress).some(k=>k.startsWith("quiz/"))) {
+    if (postgraduate && (Object.values(quiz).some(q=>q.w) || Object.keys(progress).some(k=>k.startsWith("quiz/")))) {
       void loadQbank().then(b=>{if(active && b) setBank(b.items);});
     }
-    void listNotes().then(n=>{if(active) setNotes(noteCards(n));}).catch(()=>setNotes([]));
+    if(!postgraduate) void listNotes().then(n=>{if(active) setNotes(noteCards(n.filter(note=>!note.source?.articleId)));}).catch(()=>setNotes([]));
     return ()=>{active=false;clearInterval(timer);};
   },[]);
   function run(rows:Ranked[], custom?:Mode, count=5) {
@@ -74,7 +76,7 @@ export default function LearningCenter({diagnostic,go,examItems,examRecords}:Pro
   function exit() { setTasks([]); setNow(Date.now()); window.scrollTo(0,0); }
   const warning = temporary && <p role="alert">当前浏览器无法保存更改，本页的临时进度可能丢失。</p>;
   if (tasks.length) return <>{warning}<Training tasks={tasks} finish={exit}
-    diagnose={()=>{exit();go("insights");}}
+    diagnose={()=>{exit();go(postgraduate?"analysis":"insights");}}
     save={({item,mode},answer,grade)=>{
       const next = recordAttempt(progress,item.id,answer,grade,Date.now(),mode);
       setProgress(next);
@@ -83,7 +85,7 @@ export default function LearningCenter({diagnostic,go,examItems,examRecords}:Pro
     }}/></>;
 
   const converted = convertQuiz(bank, generated, quiz, progress);
-  const all = [...material,...notes,...converted];
+  const all = postgraduate ? converted : [...material,...notes];
   const rows = rank(all,progress,now,lesson.id);
   const due = rows.filter(r=>r.state.due);
   const weak = rows.filter(r=>r.state.weak);
@@ -94,7 +96,7 @@ export default function LearningCenter({diagnostic,go,examItems,examRecords}:Pro
   const visible = focus.filter(({item})=>[item.term,item.source,item.reading,item.quote,item.answer]
     .some(field=>field.includes(search.trim())));
   const next = done.filter(r=>!r.state.due).sort((a,b)=>a.state.last!.due-b.state.last!.due)[0];
-  const {calendar,events,streak,today} = timeline(progress,now,28);
+  const {calendar,events,streak,today} = timeline(Object.fromEntries(all.map(item=>[item.id,progress[item.id]]).filter(([,entry])=>entry)),now,28);
   const activeDay = calendar.find(d=>d.key===day) || today;
   const left = Math.max(0,goal-today.total);
   const session = Math.min(5,left || 5);
@@ -102,7 +104,6 @@ export default function LearningCenter({diagnostic,go,examItems,examRecords}:Pro
   const wrongQuiz = Object.values(quiz).filter(r=>r.w===1).length;
   const filtered = source==="due" ? due : source==="weak" ? weak : source==="marked" ? marked :
     source==="notes" ? rows.filter(r=>r.item.kind==="笔记") :
-    source==="quiz" ? rows.filter(r=>r.item.id.startsWith("quiz/")) :
     source==="all" ? rows : rows.filter(r=>r.item.lessonId===source);
   const eligible = filtered.filter(r=>mode==="mix" || r.item.modes.includes(mode));
   const trend = calendar.slice(-range);
@@ -121,8 +122,19 @@ export default function LearningCenter({diagnostic,go,examItems,examRecords}:Pro
     const g = daily.findIndex(r=>r.bucket===3 && r.item.kind==="语法");
     if (g>firstNew+1) daily.splice(firstNew+1,0,...daily.splice(g,1));
   }
-  const examSummary = <section className="st-panel">
-    <div className="st-heading"><h2>考研日语 203</h2><button onClick={()=>go("read")}>真题精读 ↗</button></div>
+  if(postgraduate)return <main className="st-center track203">
+    {warning}
+    <header className="st-banner">
+      <div className="st-date">全国硕士研究生招生考试</div>
+      <h1>考研日语 203</h1><p>2009—2026 年真题 · 阅读、完型与日译汉</p>
+      <div className="st-actions">
+        <button className="st-primary" onClick={()=>go("read")}>进入真题精读</button>
+        <button onClick={()=>go("exam")}>整卷批改</button>
+      </div>
+    </header>
+    <div className="st-grid">
+    <section className="st-panel">
+    <div className="st-heading"><h2>整卷记录</h2><button onClick={()=>go("analysis")}>考情分析 ↗</button></div>
     <p>{exam.scored.length ? "已判 " + exam.scored.length + " 题 · 正确率 " + format(exam.correct,exam.scored.length) : "暂无整卷判分记录"}</p>
     <div className="st-links">
       <button onClick={()=>go("analysis")}>整卷待巩固 <b>{exam.pending.length} →</b></button>
@@ -130,8 +142,15 @@ export default function LearningCenter({diagnostic,go,examItems,examRecords}:Pro
     </div>
     {exam.groups[0]?.remaining.length>0 && <p>建议先练「{exam.groups[0].skill}」，还有 {exam.groups[0].remaining.length} 题待巩固。</p>}
     {converted.length>0 && <button onClick={()=>run(rows.filter(r=>r.item.id.startsWith("quiz/")))}>去掉选项再练 · {converted.length} 项 →</button>}
-    <small>203 原始记录单独统计。改为无选项训练后，新作答计入日历。</small>
-  </section>;
+    </section>
+    <section className="st-panel">
+      <h2>考点训练</h2>
+      <p>按考点查找历年例句，或从题库开始一轮练习。</p>
+      <div className="st-links"><button onClick={()=>go("map")}>考点地图 ↗</button>
+      <button onClick={()=>go("quiz")}>专项刷题 ↗</button></div>
+    </section>
+    </div>
+  </main>;
 
   const builder = <section className="st-panel">
     <div className="st-heading"><h2>自选训练</h2><small>每轮最多 5 项</small></div>
@@ -139,7 +158,6 @@ export default function LearningCenter({diagnostic,go,examItems,examRecords}:Pro
       <option value="all">全部训练材料</option><option value="weak">薄弱项 · {weak.length}</option>
       <option value="due">已到期 · {due.length}</option><option value="marked">我的标记 · {marked.length}</option>
       <option value="notes">个人笔记 · {notes.length}</option>
-      <option value="quiz">专项错题与 AI 笔记题 · {converted.length}</option>
       {lessons.map(l=><option key={l.id} value={l.id}>{l.title}</option>)}
     </select></label>
     <div className="st-pills">
@@ -160,12 +178,12 @@ export default function LearningCenter({diagnostic,go,examItems,examRecords}:Pro
     {warning}
     {!diagnostic ? <>
       <header className="st-banner">
-        <div className="st-date">{new Date(now).toLocaleDateString("zh-CN",{month:"long",day:"numeric",weekday:"long"})}　/　{account?.target==="203"?"考研 203":"JLPT "+(account?.target || "N2")}</div>
-        <h1>{account ? account.nickname+"，" : ""}{left ? "今天练什么？" : "今日目标已完成"}</h1>
+        <div className="st-date">{new Date(now).toLocaleDateString("zh-CN",{month:"long",day:"numeric",weekday:"long"})}　/　{defaultTarget()!=="203" ? "JLPT "+defaultTarget() : "JLPT"}</div>
+        <h1>{account ? account.nickname+"，" : ""}{left ? "今天，读一篇日语。" : "今日目标已完成"}</h1>
         <p>{due.length ? "有 "+due.length+" 项到期，今天先从复习开始。" : message}</p>
         <div className="st-actions"><button className="st-primary" onClick={()=>run(daily,undefined,session)}>
           {left ? "开始今日训练" : "再练一轮"} · {session} 项　→</button>
-          <button onClick={()=>go("insights")}>学情诊断 ↗</button></div>
+          <button onClick={()=>go("n2")}>打开 N2 精读</button><button onClick={()=>go("insights")}>学情诊断</button></div>
       </header>
       <div className="st-grid">
         <div className="st-column">
@@ -196,7 +214,6 @@ export default function LearningCenter({diagnostic,go,examItems,examRecords}:Pro
             <p>{activeDay.key.slice(5)}　{activeDay.total ? "练习 "+activeDay.total+" 次 · 通过 "+activeDay.correct+" 次" : "当天暂无作答"}</p>
             <small>统计分级题与针对训练，含自评和重练。颜色越深，作答越多。</small>
           </section>
-          {examSummary}
         </div>
       </div>
     </> : <>
@@ -240,7 +257,7 @@ export default function LearningCenter({diagnostic,go,examItems,examRecords}:Pro
                 {q.stem && <p>{q.stem}</p>}
                 {!!q.wrongAt && <p>{dateLabel(q.wrongAt)} · 选择题答错 · {q.gap || q.quote}</p>}
                 {progress[q.id]?.attempts?.slice().reverse().map((a,i)=><p key={i}>{dateLabel(a.at)} · {labels[a.mode || "choice"]} · {a.choice} · {["","忘记","困难","一般","轻松"][a.grade]}</p>)}
-                <button onClick={()=>go(q.lessonId?"jlpt":q.id.startsWith("quiz/")?"quiz":"notes",q.lessonId)}>回看来源 ↗</button>
+                <button onClick={()=>go(q.lessonId?"jlpt":"notes",q.lessonId)}>回看来源 ↗</button>
               </details>
             </div>)}</div>
             {visible.length > limit && <button onClick={()=>setLimit(limit+10)}>查看更多 · 还剩 {visible.length-limit} 项</button>}
@@ -261,7 +278,6 @@ export default function LearningCenter({diagnostic,go,examItems,examRecords}:Pro
             })}
             <small>自评为困难、一般、轻松均记为通过。自动判分正确率只统计客观题。</small>
           </section>
-          {examSummary}
         </div>
       </div>
     </>}

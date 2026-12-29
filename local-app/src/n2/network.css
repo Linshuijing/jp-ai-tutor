@@ -1,0 +1,53 @@
+﻿.atlas{position:relative;--sky:#0b1925}
+.page .atlasBar,.page .atlasKey,.page .atlasFoot{display:flex;align-items:center;gap:10px}
+.page .atlasBar{flex-wrap:wrap;margin:0 0 13px}
+.page .atlasBar :is(input,button,select){margin:0;font-size:14px}
+.atlasSearch{position:relative;margin-right:auto;width:min(285px,100%)}
+.atlasSearch input{width:100%;cursor:text}
+.page .atlas .matchList{position:absolute;top:100%;z-index:4;max-height:220px;overflow:auto;width:100%;padding:6px;background:#fff;box-shadow:0 8px 22px #182d3422;border-radius:10px}
+.page .atlas .matchList button{display:block;width:100%;text-align:left;border:none}
+.page .atlasBar [aria-pressed=true]{background:#175342;color:white}
+.page .atlas .sky{background:radial-gradient(ellipse at 22% 40%,#153a40,transparent 50%),radial-gradient(ellipse at 85% 35%,#242747,transparent 54%),var(--sky);border-radius:16px;overflow:hidden;color:#cadde2;position:relative}
+.page .atlasKey,.page .atlasFoot{font-size:12px;padding:14px 20px 0;gap:18px;flex-wrap:wrap}
+.atlasKey i{display:inline-block;width:7px;height:7px;border-radius:100%;margin-right:8px;vertical-align:2px}
+.atlasKey span:last-child{margin-left:auto}
+.sky svg{display:block;width:100%;height:clamp(365px,42vw,570px);cursor:grab;touch-action:none;user-select:none}
+.sky svg:active{cursor:grabbing}
+.starNode{cursor:pointer;transition:opacity .18s;text-anchor:middle;font-family:var(--sans)}
+.starNode:focus-visible{outline:none}
+.starNode:focus-visible .halo{stroke:white;stroke-width:3}
+.starName{stroke:#0d1c29;stroke-width:4;paint-order:stroke;stroke-linejoin:round}
+.flow{animation:flowPath 3s linear infinite}
+.halo{animation:lightRing 2.4s ease-in-out infinite}
+@keyframes flowPath{to{stroke-dashoffset:-84}}
+@keyframes lightRing{50%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.flow,.halo{animation:none}}
+.page .atlasFoot{padding:0 16px 12px;gap:6px}
+.atlasFoot span{margin-right:auto;color:#9db8bf}
+.page .atlas .atlasFoot button{margin:0;min-height:32px;min-width:34px;padding:4px 8px;border-color:#ffffff30;background:#ffffff0d;color:#d9ecf0;font-size:14px}
+.page .atlas .atlasFoot button:hover{background:#ffffff2b}
+.atlasInfo{margin-top:15px;padding:22px;display:grid;grid-template-columns:minmax(185px,1fr) 2fr;gap:25px;border:1px solid #d6e3db;border-radius:14px;background:white;line-height:1.6}
+.atlasInfo>div+div{border-left:1px solid #d7e5de;padding-left:22px;max-height:245px;overflow:auto}
+.atlasInfo p{margin:6px 0;font-size:14px}
+.page .atlasInfo h2{margin:4px 0;font-size:23px}
+.page .atlasInfo button{margin-left:0;font-size:14px}
+.linkedPoint{margin:10px 0}
+.linkedPoint small{margin-left:8px}
+.page .atlas.enlarged{position:fixed;inset:0;z-index:1000;background:#f4f6f3;padding:18px;overflow:auto}
+.enlarged .sky svg{height:calc(100dvh - 185px)}
+body:has(.atlas.enlarged){overflow:hidden}
+.night .page .atlas:is(.enlarged,.atlas) .matchList,.night .page .atlas.enlarged{background:#142824!important}
+@media(max-width:740px){
+ .atlasSearch{width:100%}
+ .page .atlasBar{gap:5px}
+ .page .atlasBar :is(button,select){font-size:13px;padding:6px 8px;flex:auto}
+ .page .atlasKey{gap:10px;padding:13px 12px 0}
+ .atlasKey span:last-child{font-size:11px}
+ .page .atlasFoot{padding:0 10px 10px}
+ .atlasFoot span{font-size:11px}
+ .atlasInfo{display:block;padding:15px}
+ .atlasInfo>div+div{border:0;border-top:1px solid #d7e5de;margin-top:12px;padding:12px 0 0}
+ .page .atlas.enlarged{padding:8px}
+ .enlarged .sky svg{height:calc(100dvh - 206px)}
+}
+@media(max-width:650px){.sky svg{height:clamp(460px,150vw,710px)}}

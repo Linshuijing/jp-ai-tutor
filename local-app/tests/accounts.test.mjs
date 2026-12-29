@@ -53,6 +53,8 @@ test("注册、资料、分用户保存、并发版本、重启恢复与退出",
   ]});
   const changes = [{key:"jlpt/n2-library/苦情",version:0,value},
     {key:"note/id1",version:0,value:JSON.stringify({title:"我的笔记"})}];
+  changes.push({key:"jp203.reading.v1",version:0,value:JSON.stringify({current:null,archive:[{created:1}]})},
+    {key:"jp203.n2exam.v1",version:0,value:JSON.stringify({answers:{55:2}})});
   try {
     assert.equal((await a("session")).user,null);
     await a("save",{changes},401);
@@ -74,8 +76,9 @@ test("注册、资料、分用户保存、并发版本、重启恢复与退出",
     await app.stop();
     app=await server(db);
     const restored=await a("session");
+    for(const c of changes.slice(2)) assert.equal(restored.items[c.key].value,c.value);
     assert.equal(restored.user.target,"203");
-    assert.equal(Object.keys(restored.items).length,2);
+    assert.equal(Object.keys(restored.items).length,4);
     assert.deepEqual(JSON.parse(restored.items[changes[0].key].value),JSON.parse(value));
     assert.equal(restored.items["note/id1"].value,changes[1].value);
     assert.equal(Object.keys((await b("session")).items).length,1);

@@ -255,7 +255,33 @@ test("API contract: articles list, demo mode, selection validation, error codes"
     // 大体积 JSON 在客户端支持时启用 gzip（测试环境 fetch 默认发送 accept-encoding: gzip）
     assert.equal(articlesResponse.headers.get("content-encoding"), "gzip");
     assert.equal(articlesResponse.headers.get("vary"), "accept-encoding");
-    const { articles } = await articlesResponse.json();
+    const { articles: allArticles } = await articlesResponse.json();
+    const n2 = allArticles.filter(a => a.id.startsWith("jlpt-n2-"));
+    assert.equal(new Set(n2.map(a=>a.exam)).size, 32);
+    const catalog = await (await fetch(base + "/api/jlpt-exams?level=N2")).json();
+    assert.equal(new Set(catalog.exams.map(e=>e.id)).size,32);
+    const reviewed = n2.filter(a=>a.year>=2010 && a.year<=2012);
+    assert.equal(reviewed.length,66);
+    for (const [exam,units] of Object.entries(Object.groupBy(reviewed,a=>a.exam))) {
+      const entry = catalog.exams.find(e=>e.id==="N2-"+exam);
+      assert.ok(entry);
+      const detail = await (await fetch(base + "/api/jlpt-exams/"+entry.id)).json();
+      assert.equal(detail.id,entry.id);
+      assert.ok(detail.markdown.length>100);
+      assert.equal(units.length,11);
+      assert.equal(units.flatMap(a=>a.readingQuestions).length,21);
+      const article = units[10];
+      const full = explainText(article);
+      for (const text of [article.paragraphs.at(-1).slice(0,30),article.readingQuestions[1].options[3]]) {
+        const start=full.lastIndexOf(text);
+        const res=await fetch(base+"/api/explain",{
+          method:"POST",headers:{"content-type":"application/json"},
+          body:JSON.stringify({articleId:article.id,selection:{start,end:start+text.length,text}})
+        });
+        assert.equal(res.status,503,article.id+" 选区应通过原文校验并进入模型配置检查");
+      }
+    }
+    const articles = allArticles.filter(a => !a.id.startsWith("jlpt-n"));
     assert.equal(articles.length, 107);
     const years = [...new Set(articles.filter((a) => !a.isDemo).map((a) => a.year))];
     assert.equal(years.length, 18);

@@ -137,7 +137,7 @@ export function backupChanges() {
 
 export function importGuestProgress() {
   let added = 0;
-  for (const key of ["quiz.v1", "chat.v1", "explain.v1", "notequiz.v1", "translation.v1", "exam-review.v1", "exam-date", "plan.v1"]) {
+  for (const key of ["reading.v1", "n2exam.v1", "quiz.v1", "chat.v1", "explain.v1", "notequiz.v1", "translation.v1", "exam-review.v1", "exam-date", "plan.v1"]) {
     const id = "jp203." + key;
     const raw = localStorage.getItem(id);
     if (raw && !values.has(id)) { studyStore.setItem(id, raw); added++; }

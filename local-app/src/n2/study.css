@@ -1,0 +1,14 @@
+.n2study{max-width:1250px;margin:20px auto;color:#203e36}
+.n2study header{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.n2study button,.n2study select,.n2study input{background:white;color:#215648;border:1px solid #cbded6;border-radius:9px;padding:8px 12px;margin:3px;font:inherit;cursor:pointer}
+.n2study .chosen{background:#16624e;color:white}
+.n2study section{background:white;border:1px solid #dae6df;border-radius:18px;padding:22px;line-height:1.8;min-width:0;overflow-wrap:anywhere}
+.n2grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-top:14px}
+.n2grid section{max-height:75vh;overflow:auto}
+.n2study .n2jp,.n2study p[lang=ja]{font:20px/2 "Yu Mincho",serif}
+.n2jp span:hover,.n2jp .n2hit,.n2study mark{background:#ffedac;cursor:pointer}
+.n2study .n2entry{display:block;width:100%;text-align:left}
+.n2quiz{max-width:750px;margin:16px auto}
+.n2body{white-space:pre-line}
+.n2study [role=status]{color:#17674d;margin:10px}
+@media(max-width:800px){.n2grid{grid-template-columns:1fr}.n2grid section{max-height:45vh;padding:14px}}
