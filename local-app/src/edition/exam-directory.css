@@ -1,0 +1,271 @@
+.directoryTitle,
+.directoryStatus,
+.directoryRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.directoryTitle {
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.directoryTitle :is(h1, h2) {
+  margin: 0;
+}
+.directoryTitle button,
+.examDirectory :is(input, button, select) {
+  min-height: 44px;
+}
+dialog.examDirectory {
+  color-scheme: light;
+  width: min(800px, calc(100vw - 24px));
+  height: min(790px, 92dvh);
+  max-height: 94dvh;
+  box-sizing: border-box;
+  padding: clamp(16px, 3vw, 32px);
+  margin: auto;
+  border: 1px solid var(--border);
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 14px;
+}
+dialog.examDirectory[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.examDirectory::backdrop {
+  background: rgb(12 27 25 / 0.62);
+}
+.examDirectory .directoryTitle {
+  margin: 0;
+}
+.examDirectory :is(input, button, select) {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 7px;
+}
+.examDirectory :is(button:hover, button[aria-current]) {
+  background: var(--jade);
+  color: var(--pine);
+}
+.examDirectory :is(button, select, input):focus-visible {
+  outline: 2px solid var(--pine);
+  outline-offset: -2px;
+}
+.directoryFields {
+  display: grid;
+  grid-template-columns: 0.7fr 1fr 1fr 1.15fr 1.3fr;
+  gap: 9px;
+}
+.directoryFields label,
+.directoryStatus,
+.examDirectory small {
+  color: var(--sub);
+  font-size: 13px;
+}
+.directoryFields :is(input, select) {
+  display: block;
+  margin-top: 4px;
+  width: 100%;
+  font-size: 16px;
+  padding: 6px;
+}
+.directoryFields label,
+.directoryRow > button:first-child {
+  min-width: 0;
+}
+.directoryStatus {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.directoryRows {
+  min-height: 110px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+  padding-right: 5px;
+}
+.directoryRows section,
+.directoryRows h3 {
+  margin: 0;
+  padding: 0;
+}
+.directoryRows h3 {
+  font: 600 15px/2.4 sans-serif;
+  color: var(--pine);
+  background: var(--jade);
+  padding-inline: 10px;
+  position: sticky;
+  top: 0;
+}
+.directoryRow {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+.directoryRow button:first-child {
+  flex: 1;
+  text-align: left;
+  border: 0;
+  overflow-wrap: anywhere;
+}
+.directoryRow :is(b, small) {
+  display: block;
+}
+.directoryRow button:last-child {
+  flex: none;
+}
+.directoryRow b {
+  font: 600 17px/1.6 var(--serif);
+}
+html[data-theme='fuji'] .examDirectory {
+  --paper: #fffefa;
+  --ink: #183432;
+  --pine: #15584e;
+  --sub: #46645e;
+  --border: #bdcfca;
+  --jade: #e3f2ec;
+}
+.jlptOriginalLine {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.jlptFootnote {
+  font-size: 0.86em;
+}
+.jlptGrid {
+  overflow: auto;
+  max-width: 100%;
+  margin-block: 14px;
+  border: 1px solid var(--border);
+}
+.jlptGrid .paragraph,
+.jlptGrid .story {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(8em, 1fr));
+  margin: 0;
+  font-size: min(18px, var(--size, 18px));
+  line-height: 1.75;
+  min-width: calc(8em * var(--columns));
+  padding: 0;
+}
+.jlptGrid .jlptCell {
+  border: 1px solid var(--border);
+  padding: 6px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.jlptGrid .jlptCell:first-child {
+  font-weight: 600;
+}
+.jlptGrid .passage {
+  display: block;
+}
+.jlptGrid .passage > small {
+  display: none;
+}
+html[data-theme='fuji'] body .hero .paperActions button.primary {
+  color: #fff;
+  background: #9b301e;
+  border-color: #d57665;
+}
+html[data-theme='fuji'] body .hero .paperActions a {
+  color: #fff;
+}
+@media (max-width: 660px) {
+  .directoryFields {
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+  }
+  .directoryFields label:last-child {
+    grid-column: span 2;
+  }
+  dialog.examDirectory[open] {
+    gap: 6px;
+    padding: 14px;
+  }
+  .directoryTitle {
+    gap: 8px;
+  }
+  .directoryRow {
+    gap: 5px;
+  }
+  .directoryRow button:first-child {
+    padding-inline: 4px;
+  }
+}
+
+.examDirectory .directoryRow button:first-child {
+  display: grid;
+  justify-items: start;
+  gap: 0;
+  line-height: 1.5;
+}
+.directoryRows h3 {
+  z-index: 1;
+}
+html body main .shelfList .directoryTitle button {
+  display: inline-flex;
+  width: auto;
+  padding-inline: 12px;
+  border: 1px solid var(--border);
+}
+
+.paperActions,
+.examRoutes {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.examRoutes h3,
+.examRoutes small {
+  flex-basis: 100%;
+  margin: 0;
+}
+.examRoutes a,
+.paperActions a {
+  color: inherit;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  text-underline-offset: 4px;
+}
+.examRoutes {
+  padding-block: 16px;
+  gap: 8px 16px;
+  border-block: 1px solid var(--border);
+}
+.jlptGrid .passage,
+.paperBody .jlptGrid .passage {
+  margin: 0;
+  padding: 0;
+}
+.jlptGrid .passage .paragraph,
+.jlptGrid .story {
+  margin: 0;
+  padding: 0;
+  text-indent: 0;
+  min-width: calc(5em * var(--columns));
+  grid-template-columns: repeat(var(--columns), minmax(5em, 1fr));
+}
+.jlptGrid .jlptCell:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--paper);
+  color: var(--ink);
+}
+html[data-theme='fuji'] .jlptGrid .jlptCell:first-child {
+  color: white;
+  background: #1e3938;
+}
+.jlptGrid .jlptCell:first-child .picked,
+html[data-theme='fuji'] .jlptGrid :is(.picked, mark) {
+  background: #f5e5a6;
+  color: #20271c;
+}

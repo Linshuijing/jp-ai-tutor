@@ -714,7 +714,7 @@ export function ReadingLinks({ article, focus, ctx }) {
   }, [article])
   const terms = useMemo(
     () =>
-      article.labels || (!focus.paragraphGuide && !focus.target)
+      article.jlpt || article.labels || (!focus.paragraphGuide && !focus.target)
         ? passageTerms(index, article.snapshot.paragraphs[p], start, end)
         : [],
     [article, p, start, end, index, focus.paragraphGuide, focus.target],
@@ -781,7 +781,7 @@ export function ReadingLinks({ article, focus, ctx }) {
                   <button
                     className="wordline"
                     key={c.id}
-                    onClick={() => ctx.learn({ id: c.id, query: c.title })}
+                    onClick={() => ctx.learn({ id: c.id, query: c.title, returnTo: focus })}
                   >
                     <span>
                       {t.quote}

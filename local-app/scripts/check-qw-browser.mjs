@@ -1,5 +1,5 @@
 // Run after npm run build. Uses a temporary account and local storage only.
-import { chromium } from '../.private/node_modules/playwright-core/index.mjs'
+import { chromium } from 'playwright-core'
 import { spawn } from 'node:child_process'
 import { createHash, randomBytes } from 'node:crypto'
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs'

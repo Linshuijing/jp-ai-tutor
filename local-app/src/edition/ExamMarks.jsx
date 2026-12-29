@@ -1,13 +1,30 @@
 import React, { useEffect, useState } from 'react'
 import { addMark, chunks, fields, markAnchor, markFor } from './exam-marks.mjs'
 
-export function ExamText({ field, text, marks }) {
+import { Cells } from './Table.jsx'
+
+export function ExamText({ field, text, marks, table }) {
+  const selected = marks.filter((m) => m.field === field)
+  function render(start, end) {
+    const spans = selected
+      .filter((m) => m.start < end && m.end > start)
+      .map((m) => ({ start: Math.max(0, m.start - start), end: Math.min(m.end, end) - start }))
+    let offset = start
+    return chunks(text.slice(start, end), spans).map((c) => {
+      const pos = offset
+      offset += c.text.length
+      return c.marked ? (
+        <mark key={pos} data-start={pos}>
+          {c.text}
+        </mark>
+      ) : (
+        c.text
+      )
+    })
+  }
   return (
-    <span data-exam={field}>
-      {chunks(
-        text,
-        marks.filter((m) => m.field === field),
-      ).map((c, i) => (c.marked ? <mark key={i}>{c.text}</mark> : c.text))}
+    <span data-exam={field} style={table ? { display: 'contents' } : undefined}>
+      {table ? <Cells text={text} render={render} /> : render(0, text.length)}
     </span>
   )
 }
@@ -47,15 +64,11 @@ export function ExamMarks({ paper, marks, done, update, ctx }) {
   function locate(m) {
     const line = document.querySelector('[data-exam="' + m.field + '"]')
     line?.scrollIntoView({ block: 'center' })
-    let pos = 0
-    for (const node of line?.childNodes ?? []) {
-      if (pos === m.start && node.nodeName === 'MARK') {
-        node.scrollIntoView({ block: 'center' })
-        node.tabIndex = -1
-        node.focus({ preventScroll: true })
-        break
-      }
-      pos += node.textContent.length
+    const match = line?.querySelector('mark[data-start="' + m.start + '"]')
+    if (match) {
+      match.scrollIntoView({ block: 'center', inline: 'nearest' })
+      match.tabIndex = -1
+      match.focus({ preventScroll: true })
     }
   }
   function study(m) {

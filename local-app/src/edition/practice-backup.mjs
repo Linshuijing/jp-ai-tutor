@@ -32,7 +32,7 @@ function validate(rows) {
       const a = book(p.source)
       requireValid(
         a?.questions?.length && same(p, JSON.parse(JSON.stringify(paperFor(a)))),
-        '原创材料或答案版本不同，暂不能恢复',
+        '阅读材料或答案版本不同，暂不能恢复',
       )
     } else {
       requireValid(

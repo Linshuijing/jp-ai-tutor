@@ -4,7 +4,7 @@ export const storyLines = (paper) => paper.text.split(/\r?\n(?:\r?\n)*/)
 export function fields(paper) {
   const rows = storyLines(paper).map((text, p) => ({
     field: 'p' + p,
-    label: '正文 · 第 ' + (p + 1) + ' 段',
+    label: (paper.jlpt && book(paper.source)?.layout?.[p]?.label) || '正文 · 第 ' + (p + 1) + ' 段',
     text,
     p,
   }))
@@ -13,7 +13,7 @@ export function fields(paper) {
     [q.stem, ...q.options].forEach((text, j) => {
       rows.push({
         field: 'q' + i + '-' + j,
-        label: '第 ' + (i + 1) + ' 题 · ' + (j ? '选项 ' + j : '题干'),
+        label: '第 ' + (q.number ?? i + 1) + ' 题 · ' + (j ? '选项 ' + j : '题干'),
         text,
         p: p++,
         question: true,

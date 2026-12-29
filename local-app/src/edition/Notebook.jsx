@@ -428,10 +428,10 @@ function Note({ note, ctx, Sentence, edit }) {
             <small>{sourceName(a)} ↗</small>
             <Sentence source={a} />
           </button>
-          <details>
+          {book(a.articleId).translations[a.raw[0].p] && <details>
             <summary>对照本段译文</summary>
             {book(a.articleId).translations[a.raw[0].p]}
-          </details>
+          </details>}
         </div>
       ))}
       <div className="noteRemove">

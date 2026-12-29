@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { library, usage, book } from './lookup.mjs'
 import { evaluate, paperFor, practiceStats, recent, eligible } from './practice.mjs'
 import './practice.css'
+import { PassageRows } from './Table.jsx'
 import { ExamText, ExamMarks } from './ExamMarks.jsx'
 import { storyLines, checkMark, reviewMarks, markAnchor } from './exam-marks.mjs'
 
@@ -10,7 +11,7 @@ import { PracticeBackup } from './PracticeBackup.jsx'
 const label = (id) => usage(id).lemma + ' · ' + usage(id).meaningZh
 const papers = library.filter((a) => a.questions?.length)
 const score = (h) => evaluate(h.paper, h.answers).filter((r) => r.correct).length + '/' + h.paper.items.length
-function read() {
+export function readAttempts() {
   try {
     const list = JSON.parse(localStorage.getItem(key) ?? '[]')
     if (!Array.isArray(list)) throw Error()
@@ -24,6 +25,18 @@ function read() {
   } catch {
     return null
   }
+}
+export function startLocalPaper(article) {
+  const list = readAttempts()
+  if (!list) throw Error('答卷无法读取，已保留本机记录。')
+  const existing = list.find(h=>!h.done && h.paper.source===article.snapshot.articleId)
+  if (existing) return existing.id
+  const id = crypto.randomUUID()
+  const next = editHistory(list, list, {
+    id, paper:paperFor(article), at:Date.now(), answers:[], flags:[], marks:[], draft:'', done:false,
+  })
+  localStorage.setItem(key, JSON.stringify(next))
+  return id
 }
 async function request(body) {
   const res = await fetch('/api/edition-practice', {
@@ -39,7 +52,7 @@ async function request(body) {
 }
 
 export function Practice({ ctx }) {
-  const [list, setList] = useState(read)
+  const [list, setList] = useState(readAttempts)
   const { attempt: active, setAttempt: open } = ctx
   const [connection, report] = useState('')
   const [available, show] = useState(null)
@@ -72,7 +85,7 @@ export function Practice({ ctx }) {
   const archive = !h ? reviewMarks(list, query) : []
   function store(item, remove = false) {
     try {
-      const next = editHistory(read(), list, item, remove)
+      const next = editHistory(readAttempts(), list, item, remove)
       localStorage.setItem(key, JSON.stringify(next))
       setList(next)
       fail('')
@@ -108,7 +121,7 @@ export function Practice({ ctx }) {
       sessions: list
         .filter((x) => x.done)
         .map((x) => ({
-          type: x.paper.verified ? 'generated' : 'original',
+          type: x.paper.jlpt ? 'jlpt' : x.paper.verified ? 'generated' : 'original',
           elapsedMs: x.end - x.at,
           markedSpans: x.marks?.length ?? 0,
           assisted: !!x.helped,
@@ -129,7 +142,7 @@ export function Practice({ ctx }) {
   if (!h)
     return (
       <div className="practice">
-        <h1>阅读练习</h1>
+        <div className="directoryTitle"><h1>阅读练习</h1>{ctx.directory && <button onClick={ctx.directory}>N1 / N2 真题选卷</button>}</div>
         {full && (
           <p role="status">
             已满 40 篇，现有答卷仍可继续。请先在「最近练习」导出备份，再移除一篇以开始新练习。
@@ -353,14 +366,15 @@ export function Practice({ ctx }) {
       <ExamMarks key={h.id} {...{ paper, marks, done, update, ctx }} />
       <div className="desk">
         <article className="card">
-          <small>{paper.source ? '知読原创' : 'AI 生成 · 已独立复核，仍可能有误'}</small>
+          <small>{paper.jlpt ? paper.sourceLabel : paper.source ? '知読原创' : 'AI 生成 · 已独立复核，仍可能有误'}</small>
           <h1 lang="ja">{paper.title}</h1>
-          {storyLines(paper).map((p, i) => (
+          {paper.warning && <p role="note">{paper.warning}</p>}
+          <PassageRows lines={storyLines(paper)} layout={book(paper.source)?.layout}>{(p, i) => (
             <p className="story" lang="ja" key={i}>
-              <ExamText field={'p' + i} text={p} marks={marks} />
+              <ExamText field={'p' + i} text={p} marks={marks} table={book(paper.source)?.layout?.[i]?.columns} />
             </p>
-          ))}
-          {done && (
+          )}</PassageRows>
+          {done && !paper.jlpt && (
             <>
               <h2>翻译自测</h2>
               <textarea
@@ -424,7 +438,7 @@ export function Practice({ ctx }) {
           {paper.items.map((q, i) => (
             <section key={i} className="question">
               <div className="between">
-                <b>第 {i + 1} 题</b>
+                <b>第 {q.number ?? i + 1} 题</b>
                 {done && (
                   <strong>
                     {flags.includes(i) ? '旧版题目标记 · ' : ''}
@@ -449,7 +463,7 @@ export function Practice({ ctx }) {
                 <div key={j} className="choice" data-chosen={answers[i] === j || undefined}>
                   <button
                     disabled={done}
-                    aria-label={'第 ' + (i + 1) + ' 题选项 ' + (j + 1)}
+                    aria-label={'第 ' + (q.number ?? i + 1) + ' 题选项 ' + (j + 1)}
                     aria-pressed={answers[i] === j}
                     onClick={() => {
                       const next = [...answers]
@@ -478,9 +492,15 @@ export function Practice({ ctx }) {
               ))}
               {done && (
                 <>
-                  <blockquote lang="ja">{q.quote}</blockquote>
+                  {q.quote && <blockquote lang="ja">{q.quote}</blockquote>}
                   <p>{q.reason}</p>
-                  {q.id ? (
+                  {paper.jlpt ? (
+                    <button onClick={() => {
+                      const page = book(paper.source + "-questions")
+                      const raw = [{ p:i*5, start:0, end:q.stem.length, quote:q.stem }]
+                      ctx.jump({ articleId:page.snapshot.articleId, articleVersion:page.snapshot.articleVersion, raw, expanded:raw, readingClip:true })
+                    }}>精读本题</button>
+                  ) : q.id ? (
                     <button onClick={() => ctx.learn(q.id)}>{label(q.id)}</button>
                   ) : (
                     <button

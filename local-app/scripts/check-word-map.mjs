@@ -1,4 +1,4 @@
-﻿import { chromium } from '../.private/node_modules/playwright-core/index.mjs'
+﻿import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
 const port = process.argv[2] || 4196
 const browser = await chromium.launch({ channel: 'chrome' })

@@ -4,7 +4,7 @@ import { core, groupHeads } from '../src/edition/catalog.mjs'
 import { neighborhood } from '../src/edition/neighbors.mjs'
 import { noteParts, mentions } from '../src/edition/note-routing.mjs'
 
-test('???????????????????????', () => {
+test('关联词不重复、不自连，最多展示二十个邻居', () => {
   const links = neighborhood(core)
   const cards = groupHeads(core.map((x) => x.card)).flat()
   const card = cards.find((x) => x.links?.length && links(x).length)
@@ -16,17 +16,10 @@ test('???????????????????????', () => {
   assert(edges.length <= 20)
 })
 
-test('????????????????????????', () => {
-  assert.deepEqual(noteParts('?? [[??]]??? [[???]]?'), [
-    { text: '?? ' },
-    { term: '??' },
-    { text: '??? ' },
-    { term: '???' },
-    { text: '?' },
+test('笔记保留日语双向链接与周围文本', () => {
+  assert.deepEqual(noteParts('复习 [[お得]]，比较 [[そうだ]]。'), [
+    { text: '复习 ' }, { term: 'お得' }, { text: '，比较 ' }, { term: 'そうだ' }, { text: '。' },
   ])
-  assert.equal(noteParts('????').length, 1)
-  assert.deepEqual(
-    mentions([{ id: 'n1', title: '??', text: '?? [[??]]' }], '??').map((x) => x.id),
-    ['n1'],
-  )
+  assert.equal(noteParts('没有链接').length, 1)
+  assert.deepEqual(mentions([{ id: 'n1', title: '折扣', text: '看看 [[お得]]' }], 'お得').map(x => x.id), ['n1'])
 })

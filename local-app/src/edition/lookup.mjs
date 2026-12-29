@@ -122,8 +122,9 @@ for (const a of library) {
   pages.set(page.snapshot.articleId, page)
 }
 export const questionPages = [...pages.values()]
-export const book = (id) => pages.get(id) ?? library.find((a) => a.snapshot.articleId === id)
-export const locationLabel = (article, p) => article.labels?.[p] ?? '第 ' + (p + 1) + ' 段'
+import { archive } from './jlpt.mjs'
+export const book = (id) => archive.get(id) ?? pages.get(id) ?? library.find((a) => a.snapshot.articleId === id)
+export const locationLabel = (article, p) => article.labels?.[p] ?? article.layout?.[p]?.label ?? '第 ' + (p + 1) + ' 段'
 export const entries = [...registry, ...additions]
 export const usage = (id) => entries.find((u) => u.target.usageId === id)
 export const family = (id) => id[0]
@@ -193,6 +194,8 @@ export function context(result) {
 // Discover clickable spans from the actual resolver. Never consult exercise labels.
 const byArticle = new Map()
 export function hints(article) {
+  // Do not run the sample parser on every character of a full paper. Resolve explicit selections only.
+  if (article.jlpt) return []
   if (byArticle.has(article)) return byArticle.get(article)
   const hits = new Map()
   article.snapshot.paragraphs.forEach((t, p) => {

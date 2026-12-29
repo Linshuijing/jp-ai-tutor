@@ -3,7 +3,10 @@ import { readingNote, listNotes } from './notebook.mjs'
 import { Dictionary, ReadingLinks, Tutor } from './Library.jsx'
 import { nearby, contextNote } from './catalog.mjs'
 import { guide, contrast, readingSelection, readingLayers } from './reading-guide.mjs'
-import { Practice } from './Practice.jsx'
+import { Practice, startLocalPaper } from './Practice.jsx'
+import { passages, registerArchive } from './jlpt.mjs'
+import { ExamDirectory } from './ExamDirectory.jsx'
+import { Cells, PassageRows } from './Table.jsx'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
@@ -91,12 +94,15 @@ function Sentence({ source, mask = false }) {
 
 function Paragraph({ p, article, focus, visible, onPick, points }) {
   const text = article.snapshot.paragraphs[p]
+  const meta = article.layout?.[p]
   const dragged = useRef(false)
   const segments = []
   for (let i = 0; i < text.length;) {
     const ch = String.fromCodePoint(text.codePointAt(i))
     const range = focus?.expanded ?? focus?.raw
     const css = [
+      meta?.underlines.some(u => u.start<=i && i<u.end) ? 'jlptOriginalLine' : '',
+      meta?.footnote ? 'jlptFootnote' : '',
       visible && points.some((h) => overlaps(h.expanded, p, i)) ? 'hint' : '',
       overlaps(focus?.scope, p, i) ? 'scope' : '',
       overlaps(range, p, i) ? 'picked' : '',
@@ -106,6 +112,8 @@ function Paragraph({ p, article, focus, visible, onPick, points }) {
     else segments.push({ css, text: ch, i })
     i += ch.length
   }
+  const render = (a,b) => segments.filter(s=>s.i<b && s.i+s.text.length>a).map(s=>
+    <span key={s.i} className={s.css}>{s.text.slice(Math.max(0,a-s.i),b-s.i)}</span>)
   function select(e) {
     const root = e.currentTarget,
       s = window.getSelection()
@@ -165,11 +173,7 @@ function Paragraph({ p, article, focus, visible, onPick, points }) {
         if (!window.getSelection()?.isCollapsed) select(e)
       }}
     >
-      {segments.map((s) => (
-        <span key={s.i} className={s.css}>
-          {s.text}
-        </span>
-      ))}
+      {meta?.columns ? <Cells text={text} render={render} /> : render(0,text.length)}
     </p>
   )
 }
@@ -185,8 +189,9 @@ function Guide({ article, focus, ctx }) {
         <Collect ctx={ctx} item={readingNote(focus)} />
       </div>
       <blockquote lang="ja">{selected}</blockquote>
-      <h3>{selected === article.snapshot.paragraphs[p] ? '参考译文' : '所在段落译文'}</h3>
-      <p>{translation}</p>
+      {translation && <><h3>{selected === article.snapshot.paragraphs[p] ? '参考译文' : '所在段落译文'}</h3>
+      <p>{translation}</p></>}
+      {article.jlpt && <p>本篇未附人工译文。可从下方词典候选选义，或将这段原文存入笔记。</p>}
       {structure && (
         <>
           <h3>句子结构</h3>
@@ -278,7 +283,7 @@ function Detail({ focus, ctx }) {
         ))}
         {!gloss && !focus.candidates.length && (
           <p>
-            {article.labels
+            {article.labels || article.jlpt
               ? '可在下方核对词典候选，也可以直接保存选区。'
               : '未找到可确认的用法。试试选中带下划线的词，或先把原句存下来。'}
           </p>
@@ -316,10 +321,10 @@ function Detail({ focus, ctx }) {
       <blockquote>
         <Sentence source={focus} />
       </blockquote>
-      <details className="usage">
+      {article.translations[p] && <details className="usage">
         <summary>对照本段译文</summary>
         <p>{article.translations[p]}</p>
-      </details>
+      </details>}
       <Collect ctx={ctx} item={readingNote(focus)} focus={focus} />
       <details>
         <summary>查看划选依据</summary>
@@ -393,11 +398,13 @@ function Reader({ ctx, article, focus, choose }) {
       ctx.say('浏览器存储不可用，未能保存书签')
     }
   }
+  const sequence = parent.jlpt ? passages.filter(a=>a.exam.slice(0,2)===parent.exam.slice(0,2)) : library
   const questions = book(parent.snapshot.articleId + '-questions')
   const [wide, setWide] = useState(
     () => typeof matchMedia !== 'undefined' && matchMedia('(min-width: 1000px)').matches,
   )
   const [together, pair] = useState(true)
+  useEffect(()=>{if(parent.jlpt && mode==='双语')setMode('精读')},[parent,mode])
   const split = wide && !!questions && together
   useEffect(() => {
     const m = matchMedia('(min-width: 1000px)')
@@ -444,11 +451,13 @@ function Reader({ ctx, article, focus, choose }) {
   return (
     <>
       <div className="tools readerBar">
+        {ctx.directory && <button onClick={ctx.directory}>N1 / N2 真题选卷</button>}
         <select
           aria-label="切换文章"
           value={parent.snapshot.articleId}
           onChange={(e) => choose(book(e.target.value))}
         >
+          {parent.jlpt && <optgroup label={parent.exam}>{sequence.filter(a=>a.exam===parent.exam).map(a=><option key={a.snapshot.articleId} value={a.snapshot.articleId}>{a.zh} · {a.title.split(' · ').at(-1)}</option>)}</optgroup>}
           {['原创短文', 'N2 阅读样本', '专题精读'].map((label, i) => (
             <optgroup label={label} key={label} hidden={i === 1 && !library.some((a) => a.rows)}>
               {library
@@ -489,7 +498,7 @@ function Reader({ ctx, article, focus, choose }) {
           </div>
         )}
         <div className="switch">
-          {['原文', '精读', '双语'].map((m) => (
+          {(parent.jlpt ? ['原文','精读'] : ['原文', '精读', '双语']).map((m) => (
             <button key={m} aria-pressed={m === mode} onClick={() => setMode(m)}>
               {m}
             </button>
@@ -538,7 +547,7 @@ function Reader({ ctx, article, focus, choose }) {
                   <div className="questionHeader">
                     <b>题目与选项</b>
                     <small>
-                      {article.labels.length / 5} 题　{mode !== '原文' && '点题号或序号看译文'}
+                      {article.labels.length / 5} 题　{mode !== '原文' && (parent.jlpt ? '点题号或序号精读' : '点题号或序号看译文')}
                     </small>
                   </div>
                 ) : (
@@ -547,21 +556,25 @@ function Reader({ ctx, article, focus, choose }) {
                       {parent.source ?? (parent.rows ? 'N2 阅读样本' : '知読原创')}　/　
                       {article.labels
                         ? article.labels.length / 5 + ' 道题'
-                        : article.snapshot.paragraphs.length + ' 段'}
+                        : (article.jlpt ? article.layout.at(-1).p + 1 : article.snapshot.paragraphs.length) + ' 段'}
                     </small>
                     <h1 lang="ja">{article.title}</h1>
-                    <span>{article.zh}</span>
-                    {!!article.questions?.length && <button onClick={() => ctx.move(4)}>去练习目录</button>}
+                    <span>{article.zh}</span>{" "}
+                    {parent.warning && <p role="note">{parent.warning}</p>}
+                    {parent.jlpt && <div className="paperActions">
+                      <button className="primary" onClick={() => ctx.practice(parent)}>本篇作答</button>
+                      <a href={'/?view=read&passage=' + parent.snapshot.articleId}>限时训练 ↗</a>
+                    </div>}
+                    {!parent.jlpt && !!article.questions?.length && <button onClick={() => ctx.move(4)}>去练习目录</button>}
                   </div>
                 )}
                 <div className="pages" style={{ '--size': size + 'px' }}>
                   {!article.labels && mode !== '原文' && (
                     <div className="tip">
-                      点击或划选查词　·　{points.length} 处关联表达　·　
-                      {article.labels ? '题干和选项可分别收藏' : '段末可逐词读解'}
+                      {parent.jlpt ? '划选查词与收藏。限时训练使用独立的错题记录。' : '点击或划选查词 · '+points.length+' 处关联表达 · 段末可逐词读解'}
                     </div>
                   )}
-                  {article.snapshot.paragraphs.map((t, p) => (
+                  <PassageRows lines={article.snapshot.paragraphs} layout={article.layout}>{(t, p) => (
                     <section
                       className={'passage' + (article.labels ? ' questionLine' : '')}
                       key={p}
@@ -570,7 +583,7 @@ function Reader({ ctx, article, focus, choose }) {
                     >
                       {article.labels ? (
                         <button
-                          aria-label={article.labels[p] + ' 查看译文与词义'}
+                          aria-label={article.labels[p] + (parent.jlpt ? ' 精读' : ' 查看译文与词义')}
                           className="qNumber"
                           disabled={mode === '原文'}
                           onClick={() => fullLine(p, t)}
@@ -578,7 +591,7 @@ function Reader({ ctx, article, focus, choose }) {
                           {p % 5 || article.labels[p].split(' ')[1]}
                         </button>
                       ) : (
-                        <small>{String(p + 1).padStart(2, '0')}</small>
+                        <small>{String((article.layout?.[p]?.p ?? p) + 1).padStart(2, '0')}</small>
                       )}
                       <Paragraph
                         {...{ p, article, points }}
@@ -589,12 +602,12 @@ function Reader({ ctx, article, focus, choose }) {
                         }}
                       />
                       {mode === '双语' && <div className="zh">{article.translations[p]}</div>}
-                      {!article.labels && mode !== '原文' && (
+                      {!article.labels && !article.layout?.[p]?.columns && mode !== '原文' && (
                         <button className="textBtn" onClick={() => fullLine(p, t)}>
-                          {locationLabel(article, p)} · 句解与逐词标注
+                          {locationLabel(article, p)} · {parent.jlpt ? '整段精读' : '句解与逐词标注'}
                         </button>
                       )}
-                      {!article.labels && (
+                      {!article.labels && !article.layout?.[p]?.columns && (
                         <button
                           className="textBtn placeBtn"
                           aria-pressed={place === p}
@@ -606,7 +619,7 @@ function Reader({ ctx, article, focus, choose }) {
                       )}
                       <div className="marginSlot" />
                     </section>
-                  ))}
+                  )}</PassageRows>
                   {mode !== '原文' && points.length > 0 && (
                     <div className="links">
                       <small>篇中用法</small>
@@ -623,13 +636,13 @@ function Reader({ ctx, article, focus, choose }) {
                       <div className="between foot">
                         <button
                           onClick={() =>
-                            choose(library[(library.indexOf(parent) + library.length - 1) % library.length])
+                            choose(sequence[(sequence.indexOf(parent) + sequence.length - 1) % sequence.length])
                           }
                         >
                           ← 上一篇
                         </button>
                         <button
-                          onClick={() => choose(library[(library.indexOf(parent) + 1) % library.length])}
+                          onClick={() => choose(sequence[(sequence.indexOf(parent) + 1) % sequence.length])}
                         >
                           下一篇 →
                         </button>
@@ -1054,7 +1067,16 @@ function App() {
     ),
     [article, chooseBook] = useState(initialBook),
     [focus, setFocus] = useState(null)
+  const [directory, showDirectory] = useState(false)
+  const [practiceVersion, remount] = useState(0)
   const [attempt, setAttempt] = useState(null)
+  function practice(a) {
+    const id = startLocalPaper(a)
+    showDirectory(false)
+    setAttempt(id)
+    remount(n=>n+1)
+    move(4)
+  }
   const [current, setCurrent] = useState(null),
     [data, setData] = useState(empty),
     [now, tick] = useState(Date.now)
@@ -1171,6 +1193,8 @@ function App() {
   }
   const notes = useMemo(() => listNotes(data), [data])
   const ctx = {
+    directory: passages.length ? () => showDirectory(true) : null,
+    practice: a => { try { practice(a) } catch(e) { say(e.message) } },
     attempt,
     setAttempt,
     space,
@@ -1285,9 +1309,12 @@ function App() {
         ) : tab === 3 ? (
           <Review ctx={ctx} />
         ) : (
-          <Practice ctx={ctx} />
+          <Practice key={practiceVersion} ctx={ctx} />
         )}
-        <footer>知読 · v1.1　/　记录仅保存在此浏览器，与原账户分开。清理网站数据会移除记录。</footer>
+        {directory && <ExamDirectory current={book(article.parentId) ?? article} close={()=>showDirectory(false)}
+          read={a=>{ showDirectory(false); move(0); choose(a) }} practice={practice} />}
+        {archiveError && <p role="alert">本机真题读取失败，请检查服务后刷新。已有笔记和答卷不会被清空。</p>}
+        <footer>知読 · {passages.length ? "v1.3" : "v1.1"}　/　记录仅保存在此浏览器，与原账户分开。清理网站数据会移除记录。</footer>
       </main>
       {notice && <div className="editionNotice" role="status">{notice}</div>}
     </>
@@ -1295,4 +1322,18 @@ function App() {
 }
 const root = import.meta.hot?.data.root ?? createRoot(document.getElementById('root'))
 if (import.meta.hot) import.meta.hot.data.root = root
-root.render(<App />)
+let archiveError = false
+async function mount() {
+  // Hydrate before validating existing notebook anchors. The separate personal build
+  // contains no sample materials and must never fetch the local exam archive.
+  if (library.some(a=>a.rows) && ['localhost','127.0.0.1'].includes(location.hostname)) {
+    try {
+      const r = await fetch('/api/edition-jlpt', {signal:AbortSignal.timeout(10000)})
+      if (!r.ok) throw Error()
+      registerArchive(await r.json())
+      document.title = '知読 · v1.3 · 日语精读'
+    } catch { archiveError = true }
+  }
+  root.render(<App />)
+}
+mount()

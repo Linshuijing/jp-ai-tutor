@@ -28,7 +28,8 @@ export function paperFor(article) {
     zh: article.translations.join('\n\n'),
     source: article.snapshot.articleId,
     version: article.snapshot.articleVersion,
-    items: article.questions.map((q) => ({ ...q, quote: q.evidence.quote })),
+    ...(article.jlpt ? { jlpt:true, warning:article.warning, sourceLabel:article.source } : {}),
+    items: article.jlpt ? article.questions : article.questions.map((q) => ({ ...q, quote: q.evidence.quote })),
   }
 }
 export function evaluate(paper, answers) {

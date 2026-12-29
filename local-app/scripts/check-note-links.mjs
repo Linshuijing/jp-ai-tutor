@@ -1,5 +1,5 @@
 // Uses the same optional local browser setup as check-themes.mjs.
-import { chromium } from '../.private/node_modules/playwright-core/index.mjs'
+import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
 const browser = await chromium.launch({ channel: 'chrome' })
 try {

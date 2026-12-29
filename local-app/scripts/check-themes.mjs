@@ -1,6 +1,5 @@
-// Optional local smoke test: npm install --prefix .private --no-save playwright-core
 // Run against the v1.1 Vite development entry. Each viewport uses an empty browser context.
-import { chromium } from '../.private/node_modules/playwright-core/index.mjs'
+import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 const browser = await chromium.launch({ channel: 'chrome', headless: true })

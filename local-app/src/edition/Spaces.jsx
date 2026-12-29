@@ -2,6 +2,7 @@ import React, { useState, useLayoutEffect, useRef } from 'react'
 import license from './OFL.txt?raw'
 import { createPortal } from 'react-dom'
 import { library, book } from './lookup.mjs'
+import { passages } from './jlpt.mjs'
 
 const spaces = {
   study: ['书房', '页边批注'],
@@ -13,7 +14,7 @@ const key = 'chidoku.edition.theme'
 export function recent() {
   try {
     const ids = JSON.parse(localStorage.getItem('edition.recent'))
-    return Array.isArray(ids) ? ids.filter((id) => library.some((a) => a.snapshot.articleId === id)) : []
+    return Array.isArray(ids) ? ids.filter(id => book(id)) : []
   } catch {
     return []
   }
@@ -117,6 +118,12 @@ export function ThemeSettings({ space, changeSpace, motion }) {
           <input type="checkbox" checked={!motion.still} disabled={motion.reduce} onChange={motion.toggle} />
           {motion.reduce ? '系统已启用减少动效' : '界面动效'}
         </label>
+        {!!passages.length && <div className="examRoutes">
+          <h3>其他学习入口</h3>
+          <a href="/?view=jlpt">限时训练与错题本</a>
+          <a href="/?view=203">考研日语 203</a>
+          <small>这两个入口使用原账户或游客记录，与四主题笔记分开保存。</small>
+        </div>}
         <details>
           <summary>日文字体许可</summary>
           <pre>{license}</pre>
@@ -148,8 +155,8 @@ export function Annotation({ theme, focus, split, children }) {
 export function Shelf({ parent, choose }) {
   return (
     <div className="sideIndex">
-      <small>篇目索引 · {library.length}</small>
-      {library.map((a) => (
+      <small>篇目索引 · {parent.jlpt ? parent.exam : library.length}</small>
+      {(parent.jlpt ? passages.filter(a=>a.exam===parent.exam) : library).map((a) => (
         <button
           key={a.snapshot.articleId}
           aria-current={a === parent ? 'true' : undefined}
@@ -196,7 +203,7 @@ export function Home({ ctx, article, open }) {
         <div className="print" aria-hidden />
       </section>
       <section className="shelfList">
-        <h2>阅读目录</h2>
+        <div className="directoryTitle"><h2>阅读目录</h2>{ctx.directory && <button onClick={ctx.directory}>N1 / N2 真题选卷</button>}</div>
         {rows.slice(0, 5).map((x, i) => (
           <button key={x.snapshot.articleId} onClick={() => open(x)}>
             <i>{String(i + 1).padStart(2, '0')}</i>
