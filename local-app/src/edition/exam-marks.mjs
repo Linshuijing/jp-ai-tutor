@@ -53,10 +53,21 @@ export function chunks(text, marks) {
   const stops = [...new Set([0, text.length, ...marks.flatMap((m) => [m.start, m.end])])].sort(
     (a, b) => a - b,
   )
-  return stops
-    .slice(1)
-    .map((end, i) => ({
-      text: text.slice(stops[i], end),
-      marked: marks.some((m) => m.start < end && m.end > stops[i]),
-    }))
+  return stops.slice(1).map((end, i) => ({
+    text: text.slice(stops[i], end),
+    marked: marks.some((m) => m.start < end && m.end > stops[i]),
+  }))
+}
+
+export function reviewMarks(list, query = '') {
+  const search = query.trim().normalize('NFKC')
+  return list.flatMap(({ id, paper, done, marks = [], at }) => {
+    if (!done || !marks.length) return []
+    const rows = new Map(fields(paper).map((r) => [r.field, r]))
+    return marks.flatMap((mark) => {
+      const row = rows.get(mark.field)
+      if (![paper.title, mark.quote, row.label].some((s) => s.normalize('NFKC').includes(search))) return []
+      return [{ id, at, paper, mark, label: row.label }]
+    })
+  })
 }

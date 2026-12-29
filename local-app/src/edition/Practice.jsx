@@ -3,9 +3,9 @@ import { library, usage, book } from './lookup.mjs'
 import { evaluate, paperFor, practiceStats, recent, eligible } from './practice.mjs'
 import './practice.css'
 import { ExamText, ExamMarks } from './ExamMarks.jsx'
-import { storyLines, checkMark } from './exam-marks.mjs'
+import { storyLines, checkMark, reviewMarks, markAnchor } from './exam-marks.mjs'
 
-import { practiceKey as key } from './practice-backup.mjs'
+import { practiceKey as key, editHistory } from './practice-backup.mjs'
 import { PracticeBackup } from './PracticeBackup.jsx'
 const label = (id) => usage(id).lemma + ' · ' + usage(id).meaningZh
 const papers = library.filter((a) => a.questions?.length)
@@ -65,24 +65,21 @@ export function Practice({ ctx }) {
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [active, h?.done])
+  const [query, search] = useState('')
+  const [filter, filterBy] = useState('全部')
   if (!list) return <p role="alert">练习记录无法读取或材料已换版，原记录已保留。收藏与复习仍可使用。</p>
-  function store(item) {
-    const saved = read()
-    if (
-      !saved ||
-      JSON.stringify(saved.find((x) => x.id === item.id)) !==
-        JSON.stringify(list.find((x) => x.id === item.id))
-    ) {
-      fail('当前答卷已在其他窗口更改，请刷新后再试。')
-      return false
-    }
-    const next = [item, ...saved.filter((x) => x.id !== item.id)].slice(0, 40)
+  const full = list.length >= 40
+  const archive = !h ? reviewMarks(list, query) : []
+  function store(item, remove = false) {
     try {
+      const next = editHistory(read(), list, item, remove)
       localStorage.setItem(key, JSON.stringify(next))
       setList(next)
+      fail('')
       return true
-    } catch {
-      fail('浏览器无法写入，未保存本次更改。请检查可用空间。')
+    } catch (e) {
+      fail(e.name === 'Error' ? e.message : '浏览器无法写入，未保存本次更改。请检查可用空间。')
+      return false
     }
   }
   function start(paper) {
@@ -133,6 +130,49 @@ export function Practice({ ctx }) {
     return (
       <div className="practice">
         <h1>阅读练习</h1>
+        {full && (
+          <p role="status">
+            已满 40 篇，现有答卷仍可继续。请先在「最近练习」导出备份，再移除一篇以开始新练习。
+          </p>
+        )}
+        {list.some((x) => x.done && x.marks?.length > 0) && (
+          <details className="examMarks markShelf">
+            <summary>考后存疑词句 · {reviewMarks(list).length} 处</summary>
+            <input
+              type="search"
+              aria-label="搜索存疑词句"
+              placeholder="搜索标记、篇名或位置"
+              value={query}
+              onChange={(e) => search(e.target.value)}
+            />
+            {!archive.length && <p>没有匹配的词句。</p>}
+            {archive.map(({ id, at, paper, mark, label }, i) => (
+              <div key={id + ':' + i} className="examMark">
+                <button disabled={busy} onClick={() => open(id)}>
+                  <small>
+                    {paper.title} · {new Date(at).toLocaleDateString('zh-CN')} · {label}
+                  </small>
+                  <span lang="ja">{mark.quote}</span>
+                </button>
+                <button
+                  disabled={busy}
+                  onClick={() => {
+                    try {
+                      const anchor = markAnchor(paper, mark)
+                      open(id)
+                      if (anchor) ctx.jump(anchor)
+                      else ctx.learn({ query: mark.quote })
+                    } catch (e) {
+                      ctx.say(e.message)
+                    }
+                  }}
+                >
+                  {paper.source ? '精读原句' : '查知识库'}
+                </button>
+              </div>
+            ))}
+          </details>
+        )}
         <div className="desk">
           <div className="card">
             <h2>从一篇短文开始</h2>
@@ -143,7 +183,7 @@ export function Practice({ ctx }) {
                 <p>
                   {a.zh}　·　{a.snapshot.paragraphs.length} 段
                 </p>
-                <button disabled={busy} className="primary" onClick={() => start(paperFor(a))}>
+                <button disabled={busy || full} className="primary" onClick={() => start(paperFor(a))}>
                   开始计时
                 </button>
               </div>
@@ -155,23 +195,61 @@ export function Practice({ ctx }) {
             {list.some((x) => x.done) && <small>统计不含原文、笔记或译文，仅供分析，无法恢复答卷。</small>}
             <PracticeBackup {...{ list, setList }} />
             {!list.length && <p>开始后自动保存进度，本机保留最近 40 篇。</p>}
-            {list.map((item) => (
-              <button
-                className="history"
-                disabled={busy}
-                key={item.id}
-                onClick={() => {
-                  tick(Date.now())
-                  open(item.id)
-                }}
-              >
-                <span>
-                  {item.paper.title}
-                  <small>{new Date(item.at).toLocaleString('zh-CN')}</small>
-                </span>
-                <b>{item.done ? score(item) + ' 复盘' : '继续作答'}</b>
-              </button>
-            ))}
+            {list.length > 0 && (
+              <div className="between">
+                <select aria-label="筛选答卷" value={filter} onChange={(e) => filterBy(e.target.value)}>
+                  {['全部', '未交卷', '已交卷'].map((f) => (
+                    <option key={f}>{f}</option>
+                  ))}
+                </select>
+                <small>
+                  已用 {list.length} / 40　未交卷 {list.filter((x) => !x.done).length}
+                </small>
+              </div>
+            )}
+            {list
+              .filter((x) => filter === '全部' || x.done === (filter === '已交卷'))
+              .map((item) => (
+                <div className="attemptRow" key={item.id}>
+                  <button
+                    className="history"
+                    disabled={busy}
+                    onClick={() => {
+                      tick(Date.now())
+                      open(item.id)
+                    }}
+                  >
+                    <span>
+                      {item.paper.title}
+                      <small>
+                        {new Date(item.at).toLocaleString('zh-CN')} · {item.marks?.length ?? 0} 处标记
+                      </small>
+                    </span>
+                    <b>{item.done ? score(item) + ' 复盘' : '继续作答'}</b>
+                  </button>
+                  <button
+                    disabled={busy}
+                    className="textBtn"
+                    aria-label={'移除答卷 ' + item.paper.title}
+                    onClick={() => {
+                      if (
+                        window.confirm(
+                          '移除「' +
+                            item.paper.title +
+                            '」本次' +
+                            (item.done ? '已交卷' : '未交卷') +
+                            '记录及其 ' +
+                            (item.marks?.length ?? 0) +
+                            ' 处标记？此操作不可撤销，请先导出备份。',
+                        )
+                      )
+                        store(item, true)
+                    }}
+                  >
+                    移除
+                  </button>
+                </div>
+              ))}
           </div>
           <div className="card">
             <h2>AI 语境阅读</h2>
@@ -217,7 +295,7 @@ export function Practice({ ctx }) {
                 <p className="muted">生成和复核会向已配置的模型发送所选用法和主题。笔记与原文不会发送。</p>
                 <button
                   className="primary"
-                  disabled={busy || !available || !chosen.length || !topic.trim()}
+                  disabled={busy || full || !available || !chosen.length || !topic.trim()}
                   onClick={() =>
                     run(async () => start(await request({ action: 'generate', ids: chosen, topic })))
                   }

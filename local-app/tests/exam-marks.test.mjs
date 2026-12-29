@@ -130,3 +130,24 @@ test('generated papers retain assisted status, guesses and feedback', async () =
   const restored = await previewPractice([], await exportPractice([h]))
   assert.deepEqual(restored.added, [h])
 })
+
+import { reviewMarks } from '../src/edition/exam-marks.mjs'
+import { editHistory } from '../src/edition/practice-backup.mjs'
+test('only submitted papers expose marks in cross-paper search', () => {
+  const h = session('a')
+  h.marks = [markFor(h.paper, 'p0', 0, 3)]
+  const list = [h, { ...h, id: 'b', done: true }, { ...h, id: 'c', done: true, marks: undefined }]
+  assert.deepEqual(
+    reviewMarks(list, h.marks[0].quote).map((x) => x.id),
+    ['b'],
+  )
+  assert.equal(reviewMarks(list, '未匹配内容').length, 0)
+})
+test('40 papers never evict old drafts, updates still work, stale removal rejected', () => {
+  const list = Array.from({ length: 40 }, (_, i) => session(String(i)))
+  assert.throws(() => editHistory(list, list, session('new')), /40/)
+  const next = editHistory(list, list, { ...list[39], draft: '新译文' })
+  assert.equal(next.length, 40)
+  assert.throws(() => editHistory(next, list, list[39], true), /其他窗口/)
+  assert.equal(editHistory(next, next, next[0], true).length, 39)
+})

@@ -113,3 +113,19 @@ export function restorePractice(storage, preview) {
   if (preview.added.length) storage.setItem(practiceKey, JSON.stringify(next))
   return next
 }
+
+export function editHistory(saved, list, item, remove = false) {
+  const current = saved?.find((x) => x.id === item.id)
+  requireValid(
+    saved &&
+      same(
+        current,
+        list.find((x) => x.id === item.id),
+      ) &&
+      (!remove || current),
+    '当前答卷已在其他窗口更改，请刷新后再试。',
+  )
+  const others = saved.filter((x) => x.id !== item.id)
+  requireValid(remove || others.length < 40, '已满 40 篇。请先备份，再移除一篇答卷。')
+  return remove ? others : [item, ...others]
+}

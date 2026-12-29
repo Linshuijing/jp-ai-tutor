@@ -191,3 +191,10 @@
 .examBackup button {
   min-height: 44px;
 }
+
+.practice .attemptRow {display:flex;align-items:center;gap:6px}
+.practice .attemptRow .history {flex:1;min-width:0;overflow-wrap:anywhere}
+.practice .attemptRow .textBtn {min-width:52px;min-height:44px}
+.practice .markShelf {max-height:55vh;overflow:auto;margin-block:18px}
+.markShelf input {width:min(100%, 26rem);min-height:44px}
+.examMarks .selected {overflow:hidden;text-overflow:ellipsis}
