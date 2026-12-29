@@ -1,0 +1,304 @@
+html:root {
+  color-scheme: dark;
+  --ink: #f5f8fb;
+  --pine: #ffb39e;
+  --sub: #c5d5df;
+  --border: #405667;
+  --paper: #102538;
+  --jade: #344658;
+  --serif: 'Noto Serif JP', 'Noto Serif SC', 'MS Mincho', serif;
+  --accent-ink: #ffb29e;
+  background: #101f2e;
+  font:
+    16px/1.75 'Noto Sans SC',
+    'Microsoft YaHei',
+    sans-serif;
+}
+body {
+  min-height: 100svh;
+  background: none;
+  color: var(--ink);
+}
+body:before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background:
+    linear-gradient(#081b2ba6, #0a182bc7),
+    var(--view) center/cover;
+}
+body header {
+  background: none;
+}
+body header .shell {
+  border-bottom: var(--hair);
+  gap: 24px;
+  justify-content: space-between;
+  min-height: 76px;
+}
+.brand {
+  font-family: var(--bookface);
+  color: white;
+}
+body header nav {
+  gap: clamp(4px, 1.8vw, 32px);
+}
+body header nav button {
+  color: #e2ebf3;
+  background: none;
+  font-size: 15px;
+  letter-spacing: 0.05em;
+}
+body header nav button[aria-current],
+body header nav button:hover {
+  color: white;
+  background: none;
+}
+body header nav button[aria-current]:after {
+  background: #fc7157;
+  height: 3px;
+}
+body button.backup-open {
+  color: white;
+  border: var(--hair);
+  border-radius: 24px;
+  padding: 8px 16px;
+  background: #122536bd;
+}
+body .shell {
+  width: min(90%, 1340px);
+}
+body :is(article, .card, dialog, .backup) {
+  background: var(--glass);
+  border: var(--hair);
+  border-radius: 16px;
+  color: var(--ink);
+}
+body dialog,
+body .backup {
+  background: #102234;
+}
+body .hero {
+  background:
+    linear-gradient(90deg, #0e2336ee, #0c203364),
+    var(--view) center 40% / cover;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+body .hero :is(small, span, h1) {
+  color: white;
+}
+body :is(button, input, textarea, select) {
+  background: #1b354a;
+  color: var(--ink);
+  border-color: var(--border);
+}
+body :is(button, select, input:not([type='checkbox'], [type='radio'])) {
+  min-height: 44px;
+}
+body
+  main
+  :is(button.primary, button.selected, button[aria-pressed='true'], button[aria-current='true'], .chosen) {
+  color: white;
+  background: #b93926;
+  border-color: #d65742;
+}
+body main button:not(:disabled):hover {
+  color: white;
+  background: #314b62;
+}
+body
+  :is(
+    .switch,
+    .tip,
+    .row,
+    .source,
+    .panel,
+    .answer,
+    .compare,
+    blockquote,
+    .notice,
+    .tags span,
+    .noteRow,
+    .card details,
+    .practice-card,
+    .practice-panel
+  ) {
+  background: #172e41;
+  border-color: var(--border);
+  color: var(--ink);
+}
+body .switch {
+  background: #112434;
+}
+body .switch button[aria-pressed='true'],
+body button.primary:hover {
+  background: #b53b29;
+  color: white;
+}
+body :is(.paragraph, .pages, .passage, .prompt, .passage span) {
+  color: #f1f5f8;
+}
+body .passage .active,
+body .passage mark,
+body .passage :is(.hot, .focus, .selected) {
+  background: #723f32;
+  color: white;
+}
+body main .readFinish button {
+  color: #ffad95;
+}
+body a,
+body main .textBtn {
+  color: #ffb39e;
+}
+body main :is(h1, h2) {
+  font-weight: 500;
+  font-family: var(--bookface);
+}
+body main .spread {
+  gap: 22px;
+}
+body main .tools select {
+  background: #0c2338e6;
+}
+body :focus-visible {
+  outline: 2px solid #ffaf98;
+  outline-offset: 3px;
+}
+@media (max-width: 800px) {
+  body .shell {
+    width: calc(100% - 36px);
+  }
+  body header .shell {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 10px;
+  }
+  body .brand {
+    font-size: 21px;
+    gap: 6px;
+  }
+  body header nav {
+    width: 100%;
+    order: 3;
+    justify-content: space-between;
+    gap: 0;
+  }
+  body header nav button {
+    padding: 6px 4px;
+  }
+  body header nav button svg {
+    display: none;
+  }
+  body button.backup-open {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  body main .spread {
+    gap: 16px;
+  }
+  body main.shell {
+    padding-top: 18px;
+  }
+  body .tools {
+    gap: 8px;
+  }
+  body .tools select {
+    flex-basis: 100%;
+  }
+  body .switch button {
+    padding: 6px 10px;
+  }
+  body main .card {
+    padding: 16px;
+  }
+  body .hero {
+    min-height: 150px;
+  }
+}
+
+body .practice .booklet {
+  background: linear-gradient(104deg, #20394b, #132a3b);
+  border-left-color: #fa785a;
+  border-radius: 4px 12px 12px 4px;
+}
+body main .explain,
+body main .tag,
+body main .scope,
+body main .hint:hover {
+  color: white;
+  background: #233f54;
+}
+body main .explain p,
+body main .zh,
+body main .source span,
+body main button small,
+body main .row b {
+  color: #d7e6f3;
+}
+body main .row[aria-current] :is(b, small),
+body main button[aria-pressed='true'] small {
+  color: white;
+}
+body main .paragraph .picked,
+body main mark {
+  color: white;
+  background: #84402f;
+  box-shadow: inset 0 -2px #ff926c;
+}
+body .motionChoice {
+  margin-left: auto;
+  background: none;
+  border: none;
+  font-size: 13px;
+  color: #dae9f6;
+  padding: 6px;
+}
+@media (max-width: 540px) {
+  body header .shell {
+    gap: 4px;
+  }
+  body .brand svg {
+    width: 32px;
+  }
+  body .motionChoice {
+    font-size: 12px;
+    padding: 4px;
+  }
+}
+
+body main .questionHeader {
+  background: #192f41;
+  color: white;
+}
+body main .questionLine .qNumber {
+  color: #ffb29e;
+}
+body main .questionLine:nth-of-type(5n + 1) .qNumber {
+  background: #ad3724;
+  color: white;
+}
+
+body main .lexicon button.row[aria-pressed='true'] :is(b,small),
+body main button.row[aria-pressed='true'] :is(b,small) {
+  color: white;
+  opacity: 1;
+}
+
+body dialog.backup button.primary {
+  color: white;
+  background: #b63826;
+  border-color: #df765d;
+}
+body dialog.backup button.primary:hover {
+  background: #97311f;
+}
+body input::placeholder, body textarea::placeholder {
+  color: #adbfce;
+  opacity: 1;
+}

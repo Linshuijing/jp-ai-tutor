@@ -36,6 +36,8 @@ function rangeOffset(root:HTMLElement,node:Node,offset:number) {
   range.setEnd(node,offset);
   return range.toString().length;
 }
+import {ReadSeal} from '../fuji/Journey'
+import {account as trailUser} from '../account/store'
 export default function Reader({article,navigate,classic,ask}:Props) {
   const model=useMemo(()=>compileReader(article.paragraphs,source,terms),[article]);
   const {sentences}=model;
@@ -177,7 +179,7 @@ export default function Reader({article,navigate,classic,ask}:Props) {
               </span>)}</span>)}
           </div></Fragment>)}
         </div>
-        <footer><button onClick={()=>classic(true)}>练习本篇阅读题 <Icon name="next"/></button></footer>
+        <ReadSeal id={article.id} owner={trailUser?.id??"guest"}/><footer><button onClick={()=>classic(true)}>练习本篇阅读题 <Icon name="next"/></button></footer>
       </section>
       <aside ref={panel} className={sheet?"shown":""}>
         <div className="zd-top">

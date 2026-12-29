@@ -1,0 +1,215 @@
+html {
+  --view: url('./dawn.webp');
+  --glass: rgba(12, 29, 43, 0.91);
+  --hair: 1px solid #dce9ff38;
+  --fire: #c63f2b;
+  --cloud: #d6e1e9;
+  --bookface: 'Noto Serif SC', 'Noto Serif JP', SimSun, serif;
+}
+html[data-season='spring'] {
+  --view: url('./spring.webp');
+}
+html[data-season='summer'] {
+  --view: url('./summer.webp');
+}
+html[data-season='fall'] {
+  --view: url('./fall.webp');
+}
+html[data-still] *,
+html[data-still] *::before,
+html[data-still] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+.readFinish {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 30px auto 14px;
+}
+body .readFinish button {
+  background: none !important;
+  color: var(--accent-ink, #ffb09e) !important;
+  border: 1px solid currentColor !important;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 22px;
+  min-height: 46px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.readFinish b {
+  font: 700 22px var(--bookface);
+  padding: 4px;
+  outline: 2px solid;
+  border: 1px solid;
+  outline-offset: 2px;
+  rotate: -7deg;
+  animation: seal 0.38s ease-out;
+}
+@keyframes seal {
+  from {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(0.91);
+  }
+}
+.ascent {
+  color: #f8fbff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px clamp(16px, 3vw, 36px);
+  gap: 16px;
+  background:
+    linear-gradient(90deg, #0c2033 14%, #0e1f32b8),
+    var(--view) center 45% / cover;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+.ascent > div {
+  flex: 1;
+}
+.ascent strong {
+  font: 600 clamp(23px, 3vw, 36px) var(--bookface);
+  letter-spacing: 0.13em;
+}
+.ascent svg {
+  width: 56%;
+  max-width: 430px;
+}
+.ascent p {
+  font-size: 14px;
+  margin: 8px 0 0;
+  color: #e1eaf0;
+}
+.ascent span {
+  color: #ffae98;
+}
+.ticket {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+.ticket progress {
+  flex: 1;
+  width: 0;
+  accent-color: var(--fire);
+  height: 6px;
+}
+.stations {
+  padding: 0 22px;
+  margin: 0 auto 18px;
+  max-width: 1100px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.stations summary {
+  cursor: pointer;
+  padding: 14px 0;
+  font: 600 18px/1.7 var(--bookface);
+}
+.stations summary span {
+  font: 14px var(--sans);
+  float: right;
+  margin-top: 6px;
+  color: var(--ink-soft);
+}
+.railYears,
+.stops {
+  display: flex;
+  overflow: auto;
+  scrollbar-width: thin;
+  gap: 4px;
+  padding-bottom: 12px;
+}
+.stations button {
+  flex: 1;
+  cursor: pointer;
+  border: 0;
+  min-width: 54px;
+  min-height: 44px;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: 14px var(--sans);
+}
+.stations button[aria-pressed='true'] {
+  background: var(--fire);
+  color: white;
+}
+.stops {
+  gap: 0;
+}
+.stops button {
+  min-width: 85px;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 10px 0;
+}
+.stops button:before {
+  content: '';
+  height: 2px;
+  background: var(--line);
+  position: absolute;
+  top: 16px;
+  left: 0;
+  right: 0;
+}
+.stops button:first-child:before {
+  left: 50%;
+}
+.stops button:last-child:before {
+  right: 50%;
+}
+.stops i {
+  height: 14px;
+  width: 14px;
+  border: 2px solid currentColor;
+  background: var(--paper-2);
+  position: relative;
+  border-radius: 50%;
+}
+.stops .arrived i {
+  background: currentColor;
+}
+.stops .again i {
+  background: var(--fire);
+}
+.stops small {
+  color: var(--ink-soft);
+}
+@media (max-width: 540px) {
+  .ascent svg {
+    width: 44%;
+  }
+  .ascent {
+    padding: 20px 14px;
+    gap: 6px;
+  }
+  .ticket {
+    gap: 7px;
+    font-size: 12px;
+  }
+  .stations {
+    padding: 0 12px;
+  }
+  .stations summary span {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .readFinish b {
+    animation: none;
+  }
+}

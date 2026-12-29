@@ -1,6 +1,10 @@
 import { lazy, StrictMode, Suspense, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
+import "./fuji/journey.css";
+import "./fuji/gate.css";
+document.documentElement.dataset.season=['winter','spring','summer','fall'][Math.floor(((new Date().getMonth()+1)%12)/3)]
+document.documentElement.toggleAttribute('data-still',localStorage.getItem("fuji.still")==="1")
 import { SignIn, guestKey, identity } from "./account/Account";
 import { account, bootstrap, snapshot } from "./account/store";
 

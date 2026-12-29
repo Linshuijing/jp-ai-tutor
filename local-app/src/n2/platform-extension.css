@@ -14,17 +14,3 @@
 .masterRow{display:grid;grid-template-columns:30% 1fr;gap:15px;align-items:center;padding:14px 0;border-top:1px solid #83998955;font-size:14px}
 @media(max-width:1100px){.page .n2study header strong{display:none}.page .n2study header{gap:6px}}
 @media(max-width:650px){.page .n2study header{display:grid;grid-template-columns:repeat(4,1fr);gap:0}.page .n2study header button{font-size:14px;padding:8px 0}.page .n2grid section{min-height:0}.masterRow{gap:6px}}
-html.night{background:#101d1c;min-height:100vh;color-scheme:dark;--leaf:#99ddc0;--dusk:#b8ded2}
-html.night body,html.night .page{background:#101d1c;color:#e0eee8}
-.night .page :where(section,article,aside,dialog,details,header,footer,form,table,th,td,div,ul,li,summary,p,h1,h2,h3,h4,span,b,small,strong,label,a,em,time,button,input,select,textarea),.night .hi-bar:before{color:#d7e8e1!important;border-color:#47635a!important}
-.night .page :is(section,article,aside,dialog,details,header,footer,form,table,th,td,div,ul,li,summary,p,h1,h2,h3,h4,label){background-color:transparent!important}
-.night .page :is(section,article,aside,dialog,.toolbar,.n2card,.st-banner,.hi-bar,.st-card,[role=dialog],.word-pop){background-color:#192d29!important}
-.night .page :is(button,input,select,textarea){background:#223d37!important}
-.night .page :is(button:hover,.chosen,.on,.correct,[aria-pressed=true],.st-primary){background:#24624f!important;color:#fff!important}
-.night .page .wrong{background:#713f34!important;color:#fff!important}
-.night .page :is(mark,.n2hit,.n2jp span:hover){background:#795223!important;color:white!important}
-.night .page .st-banner{background-image:none!important}
-.night .page small{color:#a9c7ba!important}
-.night .page header .chosen{box-shadow:inset 0 -3px #9ed5ba}
-.night .page .trend i{background:#8bc4a9}
-

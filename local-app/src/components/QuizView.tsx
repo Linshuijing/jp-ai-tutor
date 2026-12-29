@@ -52,6 +52,7 @@ type SectionFilter = "all" | number;
 type DrillMode = QuizMode | NoteQuizMode;
 
 /** 一轮刷题会话：队列、当前位置与判分状态 */
+import {Ticket} from "../fuji/Journey";
 interface Session {
   queue: string[];
   i: number;
@@ -726,6 +727,7 @@ export default function QuizView({ focusPoint, onClearFocus, onOpenPoint, pointN
 
       {current && (
         <div className="drill-card" data-testid="drill-card">
+          <Ticket index={session!.i} total={session!.queue.length} wrong={session!.ng} done={session!.n}/>
           <div className="drill-qhead">
             <span className="badge">{current.typeName}</span>
             <span className="badge drill-sec">{current.secName}</span>
@@ -753,12 +755,6 @@ export default function QuizView({ focusPoint, onClearFocus, onOpenPoint, pointN
                 考点：{pointName(id)} ↗
               </button>
             ))}
-            <span className="drill-no">
-              第 {session!.i + 1} / {session!.queue.length} 题
-            </span>
-          </div>
-          <div className="drill-progress" aria-hidden="true">
-            <i style={{ width: `${Math.round((session!.i / Math.max(1, session!.queue.length)) * 100)}%` }} />
           </div>
           {regenText && <p className="drill-nq-status" role="status">{regenText}</p>}
           {current.stem && (

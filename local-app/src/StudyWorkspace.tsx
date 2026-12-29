@@ -1,3 +1,5 @@
+import {Ascent,ReadSeal} from './fuji/Journey'
+import {account as trailUser} from './account/store'
 import type {StudyPage} from './studyRoutes'
 import Exam,{Practice,Insert} from './n2/Exam'
 import {Network,Mastery} from './n2/Insights'
@@ -127,6 +129,7 @@ export default function StudyWorkspace({page,navigate,showNote}:{page:keyof type
  }).sort((a,b)=>Number(b.saved)-Number(a.saved)||b.at-a.at)}
  lookup={viewCard}
  />:tab==='复习'?<section className="n2quiz">
+ <Ascent waiting={queue.length} hasCards={saved.length>0} late={queue.filter(n=>!!due(n)&&due(n)!<now).length}/>
  <button onClick={()=>navigate('reading')}>用最近复习的知识点生成阅读 →</button>
  {current?<><small>FSRS · 待复习 {queue.length}　{current.kind}</small><h2>{current.title}</h2>
  {quizRef&&<Example r={quizRef}/>}
@@ -154,7 +157,7 @@ export default function StudyWorkspace({page,navigate,showNote}:{page:keyof type
  const start=s.start+pre.toString().length;select(i,start,start+range.toString().length)
  }}>{s.words.map(w=><span key={w.start} className={ref?.k===k&&ref.start<w.end&&ref.end>w.start?'n2hit':''} onClick={()=>{if(getSelection()?.isCollapsed)select(i,w.start,w.end)}}>{w.text}</span>)}</p>
  {refs.filter(x=>x.r.i===i&&x.n.kind!=='词汇').map(({n,r})=><button key={n.id+r.start} onClick={()=>{open(n,r);focusOn(false)}}>{n.title}</button>)}
- {dual&&<p>{s.zh}</p>}</div>)}<Practice key={k} k={k}/></>:<>
+ {dual&&<p>{s.zh}</p>}</div>)}<ReadSeal id={"n2-"+k} owner={trailUser?.id??"guest"}/><Practice key={k} k={k}/></>:<>
  {tab==='笔记'&&!collected.length&&<p>还没有收藏知识卡。<button onClick={()=>navigate('library')}>去知识库查词</button></p>}
  <input aria-label="查词形、读音、释义或笔记" placeholder="查词形、读音、释义或笔记" value={q} onChange={e=>setQ(e.target.value)}/>
  <select aria-label="类型" value={kind} onChange={e=>setKind(e.target.value)}>{['全部','词汇','语法','搭配','活用'].map(v=><option key={v}>{v}</option>)}</select>

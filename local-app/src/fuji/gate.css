@@ -1,0 +1,109 @@
+body .hi-gate,
+body .hi-loading {
+  background:
+    linear-gradient(95deg, #0c192947, #0c1e3180),
+    var(--view) center/cover fixed;
+  color: #f9fbff;
+  --ink: #fafbff;
+  --line: #ffffff30;
+  --ink-soft: #d3dee6;
+  --accent-ink: #ffb4a0;
+  --accent: #c8412d;
+  --hi-red: #cc4935;
+  color-scheme: dark;
+}
+body .hi-gate .hi-card {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  width: min(1100px, 94vw);
+  border-radius: 0;
+  align-items: stretch;
+  overflow: visible;
+}
+.hi-gate .hi-print {
+  background: none;
+  padding: 40px 5%;
+  text-shadow: 0 2px 18px #05111fb3;
+}
+.hi-gate .hi-motto {
+  writing-mode: vertical-rl;
+  font:
+    500 clamp(32px, 4vw, 54px) / 1.55 'Noto Serif JP',
+    serif;
+  letter-spacing: 0.15em;
+}
+.hi-gate .hi-entry {
+  background: var(--glass);
+  border: var(--hair);
+  border-radius: 18px;
+  backdrop-filter: blur(20px);
+  padding: 38px;
+  width: min(100%, 426px);
+  box-shadow: 0 25px 80px #06091530;
+}
+.hi-gate .hi-entry * {
+  color: inherit;
+}
+.hi-gate .hi-entry :is(p, small, label) {
+  color: #cedce6;
+}
+.hi-gate .hi-entry :is(input, select) {
+  background: #213649;
+  color: white;
+  border: var(--hair);
+  min-height: 48px;
+}
+.hi-gate .hi-form input::placeholder {
+  color: #b7c5cc;
+}
+.hi-gate .hi-entry button {
+  min-height: 44px;
+  cursor: pointer;
+}
+.hi-gate .hi-password button {
+  bottom: 2px;
+  color: #ffc1ad;
+}
+.hi-gate .hi-entry .hi-submit {
+  background: #c13b27;
+  color: white;
+}
+.hi-gate .hi-tabs [aria-pressed='true'] {
+  color: #ffb5a0;
+  border-color: #ec583d;
+}
+.hi-gate .hi-entry [role='alert'] {
+  color: #ffb5a0;
+  background: #401f22;
+}
+@media (max-width: 760px) {
+  body .hi-gate .hi-card {
+    display: block;
+    width: 100%;
+  }
+  .hi-gate .hi-print {
+    display: flex;
+    min-height: 0;
+    height: auto;
+    padding: 15px 0 32px;
+    align-items: center;
+  }
+  .hi-gate .hi-print :is(.hi-motto, .hi-imprint) {
+    display: none;
+  }
+  .hi-gate .hi-entry {
+    min-height: 0;
+    padding: 24px;
+  }
+  .hi-gate .hi-entry h1 {
+    margin-top: 18px;
+  }
+  body .hi-gate {
+    padding: 18px;
+  }
+}
+.hi-gate .hi-logo span {
+  background: #b73624;
+  color: white;
+}

@@ -24,6 +24,11 @@ import { plan, empty } from './study.mjs'
 import { transact } from './store.mjs'
 import { exportBackup, previewBackup, MAX_BYTES } from './backup.mjs'
 import './reading.css'
+import {ReadSeal,Ascent,useMotion} from '../fuji/Journey'
+import './summit.css'
+document.documentElement.dataset.season=['winter','spring','summer','fall'][Math.floor(((new Date().getMonth()+1)%12)/3)]
+document.documentElement.toggleAttribute('data-still',localStorage.getItem('fuji.still')==='1')
+
 
 const tabs = ['精读', '知识库', '笔记', '复习', '练习']
 const grades = ['忘了', '困难', '记得', '轻松']
@@ -562,7 +567,7 @@ function Reader({ ctx, article, focus, choose }) {
                   </div>
                 )}
                 {(!split || !article.labels) && (
-                  <div className="between foot">
+                  <><ReadSeal id={parent.snapshot.articleId}/><div className="between foot">
                     <button
                       onClick={() =>
                         choose(library[(library.indexOf(parent) + library.length - 1) % library.length])
@@ -573,7 +578,7 @@ function Reader({ ctx, article, focus, choose }) {
                     <button onClick={() => choose(library[(library.indexOf(parent) + 1) % library.length])}>
                       下一篇 →
                     </button>
-                  </div>
+                  </div></>
                 )}
               </div>
             </article>
@@ -714,8 +719,9 @@ function Review({ ctx }) {
         <button onClick={() => ctx.move(4)}>AI 语境阅读</button>
       </div>
       <p>
-        待复习 {queue.length} 项　·　复习卡 {cards.length} 项　·　FSRS 6
+        复习卡 {cards.length} 项　·　FSRS 6
       </p>
+      <Ascent waiting={queue.length} late={queue.filter(c=>c.due&&c.due<now).length} hasCards={!!cards.length}/>
       {!cards.length ? (
         <Empty ctx={ctx} />
       ) : (
@@ -931,6 +937,7 @@ function Backup({ ready, restored }) {
 }
 
 function App() {
+  const motion=useMotion()
   const initialFocus = (a) =>
     book(a.parentId) || book(a.snapshot.articleId + '-questions') ? null : (hints(a)[0] ?? null)
   const initialBook = book(location.hash.slice(1)) ?? library[0]
@@ -938,7 +945,7 @@ function App() {
     function route() {
       const a = book(location.hash.slice(1))
       setTab(
-        location.hash === '#practice'
+        location.hash === '#review'?3:location.hash === '#practice'
           ? 4
           : location.hash === '#library'
             ? 1
@@ -952,7 +959,7 @@ function App() {
     return () => window.removeEventListener('hashchange', route)
   }, [])
   const [tab, setTab] = useState(
-      location.hash === '#practice'
+      location.hash === '#review'?3:location.hash === '#practice'
         ? 4
         : location.hash === '#library'
           ? 1
@@ -1026,7 +1033,7 @@ function App() {
       '',
       location.pathname +
         location.search +
-        (t === 4 ? '#practice' : t === 1 ? '#library' : t === 2 ? '#notes' : ''),
+        (t === 3?'#review':t === 4 ? '#practice' : t === 1 ? '#library' : t === 2 ? '#notes' : ''),
     )
     setTab(t)
     setCurrent(null)
@@ -1099,7 +1106,7 @@ function App() {
       <header>
         <div className="shell">
           <div className="brand">
-            <strong>読</strong>知読
+            <svg width="48" height="36" viewBox="0 0 52 36" aria-hidden><circle fill="#f15b40" cx="35" cy="10" r="7"/><path d="M1 30Q13 25 21 10L28 10Q36 25 51 30H1M13 24L21 19 24 22 28 18 38 24" stroke="white" strokeWidth="1.8" fill="none"/></svg>知読
           </div>
           <nav aria-label="学习导航">
             {tabs.map((t, i) => (
@@ -1110,6 +1117,7 @@ function App() {
               </button>
             ))}
           </nav>
+          <button className="motionChoice" aria-pressed={!motion.still} disabled={motion.reduce} onClick={motion.toggle}>{motion.reduce?'系统静态':motion.still?'开启动效':'关闭动效'}</button>
           <Backup
             ready={ready}
             restored={(next) => {
@@ -1121,7 +1129,7 @@ function App() {
           />
         </div>
       </header>
-      <main className="shell">
+      <main className="shell" data-screen={tab}>
         {error && (
           <div role="alert">
             {error} <button onClick={reload}>重新读取</button>
