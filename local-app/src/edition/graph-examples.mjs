@@ -10,16 +10,16 @@ import { contextCue, priceClue } from './context-cues.mjs'
  */
 export function cardProvenance(card) {
   const id = String(card?.id ?? '')
-  if (id.startsWith('db:')) return { key: 'dictionary', label: 'dictionary', rank: 1 }
-  if (id.startsWith('text:') || id.startsWith('part:')) return { key: 'passage', label: 'passage', rank: 0 }
-  if (id.startsWith('sample:')) return { key: 'imported', label: 'imported-local', rank: 2 }
-  return { key: 'unknown', label: 'unverified', rank: 3 }
+  if (id.startsWith('db:')) return { key: 'dictionary', label: '本地词典', rank: 1 }
+  if (id.startsWith('text:') || id.startsWith('part:')) return { key: 'passage', label: '文章原句', rank: 0 }
+  if (id.startsWith('sample:')) return { key: 'imported', label: '篇内标注', rank: 2 }
+  return { key: 'unknown', label: '待核来源', rank: 3 }
 }
 
 /** Explain the evidence behind an edge without inventing a citation. */
 export function edgeEvidence(edge) {
-  if (!edge || !edge.card) return { key: 'unknown', label: 'unverified', stable: false }
-  if (edge.pairs?.length) return { key: 'corpus', label: 'same-sentence corpus', stable: true, count: edge.pairs.length }
+  if (!edge || !edge.card) return { key: 'unknown', label: '待核来源', stable: false }
+  if (edge.pairs?.length) return { key: 'corpus', label: '同句共现', stable: true, count: edge.pairs.length }
   const source = cardProvenance(edge.card)
   const stable = source.key !== 'unknown'
   return { key: source.key, label: source.label, stable, count: 0 }

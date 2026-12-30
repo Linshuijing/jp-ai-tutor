@@ -150,7 +150,7 @@ test('可筛选明确线索，也可只看没有证据的用例，不重写其�
 })
 
 test('graph edges expose provenance without presenting imported records as citations', () => {
-  assert.deepEqual(cardProvenance({ id: 'db:1' }), { key: 'dictionary', label: 'dictionary', rank: 1 })
+  assert.deepEqual(cardProvenance({ id: 'db:1' }), { key: 'dictionary', label: '本地词典', rank: 1 })
   assert.equal(cardProvenance({ id: 'sample:1' }).key, 'imported')
   assert.equal(edgeEvidence({ card: { id: 'sample:1' } }).stable, true)
   assert.deepEqual(edgeEvidence({ card: { id: 'text:1' } }).key, 'passage')
