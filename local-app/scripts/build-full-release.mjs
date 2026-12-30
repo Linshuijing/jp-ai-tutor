@@ -1,5 +1,10 @@
 import { build as browser } from 'vite'
 import { build as server } from 'esbuild'
+import { gzipSync } from 'node:zlib'
+import assert from 'node:assert/strict'
+import { originalLines } from './original-lines.mjs'
+import { validateJlptData } from './validate-jlpt-v13.mjs'
+import { registerArchive } from '../src/edition/jlpt.mjs'
 import { createHash } from 'node:crypto'
 import { readdir, readFile, writeFile, rename, mkdir, cp, mkdtemp, rm } from 'node:fs/promises'
 import { resolve, relative } from 'node:path'
@@ -25,36 +30,53 @@ const corpus = {
 if (corpus.audit.ok !== true || corpus.audit.reading.totalArticles !== 720 || corpus.audit.reading.totalQuestions !== 1435)
   throw Error('全量 JLPT 语料审计数量不符合 720 篇 / 1435 题')
 
-const tokenizer = await loadTokenizer()
-const lines = {}
-for (const [index, unit] of corpus.units.entries()) {
-  const rows = unit.paragraphs.flatMap((text) => text.split('\n'))
-  lines[unit.id] = {
-    articleVersion: unit.version,
-    rows: rows.map((text) => tokenizeLine(tokenizer, text)),
-  }
-  const questionRows = unit.questions.flatMap((q) => [q.stem, ...q.options])
-  lines[unit.id + '-questions'] = {
-    articleVersion: unit.version + '-q1',
-    rows: questionRows.map((text) => tokenizeLine(tokenizer, text)),
-  }
-  if ((index + 1) % 100 === 0) console.log('已预分词', index + 1, '/', corpus.units.length)
-}
+assert.deepEqual(validation, validateJlptData(), '复核清单与输入文件不一致，请先运行 npm run jlpt:validate')
+registerArchive(corpus)
 
 const localOnly = /n2[/\\](sample|question-notes)\.json$/
 const empty = resolve('scripts/empty-sample.json')
+await mkdir('.qw-pages', { recursive: true })
 const stage = await mkdtemp(resolve('.qw-pages/full-stage-'))
 const dir = resolve('.qw-pages/full')
-await mkdir('.qw-pages', { recursive: true })
+const packDir = resolve(stage, 'server/reading-pack')
+
+// Hash the uncompressed JSON so a browser can verify the response after
+// transparent HTTP decompression, even if a release changes mid-session.
+async function pack(value) {
+  const bytes = Buffer.from(JSON.stringify(value))
+  const hash = createHash('sha256').update(bytes).digest('hex')
+  await writeFile(resolve(packDir, hash + '.json.gz'), gzipSync(bytes))
+  return hash
+}
 
 try {
+  await mkdir(packDir, { recursive: true })
+  const tokenizer = await loadTokenizer()
+  const resources = {
+    archive: await pack(corpus),
+    lines: { originals: await pack(await originalLines(tokenizer)) },
+  }
+  // Process one session at a time. Its body and question pages share a download.
+  for (const [exam, units] of Object.entries(Object.groupBy(corpus.units, (unit) => unit.exam))) {
+    const lines = {}
+    for (const unit of units) {
+      lines[unit.id] = {
+        articleVersion: unit.version,
+        rows: unit.paragraphs.flatMap((s) => s.split('\n')).map((s) => tokenizeLine(tokenizer, s)),
+      }
+      lines[unit.id + '-questions'] = {
+        articleVersion: unit.version + '-q1',
+        rows: unit.questions.flatMap((q) => [q.stem, ...q.options]).map((s) => tokenizeLine(tokenizer, s)),
+      }
+    }
+    resources.lines[exam] = await pack(lines)
+  }
+
   const client = await browser({
     configFile: false,
     envFile: false,
     define: {
-      __CHIDOKU_FULL_CORPUS__: 'true',
-      __CHIDOKU_FULL_ARCHIVE__: JSON.stringify(corpus),
-      __CHIDOKU_PERSONAL_LINES__: JSON.stringify(lines),
+      __CHIDOKU_FULL_CORPUS__: JSON.stringify(resources),
     },
     publicDir: false,
     resolve: {
@@ -111,6 +133,7 @@ try {
   const site = resolve('.qw-pages/chidoku-full')
   await rm(site, { recursive: true, force: true, maxRetries: 5 })
   await mkdir(site, { recursive: true })
+  await cp(dir + '/server', site + '/server', { recursive: true })
   await cp(dir + '/web', site + '/web', { recursive: true })
   for (const file of ['login.html', 'setup.html', 'assets/auth.js', 'assets/auth.css', 'assets/settings.js', 'assets/settings.css'])
     await cp('qw/ui/' + file, site + '/web/' + file)
@@ -126,21 +149,7 @@ try {
   await cp(dir + '/package.json', site + '/package.json')
   const html = await readFile(site + '/web/index.html', 'utf8')
   await writeFile(site + '/web/index.html', html.replace('</head>', '<link rel="stylesheet" href="/assets/settings.css"><script type="module" src="/assets/settings.js"></script></head>'))
-  const practice = await server({
-    stdin: {
-      contents:
-        "export { exercise, valid, tutorInput, checkImages, modelResult } from './scripts/edition-ai.mjs'; export {targets} from './src/edition/practice.mjs'",
-      resolveDir: process.cwd(),
-    },
-    bundle: true,
-    platform: 'node',
-    target: 'node22',
-    format: 'esm',
-    metafile: true,
-    outfile: site + '/practice.mjs',
-    plugins: [{ name: 'exclude-local', setup(b) { b.onResolve({ filter: localOnly }, () => ({ path: empty })) } }],
-  })
-  if (Object.keys(practice.metafile.inputs).some((id) => localOnly.test(id))) throw Error('本地样本进入 QW 服务端')
+  await cp(dir + '/practice.mjs', site + '/practice.mjs')
 
   const digest = createHash('sha256')
   const files = (await readdir(site, { recursive: true, withFileTypes: true }))
@@ -164,10 +173,11 @@ try {
     questions: corpus.audit.reading.totalQuestions,
     exams: corpus.audit.exams.total,
     archiveFiles: files.length,
+    resources,
   }
   await writeFile('.qw-pages/full-release-manifest.json', JSON.stringify(manifest, null, 2) + '\n')
   console.log('知読 v1.3 全量发布包已生成于', site)
-  console.log(JSON.stringify(manifest))
+  console.log(JSON.stringify({ ...manifest, resources: Object.keys(resources.lines).length + 1 }))
 } finally {
   await rm(stage, { recursive: true, force: true, maxRetries: 5 })
 }

@@ -8,6 +8,8 @@ export let audit = null
 export function registerArchive(payload) {
   const pages = new Map()
   const list = []
+  const questionKeys = new Set()
+  const exams = new Set()
   for (const unit of payload.units) {
     const { id, exam, paragraphs: original, questions, version, title, kind } = unit
     if (
@@ -19,10 +21,14 @@ export function registerArchive(payload) {
       throw Error('真题编号或版本异常')
     const labels = [],
       lines = []
+    exams.add(exam)
     if (!questions?.length) throw Error('缺少题目')
     for (const q of questions) {
-      if (q.options.length !== 4 || !Number.isInteger(q.answer) || q.answer < 1 || q.answer > 4)
+      const key = exam + ':' + q.number
+      if (!Number.isInteger(q.number) || q.number < 1 || questionKeys.has(key) ||
+          !Array.isArray(q.options) || q.options.length !== 4 || !Number.isInteger(q.answer) || q.answer < 1 || q.answer > 4)
         throw Error('题目结构异常')
+      questionKeys.add(key)
       for (const [i, line] of [q.stem, ...q.options].entries()) {
         labels.push('第 ' + q.number + ' 题 · ' + (i ? '选项 ' + i : '题干'))
         lines.push(line)
@@ -103,10 +109,11 @@ export function registerArchive(payload) {
       translations: lines.map(() => ''),
     })
   }
-  if (
-    !list.length ||
-    (payload.audit && (!payload.audit.ok || payload.audit.reading.totalArticles !== list.length))
-  )
+  const report = payload.audit
+  if (!list.length || (report && (
+    report.ok !== true || report.exams.total !== exams.size ||
+    report.reading.totalArticles !== list.length || report.reading.totalQuestions !== questionKeys.size
+  )))
     throw Error('真题清单不完整')
   archive.clear()
   for (const [key, page] of pages) archive.set(key, page)
@@ -114,23 +121,28 @@ export function registerArchive(payload) {
   audit = payload.audit
 }
 
-export function selectPassages({ level, year, session, kind, query = '' }) {
-  const term = query.trim().normalize('NFKC')
+const normalize = (s) => s.normalize('NFKC').toLowerCase().replace(/\s+/gu, '')
+const texts = new WeakMap()
+function matches(a, term, number) {
+  if (!term) return true
+  if (number) return a.questions.some((q) => q.number === Number(number))
+  if (!texts.has(a)) {
+    // Keep paragraph and option boundaries. Answers never enter the index.
+    const fields = [a.title, a.exam, ...a.snapshot.paragraphs, ...a.questions.flatMap((q) => [q.stem, ...q.options])]
+    texts.set(a, fields.flatMap((text) => text.split('\t')).map(normalize).join('\n'))
+  }
+  return texts.get(a).includes(term)
+}
+
+export function selectPassages({ level, year, session, kind, query = '' } = {}) {
+  const term = normalize(query)
+  const number = /^(?:第|q)?(\d{1,3})(?:题|問)?$/.exec(term)?.[1]
   return passages.filter(
     (a) =>
       (!level || a.exam.startsWith(level + '-')) &&
       (!year || a.exam.slice(3, 7) === year) &&
       (!session || a.exam === session) &&
       (!kind || a.kind === kind) &&
-      (!term ||
-        a.title.normalize('NFKC').includes(term) ||
-        a.questions.some((q) => String(q.number) === term)),
+      matches(a, term, number),
   )
-}
-
-// The hosted full-release build embeds the reviewed JLPT archive so the
-// authenticated site can work without exposing the local corpus endpoint.
-// Local development keeps the existing API hydration path instead.
-if (typeof __CHIDOKU_FULL_ARCHIVE__ !== 'undefined' && __CHIDOKU_FULL_ARCHIVE__) {
-  registerArchive(__CHIDOKU_FULL_ARCHIVE__)
 }

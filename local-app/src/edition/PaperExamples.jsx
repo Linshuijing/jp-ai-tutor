@@ -2,14 +2,15 @@ import React, { useMemo, useState } from 'react'
 import { examples as archive, exampleLabel, personalEdition } from './example-pages.mjs'
 import { contextCue } from './context-cues.mjs'
 import { book } from './lookup.mjs'
-import { concordance, filterExamples } from './reading-terms.mjs'
+import { concordance, filterExamples, literalConcordance } from './reading-terms.mjs'
 
-export function PaperExamples({ card, ctx, Sentence, initial, origin }) {
-  const [open, setOpen] = useState(!!initial)
+export function PaperExamples({ card, literal, ctx, Sentence, initial, origin, startOpen = false }) {
+  const [open, setOpen] = useState(!!initial || startOpen)
   const [filters, setFilters] = useState(initial?.filters ?? {})
   const [limit, setLimit] = useState(initial?.limit ?? 5)
   const hits = useMemo(() => {
     if (!open) return null
+    if (literal) return literalConcordance(literal, archive)
     const hits = concordance(card, archive)
     if (!hits || !card.meanings?.length) return hits
     return hits.map((h) => {
@@ -19,9 +20,9 @@ export function PaperExamples({ card, ctx, Sentence, initial, origin }) {
       const meaning = cue && card.meanings.find((x) => x.key === cue.key)
       return meaning ? { ...h, clue: meaning.key, guide: meaning.meaning + ' · ' + cue.reason } : h
     })
-  }, [open, card])
+  }, [open, card, literal])
   const clues = useMemo(
-    () => card.meanings?.filter((x) => hits?.some((h) => h.clue === x.key)) ?? [],
+    () => card?.meanings?.filter((x) => hits?.some((h) => h.clue === x.key)) ?? [],
     [hits, card],
   )
   const { rows, units, papers } = useMemo(() => filterExamples(hits ?? [], filters), [hits, filters])
@@ -33,7 +34,7 @@ export function PaperExamples({ card, ctx, Sentence, initial, origin }) {
     }
     return [...counts].sort((a, b) => b[1] - a[1])
   }, [hits])
-  if (!archive.size || card.kind === '活用') return null
+  if (!archive.size || card?.kind === '活用') return null
   function change(key, value) {
     setFilters({ ...filters, [key]: value })
     setLimit(5)
@@ -42,15 +43,18 @@ export function PaperExamples({ card, ctx, Sentence, initial, origin }) {
     ctx.jump({
       ...hit.anchor,
       readingClip: true,
-      cardId: card.id,
+      cardId: card?.id,
       markers: hit.markers,
-      examples: { id: card.id, query: card.title, filters, limit, source: origin?.source },
+      examples: {
+        id: card?.id, query: literal || card.title, filters, limit,
+        source: origin?.source, returnTo: origin?.returnTo,
+      },
     })
   }
   return (
     <section className="paperExamples">
       <button className="openExamples" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <span>{exampleLabel}用例</span>
+        <span>{literal ? '原文检索' : exampleLabel + '用例'}</span>
         {open ? '收起' : personalEdition ? '在原创材料中查找' : '在 N1、N2 中查找'}
       </button>
       {open &&
@@ -114,7 +118,7 @@ export function PaperExamples({ card, ctx, Sentence, initial, origin }) {
             </div>
             <small role="status">
               {!personalEdition && papers + ' 场 · '}
-              {units} 篇 · {rows.length} 处　按字面和词形检索，义项需结合原句判断。
+              {units} 篇 · {rows.length} 处　{literal ? '仅匹配原文中的相同写法。' : '按字面和词形检索，义项需结合原句判断。'}
             </small>
             {rows.slice(0, limit).map((hit) => {
               const { anchor, exam, location, form } = hit

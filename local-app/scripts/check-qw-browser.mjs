@@ -7,6 +7,8 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { once } from 'node:events'
 import net from 'node:net'
+import { checkFullReader } from './check-full-reader.mjs'
+const full = process.argv.includes('--full')
 import assert from 'node:assert/strict'
 const probe = net.createServer().listen(0, '127.0.0.1')
 await once(probe, 'listening')
@@ -28,7 +30,7 @@ writeFileSync(
   }),
 )
 const app = spawn(process.execPath, ['start.mjs'], {
-  cwd: '.qw-pages/chidoku',
+  cwd: full ? '.qw-pages/chidoku-full' : '.qw-pages/chidoku',
   env: {
     SystemRoot: process.env.SystemRoot,
     PORT: port,
@@ -127,19 +129,22 @@ try {
   await page.goto(origin + '/reading.html#pack-bakery-questions')
   await page.locator('#para-pack-bakery-questions-0 .qNumber').click()
   await page.locator('.syntaxLine').getByText(/店主/).first().waitFor()
-  await page.goto(origin + '/reading.html#library')
-  await page.getByLabel('搜索知识库', { exact: true }).fill('図書室')
-  await page.getByText('篇内用例', { exact: true }).first().click()
-  await page.locator('.exampleLine').first().click()
-  await page.locator('.returnExamples').first().click()
-  await page.locator('.exampleLine').first().waitFor()
-  await page.locator('.findTogether').first().click()
-  await page.locator('.pairExample').nth(1).waitFor()
-  assert.ok(!(await page.locator('.wordMap').first().innerText()).includes('真题'))
-  await page.locator('.pairExample').first().click()
-  await page.locator('.returnExamples').first().click()
-  await page.locator('.pairExample').nth(1).waitFor()
-  console.log('Personal edition · sentence, question, word, example, return and comparison passed')
+  if (full) await checkFullReader(page, origin)
+  else {
+    await page.goto(origin + '/reading.html#library')
+    await page.getByLabel('搜索知识库', { exact: true }).fill('図書室')
+    await page.getByText('篇内用例', { exact: true }).first().click()
+    await page.locator('.exampleLine').first().click()
+    await page.locator('.returnExamples').first().click()
+    await page.locator('.exampleLine').first().waitFor()
+    await page.locator('.findTogether').first().click()
+    await page.locator('.pairExample').nth(1).waitFor()
+    assert.ok(!(await page.locator('.wordMap').first().innerText()).includes('真题'))
+    await page.locator('.pairExample').first().click()
+    await page.locator('.returnExamples').first().click()
+    await page.locator('.pairExample').nth(1).waitFor()
+    console.log('Personal edition · sentence, question, word, example, return and comparison passed')
+  }
   assert.deepEqual(errors, [])
 } finally {
   await browser?.close()

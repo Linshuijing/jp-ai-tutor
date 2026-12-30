@@ -66,6 +66,12 @@ try {
     await syntax.locator('.syntaxLinks button').first().click()
     await syntax.locator('.syntaxLine .syntaxTarget').first().waitFor()
     await l('.passage[data-active] .syntaxBound').waitFor()
+    const direction = await syntax.locator('.syntaxExplain b').allTextContents()
+    assert.equal(direction.length, 2)
+    await syntax.locator('.syntaxLine .syntaxTarget').first().click()
+    assert.deepEqual(await syntax.locator('.syntaxExplain b').allTextContents(), direction)
+    assert.equal(await syntax.locator('.syntaxLine .syntaxTarget span').first().textContent(), direction[0])
+    await l('.passage[data-active] .syntaxBound').waitFor()
     await snap('link', syntax.locator('.syntaxExplain'))
     console.log(width, theme, 'sense, sentence, relation, drill down and back')
     const q = 'jlpt-n1-2024-12-reading-12-questions'

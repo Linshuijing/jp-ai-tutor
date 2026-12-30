@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { localLibrary } from './load-index.mjs'
 import { checkTokens, structureOf } from './sentence-structure.mjs'
-import { fullEdition, personalEdition, personalLine } from './example-pages.mjs'
+import { personalEdition, personalLine } from './example-pages.mjs'
+import { readFullLine } from './reading-pack.mjs'
 import { inspect } from './lookup.mjs'
 import './insights.css'
 
@@ -32,27 +33,32 @@ function loadLine(snapshot, p) {
   return task
 }
 export function useLine(article, p) {
-  const snapshot = localLibrary && article?.jlpt && p != null ? article.snapshot : null
+  const remote = p != null && (readFullLine || (localLibrary && article?.jlpt)) ? article : null
   const [data, setData] = useState(null)
+  const [attempt, retry] = useState(0)
   useEffect(() => {
-    if (!snapshot) return
+    if (!remote) return
     let active = true
-    loadLine(snapshot, p).then((value) => {
-      if (active) setData({ snapshot, p, value })
+    const request = readFullLine
+      ? readFullLine(remote, p).then((tokens) => ({ tokens, status: 'ready' }), () => missing)
+      : loadLine(remote.snapshot, p)
+    request.then((value) => {
+      if (active) setData({ remote, p, value, attempt })
     })
     return () => {
       active = false
     }
-  }, [snapshot, p])
+  }, [remote, p, attempt])
   const embedded = useMemo(() => {
-    if ((personalEdition || fullEdition) && article?.snapshot && p != null) {
+    if (personalEdition && article?.snapshot && p != null) {
       const tokens = personalLine(article.snapshot, p)
       if (tokens) return { tokens, status: 'ready' }
     }
     return missing
   }, [article, p])
-  if (!snapshot) return embedded
-  return data?.snapshot === snapshot && data.p === p ? data.value : waiting
+  if (!remote) return embedded
+  if (data?.remote !== remote || data.p !== p || data.attempt !== attempt) return waiting
+  return data.value === missing ? { ...missing, retry: () => retry((n) => n + 1) } : data.value
 }
 
 export function Cue({ cue }) {
@@ -83,9 +89,10 @@ export function SentenceGuide({ article, focus, ctx, line, preview }) {
     [line, raw, article],
   )
   useEffect(() => {
+    if (line.status !== 'ready') return
     if (page >= sentences.length) turn(Math.max(0, sentences.length - 1))
     if (current !== null && !sentences[page]?.parts.some((part) => part.start === current)) choose(null)
-  }, [sentences, page, current])
+  }, [sentences, page, current, line.status])
   const sentence = sentences[page]
   const selected =
     sentence &&
@@ -96,31 +103,23 @@ export function SentenceGuide({ article, focus, ctx, line, preview }) {
   const relation =
     current !== null &&
     sentence?.relations.find((r) => r.from.start === selected.start || r.to.start === selected.start)
+  const neighbor = relation && (relation.from.start === selected.start ? relation.to : relation.from)
   useEffect(() => {
     if (selected)
       preview({
         focus,
         spans: [
           { ...selected, p: raw.p, className: 'syntaxSource' },
-          ...(relation
-            ? [
-                {
-                  ...(relation.from.start === selected.start ? relation.to : relation.from),
-                  p: raw.p,
-                  className: 'syntaxBound',
-                },
-              ]
-            : []),
-        ],
+          ...(neighbor ? [{ ...neighbor, p: raw.p, className: 'syntaxBound' }] : []),
+        ].sort((a, b) => a.start - b.start),
       })
-  }, [focus, selected, relation, preview, raw.p])
+  }, [focus, selected, neighbor, preview, raw.p])
   if (!sentence)
     return (
       <>
         <blockquote lang="ja">{raw.quote}</blockquote>
-        <small role="status">
-          {line.status === 'loading' ? '正在本机分析句子…' : '本机分词暂不可用，可继续划词或收藏原句。'}
-        </small>
+        {line.status === 'loading' && <small role="status">正在读取句子结构…</small>}
+        {!line.retry && line.status === 'unavailable' && <small>暂无句子结构，可继续划词或收藏原句。</small>}
       </>
     )
   const { main, parts, relations, topic, subject } = sentence
@@ -153,7 +152,7 @@ export function SentenceGuide({ article, focus, ctx, line, preview }) {
           …{' '}
         </>
       )}
-      <b lang="ja">{selected.quote}</b>
+      <b lang="ja">{relation ? relation.from.quote : selected.quote}</b>
       {relation && (
         <>
           {' → '}
@@ -193,7 +192,7 @@ export function SentenceGuide({ article, focus, ctx, line, preview }) {
           if (!part.role && /^[\s\p{P}]+$/u.test(part.quote))
             return <span key={part.start}>{part.quote}</span>
           const on = part.start >= selected.start && part.end <= selected.end
-          const related = relation && part.start === relation.to.start
+          const related = neighbor && part.start === neighbor.start
           const split = part.marker?.start - part.start
           return (
             <button

@@ -1,11 +1,11 @@
 import { archive } from './jlpt.mjs'
 import { library, questionPages } from './lookup.mjs'
 import { checkTokens } from './sentence-structure.mjs'
+import { fullEdition } from './reading-pack.mjs'
 
 // The private build provides only the six allowlisted originals and their questions.
 // Keep the exam archive separate so original examples never appear as exam evidence.
 const bundled = typeof __CHIDOKU_PERSONAL_LINES__ === 'undefined' ? null : __CHIDOKU_PERSONAL_LINES__
-export const fullEdition = typeof __CHIDOKU_FULL_CORPUS__ !== 'undefined' && __CHIDOKU_FULL_CORPUS__
 export const personalEdition = !!bundled && !fullEdition
 export const exampleLabel = personalEdition ? '篇内' : '真题'
 export const examples = personalEdition ? new Map() : archive

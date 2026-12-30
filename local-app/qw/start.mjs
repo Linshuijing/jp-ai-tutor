@@ -1,5 +1,8 @@
 import { createServer } from "node:http";
 import { readFileSync, readdirSync } from "node:fs";
+import { readFile } from "node:fs/promises";
+import { gunzip } from "node:zlib";
+import { promisify } from "node:util";
 import { site as chidokuSite, APP_VERSION, APP_NAME, secretsLoaded } from "./server/config.mjs";
 import { createStore } from "./server/store.mjs";
 import * as chidokuAuth from "./server/auth.mjs";
@@ -153,6 +156,34 @@ function sendBuffer(req, res, status, type, buf) {
   res.end(req.method === "HEAD" ? undefined : buf);
 }
 
+// Only the full edition ships these files. They stay outside web/ and
+// are read on demand *after* the same session check as the reading page.
+const decompress = promisify(gunzip);
+async function sendReadingPack(req, res, hash) {
+  if (req.method !== "GET" && req.method !== "HEAD") return sendJson(res, 405, { error: "Method not allowed" });
+  let bytes;
+  try {
+    bytes = await readFile(new URL("./server/reading-pack/" + hash + ".json.gz", import.meta.url));
+  } catch (error) {
+    if (error.code === "ENOENT") return sendJson(res, 404, { error: "阅读材料不存在或已更新" });
+    throw error;
+  }
+  const gzip = (req.headers["accept-encoding"] || "").split(",").some((s) => {
+    const match = /^gzip(?:\s*;\s*q=([01](?:\.\d+)?))?$/i.exec(s.trim());
+    return match && (match[1] === undefined || Number(match[1]) > 0);
+  });
+  const body = gzip ? bytes : await decompress(bytes);
+  res.writeHead(200, {
+    "Content-Type": "application/json;charset=utf-8",
+    "Content-Length": body.length,
+    "Cache-Control": "private, no-store",
+    "Cross-Origin-Resource-Policy": "same-origin",
+    Vary: "Accept-Encoding",
+    ...(gzip ? { "Content-Encoding": "gzip" } : {}),
+  });
+  res.end(req.method === "HEAD" ? undefined : body);
+}
+
 async function handleAuthApi(req, res, path) {
   if (path === "/api/auth/logout") {
     if (req.method !== "POST") return sendJson(res, 405, { error: "Method not allowed" });
@@ -282,6 +313,9 @@ async function route(req, res) {
     if (req.method !== "GET" && req.method !== "HEAD") return sendText(res, 405, "Method not allowed");
     return sendBuffer(req, res, 200, staticEntry[0], staticEntry[1]);
   }
+
+  const pack = /^\/api\/reading-pack\/([a-f0-9]{64})$/.exec(path);
+  if (pack) return sendReadingPack(req, res, pack[1]);
 
   if (path === "/api/settings/model") {
     if (req.method === "GET" || req.method === "HEAD") {

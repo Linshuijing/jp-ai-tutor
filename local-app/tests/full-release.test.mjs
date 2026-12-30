@@ -2,6 +2,12 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile, readdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
+import { createHash } from 'node:crypto'
+import { gunzipSync } from 'node:zlib'
+import { registerArchive, archive } from '../src/edition/jlpt.mjs'
+import { library, questionPages } from '../src/edition/lookup.mjs'
+import { createLineReader } from '../src/edition/reading-pack.mjs'
+import { editionUnit, readingUnits } from '../shared/jlpt-corpus.mjs'
 
 const root = resolve('.qw-pages/chidoku-full')
 
@@ -20,7 +26,81 @@ test('全量发布包包含 N1/N2 真题清单与完整阅读题规模', async (
 
   const assets = files.filter((file) => /^web\/assets\/.*\.js$/.test(file))
   const bundle = (await Promise.all(assets.map((file) => readFile(resolve(root, file), 'utf8')))).join('\n')
-  assert.match(bundle, /jlpt-n1-2010-07-reading-01/)
-  assert.match(bundle, /jlpt-n2-2026-07-reading-12/)
-  assert.match(bundle, /jlpt-n1-2020-12-reading-11-questions/)
+  assert.ok(Buffer.byteLength(bundle) < 650000, '全量语料不应编入启动脚本')
+  assert.doesNotMatch(bundle, /jlpt-n[12]-\d{4}-\d{2}-reading-\d{2}/)
+  const { resources } = manifest
+  assert.equal(manifest.exams, 64)
+  assert.equal(Object.keys(resources.lines).length, 65)
+  const hashes = [resources.archive, ...Object.values(resources.lines)]
+  assert.deepEqual(files.filter((f) => f.endsWith('.gz')).sort(),
+    hashes.map((hash) => 'server/reading-pack/' + hash + '.json.gz').sort())
+  for (const hash of hashes) assert.ok(bundle.includes(hash))
+})
+
+async function load(hash) {
+  const compressed = await readFile(resolve(root, 'server/reading-pack/' + hash + '.json.gz'))
+  assert.ok(compressed.length < 1000000)
+  const bytes = gunzipSync(compressed)
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), hash)
+  return JSON.parse(bytes)
+}
+
+test('全量发布逐行核验正文、表格、题干、选项和原创句解，原文身份与本机一致', async () => {
+  const { resources } = JSON.parse(await readFile('.qw-pages/full-release-manifest.json', 'utf8'))
+  const corpus = await load(resources.archive)
+  const source = async (name) => JSON.parse(await readFile('data/' + name + '.json', 'utf8')).articles
+  const originals = readingUnits(await source('n2-reading'), await source('jlpt-reading'))
+  assert.deepEqual(corpus.units, originals.map(editionUnit))
+  registerArchive(corpus)
+  assert.equal(archive.size, 1440)
+  const visited = new Set()
+  const readLine = createLineReader(resources.lines, (hash) => {
+    visited.add(hash)
+    return load(hash)
+  })
+  let count = 0
+  for (const page of [...archive.values(), ...library.filter((a) => !a.rows), ...questionPages.filter((a) => !a.parentId.startsWith('n2-'))]) {
+    for (const [p, text] of page.snapshot.paragraphs.entries()) {
+      const tokens = await readLine(page, p)
+      assert.equal(tokens.map((t) => t.quote).join(''), text)
+      if (page.jlpt) count++
+    }
+  }
+  assert.equal(count, 13084)
+  assert.equal(visited.size, 65)
+})
+
+test('同场并发请求合并，失败可重试，过期版本与错位分词不能套用到当前原文', async () => {
+  const { resources } = JSON.parse(await readFile('.qw-pages/full-release-manifest.json', 'utf8'))
+  registerArchive(await load(resources.archive))
+  const page = archive.get('jlpt-n1-2010-07-reading-01')
+  const q = archive.get(page.snapshot.articleId + '-questions')
+  const lines = await load(resources.lines[page.exam])
+  let calls = 0
+  const readLine = createLineReader(resources.lines, async () => {
+    if (++calls === 1) throw Error('离线')
+    return lines
+  })
+  await assert.rejects(readLine(page, 0), /离线/)
+  await Promise.all([readLine(page, 0), readLine(q, 1)])
+  assert.equal(calls, 2)
+  for (const changed of [{ articleVersion: 'old' }, { paragraphs: ['错位'] }]) {
+    const stale = { ...page, snapshot: { ...page.snapshot, ...changed } }
+    await assert.rejects(readLine(stale, 0), /不一致/)
+  }
+  assert.ok((await readLine(page, 0)).length)
+})
+
+test('保留最近三份分词，重读的场次不会先被淘汰', async () => {
+  const { resources } = JSON.parse(await readFile('.qw-pages/full-release-manifest.json', 'utf8'))
+  registerArchive(await load(resources.archive))
+  const calls = []
+  const readLine = createLineReader(resources.lines, (hash) => {
+    calls.push(hash)
+    return load(hash)
+  })
+  const pages = ['2010-07', '2010-12', '2011-07', '2011-12'].map((date) =>
+    archive.get('jlpt-n1-' + date + '-reading-01'))
+  for (const n of [0, 1, 2, 0, 3, 0, 1]) await readLine(pages[n], 0)
+  assert.deepEqual(calls, [0, 1, 2, 3, 1].map((n) => resources.lines[pages[n].exam]))
 })

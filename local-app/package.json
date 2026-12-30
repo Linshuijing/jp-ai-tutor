@@ -18,6 +18,7 @@
     "test:insights-browser": "node scripts/check-insights.mjs && node scripts/check-comparisons.mjs",
     "audit:archive-terms": "node scripts/check-archive-terms.mjs",
     "test:reading-browser": "node scripts/check-reading-terms.mjs",
+    "test:full-browser": "node scripts/check-qw-browser.mjs --full",
     "test:edition": "node --test tests/insights.test.mjs tests/graph-examples.test.mjs tests/reading-terms.test.mjs tests/edition-jlpt.test.mjs tests/edition.test.mjs tests/edition-backup.test.mjs tests/edition-v2.test.mjs tests/exam-marks.test.mjs tests/reading-guide.test.mjs tests/edition-library.test.mjs tests/edition-notebook.test.mjs",
     "build": "npm run build:personal && npm run build:legacy",
     "build:personal": "node scripts/build-personal.mjs",

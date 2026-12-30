@@ -1,4 +1,4 @@
-import { anchorKey, book, confirm, ref, usage } from './lookup.mjs'
+import { anchorKey, book, confirm, selectionAnchor, usage } from './lookup.mjs'
 import { nearby, wordClasses, normalize } from './catalog.mjs'
 import { validateAnchor } from '../../prototypes/r2/contracts/validate.mjs'
 import { isDeepStrictEqual as same } from './equal.mjs'
@@ -110,10 +110,9 @@ export function groupNotes(notes) {
   return [...groups.values()]
 }
 export function fromSelection(r) {
-  const a = ref({ ...r, expanded: r.expanded ?? r.raw })
+  const a = selectionAnchor(r)
   const article = book(a.articleId),
     { p, start, end } = a.raw[0]
-  validateAnchor(a, article.snapshot)
   if (r.target) {
     const id = r.target.usageId,
       u = usage(id),

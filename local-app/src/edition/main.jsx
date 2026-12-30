@@ -1,4 +1,5 @@
 import { personalEdition, exampleLabel } from './example-pages.mjs'
+import { fullEdition, loadFullArchive } from './reading-pack.mjs'
 import { SentenceGuide } from './ReadingInsights.jsx'
 import { Collect, Notebook } from './Notebook.jsx'
 import { readingNote, listNotes } from './notebook.mjs'
@@ -20,6 +21,7 @@ import {
   family,
   example,
   inspect,
+  selectionAnchor,
   hints,
   confirm,
   context,
@@ -274,13 +276,28 @@ function Detail({ focus, ctx, line, preview }) {
   if (!focus.target) {
     const gloss = focus.gloss
     const a = { ...focus, expanded: focus.expanded ?? focus.raw }
+    const raw = focus.raw[0]
+    const token = !gloss && !focus.candidates.length && line.tokens.find((t) =>
+      t.start <= raw.start && t.end >= raw.end && t.pos !== '記号' && t.kana)
 
     return (
       <>
         <small>
-          {gloss ? '原文用法 · 仅供本句参考' : focus.candidates.length ? '需要更多语境' : '暂无对应标注'}
+          {gloss ? '原文用法 · 仅供本句参考' : focus.candidates.length ? '需要更多语境'
+            : token ? '自动分词 · 词义待核' : '暂无对应标注'}
         </small>
-        <h2 lang="ja">{gloss?.lemma || focus.raw[0].quote}</h2>
+        <h2 lang="ja" className={token ? 'tokenHeading' : undefined}>{gloss?.lemma || focus.raw[0].quote}</h2>
+        {token && (
+          <div className="tokenHint">
+            <b lang="ja">{token.quote === raw.quote ? token.kana : token.quote + '（' + token.kana + '）'}</b>
+            <p>{[token.pos, token.form, token.base !== token.quote && '原形 ' + token.base].filter(Boolean).join(' · ')}</p>
+            {token.quote !== raw.quote && (
+              <button onClick={() => pick({
+                ...readingSelection(article, p, token.start, token.end), examples: focus.examples,
+              })}>选中完整词「{token.quote}」</button>
+            )}
+          </div>
+        )}
         {gloss && (
           <>
             <b>
@@ -307,10 +324,10 @@ function Detail({ focus, ctx, line, preview }) {
               )}
           </div>
         ))}
-        {!gloss && !focus.candidates.length && (
+        {!gloss && !token && !focus.candidates.length && (
           <p>
             {article.labels || article.jlpt
-              ? '可在下方核对词典候选，也可以直接保存选区。'
+              ? '可在知识库查找相同写法，也可以直接保存选区。'
               : '未找到可确认的用法。试试选中带下划线的词，或先把原句存下来。'}
           </p>
         )}
@@ -602,7 +619,7 @@ function Reader({ ctx, article, focus, choose }) {
                     {parent.warning && <p role="note">{parent.warning}</p>}
                     {parent.jlpt && <div className="paperActions">
                       <button className="primary" onClick={() => ctx.practice(parent)}>本篇作答</button>
-                      <a href={'/?view=read&passage=' + parent.snapshot.articleId}>限时训练 ↗</a>
+                      {!fullEdition && <a href={'/?view=read&passage=' + parent.snapshot.articleId}>限时训练 ↗</a>}
                     </div>}
                     {!parent.jlpt && !!article.questions?.length && <button onClick={() => ctx.move(4)}>去练习目录</button>}
                   </div>
@@ -610,7 +627,9 @@ function Reader({ ctx, article, focus, choose }) {
                 <div className="pages" style={{ '--size': size + 'px' }}>
                   {!article.labels && mode !== '原文' && (
                     <div className="tip">
-                      {parent.jlpt ? '划选查词与收藏。限时训练使用独立的错题记录。' : '点击或划选查词 · '+points.length+' 处关联表达 · 段末可逐词读解'}
+                      {parent.jlpt
+                        ? fullEdition ? '划选词句查词或收藏。点「本篇作答」可标记疑难词句，交卷后复盘。' : '划选查词与收藏。限时训练使用独立的错题记录。'
+                        : '点击或划选查词 · '+points.length+' 处关联表达 · 段末可逐词读解'}
                     </div>
                   )}
                   <PassageRows lines={article.snapshot.paragraphs} layout={article.layout}>{(t, p) => (
@@ -705,11 +724,17 @@ function Reader({ ctx, article, focus, choose }) {
                 {focus.examples && (
                   <button className="returnExamples" onClick={() => ctx.learn({
                     id: focus.examples.id, query: focus.examples.query, examples: focus.examples,
-                    source: focus.examples.source, returnTo: focus.examples.source,
+                    source: focus.examples.source, returnTo: focus.examples.returnTo ?? focus.examples.source,
                   })}>← 返回「{focus.examples.query}」{exampleLabel}用例</button>
                 )}
                 {focus.syntaxParent && <button className="backSyntax" onClick={()=>ctx.pick(focus.syntaxParent)}>← 返回句子结构</button>}
                 <Layers article={detailBook} {...{ focus, ctx }} />
+                {lookup.line.retry && (
+                  <div className="lineRetry" role="status">
+                    <small>句子结构未能载入，可继续查词和收藏。{fullEdition && '若重试仍失败，保存编辑后刷新页面检查登录和版本。'}</small>
+                    <button onClick={lookup.line.retry}>重试句解</button>
+                  </div>
+                )}
                 {!(unannotated && full) &&
                   <Detail preview={preview} line={lookup.line} key={'detail-' + JSON.stringify([focus.articleId, focus.raw])} {...{ focus, ctx }} />}
                 <ReadingLinks key={'links-' + JSON.stringify([focus.articleId, focus.raw])}
@@ -1268,8 +1293,10 @@ function App() {
       setCurrent(id)
     },
     learn: (id) => {
+      const lookup = typeof id === 'string' ? { query: usage(id)?.lemma ?? id } : id
+      const target = lookup?.returnTo ? { ...lookup, returnTo: selectionAnchor(lookup.returnTo) } : lookup
       move(1)
-      setCurrent(typeof id === 'string' ? { query: usage(id)?.lemma ?? id } : id)
+      setCurrent(target)
     },
   }
   return (
@@ -1364,7 +1391,6 @@ function App() {
         )}
         {directory && <ExamDirectory current={book(article.parentId) ?? article} close={()=>showDirectory(false)}
           read={a=>{ showDirectory(false); move(0); choose(a) }} practice={practice} />}
-        {archiveError && <p role="alert">本机真题读取失败，请检查服务后刷新。已有笔记和答卷不会被清空。</p>}
         <footer>知読 · v1.3{personalEdition ? " 个人版" : ""}　/　记录仅保存在此浏览器，与原账户分开。清理网站数据会移除记录。</footer>
       </main>
       {notice && <div className="editionNotice" role="status">{notice}</div>}
@@ -1373,17 +1399,36 @@ function App() {
 }
 const root = import.meta.hot?.data.root ?? createRoot(document.getElementById('root'))
 if (import.meta.hot) import.meta.hot.data.root = root
-let archiveError = false
 async function mount() {
-  // Hydrate before validating existing notebook anchors. The separate personal build
-  // contains no sample materials and must never fetch the local exam archive.
-  if (library.some(a=>a.rows) && ['localhost','127.0.0.1'].includes(location.hostname)) {
+  // The static preview on 4194 has no API. Its original articles work offline.
+  const local = library.some((a) => a.rows) && ['localhost', '127.0.0.1'].includes(location.hostname) &&
+    location.port !== '4194'
+  // Validate saved anchors only after their reference texts are available.
+  // The standalone personal edition never contacts either archive endpoint.
+  if (fullEdition || local) {
+    root.render(<main className="archiveLoad" role="status">正在载入 N1 / N2 真题目录和原文…</main>)
     try {
-      const r = await fetch('/api/edition-jlpt', {signal:AbortSignal.timeout(10000)})
-      if (!r.ok) throw Error()
-      registerArchive(await r.json())
+      let payload
+      if (fullEdition) payload = await loadFullArchive()
+      else {
+        const response = await fetch('/api/edition-jlpt', { signal: AbortSignal.timeout(10000) })
+        if (!response.ok) throw Error()
+        payload = await response.json()
+      }
+      if (!payload.audit) throw Error()
+      registerArchive(payload)
       document.title = '知読 · v1.3 · 日语精读'
-    } catch { archiveError = true }
+    } catch (error) {
+      root.render(
+        <main className="archiveLoad">
+          <h1 role="alert">{error.message === '登录已过期' ? '登录已过期' : '真题目录未能载入'}</h1>
+          <p>为避免原文错位，已暂停读取笔记和答卷。本机记录仍保留。</p>
+          <button className="primary" onClick={mount}>重试加载</button>
+          {fullEdition && <button onClick={() => location.reload()}>刷新并检查登录</button>}
+        </main>,
+      )
+      return
+    }
   }
   root.render(<App />)
 }

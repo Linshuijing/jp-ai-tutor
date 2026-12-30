@@ -2,8 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { editionUnit, readingUnits, auditSummary } from '../shared/jlpt-corpus.mjs'
-import { registerArchive, passages, selectPassages } from '../src/edition/jlpt.mjs'
-import { book, library } from '../src/edition/lookup.mjs'
+import { registerArchive, passages, selectPassages, archive } from '../src/edition/jlpt.mjs'
+import { literalConcordance, filterExamples } from '../src/edition/reading-terms.mjs'
+import { book, library, confirm, selectionAnchor } from '../src/edition/lookup.mjs'
 import { fields, markAnchor, markFor } from '../src/edition/exam-marks.mjs'
 import { evaluate, paperFor, practiceStats } from '../src/edition/practice.mjs'
 import { exportPractice, previewPractice } from '../src/edition/practice-backup.mjs'
@@ -111,4 +112,76 @@ test('真题表格、题干、选项的答卷与收藏随备份恢复，练习�
   assert.equal(listNotes(restored).length, 3)
   assert.deepEqual(restored.rows, [])
   assert.deepEqual(restored.favorites, [])
+})
+
+test('选卷覆盖全部场次，题号不误搜年份或题文数字，正文、题干和选项可检索', () => {
+  assert.equal(selectPassages().length, 720)
+  for (const level of ['N1', 'N2']) {
+    const rows = selectPassages({ level })
+    assert.equal(rows.length, 360)
+    assert.equal(new Set(rows.map((a) => a.exam)).size, 32)
+  }
+  for (const query of ['55', ' 第 ５５ 题 ', 'Q55']) {
+    const actual = selectPassages({ query })
+    assert.ok(actual.length > 0)
+    assert.deepEqual(actual, passages.filter((a) => a.questions.some((q) => q.number === 55)))
+  }
+  assert.equal(selectPassages({ query: '1' }).length, 0)
+  const first = book('jlpt-n1-2010-07-reading-01')
+  for (const query of [first.snapshot.paragraphs[0], first.questions[0].stem, ...first.questions[0].options]) {
+    assert.ok(selectPassages({ query, year: '2010' }).includes(first))
+    assert.equal(selectPassages({ query, level: 'N2' }).includes(first), false)
+  }
+})
+
+test('未收词只按原文字面查找，题页与正文均可定位，不猜词义或跨单元格匹配', () => {
+  const term = 'コミュニケーション'
+  const hits = literalConcordance(term, archive)
+  for (const section of ['正文', '题干', '选项']) {
+    const { rows } = filterExamples(hits, { section })
+    assert.ok(rows.length, section)
+    for (const { anchor } of rows) {
+      const page = book(anchor.articleId)
+      const { p, start, end } = anchor.raw[0]
+      assert.equal(anchor.articleVersion, page.snapshot.articleVersion)
+      assert.equal(page.snapshot.paragraphs[p].slice(start, end), term)
+      assert.equal(anchor.target, undefined)
+    }
+  }
+  assert.deepEqual(literalConcordance(term + '.*', archive), [])
+  for (const query of ['に', '', 'a', '先。生', '先\t生', '漢'.repeat(65)]) assert.equal(literalConcordance(query, archive), null)
+})
+
+test('缺少义项的临时划词可以回到原选区，存量坏坐标与过期版本仍被拒绝', () => {
+  const page = book('jlpt-n1-2010-07-reading-01')
+  const text = 'コミュニケーション'
+  const start = page.snapshot.paragraphs[0].indexOf(text)
+  assert.ok(start >= 0)
+  const focus = readingSelection(page, 0, start, start + text.length)
+  assert.equal(focus.expanded, undefined)
+  assert.throws(() => confirm(focus))
+  const anchor = selectionAnchor(focus)
+  assert.deepEqual(anchor.expanded, focus.raw)
+  assert.deepEqual(confirm(anchor).raw, focus.raw)
+  assert.deepEqual(readingNote(focus).sources[0], anchor)
+  assert.throws(() => selectionAnchor({ ...focus, articleVersion: 'old' }))
+  assert.throws(() => selectionAnchor({ ...focus, expanded: [] }))
+  assert.throws(() => selectionAnchor({ ...focus, raw: [{ ...focus.raw[0], start: start + 1 }] }))
+})
+
+test('场次、题数或同场题号冲突时，拒绝用部分载入结果覆盖已注册的正文和题页', () => {
+  const id = payload.units[0].id
+  const before = [book(id), book(id + '-questions')]
+  for (const modify of [
+    (value) => value.audit.exams.total--,
+    (value) => value.audit.reading.totalQuestions--,
+    (value) => { value.units[1].questions[0].number = value.units[0].questions[0].number },
+  ]) {
+    const bad = structuredClone(payload)
+    modify(bad)
+    assert.throws(() => registerArchive(bad))
+    assert.equal(book(id), before[0])
+    assert.equal(book(id + '-questions'), before[1])
+    assert.equal(passages.length, 720)
+  }
 })

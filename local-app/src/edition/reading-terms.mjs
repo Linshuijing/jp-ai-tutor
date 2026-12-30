@@ -159,6 +159,22 @@ export function concordance(card, archive) {
           .join('|'),
         'gu',
       )
+  return scanArchive(archive, pattern, forms, pairs)
+}
+
+// Look up a spelling without creating a dictionary entry or assuming a sense.
+export function searchableQuote(value) {
+  return typeof value === 'string' && value.length <= 64 &&
+    /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(value) &&
+    !/^[\p{Script=Hiragana}\p{Script=Katakana}]$|[\p{C}。！？!?]/u.test(value)
+}
+
+export function literalConcordance(value, archive) {
+  if (!searchableQuote(value)) return null
+  return scanArchive(archive, new RegExp(escape(value), 'gu'), new Map(), false)
+}
+
+function scanArchive(archive, pattern, forms, pairs) {
   const hits = []
   for (const page of archive.values()) {
     if (!page.jlpt && !page.personal) continue

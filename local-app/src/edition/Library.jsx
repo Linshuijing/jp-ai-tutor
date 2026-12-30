@@ -15,8 +15,10 @@ import {
   groupHeads,
   heading,
 } from './catalog.mjs'
-import { readingTerms, sourceOf, formGuide } from './reading-terms.mjs'
-import { examples as archive } from './example-pages.mjs'
+import { readingTerms, sourceOf, formGuide, searchableQuote } from './reading-terms.mjs'
+import { examples as archive, personalEdition } from './example-pages.mjs'
+import { passages } from './jlpt.mjs'
+import { fullEdition } from './reading-pack.mjs'
 import { Cue, useLine } from './ReadingInsights.jsx'
 import { contextCue, rankedGroups, rankedSenses } from './context-cues.mjs'
 import { PaperExamples } from './PaperExamples.jsx'
@@ -402,6 +404,17 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
   }, [initial, active?.id])
   const missingLink =
     linked && (!import.meta.env.DEV || index !== core || failed) && !index.some((x) => x.card.id === id)
+  const literal = term.trim()
+  const canLookUp = !active && archive.size > 0 && q === term && searchableQuote(literal) &&
+    !kind && !level && !pos && !family && !audit && !selected.length &&
+    (!localLibrary || index !== core || failed)
+  // A jump from the reader is already an explicit lookup. For manual input,
+  // wait for a click so the entire corpus isn't searched on every keystroke.
+  const fromReader = initial?.returnTo && initial.query?.trim() === literal
+  const savedExamples = initial?.examples?.query === literal ? initial.examples : null
+  useEffect(() => {
+    if (canLookUp && (fromReader || savedExamples)) showPanel()
+  }, [canLookUp, fromReader, savedExamples])
   const solo = active && groups.length === 1 && (neighborhood(index)(active).length > 0 || (archive.size > 0 && active.kind !== '活用'))
   const positions = filters
   function reset(value = '') {
@@ -434,7 +447,14 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
   return (
     <div className="lexicon">
       <h1>知识库</h1>
-      <p className="sourceLegend" aria-label="知识库来源说明">来源层级依次为本地词典、篇内标注和文章原句。关联图只显示带来源证据的关系。</p>
+      <p className="sourceLegend" aria-label="知识库来源说明">
+        {fullEdition
+          ? '词条来自原创精读标注，可在 N1、N2 共 ' + passages.length + ' 篇真题中查找用例。'
+          : personalEdition
+            ? '词条和用例来自本版原创精读材料。'
+            : index === core ? '词条来自篇内标注和文章原句。' : '词条来自本地词典、篇内标注和文章原句。'}
+        关联图只显示带来源证据的关系。
+      </p>
       {index === core && import.meta.env.DEV && !failed && localLibrary && <small>正在载入词典…</small>}
       {failed && (
         <p>
@@ -723,7 +743,16 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
           {solo && <WordMap key={'map:' + active.id} card={active} initial={initial?.id===active.id?initial:null} {...{index,select,Sentence,ctx}} />}
         </div>
       ) : (
-        <p>没有匹配项。试试原形，或重置筛选后再查。</p>
+        <div className="card literalResults" id="detail">
+          {initial?.returnTo && <button onClick={() => ctx.jump(initial.returnTo)}>← 回到原句</button>}
+          {canLookUp ? (
+            <>
+              <p>没有匹配的词条。可以查找含「<span lang="ja">{literal}</span>」的原句。</p>
+              <PaperExamples key={literal} {...{ ctx, literal, Sentence }} origin={initial}
+                initial={savedExamples} startOpen={fromReader} />
+            </>
+          ) : <p>没有匹配项。试试原形，或重置筛选后再查。</p>}
+        </div>
       )}
     </div>
   )

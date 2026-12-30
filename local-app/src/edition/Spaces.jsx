@@ -2,7 +2,8 @@ import React, { useState, useLayoutEffect, useRef } from 'react'
 import license from './OFL.txt?raw'
 import { createPortal } from 'react-dom'
 import { library, book } from './lookup.mjs'
-import { passages } from './jlpt.mjs'
+import { passages, audit } from './jlpt.mjs'
+import { fullEdition } from './reading-pack.mjs'
 
 const spaces = {
   study: ['书房', '页边批注'],
@@ -118,7 +119,7 @@ export function ThemeSettings({ space, changeSpace, motion }) {
           <input type="checkbox" checked={!motion.still} disabled={motion.reduce} onChange={motion.toggle} />
           {motion.reduce ? '系统已启用减少动效' : '界面动效'}
         </label>
-        {!!passages.length && <div className="examRoutes">
+        {!!passages.length && !fullEdition && <div className="examRoutes">
           <h3>其他学习入口</h3>
           <a href="/?view=jlpt">限时训练与错题本</a>
           <a href="/?view=203">考研日语 203</a>
@@ -203,7 +204,16 @@ export function Home({ ctx, article, open }) {
         <div className="print" aria-hidden />
       </section>
       <section className="shelfList">
-        <div className="directoryTitle"><h2>阅读目录</h2>{ctx.directory && <button onClick={ctx.directory}>N1 / N2 真题选卷</button>}</div>
+        {ctx.directory && audit && (
+          <div className="directoryTitle archiveEntry">
+            <div>
+              <h2>真题阅读</h2>
+              <small>{audit.exams.total} 场 · {passages.length} 篇 · {audit.reading.totalQuestions.toLocaleString('zh-CN')} 题</small>
+            </div>
+            <button onClick={ctx.directory} aria-haspopup="dialog">N1 / N2 真题选卷</button>
+          </div>
+        )}
+        <h2>{ctx.directory ? (history.length ? '最近阅读与精选' : '精选阅读') : '阅读目录'}</h2>
         {rows.slice(0, 5).map((x, i) => (
           <button key={x.snapshot.articleId} onClick={() => open(x)}>
             <i>{String(i + 1).padStart(2, '0')}</i>

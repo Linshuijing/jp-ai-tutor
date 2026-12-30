@@ -145,6 +145,12 @@ export const ref = (a) => ({
   raw: a.raw,
   expanded: a.expanded,
 })
+// A live selection without an accepted expansion still has an exact location.
+// Only project live selections here. Stored anchors still require both ranges.
+export function selectionAnchor(selection) {
+  const anchor = ref({ ...selection, expanded: selection.expanded ?? selection.raw })
+  return validateAnchor(anchor, book(anchor.articleId).snapshot)
+}
 export const newResolver = () => createPipeline({ analyze, bindUsage })
 const resolve = newResolver()
 export function inspect(article, p, start, end) {

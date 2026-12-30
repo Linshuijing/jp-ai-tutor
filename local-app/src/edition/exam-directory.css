@@ -41,6 +41,17 @@ dialog.examDirectory[open] {
 .examDirectory .directoryTitle {
   margin: 0;
 }
+.examDirectory .directoryTitle h2 {
+  margin-right: auto;
+}
+.examDirectory .directoryTitle .currentExam,
+.examDirectory .directoryStatus button {
+  border: 0;
+  color: var(--pine);
+  font-size: 14px;
+  padding-inline: 6px;
+}
+.examDirectory .directoryStatus button:disabled { visibility: hidden; }
 .examDirectory :is(input, button, select) {
   background: var(--paper);
   color: var(--ink);
@@ -58,7 +69,7 @@ dialog.examDirectory[open] {
 }
 .directoryFields {
   display: grid;
-  grid-template-columns: 0.7fr 1fr 1fr 1.15fr 1.3fr;
+  grid-template-columns: 0.7fr 1fr 1.35fr 1.05fr 1.4fr;
   gap: 9px;
 }
 .directoryFields label,
@@ -94,6 +105,10 @@ dialog.examDirectory[open] {
   margin: 0;
   padding: 0;
 }
+.directoryRows section {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 920px;
+}
 .directoryRows h3 {
   font: 600 15px/2.4 sans-serif;
   color: var(--pine);
@@ -121,13 +136,22 @@ dialog.examDirectory[open] {
 .directoryRow b {
   font: 600 17px/1.6 var(--serif);
 }
-html[data-theme='fuji'] .examDirectory {
-  --paper: #fffefa;
-  --ink: #183432;
-  --pine: #15584e;
-  --sub: #46645e;
-  --border: #bdcfca;
-  --jade: #e3f2ec;
+html[data-theme='fuji'] body dialog.examDirectory {
+  color-scheme: dark;
+  background: var(--paper);
+  --jade: #273f54;
+  --border: #597387;
+}
+html[data-theme='fuji'] body .examDirectory .directoryRow button:first-child:not(:hover, [aria-current]) {
+  background: transparent;
+}
+html[data-theme='fuji'] body .examDirectory .directoryRow button[aria-current] small {
+  color: inherit;
+}
+html[data-theme='fuji'] body main .shelfList .archiveEntry button {
+  background: #263f53;
+  color: #ffbfae;
+  border-color: #597387;
 }
 .jlptOriginalLine {
   text-decoration: underline;
@@ -175,21 +199,36 @@ html[data-theme='fuji'] body .hero .paperActions button.primary {
 html[data-theme='fuji'] body .hero .paperActions a {
   color: #fff;
 }
-@media (max-width: 660px) {
+@media (max-width: 760px) {
   .directoryFields {
-    grid-template-columns: 1fr 1fr 1fr;
+    /* Give the four-digit year more room than the grade, even at 320px. */
+    grid-template-columns: 1fr 0.5fr 0.6fr 1.95fr;
     gap: 6px;
   }
-  .directoryFields label:last-child {
-    grid-column: span 2;
-  }
+  .directoryFields label:nth-child(2),
+  .directoryFields label:nth-child(4),
+  .directoryFields label:last-child { grid-column: span 2; }
   dialog.examDirectory[open] {
+    width: calc(100vw - 20px);
+    max-width: 100%;
     gap: 6px;
-    padding: 14px;
+    padding: clamp(12px, 3.6vw, 18px);
   }
   .directoryTitle {
     gap: 8px;
   }
+  .examDirectory .directoryTitle h2 {
+    font-size: 21px;
+  }
+  .examDirectory .directoryTitle button {
+    padding-inline: 7px;
+  }
+  .examDirectory .directoryFields :is(select, input) {
+    padding-inline: 4px;
+  }
+  .examDirectory .directoryStatus button:disabled { display: none; }
+  .examDirectory .directoryStatus { min-height: 44px; }
+  .examDirectory .directoryTitle .currentExam { font-size: 13px; padding-inline: 0; }
   .directoryRow {
     gap: 5px;
   }
@@ -200,6 +239,7 @@ html[data-theme='fuji'] body .hero .paperActions a {
 
 .examDirectory .directoryRow button:first-child {
   display: grid;
+  justify-content: start;
   justify-items: start;
   gap: 0;
   line-height: 1.5;
@@ -212,6 +252,51 @@ html body main .shelfList .directoryTitle button {
   width: auto;
   padding-inline: 12px;
   border: 1px solid var(--border);
+}
+.shelfList .archiveEntry {
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.spaceHome .archiveEntry h2 {
+  margin: 0 0 4px;
+}
+.archiveEntry small {
+  display: block;
+  color: var(--sub);
+  font-variant-numeric: tabular-nums;
+}
+html body main .shelfList .archiveEntry button {
+  border-radius: 6px;
+  background: var(--jade);
+  color: var(--pine);
+  font-weight: 600;
+}
+html body main .shelfList .archiveEntry button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.archiveLoad {
+  width: min(32rem, 90vw);
+  margin: 18vh auto;
+  padding: 24px;
+  color: var(--ink);
+  background: var(--paper);
+  border-top: 3px solid var(--pine);
+}
+.archiveLoad h1 {
+  font-size: 24px;
+}
+.archiveLoad button,
+.lineRetry button {
+  min-height: 44px;
+  margin: 6px 8px 0 0;
+}
+.lineRetry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
 }
 
 .paperActions,

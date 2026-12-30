@@ -68,15 +68,23 @@ async function start(t) {
 
 test('全量发布运行时保留鉴权并能读取完整前端包', async (t) => {
   const { origin, token } = await start(t)
+  const manifest = JSON.parse(await readFile('.qw-pages/full-release-manifest.json', 'utf8'))
+  const { archive, lines } = manifest.resources
+  const path = (hash) => origin + '/api/reading-pack/' + hash
   const health = await (await fetch(origin + '/api/health')).json()
   assert.equal(health.ok, true)
   assert.equal(health.version, '1.3')
   assert.match(health.buildId, /^[a-f0-9]{20}$/)
+  assert.equal(health.buildId, manifest.buildId)
 
   const locked = await fetch(origin + '/', { redirect: 'manual' })
   assert.equal(locked.status, 302)
   assert.equal(locked.headers.get('location'), '/setup')
   assert.equal((await fetch(origin + '/api/articles')).status, 401)
+  for (const hash of [archive, lines['N2-2026-07']]) {
+    assert.equal((await fetch(path(hash))).status, 401)
+    assert.equal((await fetch(path(hash), { method: 'HEAD' })).status, 401)
+  }
 
   const setup = await fetch(origin + '/api/auth/setup', {
     method: 'POST',
@@ -94,7 +102,35 @@ test('全量发布运行时保留鉴权并能读取完整前端包', async (t) =
   const script = html.match(/src="(\/assets\/reading-[\w-]+\.js)"/)?.[1]
   assert.ok(script)
   const code = await (await fetch(origin + script, { headers: { Cookie: cookie } })).text()
-  assert.match(code, /jlpt-n1-2010-07-reading-01/)
-  assert.match(code, /jlpt-n2-2026-07-reading-12/)
+  assert.ok(code.includes(archive))
+  assert.ok(code.includes(lines['N2-2026-07']))
+  const headers = { Cookie: cookie, 'Accept-Encoding': 'gzip' }
+  const data = await fetch(path(archive), { headers })
+  assert.equal(data.status, 200)
+  assert.equal(data.headers.get('content-encoding'), 'gzip')
+  assert.match(data.headers.get('cache-control'), /private, no-store/)
+  assert.equal(data.headers.get('vary'), 'Accept-Encoding')
+  const bytes = Buffer.from(await data.arrayBuffer())
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), archive)
+  const { units } = JSON.parse(bytes)
+  assert.equal(units.length, 720)
+  assert.equal(units.reduce((n, unit) => n + unit.questions.length, 0), 1435)
+  const hash = lines['N2-2026-07']
+  const plain = await fetch(path(hash), { headers: { Cookie: cookie, 'Accept-Encoding': 'gzip;q=0, identity' } })
+  assert.equal(plain.headers.get('content-encoding'), null)
+  const entry = await plain.json()
+  const id = 'jlpt-n2-2026-07-reading-12'
+  assert.equal(entry[id].articleVersion, units.find((a) => a.id === id).version)
+  assert.equal(entry[id + '-questions'].articleVersion, entry[id].articleVersion + '-q1')
+  assert.ok(Object.keys(entry).every((id) => id.startsWith('jlpt-n2-2026-07-')))
+  const head = await fetch(path(hash), { method: 'HEAD', headers })
+  assert.equal(head.status, 200)
+  assert.equal(head.headers.get('content-encoding'), 'gzip')
+  assert.equal(await head.text(), '')
+  assert.equal((await fetch(path(hash), { method: 'POST', headers })).status, 405)
+  assert.equal((await fetch(path('0'.repeat(64)), { headers })).status, 404)
+  assert.equal((await fetch(origin + '/server/reading-pack/' + hash + '.json.gz', { headers })).status, 404)
   assert.equal((await fetch(origin + '/api/settings/model', { headers: { Cookie: cookie } })).status, 200)
+  assert.equal((await fetch(origin + '/api/auth/logout', { method: 'POST', headers: { Cookie: cookie, Origin: origin } })).status, 200)
+  assert.equal((await fetch(path(hash), { headers })).status, 401)
 })
