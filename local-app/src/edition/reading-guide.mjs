@@ -105,6 +105,11 @@ export function readingSelection(article, p, start, end) {
   // anchor or make the next selection jump to another paragraph.
   start = Math.max(0, Math.min(text.length, Number.isFinite(start) ? start : 0))
   end = Math.max(start, Math.min(text.length, Number.isFinite(end) ? end : start))
+  // A drag may start/end between the two UTF-16 halves of one glyph.
+  if (start < end) {
+    if (/[\uDC00-\uDFFF]/u.test(text[start])) start--
+    if (/[\uD800-\uDBFF]/u.test(text[end - 1])) end++
+  }
   const quote = text.slice(start, end)
   const full = start === 0 && end === text.length
   const boundary = start === 0 || /[。！？]/u.test(text[start - 1])

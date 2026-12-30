@@ -277,7 +277,7 @@ export function Collect({ ctx, item, focus }) {
   const [edit, show] = useState(false)
   const existing =
     ctx.notes.find((n) => n.id === item.id) ??
-    (!focus && !item.id.startsWith('card:sense:') && item.sources.length
+    (!focus && !/^(card:sense:|(?:card|span):teaching:)/.test(item.id) && item.sources.length
       ? ctx.notes.find(
           (n) =>
             /^(converted:|clip:)/.test(n.id) &&
@@ -338,6 +338,9 @@ function Note({ note, ctx, Sentence, edit }) {
   }, [note.category])
   const matches = useMemo(() => (note.category === '语法' ? grammarMatches(index, note) : []), [index, note])
   const link = note.link
+  const pattern = note.id.startsWith('card:teaching:') ? note.id.slice('card:teaching:'.length) : ''
+  const layer = note.id.startsWith('span:teaching:') ? 'word' : pattern.slice(3) || undefined
+  const indexed = !link && pattern && pattern === note.category + ':' + note.title
   const term = note.category === '语法' ? linkTerm(note.title) : note.title
   return (
     <section className="notePage card">
@@ -372,7 +375,8 @@ function Note({ note, ctx, Sentence, edit }) {
       {note.category !== '句子' && (
         <button
           onClick={() =>
-            ctx.learn({ id: link || undefined, query: link ? note.title : term, fromNote: note.id })
+            ctx.learn({ id: link || undefined, query: link || indexed ? note.title : term, fromNote: note.id,
+              teachingKey: indexed ? pattern : undefined })
           }
         >
           {link ? '查看关联词条' : '在知识库查找'} ↗
@@ -423,7 +427,7 @@ function Note({ note, ctx, Sentence, edit }) {
         <div key={anchorKey(a)}>
           <button
             className="source"
-            onClick={() => ctx.jump({ ...a, readingClip: !scheduled, cardId: link || undefined })}
+            onClick={() => ctx.jump({ ...a, readingClip: !scheduled, cardId: link || undefined, teaching: layer })}
           >
             <small>{sourceName(a)} ↗</small>
             <Sentence source={a} />

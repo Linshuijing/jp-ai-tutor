@@ -9,7 +9,8 @@ import { createHash } from 'node:crypto'
 import { readdir, readFile, writeFile, rename, mkdir, cp, mkdtemp, rm } from 'node:fs/promises'
 import { resolve, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { loadTokenizer, tokenizeLine } from './local-morphology.mjs'
+import { loadTokenizer, unitLines } from './local-morphology.mjs'
+import { newTeachingIndex, indexPage } from '../src/edition/teaching-index.mjs'
 import { readingUnits, editionUnit, auditSummary } from '../shared/jlpt-corpus.mjs'
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)))
@@ -57,20 +58,16 @@ try {
     lines: { originals: await pack(await originalLines(tokenizer)) },
   }
   // Process one session at a time. Its body and question pages share a download.
+  const teaching = newTeachingIndex()
   for (const [exam, units] of Object.entries(Object.groupBy(corpus.units, (unit) => unit.exam))) {
     const lines = {}
     for (const unit of units) {
-      lines[unit.id] = {
-        articleVersion: unit.version,
-        rows: unit.paragraphs.flatMap((s) => s.split('\n')).map((s) => tokenizeLine(tokenizer, s)),
-      }
-      lines[unit.id + '-questions'] = {
-        articleVersion: unit.version + '-q1',
-        rows: unit.questions.flatMap((q) => [q.stem, ...q.options]).map((s) => tokenizeLine(tokenizer, s)),
-      }
+      Object.assign(lines, unitLines(unit, tokenizer))
     }
+    for (const [id, part] of Object.entries(lines)) indexPage(teaching, id, part)
     resources.lines[exam] = await pack(lines)
   }
+  resources.teaching = await pack(teaching)
 
   const client = await browser({
     configFile: false,
@@ -86,7 +83,13 @@ try {
         { find: 'node:util', replacement: resolve('src/edition/equal.mjs') },
       ],
     },
-    build: { outDir: stage + '/web', rollupOptions: { input: resolve('reading.html') } },
+    build: {
+      outDir: stage + '/web',
+      rollupOptions: {
+        input: resolve('reading.html'),
+        output: { manualChunks: { react: ['react', 'react-dom/client'] } },
+      },
+    },
   })
   for (const chunk of client.output) {
     if (chunk.type === 'chunk' && Object.keys(chunk.modules).some((id) => localOnly.test(id)))
@@ -177,7 +180,7 @@ try {
   }
   await writeFile('.qw-pages/full-release-manifest.json', JSON.stringify(manifest, null, 2) + '\n')
   console.log('知読 v1.3 全量发布包已生成于', site)
-  console.log(JSON.stringify({ ...manifest, resources: Object.keys(resources.lines).length + 1 }))
+  console.log(JSON.stringify({ ...manifest, resources: Object.keys(resources.lines).length + 2 }))
 } finally {
   await rm(stage, { recursive: true, force: true, maxRetries: 5 })
 }

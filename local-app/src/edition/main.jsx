@@ -35,6 +35,8 @@ import { ReadSeal, Ascent, useMotion } from '../fuji/Journey'
 import './summit.css'
 import { Home, ThemeSettings, useSpace, Annotation, Shelf, recent, remember, bookmark } from './Spaces.jsx'
 import './spaces.css'
+import { Teaching } from './Teaching.jsx'
+import './teaching.css'
 document.documentElement.dataset.season = ['winter', 'spring', 'summer', 'fall'][
   Math.floor(((new Date().getMonth() + 1) % 12) / 3)
 ]
@@ -461,14 +463,17 @@ function Reader({ ctx, article, focus, choose }) {
   const detailBook = book(focus?.articleId) ?? article
   const lookup = useReadingTerms(detailBook, focus)
   const raw = focus?.raw[0]
-  const unannotated = detailBook.jlpt && raw && !focus.gloss && !focus.target && !focus.paragraphGuide
+  const unannotated = detailBook.jlpt && raw && !focus.gloss && !focus.target && (!focus.paragraphGuide || focus.teaching)
   const containing = (hit) => hit.start <= raw.start && hit.end >= raw.end
   const expression = unannotated && lookup.expressions.find((hit) => hit.markers && containing(hit))
   const full = unannotated && (lookup.words.find(containing) ?? lookup.expressions.find(containing))
-  const emphasis = expression || full
+  const lesson = lookup.match?.main
+  const emphasis = ((unannotated || focus?.teaching) && lesson) || expression || full
   const [syntax, preview] = useState(null)
   const displayed = syntax && syntax.focus === focus ? { ...focus, syntaxSpans: syntax.spans } : emphasis ? {
     ...focus,
+    ...(focus.teaching && lesson && { expanded: (lesson.markers || [lesson]).map((s) =>
+      ({ p: raw.p, start: s.start, end: s.end, quote: s.quote })) }),
     scope: [{ p: raw.p, start: emphasis.start, end: emphasis.end }],
     markers: emphasis.markers?.map((part) => ({ ...part, p: raw.p })),
   } : focus
@@ -724,10 +729,12 @@ function Reader({ ctx, article, focus, choose }) {
                 {focus.examples && (
                   <button className="returnExamples" onClick={() => ctx.learn({
                     id: focus.examples.id, query: focus.examples.query, examples: focus.examples,
+                    teachingKey: focus.examples.teachingKey, fromNote: focus.examples.fromNote,
                     source: focus.examples.source, returnTo: focus.examples.returnTo ?? focus.examples.source,
                   })}>← 返回「{focus.examples.query}」{exampleLabel}用例</button>
                 )}
                 {focus.syntaxParent && <button className="backSyntax" onClick={()=>ctx.pick(focus.syntaxParent)}>← 返回句子结构</button>}
+                {focus.unitParent && <button className="backUnits" onClick={()=>ctx.pick(focus.unitParent)}>← 返回逐词精读</button>}
                 <Layers article={detailBook} {...{ focus, ctx }} />
                 {lookup.line.retry && (
                   <div className="lineRetry" role="status">
@@ -735,11 +742,17 @@ function Reader({ ctx, article, focus, choose }) {
                     <button onClick={lookup.line.retry}>重试句解</button>
                   </div>
                 )}
-                {!(unannotated && full) &&
+                <Teaching key={'units-' + JSON.stringify([focus.articleId, focus.raw])}
+                  article={detailBook} {...{ focus, ctx, lookup }} />
+                {lesson && (focus.target || focus.gloss) ?
+                  <details className="unitAnalysis" key={JSON.stringify(focus.raw)}>
+                    <summary>{focus.target ? '查看本句用法、易混辨析与复习' : '查看篇内注解'}</summary>
+                    <Detail preview={preview} line={lookup.line} {...{ focus, ctx }} />
+                  </details> : !(unannotated && (full || lesson)) &&
                   <Detail preview={preview} line={lookup.line} key={'detail-' + JSON.stringify([focus.articleId, focus.raw])} {...{ focus, ctx }} />}
                 <ReadingLinks key={'links-' + JSON.stringify([focus.articleId, focus.raw])}
                   article={detailBook} {...{ focus, ctx, lookup }} />
-                {unannotated && full && (
+                {unannotated && (full || lesson) && (
                   <details className="rawNote">
                     <summary>只保存我划的「{raw.quote}」</summary>
                     <Collect ctx={ctx} item={readingNote(focus)} />
@@ -1256,7 +1269,8 @@ function App() {
       history.replaceState(null, '', location.pathname + location.search + '#' + a.articleId)
       chooseBook(book(a.articleId))
       const rememberSurface = book(a.articleId).jlpt && a.cardId && a.expanded?.length && !hit.target
-      setFocus(a.graphOrigin ? {...hit, graphOrigin:a.graphOrigin, markers:a.markers??hit.markers} : rememberSurface ? {
+      setFocus(a.teaching ? { ...hit, teaching: a.teaching, expanded: hit.target ? hit.expanded : a.expanded, examples: a.examples } :
+        a.graphOrigin ? {...hit, graphOrigin:a.graphOrigin, markers:a.markers??hit.markers} : rememberSurface ? {
         ...hit, expanded: a.expanded, examples: a.examples, markers: a.markers ?? hit.markers,
       } : a.examples ? { ...hit, examples: a.examples } : hit)
       requestAnimationFrame(() => {
@@ -1294,7 +1308,9 @@ function App() {
     },
     learn: (id) => {
       const lookup = typeof id === 'string' ? { query: usage(id)?.lemma ?? id } : id
-      const target = lookup?.returnTo ? { ...lookup, returnTo: selectionAnchor(lookup.returnTo) } : lookup
+      const target = lookup?.returnTo ? { ...lookup, returnTo: {
+        ...selectionAnchor(lookup.returnTo), teaching: lookup.returnTo.teaching,
+      } } : lookup
       move(1)
       setCurrent(target)
     },

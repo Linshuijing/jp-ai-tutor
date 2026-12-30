@@ -8,6 +8,7 @@ import { join } from 'node:path'
 import { once } from 'node:events'
 import net from 'node:net'
 import { checkFullReader } from './check-full-reader.mjs'
+import { checkTeaching } from './check-teaching.mjs'
 const full = process.argv.includes('--full')
 import assert from 'node:assert/strict'
 const probe = net.createServer().listen(0, '127.0.0.1')
@@ -51,7 +52,7 @@ try {
   page.on('pageerror', (e) => errors.push(e.message))
   page.on('request', (r) => {
     const { pathname } = new URL(r.url())
-    if (/^\/api\/(?:edition-jlpt|local-lexicon|edition-tokens|knowledge-preview)/.test(pathname)) errors.push(pathname)
+    if (/^\/api\/(?:edition-jlpt|local-lexicon|edition-tokens|edition-teaching|knowledge-preview)/.test(pathname)) errors.push(pathname)
   })
   await page.route('**/*', (route) =>
     new URL(route.request().url()).origin === origin ? route.continue() : route.abort(),
@@ -129,7 +130,10 @@ try {
   await page.goto(origin + '/reading.html#pack-bakery-questions')
   await page.locator('#para-pack-bakery-questions-0 .qNumber').click()
   await page.locator('.syntaxLine').getByText(/店主/).first().waitFor()
-  if (full) await checkFullReader(page, origin)
+  if (full) {
+    await checkFullReader(page, origin)
+    await checkTeaching(page, origin, 'full')
+  }
   else {
     await page.goto(origin + '/reading.html#library')
     await page.getByLabel('搜索知识库', { exact: true }).fill('図書室')

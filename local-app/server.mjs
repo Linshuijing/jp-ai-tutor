@@ -169,6 +169,7 @@ function editionData() {
 export function getEditionUnit(id) {
   return editionData().units.find(unit => unit.id === id);
 }
+export const getEditionUnits = () => editionData().units;
 async function getArticles() {
   return [...await get203Articles(), ...jlptUnits];
 }

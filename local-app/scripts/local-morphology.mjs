@@ -1,4 +1,6 @@
 import { fileURLToPath } from 'node:url'
+import { setImmediate } from 'node:timers/promises'
+import { indexPage, newTeachingIndex } from '../src/edition/teaching-index.mjs'
 
 // Only the local Vite server loads the morphology dictionary. Requests identify
 // an existing, versioned line. They never contain free text, notes or answers.
@@ -55,11 +57,37 @@ export function lineFor(unit, articleId, articleVersion, p) {
     return unit.questions.flatMap((q) => [q.stem, ...q.options])[p]
 }
 
-export function localMorphology(origin, getUnit) {
+export function unitLines(unit, tokenizer) {
+  const rows = (lines) => lines.map((s) => tokenizeLine(tokenizer, s))
+  return {
+    [unit.id]: {
+      articleVersion: unit.version,
+      rows: rows(unit.paragraphs.flatMap((s) => s.split('\n'))),
+    },
+    [unit.id + '-questions']: {
+      articleVersion: unit.version + '-q1',
+      rows: rows(unit.questions.flatMap((q) => [q.stem, ...q.options])),
+    },
+  }
+}
+
+async function localIndex(units) {
+  const tokenizer = await loadTokenizer()
+  const index = newTeachingIndex()
+  for (const unit of units) {
+    for (const [id, part] of Object.entries(unitLines(unit, tokenizer))) indexPage(index, id, part)
+    await setImmediate()
+  }
+  return JSON.stringify(index)
+}
+
+export function localMorphology(origin, getUnit, getUnits) {
   const host = new URL(origin).host
   const cache = new Map()
+  let index
   return async (req, res, next) => {
-    if (!req.url?.startsWith('/api/edition-tokens?')) return next()
+    const examples = req.url === '/api/edition-teaching' && getUnits
+    if (!examples && !req.url?.startsWith('/api/edition-tokens?')) return next()
     res.setHeader('Cache-Control', 'private, no-store')
     res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
     const fail = (status) => {
@@ -74,6 +102,12 @@ export function localMorphology(origin, getUnit) {
     )
       return fail(403)
     try {
+      if (examples) {
+        index ??= localIndex(getUnits()).catch((e) => { index = null; throw e })
+        const body = await index
+        res.writeHead(200, { 'Content-Type': 'application/json;charset=utf-8' })
+        return res.end(body)
+      }
       const params = new URL(req.url, origin).searchParams
       const articleId = params.get('articleId') ?? '',
         articleVersion = params.get('articleVersion')

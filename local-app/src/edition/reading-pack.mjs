@@ -21,6 +21,7 @@ export async function readPack(hash) {
 }
 
 export const loadFullArchive = () => readPack(resources.archive)
+export const loadTeachingIndex = fullEdition ? () => readPack(resources.teaching) : null
 
 // Cache the promise as well as the result. Bound the lifetime of large parsed
 // objects when switching papers, and don't let a failed request poison retries.

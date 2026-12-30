@@ -1,0 +1,73 @@
+.teaching, .unitLine {
+  margin-block: 16px 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+  line-height: 1.75;
+}
+.unitSwitch, .unitChoices, .unitHeading, .unitParts, .unitActions, .unitSteps {
+  display: flex;
+  align-items: center;
+  gap: 6px 10px;
+  flex-wrap: wrap;
+}
+.unitSwitch, .unitChoices, .unitParts, .unitActions {
+  margin-block: 10px;
+}
+.unitSwitch button, .unitChoices button, .unitParts button, .unitActions button {
+  padding: 6px 11px;
+  min-height: 44px;
+  white-space: normal;
+}
+#detail .unitChoices button[aria-pressed=true], #detail .unitSwitch button[aria-pressed=true] {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: var(--paper);
+}
+#detail .unitChoices button[aria-pressed=true] small { color: inherit; }
+.unitHeading { margin-top: 16px; }
+#detail .unitHeading h2 { margin: 0; font: 600 1.5rem/1.5 var(--serif); }
+.unitKana { margin-top: 2px; }
+.unitKana small { margin-left: 6px; }
+.unitSteps { margin: 14px 0 6px; padding: 0; list-style: none; gap: 4px 0; }
+.unitSteps li { font: 500 1.08rem/1.75 var(--serif); }
+.unitSteps li:not(:last-child)::after { content: '→'; margin-inline: .5em; color: var(--sub); }
+.unitSteps li:first-child, .unitPattern { color: var(--pine); font-weight: 700; }
+.unitPattern { display: block; margin-top: 10px; }
+#detail .unitRoles { font-size: .91rem; margin: 6px 0 12px; }
+.unitParts { padding-block: 5px; }
+.unitAnalysis { margin-top: 8px; }
+.unitAnalysis > summary { color: var(--pine); cursor: pointer; min-height: 44px; padding-block: 8px; }
+.unitAnalysis > div:not(.capture) {
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr;
+  gap: 8px;
+  padding-block: 6px;
+  border-top: 1px dotted var(--border);
+}
+.unitRun {
+  margin-block: 12px;
+  white-space: pre-wrap;
+  font: 500 1.12rem/2.5 var(--serif);
+  tab-size: 2;
+}
+#detail .unitRun button {
+  font: inherit;
+  line-height: 1.6;
+  min-width: 1.7em;
+  padding: 3px .22em;
+  margin: 2px 1px;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: inset 0 -1px var(--border);
+  vertical-align: baseline;
+}
+#detail .unitRun button.join, #detail .unitRun button:hover {
+  background: var(--jade);
+  color: var(--pine);
+}
+@media (pointer: coarse), (max-width: 700px) {
+  #detail .unitRun button { min-width: 44px; min-height: 44px; }
+}

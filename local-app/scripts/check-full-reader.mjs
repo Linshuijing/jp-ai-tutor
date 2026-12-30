@@ -118,7 +118,7 @@ export async function checkFullReader(page, origin) {
   await first('.tokenHeading').getByText(/コミュニケーション/).waitFor()
   assert.equal(await first('.tokenHint b').innerText(), 'こみゅにけーしょん')
   await capture('token')
-  await page.locator('.readingLinks button:has-text("查知识库")').first().click()
+  await page.locator('#detail button:has-text("查知识库")').first().click()
   await first('.literalResults .exampleLine').waitFor()
   await page.getByLabel('真题用例 · 全部位置').selectOption('题干')
   await first('.exampleLine').click()

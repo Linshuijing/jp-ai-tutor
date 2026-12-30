@@ -14,14 +14,16 @@ import {
   contextNote,
   groupHeads,
   heading,
+  normalize,
 } from './catalog.mjs'
-import { readingTerms, sourceOf, formGuide, searchableQuote } from './reading-terms.mjs'
+import { alignWord, readingTerms, sourceOf, formGuide, searchableQuote } from './reading-terms.mjs'
+import { segmentLine, teachingAt } from './teaching-units.mjs'
 import { examples as archive, personalEdition } from './example-pages.mjs'
 import { passages } from './jlpt.mjs'
 import { fullEdition } from './reading-pack.mjs'
 import { Cue, useLine } from './ReadingInsights.jsx'
 import { contextCue, rankedGroups, rankedSenses } from './context-cues.mjs'
-import { PaperExamples } from './PaperExamples.jsx'
+import { PaperExamples, TeachingExamples } from './PaperExamples.jsx'
 import { linkedNotes, mentions } from './note-routing.mjs'
 import { Collect } from './Notebook.jsx'
 import { fromCard, senseOptions } from './notebook.mjs'
@@ -274,7 +276,7 @@ function Card({ card, ctx, Sentence, select, query, index, families, solo, initi
           ))}
         </section>
       )}
-      <PaperExamples key={card.id} {...{ ctx, card, Sentence }} initial={initial?.examples} origin={initial} />
+      {!initial?.teachingKey && <PaperExamples key={card.id} {...{ ctx, card, Sentence }} initial={initial?.examples} origin={initial} />}
       <Compare review={families.byId.get(card.id)} record={classify(index).get(card.id)} card={card} />
       {!solo && <WordMap {...{ card, index, select, initial, Sentence, ctx }} />}
       <Connections compact record={classify(index).get(card.id)} query={query} />
@@ -395,10 +397,14 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
     !pos &&
     !level &&
     q === initial?.query
+  const teaching = initial?.teachingKey && initial.query === q && q === term &&
+    !kind && !pos && !level && !family && !audit && !selected.length && id === (initial.id ?? null)
   const active =
     hits.find((c) => c.id === id) ??
     (linked ? index.find((x) => x.card.id === id)?.card : undefined) ??
-    groups[0]?.[0]
+    (teaching ? hits.find((card) =>
+      normalize(card.title) === normalize(term) &&
+      (initial.teachingKey.startsWith('语法:') ? card.kind === '语法' : card.kind !== '语法')) : groups[0]?.[0])
   useEffect(() => {
     if (initial?.id && active?.id === initial.id) showPanel()
   }, [initial, active?.id])
@@ -413,8 +419,8 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
   const fromReader = initial?.returnTo && initial.query?.trim() === literal
   const savedExamples = initial?.examples?.query === literal ? initial.examples : null
   useEffect(() => {
-    if (canLookUp && (fromReader || savedExamples)) showPanel()
-  }, [canLookUp, fromReader, savedExamples])
+    if (teaching || (canLookUp && (fromReader || savedExamples))) showPanel()
+  }, [canLookUp, fromReader, savedExamples, teaching])
   const solo = active && groups.length === 1 && (neighborhood(index)(active).length > 0 || (archive.size > 0 && active.kind !== '活用'))
   const positions = filters
   function reset(value = '') {
@@ -738,14 +744,16 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
                 {initial?.returnTo && <button onClick={() => ctx.jump(initial.returnTo)}>回到原句</button>}
               </div>
             )}
-            <Card {...{ ctx, Sentence, select, index, families, solo, term }} card={active} query={reset} initial={initial?.id === active.id ? initial : null} />
+            {teaching && <TeachingExamples key={initial.teachingKey} origin={initial} {...{ctx, Sentence}} />}
+            <Card {...{ ctx, Sentence, select, index, families, solo, term }} card={active} query={reset}
+              initial={initial?.id === active.id ? initial : teaching ? { teachingKey: initial.teachingKey } : null} />
           </aside>
           {solo && <WordMap key={'map:' + active.id} card={active} initial={initial?.id===active.id?initial:null} {...{index,select,Sentence,ctx}} />}
         </div>
       ) : (
         <div className="card literalResults" id="detail">
           {initial?.returnTo && <button onClick={() => ctx.jump(initial.returnTo)}>← 回到原句</button>}
-          {canLookUp ? (
+          {teaching ? <TeachingExamples key={initial.teachingKey} origin={initial} {...{ctx, Sentence}} /> : canLookUp ? (
             <>
               <p>没有匹配的词条。可以查找含「<span lang="ja">{literal}</span>」的原句。</p>
               <PaperExamples key={literal} {...{ ctx, literal, Sentence }} origin={initial}
@@ -897,12 +905,19 @@ export function useReadingTerms(article, focus) {
   }, [article, !!focus])
   const raw = focus?.raw[0]
   const line = useLine(article, raw?.p)
+  const teaching = useMemo(() => {
+    if (!article.jlpt || raw?.p == null || !line.tokens.length) return null
+    return segmentLine(article.snapshot.paragraphs[raw.p], line.tokens)
+  }, [article, raw?.p, line.tokens])
   const terms = useMemo(() => {
     if (!raw || !(article.jlpt || article.labels || (!focus.paragraphGuide && !focus.target)))
       return { words: [], expressions: [] }
-    return readingTerms(index, article.snapshot.paragraphs[raw.p], raw.start, raw.end, line.tokens)
-  }, [article, raw, index, focus?.paragraphGuide, focus?.target, line.tokens])
-  return { index, failed, line, ...terms }
+    const result = readingTerms(index, article.snapshot.paragraphs[raw.p], raw.start, raw.end, line.tokens)
+    if (!teaching || (focus.paragraphGuide && !focus.teaching)) return result
+    const match = teachingAt(teaching, raw, focus.teaching)
+    return { ...result, match, words: alignWord(index, result.words, match.unit) }
+  }, [article, raw, index, focus?.paragraphGuide, focus?.target, focus?.teaching, line.tokens, teaching])
+  return { index, failed, line, teaching, ...terms }
 }
 export function ReadingLinks({ article, focus, ctx, lookup }) {
   const { p, start, end, quote } = focus.raw[0]
@@ -930,7 +945,7 @@ export function ReadingLinks({ article, focus, ctx, lookup }) {
       {failed && <small role="status">本地词典未连接，仅显示已载入的篇内资料。</small>}
       <CandidateList line={line} index={index} hits={words} name="词汇与搭配" {...{ focus, ctx, article }} />
       <CandidateList line={line} index={index} hits={expressions} name="语法候选" {...{ focus, ctx, article }} />
-      {!focus.paragraphGuide && !primary && (
+      {!focus.paragraphGuide && !primary && !lookup.match?.main && (
         <button
           onClick={() =>
             ctx.learn({ id: focus.target ? undefined : relatedCard?.id, query: title, returnTo: focus })

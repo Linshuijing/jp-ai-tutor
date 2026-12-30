@@ -2,6 +2,42 @@ import { extensions } from './inflections.mjs'
 import { forms, literalForms, wordSurfaces, heading, passageTerms, exactTerm } from './catalog.mjs'
 import { validateAnchor } from '../../prototypes/r2/contracts/validate.mjs'
 
+const dictionaries = new WeakMap()
+// A morphology-derived head is a lookup key, never a verified usage. Keep
+// different readings and senses available even for the very same surface.
+export function alignWord(index, words, unit) {
+  if (!unit?.teaching) return words
+  if (!dictionaries.has(index)) {
+    const table = new Map()
+    for (const { card, classes } of index) {
+      if (card.kind !== '词汇') continue
+      const key = heading(card)
+      if (!table.has(key)) table.set(key, [])
+      table.get(key).push({ card, classes })
+    }
+    dictionaries.set(index, table)
+  }
+  const { start, end, quote, lemma, label } = unit
+  const table = dictionaries.get(index)
+  const entries = [...(table.get(lemma) ?? [])]
+  if (unit.suru) entries.push(...(table.get(lemma.slice(0, -2)) ?? []))
+  const same = words.find((h) => h.start === start && h.end === end)
+  const labels = new Map((same?.cards ?? []).map((card) => [card, same.labels.get(card)]))
+  for (const { card, classes } of entries) {
+    if (!classes.includes(label) && !(unit.suru && classes.includes('名词') &&
+      card.pos?.some((tag) => /(^|,)vs(,|$)|动3|サ変|サ变/u.test(tag)))) continue
+    if (!labels.has(card)) labels.set(card, '按原形查找')
+  }
+  const cards = [...labels.keys()]
+  const rest = words.filter((h) => {
+    if (h === same) return false
+    if (h.start < start || h.end > end) return true
+    // Kana inside a suffix are not separate occurrences.
+    return h.start === start && (!cards.length || h.cards.some((c) => cards.includes(c)))
+  })
+  return cards.length ? [{ start, end, quote, cards, labels }, ...rest] : rest
+}
+
 export function formGuide(card, quote) {
   const head = card.title
   for (const rule of extensions(card, forms(card))) {

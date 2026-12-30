@@ -81,7 +81,7 @@ test('全量发布运行时保留鉴权并能读取完整前端包', async (t) =
   assert.equal(locked.status, 302)
   assert.equal(locked.headers.get('location'), '/setup')
   assert.equal((await fetch(origin + '/api/articles')).status, 401)
-  for (const hash of [archive, lines['N2-2026-07']]) {
+  for (const hash of [archive, manifest.resources.teaching, lines['N2-2026-07']]) {
     assert.equal((await fetch(path(hash))).status, 401)
     assert.equal((await fetch(path(hash), { method: 'HEAD' })).status, 401)
   }

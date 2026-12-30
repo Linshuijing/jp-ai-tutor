@@ -8,6 +8,7 @@ import { registerArchive, archive } from '../src/edition/jlpt.mjs'
 import { library, questionPages } from '../src/edition/lookup.mjs'
 import { createLineReader } from '../src/edition/reading-pack.mjs'
 import { editionUnit, readingUnits } from '../shared/jlpt-corpus.mjs'
+import { newTeachingIndex, indexPage, teachingHits } from '../src/edition/teaching-index.mjs'
 
 const root = resolve('.qw-pages/chidoku-full')
 
@@ -31,7 +32,7 @@ test('全量发布包包含 N1/N2 真题清单与完整阅读题规模', async (
   const { resources } = manifest
   assert.equal(manifest.exams, 64)
   assert.equal(Object.keys(resources.lines).length, 65)
-  const hashes = [resources.archive, ...Object.values(resources.lines)]
+  const hashes = [resources.archive, resources.teaching, ...Object.values(resources.lines)]
   assert.deepEqual(files.filter((f) => f.endsWith('.gz')).sort(),
     hashes.map((hash) => 'server/reading-pack/' + hash + '.json.gz').sort())
   for (const hash of hashes) assert.ok(bundle.includes(hash))
@@ -68,6 +69,23 @@ test('全量发布逐行核验正文、表格、题干、选项和原创句解�
   }
   assert.equal(count, 13084)
   assert.equal(visited.size, 65)
+})
+
+test('真题反查包与所有场次的教学划分逐条一致，仅包含词形和区间', async () => {
+  const { resources } = JSON.parse(await readFile('.qw-pages/full-release-manifest.json', 'utf8'))
+  registerArchive(await load(resources.archive))
+  const rebuilt = newTeachingIndex()
+  for (const [exam, hash] of Object.entries(resources.lines)) {
+    if (exam === 'originals') continue
+    const pages = await load(hash)
+    for (const [id, page] of Object.entries(pages)) indexPage(rebuilt, id, page)
+  }
+  const index = await load(resources.teaching)
+  assert.deepEqual(index, JSON.parse(JSON.stringify(rebuilt)))
+  assert.equal(index.pages.length, 1440)
+  assert.equal(teachingHits(index, archive, '单词:湧き出る').length, 4)
+  assert.equal(teachingHits(index, archive, '语法:～ば～ほど').length, 30)
+  assert.ok(teachingHits(index, archive, '词组:身につける').some((h) => h.section === '选项'))
 })
 
 test('同场并发请求合并，失败可重试，过期版本与错位分词不能套用到当前原文', async () => {
