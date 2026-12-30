@@ -434,7 +434,7 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
   return (
     <div className="lexicon">
       <h1>知识库</h1>
-      <p className="sourceLegend" aria-label="知识库来源说明">来源层级：本地词典 → 篇内标注 → 文章原句。关联图只显示带来源证据的关系。</p>
+      <p className="sourceLegend" aria-label="知识库来源说明">来源层级依次为本地词典、篇内标注和文章原句。关联图只显示带来源证据的关系。</p>
       {index === core && import.meta.env.DEV && !failed && localLibrary && <small>正在载入词典…</small>}
       {failed && (
         <p>
