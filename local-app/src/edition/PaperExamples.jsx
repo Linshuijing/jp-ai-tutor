@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { archive } from './jlpt.mjs'
+import { examples as archive, exampleLabel, personalEdition } from './example-pages.mjs'
 import { contextCue } from './context-cues.mjs'
 import { book } from './lookup.mjs'
 import { concordance, filterExamples } from './reading-terms.mjs'
@@ -50,8 +50,8 @@ export function PaperExamples({ card, ctx, Sentence, initial, origin }) {
   return (
     <section className="paperExamples">
       <button className="openExamples" aria-expanded={open} onClick={() => setOpen(!open)}>
-        <span>真题用例</span>
-        {open ? '收起' : '在 N1、N2 中查找'}
+        <span>{exampleLabel}用例</span>
+        {open ? '收起' : personalEdition ? '在原创材料中查找' : '在 N1、N2 中查找'}
       </button>
       {open &&
         (!hits ? (
@@ -62,24 +62,30 @@ export function PaperExamples({ card, ctx, Sentence, initial, origin }) {
               {[
                 ['level', '全部等级', ['N1', 'N2']],
                 ['year', '全部年份', [...new Set(hits.map((h) => h.year))]],
-                ['section', '全部位置', ['正文', '题干', '选项', '表格']],
-              ].map(([key, name, values]) => (
-                <select
-                  key={key}
-                  value={filters[key] ?? ''}
-                  aria-label={'真题用例 · ' + name}
-                  onChange={(e) => change(key, e.target.value)}
-                >
-                  <option value="">{name}</option>
-                  {values.map((value) => (
-                    <option key={value}>{value}</option>
-                  ))}
-                </select>
-              ))}
+                [
+                  'section',
+                  '全部位置',
+                  personalEdition ? ['正文', '题干', '选项'] : ['正文', '题干', '选项', '表格'],
+                ],
+              ]
+                .filter(([key]) => !personalEdition || key === 'section')
+                .map(([key, name, values]) => (
+                  <select
+                    key={key}
+                    value={filters[key] ?? ''}
+                    aria-label={exampleLabel + '用例 · ' + name}
+                    onChange={(e) => change(key, e.target.value)}
+                  >
+                    <option value="">{name}</option>
+                    {values.map((value) => (
+                      <option key={value}>{value}</option>
+                    ))}
+                  </select>
+                ))}
               {surfaces.length > 1 && (
                 <select
                   value={filters.surface ?? ''}
-                  aria-label="真题用例 · 全部词形"
+                  aria-label={exampleLabel + '用例 · 全部词形'}
                   onChange={(e) => change('surface', e.target.value)}
                 >
                   <option value="">全部词形</option>
@@ -93,7 +99,7 @@ export function PaperExamples({ card, ctx, Sentence, initial, origin }) {
               {clues.length > 0 && (
                 <select
                   value={filters.clue ?? ''}
-                  aria-label="真题用例 · 义项线索"
+                  aria-label={exampleLabel + '用例 · 义项线索'}
                   onChange={(e) => change('clue', e.target.value)}
                 >
                   <option value="">全部用法线索</option>
@@ -107,7 +113,8 @@ export function PaperExamples({ card, ctx, Sentence, initial, origin }) {
               )}
             </div>
             <small role="status">
-              {papers} 场 · {units} 篇 · {rows.length} 处　按字面和词形检索，义项需结合原句判断。
+              {!personalEdition && papers + ' 场 · '}
+              {units} 篇 · {rows.length} 处　按字面和词形检索，义项需结合原句判断。
             </small>
             {rows.slice(0, limit).map((hit) => {
               const { anchor, exam, location, form } = hit

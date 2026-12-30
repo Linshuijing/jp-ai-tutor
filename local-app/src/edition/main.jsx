@@ -1,3 +1,4 @@
+import { personalEdition, exampleLabel } from './example-pages.mjs'
 import { SentenceGuide } from './ReadingInsights.jsx'
 import { Collect, Notebook } from './Notebook.jsx'
 import { readingNote, listNotes } from './notebook.mjs'
@@ -213,13 +214,13 @@ function Guide({ article, focus, ctx, line, preview }) {
         <small>{locationLabel(article, p)} · 句解</small>
         <Collect ctx={ctx} item={readingNote(focus)} />
       </div>
-      <blockquote lang="ja">{selected}</blockquote>
+      {line.status === 'ready' ? <SentenceGuide {...{article,focus,ctx,line,preview}} /> : <blockquote lang="ja">{selected}</blockquote>}
       {translation && <><h3>{selected === article.snapshot.paragraphs[p] ? '参考译文' : '所在段落译文'}</h3>
       <p>{translation}</p></>}
 
       {structure && (
         <>
-          <h3>句子结构</h3>
+          <h3>{line.status === 'ready' ? '原文讲解' : '句子结构'}</h3>
           <p>{structure}</p>
         </>
       )}
@@ -700,12 +701,12 @@ function Reader({ ctx, article, focus, choose }) {
                     <button onClick={() => ctx.pick(null)}>收起讲解</button>
                   </div>
                 )}
-                {focus.graphOrigin && <button className="returnExamples" onClick={()=>ctx.learn(focus.graphOrigin)}>← 返回「{focus.graphOrigin.query}」真题对照</button>}
+                {focus.graphOrigin && <button className="returnExamples" onClick={()=>ctx.learn(focus.graphOrigin)}>← 返回「{focus.graphOrigin.query}」{exampleLabel}对照</button>}
                 {focus.examples && (
                   <button className="returnExamples" onClick={() => ctx.learn({
                     id: focus.examples.id, query: focus.examples.query, examples: focus.examples,
                     source: focus.examples.source, returnTo: focus.examples.source,
-                  })}>← 返回「{focus.examples.query}」真题用例</button>
+                  })}>← 返回「{focus.examples.query}」{exampleLabel}用例</button>
                 )}
                 {focus.syntaxParent && <button className="backSyntax" onClick={()=>ctx.pick(focus.syntaxParent)}>← 返回句子结构</button>}
                 <Layers article={detailBook} {...{ focus, ctx }} />
@@ -1364,7 +1365,7 @@ function App() {
         {directory && <ExamDirectory current={book(article.parentId) ?? article} close={()=>showDirectory(false)}
           read={a=>{ showDirectory(false); move(0); choose(a) }} practice={practice} />}
         {archiveError && <p role="alert">本机真题读取失败，请检查服务后刷新。已有笔记和答卷不会被清空。</p>}
-        <footer>知読 · {passages.length ? "v1.3" : "v1.1"}　/　记录仅保存在此浏览器，与原账户分开。清理网站数据会移除记录。</footer>
+        <footer>知読 · v1.3{personalEdition ? " 个人版" : ""}　/　记录仅保存在此浏览器，与原账户分开。清理网站数据会移除记录。</footer>
       </main>
       {notice && <div className="editionNotice" role="status">{notice}</div>}
     </>

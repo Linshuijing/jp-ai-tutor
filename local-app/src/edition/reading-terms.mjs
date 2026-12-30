@@ -161,20 +161,20 @@ export function concordance(card, archive) {
       )
   const hits = []
   for (const page of archive.values()) {
-    if (!page.jlpt) continue
-    const { snapshot, exam, labels, layout, parentId } = page
+    if (!page.jlpt && !page.personal) continue
+    const { snapshot, exam, labels, layout, parentId, personal } = page
     for (const [p, text] of snapshot.paragraphs.entries()) {
       const matches = pairs
         ? pairHits(text)
         : Array.from(text.matchAll(pattern), (m) => piece(text, m.index, m.index + m[0].length))
       for (const hit of matches) {
         hits.push({
-          exam,
-          level: exam.slice(0, 2),
-          year: exam.slice(3, 7),
+          exam: personal ? page.title : exam,
+          level: personal ? '' : exam.slice(0, 2),
+          year: personal ? '' : exam.slice(3, 7),
           unit: parentId ?? snapshot.articleId,
-          section: labels ? (p % 5 === 0 ? '题干' : '选项') : layout[p]?.columns ? '表格' : '正文',
-          location: labels?.[p] ?? layout[p].label,
+          section: labels ? (p % 5 === 0 ? '题干' : '选项') : layout?.[p]?.columns ? '表格' : '正文',
+          location: labels?.[p] ?? layout?.[p]?.label ?? '第 ' + (p + 1) + ' 段',
           anchor: sourceOf(snapshot, p, hit),
           form: pairs ? '前后呼应' : forms.get(hit.quote),
           markers: hit.markers?.map((s) => ({ p, ...s })),
@@ -182,7 +182,7 @@ export function concordance(card, archive) {
       }
     }
   }
-  return hits.sort((a, b) => b.exam.slice(3).localeCompare(a.exam.slice(3)))
+  return hits.sort((a, b) => a.year && b.year ? b.exam.slice(3).localeCompare(a.exam.slice(3)) : 0)
 }
 
 export function filterExamples(hits, { level, year, section, surface, clue } = {}) {

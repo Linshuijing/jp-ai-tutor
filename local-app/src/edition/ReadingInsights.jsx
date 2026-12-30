@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { localLibrary } from './load-index.mjs'
 import { checkTokens, structureOf } from './sentence-structure.mjs'
+import { personalEdition, personalLine } from './example-pages.mjs'
 import { inspect } from './lookup.mjs'
 import './insights.css'
 
@@ -43,7 +44,14 @@ export function useLine(article, p) {
       active = false
     }
   }, [snapshot, p])
-  if (!snapshot) return missing
+  const embedded = useMemo(() => {
+    if (personalEdition && article?.snapshot && p != null) {
+      const tokens = personalLine(article.snapshot, p)
+      if (tokens) return { tokens, status: 'ready' }
+    }
+    return missing
+  }, [article, p])
+  if (!snapshot) return embedded
   return data?.snapshot === snapshot && data.p === p ? data.value : waiting
 }
 
@@ -161,7 +169,7 @@ export function SentenceGuide({ article, focus, ctx, line, preview }) {
             </button>
           </div>
         ) : (
-          <small>本机分析 · 供参考</small>
+          <small>自动分析 · 供参考</small>
         )}
       </div>
       {!main && <small>未找到明确的句尾谓语。可点选下方片段。</small>}
@@ -210,7 +218,7 @@ export function SentenceGuide({ article, focus, ctx, line, preview }) {
           ))}
         </div>
       )}
-      {sentences.length > 1 && <small>本机分析 · 点片段看依据。收藏仍保留完整选区。</small>}
+      {sentences.length > 1 && <small>自动分析 · 点片段看依据。收藏仍保留完整选区。</small>}
     </section>
   )
 }

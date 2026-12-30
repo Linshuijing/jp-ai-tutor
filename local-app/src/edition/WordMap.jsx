@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react'
 import { neighborhood } from './neighbors.mjs'
 import { relationGroup, corpusLinks, compareExamples } from './graph-examples.mjs'
-import { archive } from './jlpt.mjs'
+import { examples as archive, exampleLabel, personalEdition } from './example-pages.mjs'
 import './word-map.css'
 
 function sourceLabel(card) {
@@ -17,20 +17,22 @@ function Comparisons({ card, edge, Sentence, visit, initial }) {
   const rows = useMemo(() => compareExamples(card, edge, archive, level), [card, edge, level])
   const length = Math.max(rows[0].length, rows[1].length)
   return (
-    <section aria-label="真题对照" className="pairRead">
+    <section aria-label={exampleLabel + '对照'} className="pairRead">
       <div className="pairTools">
-        <select
-          value={level}
-          aria-label="对照等级"
-          onChange={(e) => {
-            filter(e.target.value)
-            turn(0)
-          }}
-        >
-          <option value="">全部等级</option>
-          <option>N1</option>
-          <option>N2</option>
-        </select>
+        {!personalEdition && (
+          <select
+            value={level}
+            aria-label="对照等级"
+            onChange={(e) => {
+              filter(e.target.value)
+              turn(0)
+            }}
+          >
+            <option value="">全部等级</option>
+            <option>N1</option>
+            <option>N2</option>
+          </select>
+        )}
         {length > 1 && (
           <button onClick={() => turn((step + 1) % length)}>{edge.pairs ? '换一句' : '换一组'}</button>
         )}
@@ -147,7 +149,7 @@ export function WordMap({ card, index, select, Sentence, ctx, initial }) {
         onMouseLeave={() => set(null)}
         title={[c.title, note].filter(Boolean).join(' · ')}
       >
-        <small>{type}</small>
+        <small>{x.pairs ? exampleLabel + '同句' : type}</small>
         <b lang="ja">{c.title}</b>
         <em>{x.pairs ? x.pairs.length + ' 句' : sourceLabel(c)}</em>
       </button>
@@ -174,7 +176,7 @@ export function WordMap({ card, index, select, Sentence, ctx, initial }) {
             aria-pressed={together}
             onClick={() => reset(together ? '全部' : '真题同句')}
           >
-            {together ? '返回词条关联' : '找真题同句词'}
+            {together ? '返回词条关联' : personalEdition ? '找篇内同句词' : '找真题同句词'}
           </button>
         )}
       </div>
@@ -234,12 +236,12 @@ export function WordMap({ card, index, select, Sentence, ctx, initial }) {
               >
                 {list.map((x) => (
                   <option key={x.card.id} value={x.card.id}>
-                    {x.type} · {x.card.title}
+                    {x.pairs ? exampleLabel + '同句' : x.type} · {x.card.title}
                   </option>
                 ))}
               </select>
               <button aria-expanded={compare} onClick={() => toggle(!compare)}>
-                {compare ? '收起对照' : '真题对照'}
+                {compare ? '收起对照' : exampleLabel + '对照'}
               </button>
             </div>
           )}
@@ -255,7 +257,7 @@ export function WordMap({ card, index, select, Sentence, ctx, initial }) {
       ) : (
         <p role="status">
           {!together
-            ? '暂无已整理的关联。可在真题里找一起出现的词。'
+            ? '暂无已整理的关联。可在原文里找一起出现的词。'
             : !found
               ? '正在本机检索同句词…'
               : result?.failed

@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { readdir, readFile, writeFile, rename, mkdir, cp, mkdtemp, rm } from 'node:fs/promises'
 import { resolve, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { loadTokenizer, tokenizeLine } from './local-morphology.mjs'
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)))
 // Private owner edition only. Do not implicitly ship additional locally imported articles.
@@ -15,6 +16,23 @@ for (const [file, digest] of Object.entries({
   if (createHash('sha256').update(source).digest('hex') !== digest)
     throw Error(file + ' 已变化，请先审核个人版材料范围。')
 }
+// Precompute only the already approved personal material. No full tokenizer,
+// local dictionaries or external article APIs are needed on the hosted site.
+const { articles } = await import('../src/edition/articles.mjs')
+const packs = JSON.parse(await readFile('src/edition/packs.json', 'utf8'))
+const tokenizer = await loadTokenizer()
+const lines = {}
+for (const { snapshot, questions } of [...articles, ...packs]) {
+  const { articleId, articleVersion, paragraphs } = snapshot
+  lines[articleId] = { articleVersion, rows: paragraphs.map((s) => tokenizeLine(tokenizer, s)) }
+  if (questions?.length) {
+    const text = questions.flatMap((q) => [q.stem, ...q.options])
+    lines[articleId + '-questions'] = {
+      articleVersion: articleVersion + '-q1',
+      rows: text.map((s) => tokenizeLine(tokenizer, s)),
+    }
+  }
+}
 const dir = resolve('.qw-pages/personal')
 await mkdir('.qw-pages', { recursive: true })
 const stage = await mkdtemp(resolve('.qw-pages/stage-'))
@@ -23,6 +41,7 @@ const empty = resolve('scripts/empty-sample.json')
 const client = await browser({
   configFile: false,
   envFile: false,
+  define: { __CHIDOKU_PERSONAL_LINES__: JSON.stringify(lines) },
   publicDir: false,
   resolve: {
     alias: [
@@ -61,7 +80,7 @@ await writeFile(
   JSON.stringify(
     {
       name: 'chidoku-personal',
-      version: '1.1.0-dev',
+      version: '1.3.0',
       private: true,
       type: 'module',
       engines: { node: '>=22' },
@@ -74,7 +93,7 @@ await writeFile(
 await rm(dir, { recursive: true, force: true })
 await cp(stage, dir, { recursive: true })
 await rm(stage, { recursive: true, force: true, maxRetries: 5 })
-console.log('知読 v1.1 个人版已生成于', dir)
+console.log('知読 v1.3 个人版已生成于', dir)
 
 // Fresh web build + versioned QW adapter. Never copy the delivery tree or production secrets.
 const site=resolve('.qw-pages/chidoku')

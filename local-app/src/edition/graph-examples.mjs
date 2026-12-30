@@ -76,7 +76,14 @@ export async function corpusLinks(card, index, archive, signal) {
         a.card.title.localeCompare(b.card.title, 'ja'),
     )
     .slice(0, 12)
-    .map((g) => ({ ...g, note: g.units.size + ' 篇真题的 ' + g.pairs.length + ' 句里同时出现。' }))
+    .map((g) => ({
+      ...g,
+      note:
+        g.units.size +
+        (g.pairs[0][0].level ? ' 篇真题的 ' : ' 篇原创材料的 ') +
+        g.pairs.length +
+        ' 句里同时出现。',
+    }))
 }
 
 function usable(card, other, rows, except, archive) {

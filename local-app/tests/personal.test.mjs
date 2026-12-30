@@ -44,7 +44,7 @@ test('private artifact contains only the personal runtime, no local N2 passages 
 })
 test('missing password exposes only health, no reading or AI', async (t) => {
   const get = await start(t, {})
-  assert.equal((await (await get('/healthz')).json()).version, '1.1')
+  assert.equal((await (await get('/healthz')).json()).version, '1.3')
   for (const path of ['/', '/api/edition-practice', '/reading.html'])
     assert.equal((await get(path)).status, 503)
 })
@@ -57,7 +57,7 @@ test('private home and assets require login, local-only endpoints absent, AI opt
     assert.equal((await get(url, {})).status, 401)
     assert.match((await get(url)).headers.get('content-type'), photo.endsWith('.woff2') ? /^font\/woff2/ : /^image\/webp/)
   }
-  assert.match(html, /知読 · v1.1/)
+  assert.match(html, /知読 · v1\.3/)
   assert.equal(await (await get('/reading.html')).text(), html)
   for (const [, path] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     assert.equal((await get(path, {})).status, 401)

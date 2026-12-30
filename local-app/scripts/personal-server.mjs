@@ -44,7 +44,7 @@ const server = createServer(async (req, res) => {
   }
   const path = req.url.split('?')[0]
   if (path === '/healthz' || path === '/api/health')
-    return send(200, '{"ok":true,"version":"1.1"}', 'application/json')
+    return send(200, '{"ok":true,"version":"1.3"}', 'application/json')
   if (secret.trim().length < 16) return send(503, '个人版未开放，请配置至少 16 位的访问口令。')
   const provided = Buffer.from(req.headers.authorization || '')
   if (provided.length !== expected.length || !timingSafeEqual(provided, expected)) {
@@ -65,5 +65,5 @@ const server = createServer(async (req, res) => {
   send(200, file[1], file[0])
 })
 server.listen(port, site.hostname === '127.0.0.1' ? '127.0.0.1' : '0.0.0.0', () =>
-  console.log('Chidoku v1.1 ready', server.address().port)
+  console.log('Chidoku v1.3 ready', server.address().port)
 )

@@ -16,7 +16,7 @@ import {
   heading,
 } from './catalog.mjs'
 import { readingTerms, sourceOf, formGuide } from './reading-terms.mjs'
-import { archive } from './jlpt.mjs'
+import { examples as archive } from './example-pages.mjs'
 import { Cue, useLine } from './ReadingInsights.jsx'
 import { contextCue, rankedGroups, rankedSenses } from './context-cues.mjs'
 import { PaperExamples } from './PaperExamples.jsx'

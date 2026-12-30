@@ -6,7 +6,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const env = process.env;
 
 export const APP_NAME = "知読 Chidoku";
-export const APP_VERSION = "1.1";
+export const APP_VERSION = "1.3";
 export const DEV_MODE = env.CHIDOKU_DEV === "1";
 
 const secretsFile = env.CHIDOKU_SECRETS_FILE || path.join(here, "..", "server-secrets.json");

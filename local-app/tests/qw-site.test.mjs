@@ -122,7 +122,7 @@ function cookieFrom(res) {
   return line.split(";")[0];
 }
 
-test("知読 Chidoku v1.1 服务端安全与配置流程", async (t) => {
+test("知読 Chidoku v1.3 服务端安全与配置流程", async (t) => {
   const mock = await startMock("test-key-123");
   const mock2 = await startMock("new-key-456");
   const port = await freePort();
@@ -152,11 +152,11 @@ test("知読 Chidoku v1.1 服务端安全与配置流程", async (t) => {
   await t.test("健康检查返回版本", async () => {
     const data = await waitHealth(origin);
     assert.equal(data.ok, true);
-    assert.equal(data.version, "1.1");
+    assert.equal(data.version, "1.3");
     assert.match(data.buildId, /^[a-f0-9]{20}$/);
     const h = await fetch(origin + "/healthz");
     assert.equal(h.status, 200);
-    assert.equal((await h.json()).version, "1.1");
+    assert.equal((await h.json()).version, "1.3");
   });
 
   await t.test("未初始化且未登录时无法访问受保护内容", async () => {
@@ -181,7 +181,7 @@ test("知読 Chidoku v1.1 服务端安全与配置流程", async (t) => {
     });
     assert.equal(postPractice.status, 401);
     const status = await (await fetch(origin + "/api/auth/status")).json();
-    assert.deepEqual(status, { initialized: false, authenticated: false, version: "1.1" });
+    assert.deepEqual(status, { initialized: false, authenticated: false, version: "1.3" });
   });
 
   await t.test("首次初始化拒绝错误凭据与弱密码，正确凭据一次性成功", async () => {
