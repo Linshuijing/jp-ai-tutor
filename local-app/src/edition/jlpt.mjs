@@ -127,3 +127,10 @@ export function selectPassages({ level, year, session, kind, query = '' }) {
         a.questions.some((q) => String(q.number) === term)),
   )
 }
+
+// The hosted full-release build embeds the reviewed JLPT archive so the
+// authenticated site can work without exposing the local corpus endpoint.
+// Local development keeps the existing API hydration path instead.
+if (typeof __CHIDOKU_FULL_ARCHIVE__ !== 'undefined' && __CHIDOKU_FULL_ARCHIVE__) {
+  registerArchive(__CHIDOKU_FULL_ARCHIVE__)
+}

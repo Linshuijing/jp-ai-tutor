@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { localLibrary } from './load-index.mjs'
 import { checkTokens, structureOf } from './sentence-structure.mjs'
-import { personalEdition, personalLine } from './example-pages.mjs'
+import { fullEdition, personalEdition, personalLine } from './example-pages.mjs'
 import { inspect } from './lookup.mjs'
 import './insights.css'
 
@@ -45,7 +45,7 @@ export function useLine(article, p) {
     }
   }, [snapshot, p])
   const embedded = useMemo(() => {
-    if (personalEdition && article?.snapshot && p != null) {
+    if ((personalEdition || fullEdition) && article?.snapshot && p != null) {
       const tokens = personalLine(article.snapshot, p)
       if (tokens) return { tokens, status: 'ready' }
     }

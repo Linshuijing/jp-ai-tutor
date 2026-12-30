@@ -21,6 +21,7 @@
     "test:edition": "node --test tests/insights.test.mjs tests/graph-examples.test.mjs tests/reading-terms.test.mjs tests/edition-jlpt.test.mjs tests/edition.test.mjs tests/edition-backup.test.mjs tests/edition-v2.test.mjs tests/exam-marks.test.mjs tests/reading-guide.test.mjs tests/edition-library.test.mjs tests/edition-notebook.test.mjs",
     "build": "npm run build:personal && npm run build:legacy",
     "build:personal": "node scripts/build-personal.mjs",
+    "build:full-release": "node scripts/build-full-release.mjs",
     "build:legacy": "vite build && node scripts/prepare-publish.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "start": "node server.mjs",
@@ -51,7 +52,8 @@
     "audit:reading": "node scripts/audit-reading.mjs",
     "model:local": "powershell.exe -NoProfile -File scripts/configure-local.ps1",
     "dev:v1.1": "vite --host 127.0.0.1 --port 4195 --strictPort",
-    "test:release": "npm run build:personal && node --test tests/personal.test.mjs tests/qw-site.test.mjs"
+    "test:release": "npm run build:personal && node --test tests/personal.test.mjs tests/qw-site.test.mjs",
+    "test:full-release": "npm run build:full-release && node --test tests/full-release.test.mjs tests/full-release-runtime.test.mjs"
   },
   "dependencies": {
     "react": "18.3.1",
