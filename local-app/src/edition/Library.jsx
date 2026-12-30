@@ -274,7 +274,7 @@ function Card({ card, ctx, Sentence, select, query, index, families, solo, initi
       )}
       <PaperExamples key={card.id} {...{ ctx, card, Sentence }} initial={initial?.examples} origin={initial} />
       <Compare review={families.byId.get(card.id)} record={classify(index).get(card.id)} card={card} />
-      {!solo && <WordMap key={card.id} {...{ card, index, select, initial, Sentence, ctx }} />}
+      {!solo && <WordMap {...{ card, index, select, initial, Sentence, ctx }} />}
       <Connections compact record={classify(index).get(card.id)} query={query} />
       <Forms card={card} onQuery={query} />
       {!!card.examples?.length && (
