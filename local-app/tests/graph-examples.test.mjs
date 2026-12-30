@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { indexCards, heading } from '../src/edition/catalog.mjs'
 import { neighborhood } from '../src/edition/neighbors.mjs'
-import { corpusLinks, relationGroup, compareExamples } from '../src/edition/graph-examples.mjs'
+import { corpusLinks, relationGroup, compareExamples, cardProvenance, edgeEvidence } from '../src/edition/graph-examples.mjs'
 import { registerArchive, archive } from '../src/edition/jlpt.mjs'
 import { validateAnchor } from '../prototypes/r2/contracts/validate.mjs'
 import { filterExamples } from '../src/edition/reading-terms.mjs'
@@ -147,4 +147,12 @@ test('可筛选明确线索，也可只看没有证据的用例，不重写其�
   assert.deepEqual(filterExamples(rows, { clue: 'unknown' }).rows, [rows[1]])
   assert.deepEqual(filterExamples(rows, { clue: 'kakeru.spend', level: 'N2' }).rows, [])
   assert.equal(filterExamples(rows).rows.length, 3)
+})
+
+test('graph edges expose provenance without presenting imported records as citations', () => {
+  assert.deepEqual(cardProvenance({ id: 'db:1' }), { key: 'dictionary', label: 'dictionary', rank: 1 })
+  assert.equal(cardProvenance({ id: 'sample:1' }).key, 'imported')
+  assert.equal(edgeEvidence({ card: { id: 'sample:1' } }).stable, true)
+  assert.deepEqual(edgeEvidence({ card: { id: 'text:1' } }).key, 'passage')
+  assert.equal(edgeEvidence({ card: { id: 'db:1' }, pairs: [{}, {}] }).key, 'corpus')
 })

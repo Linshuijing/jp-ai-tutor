@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react'
 import { neighborhood } from './neighbors.mjs'
-import { relationGroup, corpusLinks, compareExamples } from './graph-examples.mjs'
+import { relationGroup, corpusLinks, compareExamples, edgeEvidence } from './graph-examples.mjs'
 import { examples as archive, exampleLabel, personalEdition } from './example-pages.mjs'
 import './word-map.css'
 
@@ -74,7 +74,7 @@ export function WordMap({ card, index, select, Sentence, ctx, initial }) {
   const [compare, toggle] = useState(!!saved)
   const [page, turn] = useState(saved?.page ?? 0)
   const [over, set] = useState(null)
-  const links = useMemo(() => neighborhood(index)(card), [card, index])
+  const links = useMemo(() => neighborhood(index)(card).filter((edge) => edgeEvidence(edge).stable), [card, index])
   const groups = [...new Set(links.map((l) => relationGroup(l.type)))]
   const available = archive.size > 0 && card.kind !== '活用'
   const together = filter === '真题同句'
@@ -136,6 +136,7 @@ export function WordMap({ card, index, select, Sentence, ctx, initial }) {
   }
   function node(x, i) {
     const { card: c, type, note } = x
+    const evidence = edgeEvidence(x)
     return (
       <button
         type="button"
@@ -147,11 +148,11 @@ export function WordMap({ card, index, select, Sentence, ctx, initial }) {
         onBlur={() => set(null)}
         onMouseEnter={() => set(i)}
         onMouseLeave={() => set(null)}
-        title={[c.title, note].filter(Boolean).join(' · ')}
+        title={[c.title, note, evidence.label].filter(Boolean).join(' · ')}
       >
         <small>{x.pairs ? exampleLabel + '同句' : type}</small>
         <b lang="ja">{c.title}</b>
-        <em>{x.pairs ? x.pairs.length + ' 句' : sourceLabel(c)}</em>
+        <em>{x.pairs ? x.pairs.length + ' 句 · ' + evidence.label : evidence.label + ' · ' + sourceLabel(c)}</em>
       </button>
     )
   }

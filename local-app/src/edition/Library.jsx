@@ -1,4 +1,4 @@
-﻿import { buildFamilies } from './families.mjs'
+import { buildFamilies } from './families.mjs'
 import { WordMap } from './WordMap.jsx'
 import { neighborhood } from './neighbors.mjs'
 import { Compare, AuditBar } from './KnowledgeCompare.jsx'
@@ -32,7 +32,7 @@ function origin(c) {
   return c.id.startsWith('db:')
     ? '本地词典'
     : c.id.startsWith('sample:')
-      ? 'N2 篇内标注'
+      ? 'N2 local-material annotation'
       : c.id.startsWith('text:') || c.id.startsWith('part:')
         ? '文章原句'
         : '篇内用法'
@@ -434,6 +434,7 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
   return (
     <div className="lexicon">
       <h1>知识库</h1>
+      <p className="sourceLegend" aria-label="Knowledge source note">Source levels: dictionary entry → imported N2 material → exam passage coordinate. The graph only shows relations with a source marker.</p>
       {index === core && import.meta.env.DEV && !failed && localLibrary && <small>正在载入词典…</small>}
       {failed && (
         <p>

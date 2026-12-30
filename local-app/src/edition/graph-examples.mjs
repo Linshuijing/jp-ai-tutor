@@ -3,6 +3,27 @@ import { readingTerms, concordance, sourceOf } from './reading-terms.mjs'
 import { sentenceAround } from './sentence-structure.mjs'
 import { contextCue, priceClue } from './context-cues.mjs'
 
+/** Return a stable provenance bucket for a knowledge card.
+ * The graph can contain dictionary records, imported N2 annotations, and
+ * passage-derived records. Keeping this explicit prevents a relation label
+ * from being mistaken for a passage citation.
+ */
+export function cardProvenance(card) {
+  const id = String(card?.id ?? '')
+  if (id.startsWith('db:')) return { key: 'dictionary', label: 'dictionary', rank: 1 }
+  if (id.startsWith('text:') || id.startsWith('part:')) return { key: 'passage', label: 'passage', rank: 0 }
+  if (id.startsWith('sample:')) return { key: 'imported', label: 'imported-local', rank: 2 }
+  return { key: 'unknown', label: 'unverified', rank: 3 }
+}
+
+/** Explain the evidence behind an edge without inventing a citation. */
+export function edgeEvidence(edge) {
+  if (!edge || !edge.card) return { key: 'unknown', label: 'unverified', stable: false }
+  if (edge.pairs?.length) return { key: 'corpus', label: 'same-sentence corpus', stable: true, count: edge.pairs.length }
+  const source = cardProvenance(edge.card)
+  const stable = source.key !== 'unknown'
+  return { key: source.key, label: source.label, stable, count: 0 }
+}
 export const relationGroup = (type) => {
   if (/^(近义|反义|辨析|易混|自他对应|对比|同音)$/u.test(type)) return '辨析'
   if (/[前后]项|组成/u.test(type)) return '构词'
