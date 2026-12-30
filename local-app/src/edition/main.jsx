@@ -1,3 +1,4 @@
+import { SentenceGuide } from './ReadingInsights.jsx'
 import { Collect, Notebook } from './Notebook.jsx'
 import { readingNote, listNotes } from './notebook.mjs'
 import { Dictionary, ReadingLinks, Tutor, useReadingTerms } from './Library.jsx'
@@ -107,6 +108,8 @@ function Paragraph({ p, article, focus, visible, onPick, points }) {
       overlaps(focus?.scope, p, i) ? 'scope' : '',
       overlaps(range, p, i) ? 'picked' : '',
       overlaps(focus?.markers, p, i) ? 'marker' : '',
+      overlaps(focus?.bound, p, i) ? 'syntaxBound' : '',
+      focus?.bound && overlaps(focus.markers, p, i) ? 'syntaxSource' : '',
     ].join(' ')
     if (segments.at(-1)?.css === css) segments.at(-1).text += ch
     else segments.push({ css, text: ch, i })
@@ -178,9 +181,13 @@ function Paragraph({ p, article, focus, visible, onPick, points }) {
   )
 }
 
-function Guide({ article, focus, ctx }) {
+function Guide({ article, focus, ctx, line, preview }) {
   const { p, start, end, quote: selected } = focus.raw[0]
   const { structure, points, translation } = guide(article, p, start, end)
+  if (article.jlpt) return <>
+    <SentenceGuide {...{article,focus,ctx,line,preview}} />
+    <Collect ctx={ctx} item={readingNote(focus)} />
+  </>
 
   return (
     <>
@@ -191,7 +198,7 @@ function Guide({ article, focus, ctx }) {
       <blockquote lang="ja">{selected}</blockquote>
       {translation && <><h3>{selected === article.snapshot.paragraphs[p] ? '参考译文' : '所在段落译文'}</h3>
       <p>{translation}</p></>}
-      {article.jlpt && <p>本篇未附人工译文。可从下方词典候选选义，或将这段原文存入笔记。</p>}
+
       {structure && (
         <>
           <h3>句子结构</h3>
@@ -233,7 +240,7 @@ function Layers({ focus, ctx, article }) {
     </div>
   )
 }
-function Detail({ focus, ctx }) {
+function Detail({ focus, ctx, line, preview }) {
   const { pick } = ctx
   if (!focus)
     return (
@@ -244,7 +251,7 @@ function Detail({ focus, ctx }) {
     )
   const article = book(focus.articleId),
     p = focus.raw[0].p
-  if (focus.paragraphGuide) return <Guide {...{ article, focus, ctx }} />
+  if (focus.paragraphGuide) return <Guide {...{ article, focus, ctx, line, preview }} />
   if (!focus.target) {
     const gloss = focus.gloss
     const a = { ...focus, expanded: focus.expanded ?? focus.raw }
@@ -423,7 +430,8 @@ function Reader({ ctx, article, focus, choose }) {
   const expression = unannotated && lookup.expressions.find((hit) => hit.markers && containing(hit))
   const full = unannotated && (lookup.words.find(containing) ?? lookup.expressions.find(containing))
   const emphasis = expression || full
-  const displayed = emphasis ? {
+  const [syntax, preview] = useState(null)
+  const displayed = syntax && syntax.focus===focus ? { ...focus, markers: syntax.markers, bound: syntax.bound } : emphasis ? {
     ...focus,
     scope: [{ p: raw.p, start: emphasis.start, end: emphasis.end }],
     markers: emphasis.markers?.map((part) => ({ ...part, p: raw.p })),
@@ -674,15 +682,17 @@ function Reader({ ctx, article, focus, choose }) {
                     <button onClick={() => ctx.pick(null)}>收起讲解</button>
                   </div>
                 )}
+                {focus.graphOrigin && <button className="returnExamples" onClick={()=>ctx.learn(focus.graphOrigin)}>← 返回「{focus.graphOrigin.query}」真题对照</button>}
                 {focus.examples && (
                   <button className="returnExamples" onClick={() => ctx.learn({
                     id: focus.examples.id, query: focus.examples.query, examples: focus.examples,
                     source: focus.examples.source, returnTo: focus.examples.source,
                   })}>← 返回「{focus.examples.query}」真题用例</button>
                 )}
+                {focus.syntaxParent && <button className="backSyntax" onClick={()=>ctx.pick(focus.syntaxParent)}>← 返回句子结构</button>}
                 <Layers article={detailBook} {...{ focus, ctx }} />
                 {!(unannotated && full) &&
-                  <Detail key={'detail-' + JSON.stringify([focus.articleId, focus.raw])} {...{ focus, ctx }} />}
+                  <Detail preview={preview} line={lookup.line} key={'detail-' + JSON.stringify([focus.articleId, focus.raw])} {...{ focus, ctx }} />}
                 <ReadingLinks key={'links-' + JSON.stringify([focus.articleId, focus.raw])}
                   article={detailBook} {...{ focus, ctx, lookup }} />
                 {unannotated && full && (
@@ -1202,7 +1212,7 @@ function App() {
       history.replaceState(null, '', location.pathname + location.search + '#' + a.articleId)
       chooseBook(book(a.articleId))
       const rememberSurface = book(a.articleId).jlpt && a.cardId && a.expanded?.length && !hit.target
-      setFocus(rememberSurface ? {
+      setFocus(a.graphOrigin ? {...hit, graphOrigin:a.graphOrigin, markers:a.markers??hit.markers} : rememberSurface ? {
         ...hit, expanded: a.expanded, examples: a.examples, markers: a.markers ?? hit.markers,
       } : a.examples ? { ...hit, examples: a.examples } : hit)
       requestAnimationFrame(() => {

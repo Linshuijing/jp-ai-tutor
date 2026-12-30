@@ -163,6 +163,12 @@ let cachedArticles = null;
 
 const jlptUnits = readingUnits(n2ReadingData.articles, automatic);
 let editionCorpus;
+function editionData() {
+  return editionCorpus ??= { units: jlptUnits.map(editionUnit), audit: jlptAuditData };
+}
+export function getEditionUnit(id) {
+  return editionData().units.find(unit => unit.id === id);
+}
 async function getArticles() {
   return [...await get203Articles(), ...jlptUnits];
 }
@@ -2363,8 +2369,7 @@ export async function handleRequest(request, response) {
     }
     if (url.pathname === "/api/edition-jlpt") {
       if (request.method !== "GET") return jsonReply(response,405,{error:"METHOD_NOT_ALLOWED"});
-      editionCorpus ??= { units: jlptUnits.map(editionUnit), audit: jlptAuditData };
-      jsonReply(response, 200, editionCorpus);
+      jsonReply(response, 200, editionData());
       return;
     }
     if (url.pathname === "/api/jlpt-audit") {

@@ -31,7 +31,10 @@ export default defineConfig({
       server.middlewares.use(editionAI(config, origin))
       // Share the existing API without opening a second listener.
       const backend = './server.mjs?middleware'
-      const {handleRequest} = await import(new URL(backend, import.meta.url).href)
+      const {handleRequest, getEditionUnit} = await import(new URL(backend, import.meta.url).href)
+      const morph = './scripts/local-morphology.mjs'
+      const {localMorphology} = await import(new URL(morph, import.meta.url).href)
+      server.middlewares.use(localMorphology(origin, getEditionUnit))
       server.middlewares.use((req,res,next) => {
         if (req.url?.startsWith('/api/')) return handleRequest(req,res)
         next()

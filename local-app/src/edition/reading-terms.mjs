@@ -1,5 +1,5 @@
 import { extensions } from './inflections.mjs'
-import { forms, literalForms, wordSurfaces, heading, passageTerms } from './catalog.mjs'
+import { forms, literalForms, wordSurfaces, heading, passageTerms, exactTerm } from './catalog.mjs'
 import { validateAnchor } from '../../prototypes/r2/contracts/validate.mjs'
 
 export function formGuide(card, quote) {
@@ -90,7 +90,7 @@ export function grammarTerms(index, text, start, end) {
   })
 }
 
-export function readingTerms(index, text, start, end) {
+export function readingTerms(index, text, start, end, tokens = []) {
   const hits = passageTerms(index, text, start, end)
   const containing = hits.find(
     (h) => h.start <= start && h.end >= end && h.cards.some((c) => c.kind === '词汇'),
@@ -105,6 +105,20 @@ export function readingTerms(index, text, start, end) {
     }
     if (cards.length) words.push({ ...hit, cards })
   }
+  // Long grammar matches must not eat the noun/verb that they contain.
+  // Keep an entire inflection or a compound as the primary lexical unit.
+  const previousCount = words.length
+  for (const token of tokens) {
+    if (token.end <= start || token.start >= end || !/^(名詞|動詞|形容詞|副詞|連体詞)$/u.test(token.pos))
+      continue
+    if (words.some((h) => h.start <= token.start && h.end >= token.end)) continue
+    if (!expressions.some((h) => h.start <= token.start && h.end >= token.end)) continue
+    const hit = exactTerm(index, text, token.start, token.end)
+    const cards = hit?.cards.filter((c) => c.kind === '词汇' && heading(c) === token.base)
+    if (cards?.length) words.push({ ...hit, cards })
+  }
+  // passageTerms deliberately prioritizes an explicitly selected inflection.
+  if (words.length > previousCount) words.sort((a, b) => a.start - b.start)
   // Hide short fragments inside a recognised verb, but retain auxiliary constructions.
   const visible = expressions.filter(
     (expr) =>
@@ -171,12 +185,13 @@ export function concordance(card, archive) {
   return hits.sort((a, b) => b.exam.slice(3).localeCompare(a.exam.slice(3)))
 }
 
-export function filterExamples(hits, { level, year, section, surface } = {}) {
+export function filterExamples(hits, { level, year, section, surface, clue } = {}) {
   const rows = hits.filter(
     (h) =>
       (!level || h.level === level) &&
       (!year || h.year === year) &&
       (!section || h.section === section) &&
+      (!clue || (h.clue ?? 'unknown') === clue) &&
       (!surface || h.anchor.raw[0].quote === surface),
   )
   return { rows, units: new Set(rows.map((h) => h.unit)).size, papers: new Set(rows.map((h) => h.exam)).size }

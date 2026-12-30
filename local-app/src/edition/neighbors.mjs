@@ -43,13 +43,18 @@ export function neighborhood(index) {
       found = new Map()
     if (!r) return []
     function edge(other, type, note = '') {
-      if (!other || heading(other) === heading(c) || found.has(heading(other))) return
+      if (!other || heading(other) === heading(c)) return
+      const prior = found.get(heading(other))
+      if(prior){
+        if(!prior.note && note && type===prior.type) prior.note=note
+        return
+      }
       found.set(heading(other), { card: other, type, note })
     }
     function word(title, type, note = '', kind) {
       const group = heads.get(heading({ title })) ?? []
       const matches = group.filter((x) => !kind || x.kind === kind)
-      if (matches.length) edge(matches[0], type, note)
+      if (matches.length) edge(matches.find(x=>x.id.startsWith('db:')) ?? matches[0], type, note)
     }
     const peers = c.id.startsWith('db:')
       ? (heads.get(heading(c)) ?? []).filter((x) => {
@@ -76,12 +81,12 @@ export function neighborhood(index) {
         word(a, '前项', note, '词汇')
         word(b, '后项', note, '词汇')
       }
-    for (const x of r.relations) if (!x.type.includes('候选')) word(x.title, x.type, '', c.kind)
+    for (const x of r.relations) if (!x.type.includes('候选')) word(x.title, x.type, x.note ?? '', c.kind)
     for (const f of r.frames) for (const t of f.others) word(t, '搭配', f.phrase + ' · ' + f.meaning)
     for (const g of r.groups)
       for (const m of g.members) {
         const match = heads.get(heading(m))?.find((x) => x.reads?.includes(m.reading))
-        edge(match, '易混', g.title)
+        edge(match, '易混', g.contrast || g.title)
       }
     for (const { a, b, sure } of r.parts)
       if (sure)

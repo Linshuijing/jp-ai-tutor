@@ -1,3 +1,4 @@
+import { connectContrasts } from './contrast-links.mjs'
 // These associations navigate by headword. They do not authorize merging study records.
 const pairs = {
   反义: '大きい 小さい|高い 低い|高い 安い|長い 短い|多い 少ない|暑い 寒い|熱い 冷たい|明るい 暗い|強い 弱い|早い 遅い|良い 悪い|新しい 古い|増える 減る|増やす 減らす|上がる 下がる|始まる 終わる|入る 出る|買う 売る|貸す 借りる|賛成 反対|成功 失敗|安全 危険|必要 不要|以前 以後|以上 以下|肯定 否定|具体的 抽象的|簡単 難しい|便利 不便|可能 不可能|近い 遠い|進む 戻る|開ける 閉める',
@@ -69,6 +70,7 @@ export function connect(index, records, heading) {
           r.tags.add(type)
         }
     }
+  connectContrasts(lists,records)
   for (const [phrase, meaning, ...words] of frames)
     for (const t of words)
       for (const c of lists.get(t) ?? []) {

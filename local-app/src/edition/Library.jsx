@@ -16,6 +16,9 @@ import {
   heading,
 } from './catalog.mjs'
 import { readingTerms, sourceOf, formGuide } from './reading-terms.mjs'
+import { archive } from './jlpt.mjs'
+import { Cue, useLine } from './ReadingInsights.jsx'
+import { contextCue, rankedGroups, rankedSenses } from './context-cues.mjs'
 import { PaperExamples } from './PaperExamples.jsx'
 import { linkedNotes, mentions } from './note-routing.mjs'
 import { Collect } from './Notebook.jsx'
@@ -167,16 +170,16 @@ function Connections({ record: r, query, compact = false }) {
     </section>
   )
 }
-function SensePicker({ card, ctx, sources = [] }) {
+function SensePicker({ card, ctx, sources = [], cue }) {
   const options = senseOptions(card)
   if (!options.length) return <Collect ctx={ctx} item={{ ...fromCard(card), sources }} />
   return (
     <details className="sensePicker" open={options.length === 1 || !!card.meanings}>
       <summary>选择要收藏的释义 · {options.length}</summary>
-      {options.map((n, i) => (
+      {rankedSenses(options, cue).map(({ item: n, suggested }, i) => (
         <div key={n.id} className="comparison">
           <b>
-            {i + 1}. {n.meaning}
+            {suggested ? <span className="likely">本句可考虑</span> : (i + 1) + '. '}{n.meaning}
           </b>{' '}
           <small>
             {n.reading}　{n.pos}
@@ -195,7 +198,13 @@ function SensePicker({ card, ctx, sources = [] }) {
   )
 }
 function Card({ card, ctx, Sentence, select, query, index, families, solo, initial, term }) {
-  const form = formGuide(card, initial?.source?.expanded[0]?.quote ?? term.trim())
+  const source = initial?.source
+  const passage = source && book(source.articleId)
+  const extent = source?.expanded?.[0]
+  const line = useLine(passage, extent?.p)
+  const cue = extent && passage?.snapshot.articleVersion === source.articleVersion &&
+    contextCue(passage.snapshot.paragraphs[extent.p], { ...extent, cards: [card] }, line.tokens)
+  const form = formGuide(card, extent?.quote ?? term.trim())
   const saved = linkedNotes(ctx.notes, card)
   const backlinks = useMemo(
     () => mentions(ctx.notes, card.title).filter((n) => !saved.includes(n)),
@@ -216,6 +225,7 @@ function Card({ card, ctx, Sentence, select, query, index, families, solo, initi
         {card.reads?.join(' · ')} {card.acc?.join(' ')}
       </div>
       <p>{learnerLabels(card, index)}</p>
+      <Cue cue={cue || initial?.cue} />
       {form && (
         <div className="formGuide">
           <span lang="ja">{form.path.join(' → ')}</span>
@@ -264,7 +274,7 @@ function Card({ card, ctx, Sentence, select, query, index, families, solo, initi
       )}
       <PaperExamples key={card.id} {...{ ctx, card, Sentence }} initial={initial?.examples} origin={initial} />
       <Compare review={families.byId.get(card.id)} record={classify(index).get(card.id)} card={card} />
-      {!solo && <WordMap card={card} index={index} select={select} />}
+      {!solo && <WordMap key={card.id} {...{ card, index, select, initial, Sentence, ctx }} />}
       <Connections compact record={classify(index).get(card.id)} query={query} />
       <Forms card={card} onQuery={query} />
       {!!card.examples?.length && (
@@ -286,7 +296,7 @@ function Card({ card, ctx, Sentence, select, query, index, families, solo, initi
         </details>
       )}
       {initial?.source && <p className="attachedQuote">收藏将附上本句　<Sentence source={initial.source} /></p>}
-      <SensePicker card={card} ctx={ctx} sources={initial?.source ? [initial.source] : []} />
+      <SensePicker card={card} ctx={ctx} cue={cue || initial?.cue} sources={initial?.source ? [initial.source] : []} />
       {!!peers.length && (
         <div className="related">
           <small>同一词头下的其他释义与原句</small>
@@ -392,7 +402,7 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
   }, [initial, active?.id])
   const missingLink =
     linked && (!import.meta.env.DEV || index !== core || failed) && !index.some((x) => x.card.id === id)
-  const solo = active && groups.length === 1 && neighborhood(index)(active).length > 0
+  const solo = active && groups.length === 1 && (neighborhood(index)(active).length > 0 || (archive.size > 0 && active.kind !== '活用'))
   const positions = filters
   function reset(value = '') {
     trace([])
@@ -709,7 +719,7 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
             )}
             <Card {...{ ctx, Sentence, select, index, families, solo, term }} card={active} query={reset} initial={initial?.id === active.id ? initial : null} />
           </aside>
-          {solo && <WordMap key={'map:' + active.id} card={active} index={index} select={select} />}
+          {solo && <WordMap key={'map:' + active.id} card={active} initial={initial?.id===active.id?initial:null} {...{index,select,Sentence,ctx}} />}
         </div>
       ) : (
         <p>没有匹配项。试试原形，或重置筛选后再查。</p>
@@ -737,7 +747,7 @@ function TermDetails({ summary, initial, children }) {
   )
 }
 
-function CandidateList({ hits, name, focus, ctx, article, index }) {
+function CandidateList({ hits, name, focus, ctx, article, index, line }) {
   if (!hits.length) return null
   const raw = focus.raw[0]
   return (
@@ -747,7 +757,8 @@ function CandidateList({ hits, name, focus, ctx, article, index }) {
       </h3>
       {hits.map((hit, i) => {
         const source = sourceOf(article.snapshot, raw.p, hit, raw)
-        const groups = groupHeads(hit.cards)
+        const cue = contextCue(article.snapshot.paragraphs[raw.p], hit, line.tokens)
+        const groups = rankedGroups(hit, cue)
         const [first] = groups[0]
         const label = hit.labels.get(first)
         const guide = formGuide(first, hit.quote)
@@ -762,6 +773,7 @@ function CandidateList({ hits, name, focus, ctx, article, index }) {
                     id: card.id,
                     query: card.title,
                     returnTo: focus,
+                    cue: card === first ? cue : null,
                     source,
                   })
                 }
@@ -773,21 +785,21 @@ function CandidateList({ hits, name, focus, ctx, article, index }) {
                   </small>
                 </span>
                 <span>
-                  {card.senses?.[0] || card.patterns?.[0]?.[1] || '查看释义'}
+                  {(card === first && cue?.meaning) || (card.meanings?.length>1 ? card.meanings.length+' 个义项，展开选择' : card.senses?.[0] || card.patterns?.[0]?.[1] || '查看释义')}
                   <small>
                     {origin(card)}
                     {card.reason ? ' · 待核对' : ''}
                   </small>
                 </span>
               </button>
-              <SensePicker card={card} ctx={ctx} sources={[source]} />
+              <SensePicker card={card} ctx={ctx} sources={[source]} cue={card === first ? cue : null} />
             </div>
           )
         }
         return (
           <TermDetails
             initial={hits.length === 1 || (!focus.paragraphGuide && i === 0)}
-            key={hit.start + '-' + hit.end + '-' + first.id}
+            key={hit.start + '-' + hit.end}
             summary={
               <summary>
                 <span lang="ja">
@@ -804,6 +816,8 @@ function CandidateList({ hits, name, focus, ctx, article, index }) {
           >
             {() => (
               <>
+                <Cue cue={cue} />
+                {!cue && (groups.length>1||first.meanings?.length>1) && <small>{line.status==='loading'?'正在核对本句词形…':'本句线索不足，保留各项供选择。'}</small>}
                 {guide && guide.path.length > 2 && (
                   <div className="formGuide">
                     <span lang="ja">{guide.path.join(' → ')}</span>
@@ -852,16 +866,17 @@ export function useReadingTerms(article, focus) {
     }
   }, [article, !!focus])
   const raw = focus?.raw[0]
+  const line = useLine(article, raw?.p)
   const terms = useMemo(() => {
     if (!raw || !(article.jlpt || article.labels || (!focus.paragraphGuide && !focus.target)))
       return { words: [], expressions: [] }
-    return readingTerms(index, article.snapshot.paragraphs[raw.p], raw.start, raw.end)
-  }, [article, raw, index, focus?.paragraphGuide, focus?.target])
-  return { index, failed, ...terms }
+    return readingTerms(index, article.snapshot.paragraphs[raw.p], raw.start, raw.end, line.tokens)
+  }, [article, raw, index, focus?.paragraphGuide, focus?.target, line.tokens])
+  return { index, failed, line, ...terms }
 }
 export function ReadingLinks({ article, focus, ctx, lookup }) {
   const { p, start, end, quote } = focus.raw[0]
-  const { index, words, expressions, failed } = lookup
+  const { index, words, expressions, failed, line } = lookup
   const hits = nearby(article, p, start, end).sort((a, b) => a.span.start - b.span.start)
   const points = hints(article).filter(
     (h) =>
@@ -876,15 +891,15 @@ export function ReadingLinks({ article, focus, ctx, lookup }) {
     !focus.gloss &&
     !focus.paragraphGuide &&
     [...words, ...expressions].find((h) => h.start <= start && h.end >= end)
-  const selected = primary && groupHeads(primary.cards)[0][0]
+  const selected = primary && rankedGroups(primary, contextCue(article.snapshot.paragraphs[p], primary, line.tokens))[0][0]
   const relatedCard = exact?.card ?? selected
   const related = relatedCard && !focus.paragraphGuide ? neighborhood(index)(relatedCard).slice(0, 3) : []
   const title = focus.target ? usage(focus.target.usageId).lemma : focus.gloss?.lemma || quote
   return (
     <div className="readingLinks">
       {failed && <small role="status">本地词典未连接，仅显示已载入的篇内资料。</small>}
-      <CandidateList index={index} hits={words} name="词汇与搭配" {...{ focus, ctx, article }} />
-      <CandidateList index={index} hits={expressions} name="语法候选" {...{ focus, ctx, article }} />
+      <CandidateList line={line} index={index} hits={words} name="词汇与搭配" {...{ focus, ctx, article }} />
+      <CandidateList line={line} index={index} hits={expressions} name="语法候选" {...{ focus, ctx, article }} />
       {!focus.paragraphGuide && !primary && (
         <button
           onClick={() =>

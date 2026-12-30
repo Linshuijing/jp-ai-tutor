@@ -440,6 +440,8 @@ function matchAt(table, text, start, exactEnd) {
   return { start, end, quote: text.slice(start, end), cards, labels }
 }
 
+export function exactTerm(index,text,start,end) { return matchAt(surfaceTable(index),text,start,end) }
+
 export function passageTerms(index, text, start, end) {
   const table = surfaceTable(index)
   const hits = []

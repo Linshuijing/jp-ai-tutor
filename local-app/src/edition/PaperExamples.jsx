@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react'
 import { archive } from './jlpt.mjs'
+import { contextCue } from './context-cues.mjs'
 import { book } from './lookup.mjs'
 import { concordance, filterExamples } from './reading-terms.mjs'
 
@@ -7,7 +8,22 @@ export function PaperExamples({ card, ctx, Sentence, initial, origin }) {
   const [open, setOpen] = useState(!!initial)
   const [filters, setFilters] = useState(initial?.filters ?? {})
   const [limit, setLimit] = useState(initial?.limit ?? 5)
-  const hits = useMemo(() => (open ? concordance(card, archive) : null), [open, card])
+  const hits = useMemo(() => {
+    if (!open) return null
+    const hits = concordance(card, archive)
+    if (!hits || !card.meanings?.length) return hits
+    return hits.map((h) => {
+      const span = h.anchor.raw[0],
+        text = archive.get(h.anchor.articleId).snapshot.paragraphs[span.p]
+      const cue = contextCue(text, { ...span, cards: [card] })
+      const meaning = cue && card.meanings.find((x) => x.key === cue.key)
+      return meaning ? { ...h, clue: meaning.key, guide: meaning.meaning + ' · ' + cue.reason } : h
+    })
+  }, [open, card])
+  const clues = useMemo(
+    () => card.meanings?.filter((x) => hits?.some((h) => h.clue === x.key)) ?? [],
+    [hits, card],
+  )
   const { rows, units, papers } = useMemo(() => filterExamples(hits ?? [], filters), [hits, filters])
   const surfaces = useMemo(() => {
     const counts = new Map()
@@ -74,6 +90,21 @@ export function PaperExamples({ card, ctx, Sentence, initial, origin }) {
                   ))}
                 </select>
               )}
+              {clues.length > 0 && (
+                <select
+                  value={filters.clue ?? ''}
+                  aria-label="真题用例 · 义项线索"
+                  onChange={(e) => change('clue', e.target.value)}
+                >
+                  <option value="">全部用法线索</option>
+                  {clues.map((m) => (
+                    <option value={m.key} key={m.key}>
+                      {m.reading} · {m.meaning}
+                    </option>
+                  ))}
+                  <option value="unknown">缺少明确线索</option>
+                </select>
+              )}
             </div>
             <small role="status">
               {papers} 场 · {units} 篇 · {rows.length} 处　按字面和词形检索，义项需结合原句判断。
@@ -90,6 +121,7 @@ export function PaperExamples({ card, ctx, Sentence, initial, origin }) {
                     {exam}　{book(hit.unit).zh}　{location} ↗
                   </small>
                   <Sentence source={anchor} />
+                  {hit.guide && <small>用法线索 · {hit.guide}</small>}
                   {form && <small>{form}</small>}
                 </button>
               )

@@ -1,3 +1,4 @@
+import { sentenceAround } from './sentence-structure.mjs'
 import packs from './packs.json' with { type: 'json' }
 import { compilePacks, annotatedHit } from './packs.mjs'
 import { createPipeline } from '../../prototypes/r3/integration/pipeline.mjs'
@@ -186,10 +187,8 @@ export function confirm(anchor) {
 export function context(result) {
   const { p, start, end } = result.raw[0],
     text = book(result.articleId).snapshot.paragraphs[p]
-  const before = text.slice(0, start).search(/[^。！？]*$/u)
-  const tail = text.slice(end).search(/[。！？]/u)
-  const after = /[。！？]/u.test(text[end - 1]) ? end : tail < 0 ? undefined : end + tail + 1
-  return { text: text.slice(before, after), offset: before }
+  const line=sentenceAround(text,start,end)
+  return { text:line.quote, offset:line.start }
 }
 
 // Discover clickable spans from the actual resolver. Never consult exercise labels.

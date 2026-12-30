@@ -1,6 +1,7 @@
 import { validateAnchor } from '../../prototypes/r2/contracts/validate.mjs'
 import { hints, usage, inspect, library } from './lookup.mjs'
 
+import { sentenceAround, sentenceRanges } from './sentence-structure.mjs'
 import { nearby, contextNote } from './catalog.mjs'
 
 // Notes are tied to the original paragraph order and article version.
@@ -193,22 +194,20 @@ export function readingLayers(article, raw) {
     const label = usage(h.target.usageId).lemma
     choices.push({ label: (h.candidates[0].pos || '用法') + ' · ' + label, result: h })
   }
-  const before = text.slice(0, start).search(/[^。！？]*$/u)
-  const punct = text.slice(end).search(/[。！？]/u)
-  const after = /[。！？]$/u.test(span.quote) ? end : punct < 0 ? text.length : end + punct + 1
-  const line = { p, start: before, end: after, quote: text.slice(before, after) }
+  const line = article.labels ? { p, start: 0, end: text.length, quote: text } : { p, ...sentenceAround(text, start, end) }
   choices.push({
     label: article.labels ? '整行' : '原句',
     result: {
       ...base,
       raw: [line],
       expanded: [line],
+      ...(article.labels && { syntaxPage: Math.max(0, sentenceRanges(text).findIndex(s => s.end > start)) }),
       paragraphGuide: true,
       status: 'reading',
       candidates: [],
     },
   })
-  if (before || after !== text.length)
+  if (line.start || line.end !== text.length)
     choices.push({ label: '整段', result: readingSelection(article, p, 0, text.length) })
   return choices
 }
