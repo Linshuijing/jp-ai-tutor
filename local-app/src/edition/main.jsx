@@ -93,6 +93,24 @@ function Sentence({ source, mask = false }) {
   )
 }
 
+// Keep the exam/note anchor stable as the optional sentence preview loads
+// and changes. A preview decorates the text inside a segment, never its bounds.
+function syntaxText(text, p, start, end, spans) {
+  if (!spans) return text.slice(start, end)
+  const parts = []
+  let cursor = start
+  for (const span of spans) {
+    if (span.p !== p || span.start >= end || span.end <= cursor) continue
+    const a = Math.max(cursor, span.start), b = Math.min(end, span.end)
+    if (a > cursor) parts.push(text.slice(cursor, a))
+    parts.push(<span key={a} className={span.className}>{text.slice(a, b)}</span>)
+    cursor = b
+  }
+  if (!parts.length) return text.slice(start, end)
+  if (cursor < end) parts.push(text.slice(cursor, end))
+  return parts
+}
+
 function Paragraph({ p, article, focus, visible, onPick, points }) {
   const text = article.snapshot.paragraphs[p]
   const meta = article.layout?.[p]
@@ -108,15 +126,15 @@ function Paragraph({ p, article, focus, visible, onPick, points }) {
       overlaps(focus?.scope, p, i) ? 'scope' : '',
       overlaps(range, p, i) ? 'picked' : '',
       overlaps(focus?.markers, p, i) ? 'marker' : '',
-      overlaps(focus?.bound, p, i) ? 'syntaxBound' : '',
-      focus?.bound && overlaps(focus.markers, p, i) ? 'syntaxSource' : '',
     ].join(' ')
     if (segments.at(-1)?.css === css) segments.at(-1).text += ch
     else segments.push({ css, text: ch, i })
     i += ch.length
   }
   const render = (a,b) => segments.filter(s=>s.i<b && s.i+s.text.length>a).map(s=>
-    <span key={s.i} className={s.css}>{s.text.slice(Math.max(0,a-s.i),b-s.i)}</span>)
+    <span key={s.i} className={s.css}>
+      {syntaxText(text, p, Math.max(a, s.i), Math.min(b, s.i + s.text.length), focus?.syntaxSpans)}
+    </span>)
   function select(e) {
     const root = e.currentTarget,
       s = window.getSelection()
@@ -431,7 +449,7 @@ function Reader({ ctx, article, focus, choose }) {
   const full = unannotated && (lookup.words.find(containing) ?? lookup.expressions.find(containing))
   const emphasis = expression || full
   const [syntax, preview] = useState(null)
-  const displayed = syntax && syntax.focus===focus ? { ...focus, markers: syntax.markers, bound: syntax.bound } : emphasis ? {
+  const displayed = syntax && syntax.focus === focus ? { ...focus, syntaxSpans: syntax.spans } : emphasis ? {
     ...focus,
     scope: [{ p: raw.p, start: emphasis.start, end: emphasis.end }],
     markers: emphasis.markers?.map((part) => ({ ...part, p: raw.p })),

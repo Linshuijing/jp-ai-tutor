@@ -86,8 +86,10 @@ export function SentenceGuide({ article, focus, ctx, line, preview }) {
     if (selected)
       preview({
         focus,
-        markers: [{ ...selected, p: raw.p }],
-        bound: relation ? [{ ...relation.to, p: raw.p }] : [],
+        spans: [
+          { ...selected, p: raw.p, className: 'syntaxSource' },
+          ...(relation ? [{ ...relation.to, p: raw.p, className: 'syntaxBound' }] : []),
+        ],
       })
   }, [focus, selected, relation, preview, raw.p])
   if (!sentence)

@@ -76,6 +76,10 @@ try {
     await l('.readingLayers button:has-text("整行")').click()
     await syntax.locator('.syntaxLine').waitFor()
     await snap('question', syntax.locator('.syntaxTop'))
+    const picked = page.locator('.passage[data-active] .picked')
+    await picked.locator('.syntaxSource').first().waitFor()
+    const segments = await picked.allTextContents()
+    const original = await picked.first().elementHandle()
     const before = await syntax.locator('.syntaxLine').textContent()
     const next = syntax.getByLabel('下一句'),
       back = syntax.getByLabel('上一句')
@@ -83,6 +87,9 @@ try {
     await next.click()
     assert.notEqual(await syntax.locator('.syntaxLine').textContent(), before)
     assert.ok(await next.isDisabled())
+    assert.deepEqual(await picked.allTextContents(), segments)
+    assert.ok(await original.evaluate((el) => el.isConnected))
+    await original.dispose()
     await back.click()
     assert.equal(await syntax.locator('.syntaxLine').textContent(), before)
     const key = 'jlpt-n1-2015-07-reading-05'

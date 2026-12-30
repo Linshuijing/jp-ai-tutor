@@ -158,10 +158,6 @@
   }
 }
 
-.paragraph .syntaxBound {
-  background: var(--pine);
-  color: var(--paper);
-}
 .syntax + .capture {
   margin-top: 16px;
 }
@@ -176,12 +172,12 @@
     scroll-margin-top: 95px;
   }
 }
-.readerFrame .paragraph .picked.syntaxBound {
+.readerFrame .paragraph .picked .syntaxBound {
   background: var(--pine);
   color: var(--paper);
   box-shadow: none;
 }
-.readerFrame .paragraph .picked.syntaxSource {
+.readerFrame .paragraph .picked .syntaxSource {
   background: var(--jade);
   color: var(--ink);
   box-shadow: inset 0 -3px var(--pine);
