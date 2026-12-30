@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { loadTeachingIndex } from './reading-pack.mjs'
 import { teachingHits } from './teaching-index.mjs'
+import { readingGloss } from './teaching-lexemes.mjs'
 import { localLibrary } from './load-index.mjs'
 import { examples as archive, exampleLabel, personalEdition } from './example-pages.mjs'
 import { contextCue } from './context-cues.mjs'
@@ -34,8 +35,12 @@ export function TeachingExamples({ origin, ctx, Sentence }) {
   }, [key, attempt])
   if (hits === null) return <p role="status">正在查找相关词形的真题原句…</p>
   if (!hits) return <p>原句索引不可用。<button onClick={() => retry(attempt + 1)}>重试查找</button></p>
-  return <PaperExamples key={key} {...{ ctx, Sentence, origin }} literal={origin.query}
-    indexed={hits} initial={origin.examples} startOpen />
+  const hint = key.startsWith('单词:') && readingGloss(key.slice(3))
+  return <>
+    {hint && <p className="unitPattern"><small>精读提示　</small>{hint}</p>}
+    <PaperExamples key={key} {...{ ctx, Sentence, origin }} literal={origin.query}
+      indexed={hits} initial={origin.examples} startOpen />
+  </>
 }
 
 export function PaperExamples({ card, literal, ctx, Sentence, initial, origin, startOpen = false, indexed }) {

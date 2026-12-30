@@ -34,6 +34,9 @@ export async function checkTeaching(page, origin, build) {
     await page.locator('html[data-theme=' + theme + ']').waitFor()
     await selectText(page, passive, 1, '使われている', 'われ')
     await title('使われている')
+    const role = await panel.locator('.unitRoles').innerText()
+    assert.match(role, /本句倾向 · 被动/)
+    assert.doesNotMatch(role, /需结合语境/)
     assert.deepEqual(await panel.locator('.unitSteps li').allTextContents(), ['使う','使われる','使われて','使われている'])
     await capture('word-' + width)
     await choose('～ている')
@@ -107,6 +110,27 @@ export async function checkTeaching(page, origin, build) {
     }
     console.log(width, theme, 'whole word, inflection, sentence, paired markers, compound passed')
   }
+  const movement = 'jlpt-n1-2019-12-reading-01'
+  await page.goto(root + movement)
+  await selectText(page, movement, 6, '行った', '行っ')
+  await title('行った')
+  assert.equal(await panel.locator('.unitKana b').innerText(), 'おこなった')
+  assert.equal(await panel.locator('.unitSteps li').first().innerText(), '行う')
+  const uncertain = 'jlpt-n1-2024-07-reading-08-questions'
+  await page.goto(root + uncertain)
+  await selectText(page, uncertain, 7, '忘れてはけない', 'けな')
+  await title('忘れてはけない')
+  assert.match(await panel.locator('.unitRoles').innerText(), /建议读法.*PDF 第 16 页.*忘れてはいけない/)
+  assert.equal(await panel.locator('.unitActions button').count(), 0)
+  assert.equal(await panel.locator('.capture .primary').innerText(), '收藏到句子')
+  await capture('source-check')
+  await panel.locator('.capture .primary').click()
+  await panel.locator('.capture button:has-text("已收藏")').click()
+  assert.match(await first('.notePage').innerText(), /建议读法.*忘れてはいけない/)
+  assert.equal(await page.locator('.notePage button:has-text("在知识库查找")').count(), 0)
+  await first('.notePage .source:has(mark)').click()
+  await title('忘れてはけない')
+  console.log('Context reading and isolated PDF discrepancy passed')
   const phrase = 'jlpt-n2-2011-07-reading-07'
   await page.goto(root + phrase)
   await selectText(page, phrase, 0, '身につけた', 'つけ')

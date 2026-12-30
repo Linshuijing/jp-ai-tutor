@@ -11,6 +11,7 @@ import { resolve, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadTokenizer, unitLines } from './local-morphology.mjs'
 import { newTeachingIndex, indexPage } from '../src/edition/teaching-index.mjs'
+import { reviewedPositions } from '../src/edition/reviewed-positions.mjs'
 import { readingUnits, editionUnit, auditSummary } from '../shared/jlpt-corpus.mjs'
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)))
@@ -54,7 +55,7 @@ try {
   await mkdir(packDir, { recursive: true })
   const tokenizer = await loadTokenizer()
   const resources = {
-    archive: await pack(corpus),
+    archive: await pack({ ...corpus, positions: [...reviewedPositions] }),
     lines: { originals: await pack(await originalLines(tokenizer)) },
   }
   // Process one session at a time. Its body and question pages share a download.
@@ -78,6 +79,7 @@ try {
     publicDir: false,
     resolve: {
       alias: [
+        { find: './reviewed-positions.mjs', replacement: resolve('scripts/empty-positions.mjs') },
         { find: '../n2/question-notes.json', replacement: empty },
         { find: '../n2/sample.json', replacement: empty },
         { find: 'node:util', replacement: resolve('src/edition/equal.mjs') },

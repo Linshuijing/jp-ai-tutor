@@ -1,4 +1,6 @@
-import { fixed, readingCompounds, verbInfo } from './compounds.mjs'
+import { fixed, readerPairs, wholeForms, verbInfo } from './compounds.mjs'
+import { contextFor, paperHead, repairedHead, voiceAt, voices } from './teaching-context.mjs'
+import { readingGloss, possibleBase } from './teaching-lexemes.mjs'
 import { auxiliaries, findPatterns } from './teaching-patterns.mjs'
 import { validateAnchor } from '../../prototypes/r2/contracts/validate.mjs'
 
@@ -19,12 +21,12 @@ const forms = new Map([
   ['連用', '连用形'], ['未然', '未然形'], ['仮定', '假定形'], ['命令', '命令形'], ['体言', '连体形'],
 ])
 const isVerb = (t) => t?.pos === '動詞'
-const isBoundary = (t) => t.pos === '記号' || /[\s。、！？「」『』（）!?]/u.test(t.quote)
+const isBoundary = (t) => t.pos === '記号' || /[\s。、！？「」『』（）()!?]/u.test(t.quote)
 const connective = (t) => t.detail === '接続助詞' && /^[てで]$/u.test(t.quote)
 const piece = ({ start, end, quote }, p) => ({ p, start, end, quote })
 const includes = (a, b) => a.start <= b.start && a.end >= b.end
 const intersects = (a, b) => a.start < b.end && a.end > b.start
-export const teachingVersion = 1
+export const teachingVersion = 2
 
 // Restrict potential-form recovery to explicit pairs. A blanket れる → る
 // rule loses genuine dictionary forms such as 慣れる and their meanings.
@@ -35,16 +37,29 @@ const potentials = new Map([
   ['生き残れる', '生き残る'], ['楽しめる', '楽しむ'], ['つかめる', 'つかむ'],
 ])
 
-function headOf(tokens, i) {
+function headOf(text, tokens, i, tags) {
   const t = tokens[i], next = tokens[i + 1]
-  if (isVerb(t) && potentials.has(t.base))
-    return { lemma: potentials.get(t.base), pos: '動詞', count: 1, potential: t.base }
+  if (isBoundary(t)) return { lemma: t.quote, pos: '記号', count: 1 }
+  const repair = paperHead(text, tokens, i, tags) ?? repairedHead(text, tokens, i)
+  if (repair) return repair
+  if (t.quote === '行っ' && ['行く', '行う'].includes(t.base)) {
+    const code = tags?.get(t.start)
+    if (code === 'G' || code === 'A') return {
+      lemma: code === 'G' ? '行く' : '行う', pos: '動詞', count: 1, movement: code,
+      kana: code === 'G' ? 'いっ' : 'おこなっ',
+      meaning: code === 'G' ? '前往、走；也可表示进展' : '进行、实施',
+    }
+  }
+  if (isVerb(t) && t.base === '行き詰る') return { lemma: '行き詰まる', pos: '動詞', count: 1 }
+  const base = potentials.get(t.base) || possibleBase.get(t.base)
+  if (isVerb(t) && base)
+    return { lemma: base, pos: '動詞', count: 1, potential: t.base }
   if (t.quote === 'お' && t.pos === '接頭詞' && next?.quote === '得')
     return { lemma: 'お得', pos: '名詞', count: 2, adjective: true }
   if (isVerb(next)) {
     if (t.detail === 'サ変接続' && next.base === 'する' && next.detail === '自立')
       return { lemma: t.quote + 'する', pos: '動詞', count: 2, suru: true }
-    const known = readingCompounds.get(t.quote + next.base)
+    const known = readerPairs.get(t.quote + next.base)
     if (isVerb(t) && t.form === '連用形' && known?.[0] === t.base)
       return { lemma: t.quote + next.base, pos: '動詞', count: 2 }
   }
@@ -69,7 +84,7 @@ function tail(tokens, i, head) {
       return { type: endings.get(t.base), value: skip ? '' : t.base }
     }
   }
-  if (connective(t) && /連用/.test(last.form))
+  if (connective(t) && (/連用/.test(last.form) || (head.potential && i === head.after)))
     return { type: 'て形连接', value: t.quote }
   if (connective(last) && isVerb(t) && auxiliaries.has(t.base) &&
       (t.detail === '非自立' || /^(いただく|いただける|くださる)$/u.test(t.base)))
@@ -79,10 +94,10 @@ function tail(tokens, i, head) {
   return null
 }
 
-function readUnit(text, tokens, i) {
-  const first = tokens[i], head = headOf(tokens, i)
+function readUnit(text, tokens, i, tags) {
+  const first = tokens[i], head = headOf(text, tokens, i, tags)
   const { start } = first, { lemma, pos, count, adjective, suru } = head
-  const compound = pos === '動詞' ? readingCompounds.get(lemma) : null
+  const compound = pos === '動詞' ? readerPairs.get(lemma) : null
   let j = i + count
   const steps = [lemma], roles = []
   function step(value) {
@@ -92,48 +107,70 @@ function readUnit(text, tokens, i) {
     step(head.potential)
     roles.push('可能形')
   }
-  if (adjective || pos === '動詞' || pos === '形容詞') {
+  if (head.shortCause) step(text.slice(start, tokens[j - 1].end) + 'れる')
+  if (!head.complete && (adjective || pos === '動詞' || pos === '形容詞')) {
     head.after = j
     for (;;) {
       const part = tail(tokens, j, head)
       if (!part) break
       if (part.value) step(text.slice(start, tokens[j].start) + part.value)
-      roles.push(part.type)
+      if (!voiceAt(tags, tokens[j])) roles.push(part.type)
       j++
     }
   }
   const end = tokens[j - 1].end, quote = text.slice(start, end)
   const parts = tokens.slice(i, j)
+  const voice = parts.map((t) => voiceAt(tags, t)).find(Boolean)
+  if (voice && !head.paper) {
+    if (voice === 'K' && roles[0] === '可能形') roles.shift()
+    if (voice === 'S' || voice === 'T') {
+      const cause = roles.indexOf('使役')
+      if (cause >= 0) roles.splice(cause, 1)
+    }
+    roles.unshift('本句倾向 · ' + voices[voice])
+  }
   step(quote)
   if (!roles.length && quote !== lemma) {
     const form = forms.get(tokens[j - 1].form.slice(0, 2))
     if (form) roles.push(form)
   }
-  const label = adjective ? '形容动词' : first.detail === '代名詞' ? '代词' : names[pos] || ''
-  const kana = parts.every((t) => t.kana) ? parts.map((t) => t.kana).join('') : ''
+  const label = head.isolated ? '原文片段' : adjective ? '形容动词' : first.detail === '代名詞' ? '代词' : names[pos] || ''
+  const readings = head.kana != null ? [head.kana, ...parts.slice(count).map(t => t.kana)] : parts.map(t => t.kana)
+  const kana = readings.every(Boolean) ? readings.join('') : ''
   const lexical = !isBoundary(first) && /^(動詞|形容詞|名詞|副詞|連体詞|接続詞)$/u.test(pos) &&
     !/^(数|接尾|非自立|特殊)$/u.test(first.detail)
-  const ambiguous = quote.startsWith('行っ') && ['行く', '行う'].includes(lemma)
+  const ambiguous = !head.movement && quote.startsWith('行っ') && ['行く', '行う'].includes(lemma)
+  const isolated = !!head.isolated || !!head.glossOnly || voice === 'E' || voice === 'N'
+  const compoundReviewed = tags?.get(start) === 'C'
+  const meaning = head.meaning ?? (isolated ? voices[voice] : wholeForms.get(lemma) || readingGloss(lemma, label))
   return {
     start, end, quote, lemma, pos, label, kana, tokens: parts, steps, roles, lexical, ambiguous,
+    movement: head.movement, voice, meaning, isolated, paper: head.paper, repaired: !!head.surface || !!head.complete,
     compound, verbInfo: compound && verbInfo.get(lemma),
-    pendingCompound: !!compound && !fixed.has(lemma), suru, boundary: isBoundary(first),
-    category: '单词', title: lemma,
-    teaching: !!compound || count > 1 || j > i + 1 ||
+    pendingCompound: !!compound && !fixed.has(lemma) && !compoundReviewed, compoundReviewed,
+    suru, boundary: isBoundary(first),
+    category: '单词', title: isolated ? quote : lemma,
+    teaching: !!compound || !!voice || !!head.complete || count > 1 || j > i + 1 ||
       ((pos === '動詞' || pos === '形容詞') && quote !== lemma),
   }
 }
 
 // The input is the same immutable, version-checked token stream as sentence
 // analysis. Every character belongs to exactly one unit; phrases may overlap.
-export function segmentLine(text, tokens) {
+export function segmentLine(text, tokens, articleVersion, p) {
+  const tags = contextFor(articleVersion, p)
   const units = []
   for (let i = 0; i < tokens.length;) {
-    const unit = readUnit(text, tokens, i)
+    const unit = readUnit(text, tokens, i, tags)
     units.push(unit)
     i += unit.tokens.length
   }
-  return { units, patterns: findPatterns(text, tokens, units) }
+  const patterns = findPatterns(text, tokens, units)
+  for (const hit of patterns) {
+    if (hit.markers && hit.title !== '～ば～ほど' && tags?.get(hit.start) === 'P')
+      hit.rangeReviewed = true
+  }
+  return { units, patterns }
 }
 
 export function teachingAt(line, raw, requested) {
@@ -174,12 +211,14 @@ export function teachingNote(snapshot, p, hit, raw) {
   const details = word ? [
     hit.verbInfo?.group,
     hit.compound && (hit.pendingCompound ? '构词候选　' : '构词　') + hit.compound.slice(0, 2).join(' ＋ '),
-    hit.ambiguous ? '行く／行う，需看上下文' : hit.steps.length > 1 && hit.steps.join(' → '),
+    hit.ambiguous ? '行く／行う，需看上下文' : !hit.isolated && hit.steps.length > 1 && hit.steps.join(' → '),
     hit.roles.join(' · '),
   ].filter(Boolean).join('\n') : ''
   return {
     id: (word ? 'span:' : 'card:') + 'teaching:' + key,
-    title: hit.ambiguous ? hit.quote : hit.title, category: hit.category, pos: hit.label || '', text: details,
+    title: hit.ambiguous ? hit.quote : hit.title,
+    // Preserve a source fragment as a quotation. It is not a dictionary head.
+    category: hit.isolated ? '句子' : hit.category, pos: hit.isolated ? '' : hit.label || '', text: details,
     reading: hit.verbInfo?.reading ?? (word && hit.lemma === hit.quote ? hit.kana : ''),
     meaning: hit.meaning || '', link: '', sources: [source],
   }

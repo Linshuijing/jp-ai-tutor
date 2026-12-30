@@ -1,7 +1,7 @@
 import { segmentLine, teachingSource, teachingVersion } from './teaching-units.mjs'
 
 export function teachingKey(item) {
-  if (item.ambiguous || (item.category === '单词' && !item.teaching && !item.lexical)) return null
+  if (item.ambiguous || item.isolated || (item.category === '单词' && !item.teaching && !item.lexical)) return null
   return item.category + ':' + item.title
 }
 
@@ -16,7 +16,7 @@ export function indexPage(index, id, page) {
   index.pages.push([id, page.articleVersion])
   for (const [p, tokens] of page.rows.entries()) {
     const text = tokens.map((x) => x.quote).join('')
-    const { units, patterns } = segmentLine(text, tokens)
+    const { units, patterns } = segmentLine(text, tokens, page.articleVersion, p)
     for (const item of [...units, ...patterns]) {
       const key = teachingKey(item)
       if (!key) continue

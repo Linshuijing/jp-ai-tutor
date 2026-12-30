@@ -10,6 +10,7 @@ import { registerArchive, archive } from '../src/edition/jlpt.mjs'
 import { empty, transition } from '../src/edition/study.mjs'
 import { readBackup, exportBackup } from '../src/edition/backup.mjs'
 import { confirm } from '../src/edition/lookup.mjs'
+import { reviewedPositions } from '../src/edition/reviewed-positions.mjs'
 
 const tokenizer = await loadTokenizer()
 const split = (text) => segmentLine(text, tokenizeLine(tokenizer, text))
@@ -146,6 +147,87 @@ test('原选区覆盖词内语法时保留原始划词范围，单独保存内�
   const source = teachingSource(snapshot, 0, main, s)
   assert.deepEqual(source.raw, [s])
   assert.deepEqual(source.expanded, [raw(text, 'ていた')])
+})
+
+test('同一个行った只按本版、本行、本位置解释，保留候选但优先显示语境原形', () => {
+  const version = 'dev-movement'
+  const text = '行った。行った。'
+  const tokens = tokenizeLine(tokenizer, text)
+  reviewedPositions.set(version, '2.0.A 2.4.G')
+  try {
+    const at = (v, p) => segmentLine(text, tokens, v, p).units.filter(u => u.quote === '行った')
+    const [act, move] = at(version, 2)
+    assert.deepEqual([act.lemma, act.kana, move.lemma, move.kana], ['行う','おこなった','行く','いった'])
+    assert.ok(at(version, 0).every(u => u.ambiguous))
+    assert.ok(at('old', 2).every(u => u.ambiguous))
+    const index = indexCards(['行く','行う'].map((title, i) =>
+      ({ id: 'db:' + i, kind: '词汇', pos: ['动词'], title })))
+    const same = { start: 0, end: 3, cards: index.map(x => x.card), labels: new Map() }
+    assert.deepEqual(alignWord(index, [same], act)[0].cards.map(c => c.title), ['行う','行く'])
+  } finally { reviewedPositions.delete(version) }
+})
+
+test('语态在整词与收藏中一致，未确认的版本不受影响', () => {
+  const version = 'dev-voice', text = '向上させられる。'
+  const tokens = tokenizeLine(tokenizer, text)
+  reviewedPositions.set(version, '0.' + text.indexOf('られる') + '.T')
+  try {
+    const u = segmentLine(text, tokens, version, 0).units[0]
+    assert.equal(u.voice, 'T')
+    assert.deepEqual(u.steps, ['向上する','向上させる','向上させられる'])
+    const note = teachingNote({ ...snapshot, articleVersion: version, paragraphs: [text] }, 0, u, raw(text, 'られ'))
+    assert.match(note.text, /使役的可能形/)
+    assert.doesNotMatch(note.text, /需结合语境|使役被动/)
+    assert.match(split(text).units[0].roles.join(' '), /需结合语境/)
+  } finally { reviewedPositions.delete(version) }
+})
+
+test('复合候选按位确认，构词不替代整词，词典与精读提示分离', () => {
+  const version = 'dev-compound', text = '生み出した。'
+  reviewedPositions.set(version, '0.0.C')
+  try {
+    const tokens = tokenizeLine(tokenizer, text)
+    const u = segmentLine(text, tokens, version, 0).units[0]
+    assert(!u.pendingCompound && u.compoundReviewed)
+    assert.equal(teachingKey(u), '单词:生み出す')
+    assert.deepEqual(u.compound, ['生む','出す','生み'])
+    assert(split(text).units[0].pendingCompound)
+    assert.deepEqual(alignWord([], [], u), [])
+    assert.match(word('引っ張った。', '引っ').meaning, /促音化/)
+  } finally { reviewedPositions.delete(version) }
+})
+
+test('修复误分的词形，在相同表面形下保留动词、条件和可能的区别', () => {
+  for (const [text, part, lemma] of [['ふいに立った。','ふい','ふいに'],['あおぞらの下','おぞ','あおぞら'],
+    ['たいせつな本','せつ','たいせつ'],['ふるまいなさい。','ふる','ふるまう'],['ふるまいを見た。','ふる','ふるまい']])
+    assert.equal(word(text, part).lemma, lemma)
+  assert(!word('おもしろがればいい。', 'がれ').roles.includes('可能形'))
+  assert.equal(word('それを活かせていない。','活かせ').quote, '活かせていない')
+  assert.notEqual(word('生で食べる。','生').meaning, '现场观看、亲临现场')
+})
+
+test('否定呼应止于限らず，否定过去包含た', () => {
+  const pair = text => split(text).patterns.find(h => h.markers)
+  assert.equal(pair('必ずしも仕事とは限らず、理由もない。').quote, '必ずしも仕事とは限らず')
+  assert.deepEqual(pair('決して忘れなかった。').markers.map(m => m.quote), ['決して','なかった'])
+})
+
+test('原卷存疑的片段保留选区和建议读法，禁用错误词头反查', () => {
+  const version = 'dev-errata', text = '忘れてはけない。'
+  reviewedPositions.set(version, '0.0.h')
+  try {
+    const line = segmentLine(text, tokenizeLine(tokenizer, text), version, 0)
+    const s = raw(text, 'けな'), u = teachingAt(line, s).main
+    assert.equal(u.paper.outcome, '建议读法')
+    assert.equal(teachingKey(u), null)
+    const note = teachingNote({ ...snapshot, articleVersion: version, paragraphs: [text] }, 0, u, s)
+    assert.equal(note.sources[0].expanded[0].quote, '忘れてはけない')
+    assert.equal(note.category, '句子')
+    assert.equal(note.link, '')
+    assert.match(note.meaning, /忘れてはいけない/)
+    assert.deepEqual(alignWord([], [{ start: 3, end: 7 }], u), [])
+    assert(!segmentLine('忘れてはいけない。', tokenizeLine(tokenizer, '忘れてはいけない。'), version, 0).units.some(v => v.paper))
+  } finally { reviewedPositions.delete(version) }
 })
 
 test('反查索引从四种版面恢复真实坐标，不含答案，旧版本或损坏坐标拒绝', () => {

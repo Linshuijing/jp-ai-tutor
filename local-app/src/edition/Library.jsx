@@ -907,7 +907,7 @@ export function useReadingTerms(article, focus) {
   const line = useLine(article, raw?.p)
   const teaching = useMemo(() => {
     if (!article.jlpt || raw?.p == null || !line.tokens.length) return null
-    return segmentLine(article.snapshot.paragraphs[raw.p], line.tokens)
+    return segmentLine(article.snapshot.paragraphs[raw.p], line.tokens, article.snapshot.articleVersion, raw.p)
   }, [article, raw?.p, line.tokens])
   const terms = useMemo(() => {
     if (!raw || !(article.jlpt || article.labels || (!focus.paragraphGuide && !focus.target)))

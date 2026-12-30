@@ -123,8 +123,11 @@ export function findPatterns(text, tokens, units) {
         continue
       }
       if (enumeration && tokens[j - 1].detail === '並立助詞' && last.base === 'する') break
-      if (negative && last.base === 'ない' && last.pos !== '名詞') {
-        pair(t, last, t.quote + '～ない', t.quote === '決して' ? '决不、绝不' : '未必、不一定')
+      if (negative && ((last.base === 'ない' && last.pos !== '名詞') ||
+          (last.pos === '助動詞' && last.quote === 'ず' && tokens[j - 1].base === '限る'))) {
+        const past = last.quote === 'なかっ' && tokens[j + 1]?.base === 'た'
+        const end = past ? span(text, last, tokens[j + 1]) : last
+        pair(t, end, t.quote + '～ない', t.quote === '決して' ? '决不、绝不' : '未必、不一定')
         break
       }
       if (also && last.start > t.start + 5 && last.quote === 'も' && last.detail === '係助詞') {

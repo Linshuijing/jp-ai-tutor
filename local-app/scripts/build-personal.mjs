@@ -21,6 +21,7 @@ const client = await browser({
   publicDir: false,
   resolve: {
     alias: [
+      { find: './reviewed-positions.mjs', replacement: resolve('scripts/empty-positions.mjs') },
       { find: '../n2/question-notes.json', replacement: empty },
       { find: '../n2/sample.json', replacement: empty },
       { find: 'node:util', replacement: resolve('src/edition/equal.mjs') },

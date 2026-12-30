@@ -1,5 +1,5 @@
 import { extensions } from './inflections.mjs'
-import { forms, literalForms, wordSurfaces, heading, passageTerms, exactTerm } from './catalog.mjs'
+import { forms, literalForms, wordSurfaces, heading, passageTerms, exactTerm, normalize } from './catalog.mjs'
 import { validateAnchor } from '../../prototypes/r2/contracts/validate.mjs'
 
 const dictionaries = new WeakMap()
@@ -7,6 +7,7 @@ const dictionaries = new WeakMap()
 // different readings and senses available even for the very same surface.
 export function alignWord(index, words, unit) {
   if (!unit?.teaching) return words
+  if (unit.isolated) return words.filter(h => h.start < unit.start || h.end > unit.end)
   if (!dictionaries.has(index)) {
     const table = new Map()
     for (const { card, classes } of index) {
@@ -24,11 +25,22 @@ export function alignWord(index, words, unit) {
   const same = words.find((h) => h.start === start && h.end === end)
   const labels = new Map((same?.cards ?? []).map((card) => [card, same.labels.get(card)]))
   for (const { card, classes } of entries) {
+    // 名詞 in the source dictionary can be the stem of a サ変 verb
+    // or a ナ adjective. Require a reviewed gloss and the same base reading.
+    // This is a lookup aid only. It cannot create an identity or a sense.
+    if (unit.meaning && classes.includes('名词') &&
+        (unit.suru || label === '形容动词') && heading(card) === unit.tokens[0].quote &&
+        unit.tokens[0].kana && card.reads?.some(r => normalize(r) === unit.tokens[0].kana)) {
+      if (!labels.has(card)) labels.set(card, unit.suru ? 'サ变名词词头' : '词干同形同读')
+      continue
+    }
     if (!classes.includes(label) && !(unit.suru && classes.includes('名词') &&
       card.pos?.some((tag) => /(^|,)vs(,|$)|动3|サ変|サ变/u.test(tag)))) continue
     if (!labels.has(card)) labels.set(card, '按原形查找')
   }
   const cards = [...labels.keys()]
+  if (unit.movement || unit.paper)
+    cards.sort((a, b) => Number(heading(b) === lemma) - Number(heading(a) === lemma))
   const rest = words.filter((h) => {
     if (h === same) return false
     if (h.start < start || h.end > end) return true

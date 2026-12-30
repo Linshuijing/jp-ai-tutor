@@ -9,6 +9,9 @@ import { library, questionPages } from '../src/edition/lookup.mjs'
 import { createLineReader } from '../src/edition/reading-pack.mjs'
 import { editionUnit, readingUnits } from '../shared/jlpt-corpus.mjs'
 import { newTeachingIndex, indexPage, teachingHits } from '../src/edition/teaching-index.mjs'
+import { reviewedPositions } from '../src/edition/reviewed-positions.mjs'
+import { segmentLine } from '../src/edition/teaching-units.mjs'
+import { contextFor } from '../src/edition/teaching-context.mjs'
 
 const root = resolve('.qw-pages/chidoku-full')
 
@@ -28,6 +31,7 @@ test('全量发布包包含 N1/N2 真题清单与完整阅读题规模', async (
   const assets = files.filter((file) => /^web\/assets\/.*\.js$/.test(file))
   const bundle = (await Promise.all(assets.map((file) => readFile(resolve(root, file), 'utf8')))).join('\n')
   assert.ok(Buffer.byteLength(bundle) < 650000, '全量语料不应编入启动脚本')
+  assert(!bundle.includes(reviewedPositions.keys().next().value), '逐处判读只进入需要登录的阅读包')
   assert.doesNotMatch(bundle, /jlpt-n[12]-\d{4}-\d{2}-reading-\d{2}/)
   const { resources } = manifest
   assert.equal(manifest.exams, 64)
@@ -49,6 +53,7 @@ async function load(hash) {
 test('全量发布逐行核验正文、表格、题干、选项和原创句解，原文身份与本机一致', async () => {
   const { resources } = JSON.parse(await readFile('.qw-pages/full-release-manifest.json', 'utf8'))
   const corpus = await load(resources.archive)
+  assert.deepEqual(corpus.positions, [...reviewedPositions])
   const source = async (name) => JSON.parse(await readFile('data/' + name + '.json', 'utf8')).articles
   const originals = readingUnits(await source('n2-reading'), await source('jlpt-reading'))
   assert.deepEqual(corpus.units, originals.map(editionUnit))
@@ -60,13 +65,43 @@ test('全量发布逐行核验正文、表格、题干、选项和原创句解�
     return load(hash)
   })
   let count = 0
+  const checked = { voice: 0, compound: 0, movement: 0, pair: 0, paper: 0 }
+  const seenVersions = new Set()
   for (const page of [...archive.values(), ...library.filter((a) => !a.rows), ...questionPages.filter((a) => !a.parentId.startsWith('n2-'))]) {
     for (const [p, text] of page.snapshot.paragraphs.entries()) {
       const tokens = await readLine(page, p)
       assert.equal(tokens.map((t) => t.quote).join(''), text)
       if (page.jlpt) count++
+      const version = page.snapshot.articleVersion
+      const tags = contextFor(version, p)
+      if (!tags) continue
+      seenVersions.add(version)
+      const { units, patterns } = segmentLine(text, tokens, version, p)
+      for (const [offset, code] of tags) {
+        const u = units.find(u => u.start <= offset && u.end > offset)
+        assert(u, '批注超出段落')
+        if (code === 'C') {
+          assert(u.start === offset && u.compoundReviewed && !u.pendingCompound)
+          checked.compound++
+        } else if (code === 'P') {
+          assert(patterns.some(h => h.rangeReviewed && h.start === offset))
+          checked.pair++
+        } else if (code === 'A' || code === 'G') {
+          assert(u.start === offset && u.movement === code && !u.ambiguous)
+          checked.movement++
+        } else if (/^[a-l]$/.test(code)) {
+          assert(u.start === offset && u.paper?.page && u.meaning)
+          checked.paper++
+        } else {
+          assert.equal(u.voice, code)
+          if (code === 'E') assert(u.isolated && u.paper)
+          checked.voice++
+        }
+      }
     }
   }
+  assert.equal(seenVersions.size, reviewedPositions.size)
+  assert.deepEqual(checked, { voice: 2719, compound: 884, movement: 67, pair: 199, paper: 12 })
   assert.equal(count, 13084)
   assert.equal(visited.size, 65)
 })

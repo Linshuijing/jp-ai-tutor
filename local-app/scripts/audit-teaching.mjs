@@ -10,17 +10,21 @@ import { indexCards, core, heading } from '../src/edition/catalog.mjs'
 import { checkTokens } from '../src/edition/sentence-structure.mjs'
 import { readingTerms, alignWord } from '../src/edition/reading-terms.mjs'
 import { segmentLine, teachingAt, teachingNote, teachingVersion } from '../src/edition/teaching-units.mjs'
+import { wholeForms } from '../src/edition/compounds.mjs'
+import { reviewedPositions } from '../src/edition/reviewed-positions.mjs'
 import { teachingHits, teachingKey } from '../src/edition/teaching-index.mjs'
 import { validateFields, fieldsOf } from '../src/edition/notebook.mjs'
 
-const out = '.private/teaching-v1'
+const out = '.private/teaching-v' + teachingVersion
 const manifest = JSON.parse(readFileSync('.qw-pages/full-release-manifest.json'))
 const { archive: corpus, lines, teaching } = manifest.resources
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex')
 const baseline = 'cc0cd9c852107227adbafd8c7388b4c6705c0c12'
 // Pinned before implementing the new layer. No generated file can silently
 // replace the old archive, paper ordering, token readings or offsets.
-const fingerprint = digest(JSON.stringify({ archive: corpus, lines }))
+const { positions, ...payload } = readPack(corpus)
+assert.deepEqual(positions, [...reviewedPositions], '构建中的精读批注与当前版本不一致')
+const fingerprint = digest(JSON.stringify({ archive: digest(JSON.stringify(payload)), lines }))
 assert.equal(fingerprint, '2587deeda56e0de4bfa5a2ad67203b297308df7c167e90b77c1924815458692c',
   '底层语料或分词变化，须先核对旧基线与版本')
 function readPack(hash) {
@@ -28,7 +32,6 @@ function readPack(hash) {
   assert.equal(digest(bytes), hash)
   return JSON.parse(bytes)
 }
-const payload = readPack(corpus)
 registerArchive(payload)
 const index = readPack(teaching)
 const local = loadEnv('development', process.cwd(), 'CHIDOKU_DICTIONARY').CHIDOKU_DICTIONARY
@@ -39,7 +42,8 @@ const empty = () => ({
   phrases: 0, grammar: 0, paired: 0, taps: 0, firstChoice: 0, oldExact: 0, newExact: 0, indexed: 0,
 })
 const totals = empty(), sections = {}, exams = {}, levels = {}
-const counts = {}, pending = [], review = new Map(), records = [], seen = new Set()
+const counts = {}, coverage = {}, pending = [], review = new Map(), records = [], seen = new Set()
+const paperNotes = []
 const add = (obj, key) => { obj[key] = (obj[key] || 0) + 1 }
 const target = (hit) => [hit.start, hit.end, hit.title, hit.markers?.map((s) => [s.start, s.end])]
 const match = (word, hits) => hits.some((h) => h.start === word.start && h.end === word.end &&
@@ -60,7 +64,7 @@ function row(page, p, tokens) {
     add(counts, reason)
   }
   assert(checkTokens({ articleId, articleVersion, p, tokens }, snapshot, p), articleId + '/' + p)
-  const lesson = segmentLine(text, tokens)
+  const lesson = segmentLine(text, tokens, articleVersion, p)
   const { units, patterns } = lesson
   stats.rows++
   stats.oldTokens = tokens.length
@@ -81,10 +85,18 @@ function row(page, p, tokens) {
       if (u.pendingCompound) flag(u, '构词候选待核')
       assert.equal(u.compound[2] + u.compound[1], u.lemma)
     } else if (u.pos === '動詞' && /\p{Script=Han}[ぁ-ん]+\p{Script=Han}/u.test(u.lemma) &&
+      !(u.compoundReviewed && (u.suru || wholeForms.has(u.lemma))) &&
       !patterns.some((v) => v.category === '词组' && v.start === u.start && v.end === u.end))
       flag(u, '构词待核')
     if (u.suru) stats.suru++
-    if (u.tokens.some((t) => t.detail === '接尾' && /^(られる|れる)$/u.test(t.base))) flag(u, '语态待辨')
+    if (u.tokens.some((t) => t.detail === '接尾' && /^(られる|れる)$/u.test(t.base))) {
+      if (!u.voice) flag(u, '语态待辨')
+      else add(coverage, '语态已处理')
+    }
+    if (u.paper) {
+      paperNotes.push(JSON.stringify({ ...loc, start: u.start, end: u.end, quote: u.quote, ...u.paper }))
+      add(coverage, '原卷对照·' + u.paper.outcome)
+    } else if (u.voice === 'E') flag(u, '原文存疑')
     if (u.ambiguous) flag(u, '行く与行う')
     if (!u.teaching) continue
     stats.classified++
@@ -111,8 +123,10 @@ function row(page, p, tokens) {
     const after = match(u, next)
     if (before) stats.oldExact++
     if (after) stats.newExact++
+    else if (u.isolated) add(coverage, '隔离片段')
+    else if (u.meaning) add(coverage, '精读提示')
     else if (cards.length) flag(u, '词典未对齐')
-    assert(!before || after)
+    assert(!before || after || u.isolated)
   }
   assert.equal(offset, text.length)
   for (const h of patterns) {
@@ -123,7 +137,7 @@ function row(page, p, tokens) {
     if (h.markers) {
       stats.paired++
       assert(h.markers.length >= 2)
-      if (h.title !== '～ば～ほど') flag(h, '呼应范围待核')
+      if (h.title !== '～ば～ほど' && !h.rangeReviewed) flag(h, '呼应范围待核')
     }
     for (const s of h.markers ?? [h]) {
       const raw = { p, ...s }
@@ -177,13 +191,14 @@ for (const key of Object.keys(index.entries)) {
 assert.equal(seen.size, 0)
 const summary = { baseline, fingerprint, teachingVersion, buildId: manifest.buildId, teaching,
   dictionaryCards: cards.length, coreCards: core.length, totals, levels, sections, exams,
-  indexKeys: Object.keys(index.entries).length, review: { counts, occurrences: pending.length, groups: review.size } }
+  indexKeys: Object.keys(index.entries).length, coverage, review: { counts, occurrences: pending.length, groups: review.size } }
 mkdirSync(out, { recursive: true })
 const grouped = [...review.values()].sort((a, b) => b.count - a.count)
 const clean = (v) => String(v).replace(/[\r\n\t]/gu, ' ').replace(/^([=+\-@])/u, "'$1")
 const table = grouped.map((g) => Object.values(g).map(clean).join('\t'))
 writeFileSync(out + '/review.tsv', '\uFEFF原因\t原形或模式\t原文词形\t次数\t首例材料\t行号（零基）\t起点\t终点\n' + table.join('\n') + '\n')
-writeFileSync(out + '/pending.jsonl', pending.join('\n') + '\n')
+writeFileSync(out + '/paper-notes.jsonl', paperNotes.map(line => line + '\n').join(''))
+writeFileSync(out + '/pending.jsonl', pending.map(line => line + '\n').join(''))
 writeFileSync(out + '/rows.jsonl.gz', gzipSync(records.join('\n') + '\n'))
 writeFileSync(out + '/summary.json', JSON.stringify(summary, null, 2) + '\n')
 console.log(JSON.stringify({ ...summary, exams: Object.keys(exams).length, levels: undefined, sections: undefined }, null, 2))

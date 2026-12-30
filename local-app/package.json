@@ -13,6 +13,7 @@
     "test:lexical": "node --test tests/knowledge-preview.test.mjs tests/lexical-batches.test.mjs tests/review-qwen.test.mjs tests/review-sol.test.mjs",
     "audit:knowledge": "node scripts/knowledge-review.mjs",
     "audit:teaching": "node scripts/audit-teaching.mjs",
+    "review:teaching": "node scripts/review-teaching.mjs",
     "test:teaching": "node --test tests/teaching-units.test.mjs",
     "test:teaching-browser": "node scripts/check-teaching-dev.mjs",
     "test:reading-terms": "node --test tests/reading-terms.test.mjs",

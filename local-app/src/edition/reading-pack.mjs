@@ -1,4 +1,5 @@
 import { checkTokens } from './sentence-structure.mjs'
+import { reviewedPositions } from './reviewed-positions.mjs'
 
 // Only the authenticated full build defines this map of content hashes.
 const resources = typeof __CHIDOKU_FULL_CORPUS__ === 'undefined' ? null : __CHIDOKU_FULL_CORPUS__
@@ -20,7 +21,12 @@ export async function readPack(hash) {
   return JSON.parse(new TextDecoder().decode(bytes))
 }
 
-export const loadFullArchive = () => readPack(resources.archive)
+export async function loadFullArchive() {
+  const payload = await readPack(resources.archive)
+  if (!payload.positions?.length) throw Error('精读批注版本缺失')
+  for (const [version, tags] of payload.positions) reviewedPositions.set(version, tags)
+  return payload
+}
 export const loadTeachingIndex = fullEdition ? () => readPack(resources.teaching) : null
 
 // Cache the promise as well as the result. Bound the lifetime of large parsed

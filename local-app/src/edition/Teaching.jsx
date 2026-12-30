@@ -52,9 +52,11 @@ function WordBody({ item, visit }) {
       <button onClick={() => visit('行う')}>行う · 进行 ↗</button>
       <small>两种原形都能变成这个写法，需结合前文辨别。</small>
     </div> : kana && <div className="unitKana tokenHint" lang="ja"><b>{kana}</b> <small>原文读音</small></div>}
-    {!item.ambiguous && steps.length > 1 && <ol className="unitSteps" lang="ja" aria-label="活用过程">
+    {!item.ambiguous && !item.isolated && steps.length > 1 && <ol className="unitSteps" lang="ja" aria-label="活用过程">
       {steps.map((step, i) => <li key={i}>{step}</li>)}
     </ol>}
+    {item.meaning && !item.isolated && <p className="unitPattern"><small>精读提示　</small>{item.meaning}</p>}
+    {item.isolated && (!item.voice || item.paper) && <p className="unitRoles">{item.meaning}</p>}
     {roles.length > 0 && <p className="unitRoles">{roles.join(' · ')}</p>}
     {compound && <div className="unitParts">
       <small>{item.pendingCompound ? '复合候选 · 待核' : ['复合动词', item.verbInfo?.group].filter(Boolean).join(' · ')}</small>
@@ -120,7 +122,8 @@ export function Teaching({ ctx, article, focus, lookup }) {
         })}>选中完整词「{main.quote}」</button>
       </div>}
       <div className="unitActions">
-        {!main.ambiguous && <button onClick={() => visit(main.title)}>查知识库 · {main.title} ↗</button>}
+        {!main.ambiguous && !main.isolated && <button onClick={() => visit(main.title)}>查知识库 · {main.title} ↗</button>}
+        {main.isolated && <small>按原文片段保存，附上本句提示。</small>}
         {raw.quote !== main.quote && main.start <= raw.start && main.end >= raw.end &&
           <small>由「{raw.quote}」补全</small>}
       </div>
