@@ -82,6 +82,10 @@ export function SentenceGuide({ article, focus, ctx, line, preview }) {
     () => (line.status === 'ready' ? structureOf(article.snapshot.paragraphs[raw.p], raw, line.tokens) : []),
     [line, raw, article],
   )
+  useEffect(() => {
+    if (page >= sentences.length) turn(Math.max(0, sentences.length - 1))
+    if (current !== null && !sentences[page]?.parts.some((part) => part.start === current)) choose(null)
+  }, [sentences, page, current])
   const sentence = sentences[page]
   const selected =
     sentence &&
@@ -89,14 +93,24 @@ export function SentenceGuide({ article, focus, ctx, line, preview }) {
       sentence.main ??
       sentence.parts.find((p) => p.role) ??
       sentence.parts[0])
-  const relation = current !== null && sentence?.relations.find((r) => r.from.start === selected.start)
+  const relation =
+    current !== null &&
+    sentence?.relations.find((r) => r.from.start === selected.start || r.to.start === selected.start)
   useEffect(() => {
     if (selected)
       preview({
         focus,
         spans: [
           { ...selected, p: raw.p, className: 'syntaxSource' },
-          ...(relation ? [{ ...relation.to, p: raw.p, className: 'syntaxBound' }] : []),
+          ...(relation
+            ? [
+                {
+                  ...(relation.from.start === selected.start ? relation.to : relation.from),
+                  p: raw.p,
+                  className: 'syntaxBound',
+                },
+              ]
+            : []),
         ],
       })
   }, [focus, selected, relation, preview, raw.p])

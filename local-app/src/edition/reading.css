@@ -541,6 +541,47 @@ footer {
   box-shadow: 0 4px 20px #152e2a25;
   pointer-events: none;
 }
+
+/* Reading controls share the same geometry in the four spaces. Keeping the
+   chips and detail actions in flow prevents a narrow theme from moving the
+   click target away from the selected text. */
+.readingLayers,
+.syntaxNav,
+.syntaxLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.readingLayers button,
+.syntaxLinks button {
+  min-width: 0;
+  text-align: left;
+}
+.syntaxLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+.syntaxLine button {
+  min-width: 0;
+  padding: 5px 7px;
+  text-align: left;
+  white-space: normal;
+}
+.syntaxLine button small {
+  display: block;
+  line-height: 1.25;
+}
+.exampleLine {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  text-align: left;
+}
 [role='alert'] {
   background: #ffe0c4;
   padding: 13px;
@@ -664,6 +705,13 @@ footer {
   }
   .switch button {
     padding: 6px 12px;
+  }
+  .readingLayers button,
+  .syntaxLinks button {
+    flex: 1 1 100%;
+  }
+  .syntaxLine {
+    gap: 2px;
   }
   .empty,
   .flash {

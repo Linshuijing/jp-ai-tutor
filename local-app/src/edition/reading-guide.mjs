@@ -47,10 +47,21 @@ export function guide(article, p, start = 0, end = article.snapshot.paragraphs[p
   const { articleId, articleVersion } = article.snapshot
   const structure =
     article.structures?.[p] ?? article.rows?.[p]?.structure ?? notes[articleId + '@' + articleVersion]?.[p]
+  // Keep the detail panel stable when a grammar hit has several markers or
+  // appears in both the lexical and grammar indexes. The first occurrence is
+  // the canonical anchor, while the overlap test still uses every marker.
   const points = hints(article)
     .filter((h) => h.expanded.some((x) => x.p === p && x.start < end && x.end > start))
     .sort((a, b) => a.expanded[0].start - b.expanded[0].start)
-  return { structure, points, translation: article.translations[p] }
+    .filter((hit, i, all) =>
+      all.findIndex((other) =>
+        other.target?.usageId === hit.target?.usageId &&
+        other.expanded?.[0]?.p === hit.expanded?.[0]?.p &&
+        other.expanded?.[0]?.start === hit.expanded?.[0]?.start &&
+        other.expanded?.[0]?.end === hit.expanded?.[0]?.end,
+      ) === i,
+    )
+  return { structure, points, translation: article.translations?.[p] }
 }
 
 const differences = [
@@ -88,6 +99,12 @@ export function contrast(id) {
 export function readingSelection(article, p, start, end) {
   const { articleId, articleVersion, paragraphs } = article.snapshot
   const text = paragraphs[p]
+  if (typeof text !== 'string') throw Error('paragraph out of range')
+  // DOM selection offsets are UTF-16 offsets. Clamp stale offsets from a
+  // restored selection so a theme/layout reflow cannot create an invalid
+  // anchor or make the next selection jump to another paragraph.
+  start = Math.max(0, Math.min(text.length, Number.isFinite(start) ? start : 0))
+  end = Math.max(start, Math.min(text.length, Number.isFinite(end) ? end : start))
   const quote = text.slice(start, end)
   const full = start === 0 && end === text.length
   const boundary = start === 0 || /[。！？]/u.test(text[start - 1])
@@ -184,20 +201,26 @@ export function readingLayers(article, raw) {
   validateAnchor({ ...base, raw: [span], expanded: [span] }, article.snapshot)
   const hits = nearby(article, p, start, end).filter((x) => x.span.start <= start && x.span.end >= end)
   const choices = []
+  const seen = new Set()
+  const addChoice = (label, result) => {
+    const first = result?.raw?.[0] ?? result?.expanded?.[0]
+    const key = [label, result?.target?.usageId ?? '', first?.p, first?.start, first?.end].join('|')
+    if (seen.has(key)) return
+    seen.add(key)
+    choices.push({ label, result })
+  }
   for (const h of hits) {
     const kind = h.card.kind === '词汇' ? '单词' : h.card.kind === '搭配' ? '词组' : h.card.kind
-    choices.push({ label: kind + ' · ' + h.span.quote, result: contextNote(h, [span]) })
+    addChoice(kind + ' · ' + h.span.quote, contextNote(h, [span]))
   }
   for (const h of hints(article)) {
     const parts = h.markers?.length ? h.markers : h.expanded
     if (!parts.some((s) => s.p === p && s.start < end && s.end > start)) continue
     const label = usage(h.target.usageId).lemma
-    choices.push({ label: (h.candidates[0].pos || '用法') + ' · ' + label, result: h })
+    addChoice((h.candidates[0].pos || '用法') + ' · ' + label, h)
   }
   const line = article.labels ? { p, start: 0, end: text.length, quote: text } : { p, ...sentenceAround(text, start, end) }
-  choices.push({
-    label: article.labels ? '整行' : '原句',
-    result: {
+  addChoice(article.labels ? '整行' : '原句', {
       ...base,
       raw: [line],
       expanded: [line],
@@ -205,9 +228,8 @@ export function readingLayers(article, raw) {
       paragraphGuide: true,
       status: 'reading',
       candidates: [],
-    },
   })
   if (line.start || line.end !== text.length)
-    choices.push({ label: '整段', result: readingSelection(article, p, 0, text.length) })
+    addChoice('整段', readingSelection(article, p, 0, text.length))
   return choices
 }

@@ -132,3 +132,23 @@ test('discontinuous grammar markers can be opened from either half', () => {
     )
   }
 })
+
+test('stale DOM offsets clamp to a stable UTF-16 anchor', () => {
+  const a = book('rain')
+  const text = a.snapshot.paragraphs[0]
+  const r = readingSelection(a, 0, -50, text.length + 50)
+  assert.equal(r.raw[0].start, 0)
+  assert.equal(r.raw[0].end, text.length)
+  assert.equal(r.raw[0].quote, text)
+  assert.throws(() => readingSelection(a, 999, 0, 1))
+})
+
+test('reading layers expose each scope once when indexes overlap', () => {
+  const a = book('rain')
+  const layers = readingLayers(a, { p: 2, start: 2, end: 3 })
+  const keys = layers.map(({ label, result }) => {
+    const span = result.raw?.[0] ?? result.expanded?.[0]
+    return [label, result.target?.usageId ?? '', span?.p, span?.start, span?.end].join('|')
+  })
+  assert.equal(keys.length, new Set(keys).size)
+})

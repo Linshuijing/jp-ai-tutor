@@ -121,8 +121,11 @@ export function PaperExamples({ card, ctx, Sentence, initial, origin }) {
               return (
                 <button
                   className="exampleLine"
-                  key={anchor.articleId + ':' + anchor.raw[0].p + ':' + anchor.raw[0].start}
+                  key={
+                    anchor.articleId + ':' + anchor.raw[0].p + ':' + anchor.raw[0].start + ':' + anchor.raw[0].end
+                  }
                   onClick={() => visit(hit)}
+                  aria-label={`${exam} ${book(hit.unit).zh} ${location} ${anchor.raw[0].quote}`}
                 >
                   <small>
                     {exam}　{book(hit.unit).zh}　{location} ↗
