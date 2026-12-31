@@ -210,7 +210,7 @@ export function Home({ ctx, article, open }) {
               <h2>真题阅读</h2>
               <small>{audit.exams.total} 场 · {passages.length} 篇 · {audit.reading.totalQuestions.toLocaleString('zh-CN')} 题</small>
             </div>
-            <button onClick={ctx.directory} aria-haspopup="dialog">N1 / N2 真题选卷</button>
+            <button onClick={ctx.directory} aria-haspopup="dialog">N1 / N2 / N3 真题选卷</button>
           </div>
         )}
         <h2>{ctx.directory ? (history.length ? '最近阅读与精选' : '精选阅读') : '阅读目录'}</h2>

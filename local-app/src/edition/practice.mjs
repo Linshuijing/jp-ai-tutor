@@ -29,6 +29,7 @@ export function paperFor(article) {
     source: article.snapshot.articleId,
     version: article.snapshot.articleVersion,
     ...(article.jlpt ? { jlpt:true, warning:article.warning, sourceLabel:article.source } : {}),
+    ...(article.grading && { grading:article.grading }),
     items: article.jlpt ? article.questions : article.questions.map((q) => ({ ...q, quote: q.evidence.quote })),
   }
 }
@@ -36,7 +37,10 @@ export function evaluate(paper, answers) {
   return paper.items.map((q, i) => {
     const n = answers[i]
     if (!Number.isInteger(n) || n < 0 || n >= q.options.length) throw Error('请先答完所有题目')
-    return { id: q.id ?? null, correct: n === q.answer, choice: n }
+    const ungraded = paper.jlpt && paper.grading === 'ungraded'
+    if (ungraded ? q.answer !== null : !Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.options.length)
+      throw Error('判分依据不完整')
+    return { id: q.id ?? null, correct: ungraded ? null : n === q.answer, choice: n }
   })
 }
 export function parseGenerated(json, goals) {

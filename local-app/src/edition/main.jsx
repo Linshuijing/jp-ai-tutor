@@ -512,7 +512,7 @@ function Reader({ ctx, article, focus, choose }) {
   return (
     <>
       <div className="tools readerBar">
-        {ctx.directory && <button onClick={ctx.directory}>N1 / N2 真题选卷</button>}
+        {ctx.directory && <button onClick={ctx.directory}>N1 / N2 / N3 真题选卷</button>}
         <select
           aria-label="切换文章"
           value={parent.snapshot.articleId}
@@ -1422,7 +1422,7 @@ async function mount() {
   // Validate saved anchors only after their reference texts are available.
   // The standalone personal edition never contacts either archive endpoint.
   if (fullEdition || local) {
-    root.render(<main className="archiveLoad" role="status">正在载入 N1 / N2 真题目录和原文…</main>)
+    root.render(<main className="archiveLoad" role="status">正在载入 N1 / N2 / N3 真题目录和原文…</main>)
     try {
       let payload
       if (fullEdition) payload = await loadFullArchive()

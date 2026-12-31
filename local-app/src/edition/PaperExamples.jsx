@@ -98,7 +98,7 @@ export function PaperExamples({ card, literal, ctx, Sentence, initial, origin, s
     <section className="paperExamples">
       <button className="openExamples" aria-expanded={open} onClick={() => setOpen(!open)}>
         <span>{indexed ? literal + ' · 真题用例' : literal ? '原文检索' : exampleLabel + '用例'}</span>
-        {open ? '收起' : personalEdition ? '在原创材料中查找' : '在 N1、N2 中查找'}
+        {open ? '收起' : personalEdition ? '在原创材料中查找' : '在 N1、N2、N3 中查找'}
       </button>
       {open &&
         (!hits ? (
@@ -107,7 +107,7 @@ export function PaperExamples({ card, literal, ctx, Sentence, initial, origin, s
           <>
             <div className="exampleFilters">
               {[
-                ['level', '全部等级', ['N1', 'N2']],
+                ['level', '全部等级', ['N1', 'N2', 'N3']],
                 ['year', '全部年份', [...new Set(hits.map((h) => h.year))]],
                 [
                   'section',

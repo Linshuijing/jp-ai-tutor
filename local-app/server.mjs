@@ -161,7 +161,17 @@ const indexPath = resolve(clientRoot, "index.html");
 let cachedArticles = null;
 
 
-const jlptUnits = readingUnits(n2ReadingData.articles, automatic);
+const n3File = new URL("./data/n3-reading.json", import.meta.url);
+const n3Articles = existsSync(n3File) ? JSON.parse(readFileSync(n3File,"utf8")).articles : [];
+const jlptUnits = readingUnits(n2ReadingData.articles, automatic, n3Articles);
+for (const [exam, rows] of Object.entries(Object.groupBy(n3Articles, a => a.exam))) {
+  const title = "N3 " + exam + " 阅读";
+  // Keep this legacy catalog view local and answer-free. The edition reader uses versioned units.
+  const markdown = ["# " + title, ...rows.flatMap(a => ["## " + a.title, ...a.paragraphs,
+    ...a.readingQuestions.flatMap(q => [q.number + " " + q.stem, ...q.options])])].join("\n\n");
+  jlptExamData.exams.push({ id: "N3-" + exam, level:"N3", year:rows[0].year, month:Number(exam.slice(-2)),
+    title, source:"本地整理稿", markdown });
+}
 let editionCorpus;
 function editionData() {
   return editionCorpus ??= { units: jlptUnits.map(editionUnit), audit: jlptAuditData };
@@ -2364,7 +2374,7 @@ export async function handleRequest(request, response) {
         return;
       }
       const level = (url.searchParams.get("level") || "").toUpperCase();
-      const exams = level === "N1" || level === "N2" ? jlptExamData.exams.filter(x => x.level === level) : jlptExamData.exams;
+      const exams = ["N1","N2","N3"].includes(level) ? jlptExamData.exams.filter(x => x.level === level) : jlptExamData.exams;
       jsonReply(response, 200, { version: jlptExamData.version, count: exams.length, exams: exams.map(({ markdown, ...meta }) => meta) });
       return;
     }

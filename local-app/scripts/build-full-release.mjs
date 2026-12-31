@@ -17,20 +17,21 @@ import { readingUnits, editionUnit, auditSummary } from '../shared/jlpt-corpus.m
 process.chdir(fileURLToPath(new URL('../', import.meta.url)))
 
 // This is the explicitly requested public full-corpus build. It uses only the
-// reviewed N1/N2 reading snapshots already tracked in data/. Personal notes,
+// local N1/N2/N3 reading snapshots already tracked in data/. Personal notes,
 // local databases, model settings and source paths are never copied.
-const [n2, n1, validation] = await Promise.all([
+const [n2, n1, n3, validation] = await Promise.all([
   readFile('data/n2-reading.json', 'utf8').then(JSON.parse),
   readFile('data/jlpt-reading.json', 'utf8').then(JSON.parse),
+  readFile('data/n3-reading.json', 'utf8').then(JSON.parse),
   readFile('data/jlpt-v13-validation.json', 'utf8').then(JSON.parse),
 ])
-const sourceUnits = readingUnits(n2.articles, n1.articles)
+const sourceUnits = readingUnits(n2.articles, n1.articles, n3.articles)
 const corpus = {
   units: sourceUnits.map(editionUnit),
   audit: auditSummary(validation),
 }
-if (corpus.audit.ok !== true || corpus.audit.reading.totalArticles !== 720 || corpus.audit.reading.totalQuestions !== 1435)
-  throw Error('全量 JLPT 语料审计数量不符合 720 篇 / 1435 题')
+if (corpus.audit.ok !== true || corpus.audit.reading.totalArticles !== 968 || corpus.audit.reading.totalQuestions !== 1931)
+  throw Error('全量 JLPT 语料审计数量不符合 968 篇 / 1931 题')
 
 assert.deepEqual(validation, validateJlptData(), '复核清单与输入文件不一致，请先运行 npm run jlpt:validate')
 registerArchive(corpus)
@@ -47,7 +48,7 @@ const packDir = resolve(stage, 'server/reading-pack')
 async function pack(value) {
   const bytes = Buffer.from(JSON.stringify(value))
   const hash = createHash('sha256').update(bytes).digest('hex')
-  await writeFile(resolve(packDir, hash + '.json.gz'), gzipSync(bytes))
+  await writeFile(resolve(packDir, hash + '.json.gz'), gzipSync(bytes, { level: 9 }))
   return hash
 }
 

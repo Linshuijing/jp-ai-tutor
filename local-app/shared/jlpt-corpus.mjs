@@ -1,8 +1,8 @@
 import { createHash } from 'node:crypto'
 
 // Do not concatenate OCR paper placeholders with the passages they describe.
-export function readingUnits(legacy, current) {
-  return [...legacy, ...current].filter((a) => a?.paperId && a.readingKind && a.readingQuestions?.length)
+export function readingUnits(legacy, current, n3 = []) {
+  return [...legacy, ...current, ...n3].filter((a) => a?.paperId && a.readingKind && a.readingQuestions?.length)
 }
 
 export const examKey = (a) => a.id.slice(5, 15).toUpperCase()

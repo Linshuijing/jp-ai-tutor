@@ -19,19 +19,25 @@ const out = '.private/teaching-v' + teachingVersion
 const manifest = JSON.parse(readFileSync('.qw-pages/full-release-manifest.json'))
 const { archive: corpus, lines, teaching } = manifest.resources
 const digest = (bytes) => createHash('sha256').update(bytes).digest('hex')
-const baseline = 'cc0cd9c852107227adbafd8c7388b4c6705c0c12'
+const baseline = '946cf4fd051d1190f851a22594b499d7b049c56f'
 // Pinned before implementing the new layer. No generated file can silently
 // replace the old archive, paper ordering, token readings or offsets.
 const { positions, ...payload } = readPack(corpus)
 assert.deepEqual(positions, [...reviewedPositions], '构建中的精读批注与当前版本不一致')
 const fingerprint = digest(JSON.stringify({ archive: digest(JSON.stringify(payload)), lines }))
-assert.equal(fingerprint, '2587deeda56e0de4bfa5a2ad67203b297308df7c167e90b77c1924815458692c',
+assert.equal(fingerprint, 'c9090c76e4ab8892017ca190fedd64b5de4774585768278ef7f36d4808ced9ba',
   '底层语料或分词变化，须先核对旧基线与版本')
 function readPack(hash) {
   const bytes = gunzipSync(readFileSync('.qw-pages/chidoku-full/server/reading-pack/' + hash + '.json.gz'))
   assert.equal(digest(bytes), hash)
   return JSON.parse(bytes)
 }
+// Compare the original N1/N2 units and all token pack identities against the previous release separately.
+const prior = {
+  units: payload.units.filter(u => !u.exam.startsWith('N3-')),
+  lines: Object.fromEntries(Object.entries(lines).filter(([k]) => !k.startsWith('N3-'))),
+}
+assert.equal(digest(JSON.stringify(prior)), '77e13a5cb6a53eeeb61ebd5f0640ce760e7f33e971a6afb0f870b5cdd1ec8d08')
 registerArchive(payload)
 const index = readPack(teaching)
 const local = loadEnv('development', process.cwd(), 'CHIDOKU_DICTIONARY').CHIDOKU_DICTIONARY
@@ -176,11 +182,12 @@ for (const [exam, hash] of Object.entries(lines)) {
     data.rows.forEach((tokens, p) => row(page, p, tokens))
   }
 }
-assert.equal(archive.size, 1440)
+assert.equal(archive.size, 1936)
 assert.equal(index.pages.length, archive.size)
-assert.equal(Object.keys(exams).length, 64)
-assert.deepEqual(['正文', '表格', '题干', '选项'].map((s) => sections[s].rows), [5410, 499, 1435, 5740])
-assert.equal(totals.oldTokens, 364576)
+assert.equal(Object.keys(exams).length, 95)
+assert.deepEqual(['正文', '表格', '题干', '选项'].map((s) => sections[s].rows), [7063, 703, 1931, 7724])
+assert.equal(levels.N1.oldTokens + levels.N2.oldTokens, 364576)
+assert.equal(levels.N3.oldTokens, 98941)
 for (const key of Object.keys(index.entries)) {
   for (const { anchor } of teachingHits(index, archive, key)) {
     const { p, start, end } = anchor.raw[0]

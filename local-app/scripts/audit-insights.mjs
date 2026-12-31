@@ -85,9 +85,9 @@ for (const page of archive.values()) {
     }
   }
 }
-assert.equal(units.size, 720)
-assert.equal(stats.get('题干').rows, 1435)
-assert.equal(stats.get('选项').rows, 5740)
+assert.equal(units.size, 968)
+assert.equal(stats.get('题干').rows, 1931)
+assert.equal(stats.get('选项').rows, 7724)
 console.table(Object.fromEntries(stats))
 console.log('计数只证明坐标、候选和结构可复现，未人工复核语言判断。')
 

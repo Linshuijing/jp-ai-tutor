@@ -5,7 +5,7 @@ import { basename } from 'node:path'
 import { validateJlptData } from '../scripts/validate-jlpt-v13.mjs'
 import { auditSummary } from '../shared/jlpt-corpus.mjs'
 
-test('运行时使用的清单与当前五份来源一致，对学习端只返回复核位置和计数', () => {
+test('运行时使用的清单与当前六份来源一致，对学习端只返回复核位置和计数', () => {
   const actual = validateJlptData()
   const saved = JSON.parse(readFileSync(new URL('../data/jlpt-v13-validation.json', import.meta.url), 'utf8'))
   assert.deepEqual(actual, saved)

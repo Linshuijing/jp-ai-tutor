@@ -31,6 +31,7 @@ function Comparisons({ card, edge, Sentence, visit, initial }) {
             <option value="">全部等级</option>
             <option>N1</option>
             <option>N2</option>
+            <option>N3</option>
           </select>
         )}
         {length > 1 && (

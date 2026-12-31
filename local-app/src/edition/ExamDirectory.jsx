@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { audit, passages, selectPassages } from './jlpt.mjs'
 import './exam-directory.css'
 
-const levels = ['N2', 'N1']
+const levels = ['N2', 'N1', 'N3']
 const unique = (rows) => [...new Set(rows)]
 export function ExamDirectory({ current, close, read, practice }) {
   const modal = useRef(null)
@@ -123,6 +123,7 @@ export function ExamDirectory({ current, close, read, practice }) {
           <section key={exam}>
             <h3>
               {exam.replaceAll('-', ' · ')}
+              {groups.get(exam)[0].grading && <small>　{groups.get(exam)[0].source}</small>}
               {audit?.flags?.[exam] && <small>　有待复核项</small>}
             </h3>
             {groups.get(exam).map((a) => (

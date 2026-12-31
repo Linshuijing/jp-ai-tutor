@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { n3Kind, n3Sessions, n3Status } from '../shared/n3.mjs';
 import { readingUnits, examKey } from '../shared/jlpt-corpus.mjs';
 import path from 'node:path';
 import process from 'node:process';
@@ -32,12 +33,12 @@ function countBy(items, keyOf) {
 }
 
 function articleLevel(article) {
-  const match = String(article.id ?? '').match(/jlpt-(n1|n2)-/i);
+  const match = String(article.id ?? '').match(/jlpt-(n1|n2|n3)-/i);
   return match ? match[1].toUpperCase() : null;
 }
 
 function articleSession(article) {
-  const match = String(article.id ?? '').match(/jlpt-n[12]-(\d{4}-\d{2})-/i);
+  const match = String(article.id ?? '').match(/jlpt-n[123]-(\d{4}-\d{2})-/i);
   return match ? match[1] : null;
 }
 
@@ -93,20 +94,35 @@ function validateArticle(article, fileLabel, report, seenArticleIds, seenQuestio
   if (!Array.isArray(article?.readingQuestions) || article.readingQuestions.length === 0) {
     if (!incompleteLegacyPlaceholder) issue(report, 'errors', 'ARTICLE_QUESTIONS_MISSING', scope, '文章缺少 readingQuestions');
   }
+  const n3 = fileLabel === 'n3-reading.json';
+  const ungraded = n3 && article?.exam === '2020-12';
+  if (n3) {
+    const i = article?.passageIndex;
+    const date = article?.exam;
+    if (!n3Sessions.includes(date) || article.id !== 'jlpt-n3-' + date + '-reading-0' + i ||
+        article.verificationStatus !== n3Status(date) || !Number.isInteger(i) || i < 1 || i > 8 ||
+        article.readingKind !== n3Kind(i) || article.readingQuestions?.length !== [1,1,1,1,3,3,4,2][i-1] ||
+        !text(article.title) || !Array.isArray(article.origins) || article.origins.length !== safeParagraphs.length)
+      issue(report, 'errors', 'N3_IDENTITY', scope, 'N3 分篇、题量或判分来源与清单不符');
+    const tableIds = new Set(Array.isArray(article.tables) ? article.tables.map(t => t.p) : []);
+    if (safeParagraphs.some((p, i) => typeof p !== 'string' || p.includes('\t') !== tableIds.has(i)
+        || p.split('\n').some(line => !text(line))))
+      issue(report, 'errors', 'N3_LAYOUT', scope, 'N3 缺少表格标记或正文行');
+  }
   const questionNumbers = new Set();
   for (const question of Array.isArray(article?.readingQuestions) ? article.readingQuestions : []) {
     const questionScope = `${scope}#${question?.number ?? '<missing-number>'}`;
     if (!Number.isInteger(question?.number) || question.number < 1) issue(report, 'errors', 'QUESTION_NUMBER_INVALID', questionScope, '题号必须是整数');
     if (questionNumbers.has(question?.number)) issue(report, 'errors', 'QUESTION_NUMBER_DUPLICATE', questionScope, '同一文章内题号重复');
     questionNumbers.add(question?.number);
-    const key = `${article?.paperId}#${question?.number}`;
+    const key = ungraded ? id + "#" + questionNumbers.size : `${article?.paperId}#${question?.number}`;
     if (seenQuestionKeys.has(key)) issue(report, 'errors', 'QUESTION_KEY_DUPLICATE', questionScope, '同一场次跨篇题号重复');
     seenQuestionKeys.add(key);
     if (!text(question?.stem)) issue(report, 'errors', 'QUESTION_STEM_MISSING', questionScope, '题干为空');
     if (!Array.isArray(question?.options) || question.options.length !== 4 || question.options.some((option) => !text(option))) {
       issue(report, 'errors', 'QUESTION_OPTIONS_INVALID', questionScope, '每道阅读题须有四个非空选项');
     }
-    if (!Number.isInteger(question?.answer) || question.answer < 1 || question.answer > (question.options?.length ?? 0)) {
+    if (ungraded ? question?.answer !== null : !Number.isInteger(question?.answer) || question.answer < 1 || question.answer > (question.options?.length ?? 0)) {
       issue(report, 'errors', 'QUESTION_ANSWER_INVALID', questionScope, '答案下标超出选项范围');
     }
   }
@@ -119,7 +135,7 @@ function validateArticle(article, fileLabel, report, seenArticleIds, seenQuestio
     report.pending.sourceIncomplete.push(id);
   }
 
-  const allowedStatuses = new Set(['verified', 'machine-reviewed', 'ocr-needs-review']);
+  const allowedStatuses = new Set(['verified', 'machine-reviewed', 'ocr-needs-review', ...(n3 ? ['web-supplemented-practice','ungraded'] : [])]);
   if (!allowedStatuses.has(article?.verificationStatus)) {
     issue(report, 'warnings', 'ARTICLE_STATUS_UNKNOWN', scope, '文章校验状态不在约定集合中', { status: article?.verificationStatus ?? null });
     report.pending.statusUnknown.push(id);
@@ -179,12 +195,13 @@ export function validateJlptData({ root = APP_ROOT, readInput = readJson } = {})
 
   let exams;
   let reading;
-  let legacyN2;
+  let legacyN2, n3;
   let quality;
   let source;
   try {
     exams = readInput(path.join(dataDir, 'jlpt-exams.json'));
     reading = readInput(path.join(dataDir, 'jlpt-reading.json'));
+    n3 = readInput(path.join(dataDir, 'n3-reading.json'));
     legacyN2 = readInput(path.join(dataDir, 'n2-reading.json'));
     quality = readInput(path.join(dataDir, 'jlpt-quality.json'));
     source = readInput(path.join(dataDir, 'jlpt-source-audit.json'));
@@ -194,10 +211,14 @@ export function validateJlptData({ root = APP_ROOT, readInput = readJson } = {})
     return report;
   }
 
-  const examRows = Array.isArray(exams.exams) ? exams.exams : [];
+  const n3Rows = Array.isArray(n3.articles) ? n3.articles : [];
+  const n3Exams = n3Sessions.map(date => ({id:'N3-' + date, level:'N3',year:+date.slice(0,4),month:+date.slice(-2)}));
+  const examRows = [...(Array.isArray(exams.exams) ? exams.exams : []), ...n3Exams];
+  if (n3.count !== n3Rows.length || n3Rows.length !== 248)
+    issue(report, 'errors', 'N3_COUNT_MISMATCH','n3-reading.json','N3 分篇数量异常');
   const readingRows = Array.isArray(reading.articles) ? reading.articles : [];
   const legacyRows = Array.isArray(legacyN2.articles) ? legacyN2.articles : [];
-  if (exams.count !== examRows.length) issue(report, 'errors', 'EXAM_COUNT_MISMATCH', 'jlpt-exams.json', 'count 与 exams.length 不一致');
+  if (exams.count !== examRows.length - n3Exams.length) issue(report, 'errors', 'EXAM_COUNT_MISMATCH', 'jlpt-exams.json', 'count 与 exams.length 不一致');
   if (reading.count !== readingRows.length) issue(report, 'errors', 'READING_COUNT_MISMATCH', 'jlpt-reading.json', 'count 与 articles.length 不一致');
   if (legacyN2.count !== legacyRows.length) issue(report, 'errors', 'N2_COUNT_MISMATCH', 'n2-reading.json', 'count 与 articles.length 不一致');
 
@@ -207,17 +228,18 @@ export function validateJlptData({ root = APP_ROOT, readInput = readJson } = {})
     if (!text(exam?.id)) issue(report, 'errors', 'EXAM_ID_MISSING', scope, '试卷缺少 id');
     if (examIds.has(exam?.id)) issue(report, 'errors', 'EXAM_ID_DUPLICATE', scope, '试卷 id 重复');
     examIds.add(exam?.id);
-    if (!['N1', 'N2'].includes(exam?.level)) issue(report, 'errors', 'EXAM_LEVEL_INVALID', scope, '试卷等级必须是 N1 或 N2');
+    if (!['N1', 'N2','N3'].includes(exam?.level)) issue(report, 'errors', 'EXAM_LEVEL_INVALID', scope, '试卷等级必须是 N1、N2 或 N3');
     if (!Number.isInteger(exam?.year) || ![2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026].includes(exam.year)) {
       issue(report, 'errors', 'EXAM_YEAR_INVALID', scope, '试卷年份不在支持范围');
     }
-    if (!text(exam?.path) || !text(exam?.markdown)) issue(report, 'errors', 'EXAM_SOURCE_MISSING', scope, '试卷缺少原始路径或 Markdown');
+    if (exam?.level === 'N3' ? !/^[a-f0-9]{64}$/.test(n3.source?.[exam.id.slice(3)]) : !text(exam?.path) || !text(exam?.markdown)) issue(report, 'errors', 'EXAM_SOURCE_MISSING', scope, '试卷缺少原始路径或 Markdown');
   }
 
   const seenArticleIds = new Set();
   const seenQuestionKeys = new Set();
   for (const article of readingRows) validateArticle(article, 'jlpt-reading.json', report, seenArticleIds, seenQuestionKeys);
   for (const article of legacyRows) validateArticle(article, 'n2-reading.json', report, seenArticleIds, seenQuestionKeys);
+  for (const article of n3Rows) validateArticle(article, 'n3-reading.json', report, seenArticleIds, seenQuestionKeys);
   if (new Set(legacyRows.map((article) => article.paperId).filter(Boolean)).size > 0) {
     const legacyPaperIds = new Set(legacyRows.map((article) => article.paperId).filter(Boolean));
     const newPaperIds = new Set(readingRows.map((article) => article.paperId).filter(Boolean));
@@ -226,7 +248,7 @@ export function validateJlptData({ root = APP_ROOT, readInput = readJson } = {})
     }
   }
 
-  const units = readingUnits(legacyRows,readingRows);
+  const units = readingUnits(legacyRows,readingRows,n3Rows);
   const byExam = Object.groupBy(units, examKey);
   for (const a of units) {
     if (!examIds.has(examKey(a)) || a.paperId !== a.id.slice(0,-3) ||
@@ -235,7 +257,10 @@ export function validateJlptData({ root = APP_ROOT, readInput = readJson } = {})
   }
   for (const exam of examRows) {
     const group = byExam[exam.id] ?? [];
-    const check = quality.papers?.[exam.id];
+    const check = exam.level === 'N3' ? {units:8,questions:16} : quality.papers?.[exam.id];
+    if (exam.id === 'N3-2020-12' && group.flatMap(a => a.readingQuestions.map(q=>q.number)).join(',') !==
+        '24,25,25,27,27,28,29,30,31,32,33,34,35,36,37,38')
+      issue(report,'errors','N3_PRINT_ORDER',exam.id,'重号试卷的题序有变化');
     if (exam.id !== [exam.level,exam.year,String(exam.month).padStart(2,'0')].join('-') ||
         !group.length || group.length !== check?.units || countQuestions(group) !== check?.questions)
       issue(report,'errors','PAPER_COVERAGE',exam.id,'试卷编号、分篇数或题数与质量报告不一致');
@@ -249,7 +274,7 @@ export function validateJlptData({ root = APP_ROOT, readInput = readJson } = {})
     if (review?.review?.startsWith('WARN'))
       report.pending.sourceFlags.push({articleId:article.id, page:review.page, message:review.review.slice(5)});
   }
-  const runtimeLevels = Object.fromEntries(['N1','N2'].map(level=>{
+  const runtimeLevels = Object.fromEntries(['N1','N2','N3'].map(level=>{
     const rows = units.filter(a=>articleLevel(a)===level);
     return [level,{articles:rows.length,questions:countQuestions(rows)}];
   }));
@@ -262,6 +287,7 @@ export function validateJlptData({ root = APP_ROOT, readInput = readJson } = {})
     runtimeReading: { totalArticles: units.length, totalQuestions: countQuestions(units), byLevel: runtimeLevels,
       kinds: countBy(units, a => a.readingKind), withFootnotes: units.filter(a=>a.annotations?.length).length,
       withUnderlines: units.filter(a=>a.underlines?.length).length, withTables: units.filter(a=>a.tables?.length).length },
+    n3Grading: countBy(n3Rows.flatMap(a => Array.isArray(a.readingQuestions) ? a.readingQuestions.map(() => a.verificationStatus) : []), x=>x),
     archivedPlaceholders: archived.length,
     structuredReading: {
       totalArticles: readingRows.length,
@@ -307,16 +333,20 @@ export function renderReviewMarkdown(report) {
   const key = pending.qualityFlags.flatMap(x=>x.referenceDifferences.map(q=>x.paperId+' 第 '+q.number+' 题'));
   return `# 知読 V1.3 阅读数据与复核清单
 
-本清单由 local-app/scripts/validate-jlpt-v13.mjs 生成。在 local-app 中运行 npm run jlpt:validate 可重复检查五份本地文件，不改原文与答案。
+本清单由 local-app/scripts/validate-jlpt-v13.mjs 生成。在 local-app 中运行 npm run jlpt:validate 可重复检查六份本地文件，不改原文与答案。
 
 结构校验${report.ok ? '通过' : '未通过'}，${report.errors.length} 个错误，${report.warnings.length} 个警告。结构可读不代表内容已人工校对。
 
 | 学习入口 | 场次 | 分篇 | 阅读题 |
 | --- | ---: | ---: | ---: |
-${['N1','N2'].map(l=>'| '+l+' | '+s.exams.byLevel[l]+' | '+r.byLevel[l].articles+' | '+r.byLevel[l].questions+' |').join('\n')}
+${['N1','N2','N3'].map(l=>'| '+l+' | '+s.exams.byLevel[l]+' | '+r.byLevel[l].articles+' | '+r.byLevel[l].questions+' |').join('\n')}
 | 合计 | ${s.exams.total} | ${r.totalArticles} | ${r.totalQuestions} |
 
-实际阅读合并了新版 ${s.structuredReading.totalArticles} 篇与早期 N2 的 ${s.legacyN2.verified} 篇。另有 ${s.archivedPlaceholders} 条旧 OCR 整卷记录已由分篇覆盖，不重复计入。原卷注释段落见于 ${r.withFootnotes} 篇，下划线见于 ${r.withUnderlines} 篇，表格见于 ${r.withTables} 篇。这些字段描述原卷排版，无法衡量词汇或语法标注覆盖率。
+实际阅读合并了新版 ${s.structuredReading.totalArticles} 篇、早期 N2 的 ${s.legacyN2.verified} 篇及 N3 的 ${r.byLevel.N3.articles} 篇。另有 ${s.archivedPlaceholders} 条旧 OCR 整卷记录已由分篇覆盖，不重复计入。原卷注释段落见于 ${r.withFootnotes} 篇，下划线见于 ${r.withUnderlines} 篇，表格见于 ${r.withTables} 篇。这些字段描述原卷排版，无法衡量词汇或语法标注覆盖率。
+
+## N3 判分边界
+
+机审答案 ${s.n3Grading['machine-reviewed']} 题。2012-07、2016-12、2019-07、2021-07、2026-07 共 ${s.n3Grading['web-supplemented-practice']} 题使用补证参考答案，仅供练习。2020-12 共 ${s.n3Grading.ungraded} 题，保留印刷重号且不判分。2010-12 缺少原题，2020-07 无场次。
 
 ## 阻塞错误
 

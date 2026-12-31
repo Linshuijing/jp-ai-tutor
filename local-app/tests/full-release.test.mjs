@@ -15,11 +15,11 @@ import { contextFor } from '../src/edition/teaching-context.mjs'
 
 const root = resolve('.qw-pages/chidoku-full')
 
-test('全量发布包包含 N1/N2 真题清单与完整阅读题规模', async () => {
+test('全量发布包包含 N1/N2/N3 真题清单与完整阅读题规模', async () => {
   const manifest = JSON.parse(await readFile('.qw-pages/full-release-manifest.json', 'utf8'))
   assert.deepEqual(
     { mode: manifest.mode, version: manifest.version, articles: manifest.articles, questions: manifest.questions },
-    { mode: 'full', version: '1.3', articles: 720, questions: 1435 },
+    { mode: 'full', version: '1.3', articles: 968, questions: 1931 },
   )
   assert.match(manifest.buildId, /^[a-f0-9]{20}$/)
 
@@ -32,10 +32,10 @@ test('全量发布包包含 N1/N2 真题清单与完整阅读题规模', async (
   const bundle = (await Promise.all(assets.map((file) => readFile(resolve(root, file), 'utf8')))).join('\n')
   assert.ok(Buffer.byteLength(bundle) < 650000, '全量语料不应编入启动脚本')
   assert(!bundle.includes(reviewedPositions.keys().next().value), '逐处判读只进入需要登录的阅读包')
-  assert.doesNotMatch(bundle, /jlpt-n[12]-\d{4}-\d{2}-reading-\d{2}/)
+  assert.doesNotMatch(bundle, /jlpt-n[123]-\d{4}-\d{2}-reading-\d{2}/)
   const { resources } = manifest
-  assert.equal(manifest.exams, 64)
-  assert.equal(Object.keys(resources.lines).length, 65)
+  assert.equal(manifest.exams, 95)
+  assert.equal(Object.keys(resources.lines).length, 96)
   const hashes = [resources.archive, resources.teaching, ...Object.values(resources.lines)]
   assert.deepEqual(files.filter((f) => f.endsWith('.gz')).sort(),
     hashes.map((hash) => 'server/reading-pack/' + hash + '.json.gz').sort())
@@ -55,10 +55,10 @@ test('全量发布逐行核验正文、表格、题干、选项和原创句解�
   const corpus = await load(resources.archive)
   assert.deepEqual(corpus.positions, [...reviewedPositions])
   const source = async (name) => JSON.parse(await readFile('data/' + name + '.json', 'utf8')).articles
-  const originals = readingUnits(await source('n2-reading'), await source('jlpt-reading'))
+  const originals = readingUnits(await source('n2-reading'), await source('jlpt-reading'), await source('n3-reading'))
   assert.deepEqual(corpus.units, originals.map(editionUnit))
   registerArchive(corpus)
-  assert.equal(archive.size, 1440)
+  assert.equal(archive.size, 1936)
   const visited = new Set()
   const readLine = createLineReader(resources.lines, (hash) => {
     visited.add(hash)
@@ -102,8 +102,8 @@ test('全量发布逐行核验正文、表格、题干、选项和原创句解�
   }
   assert.equal(seenVersions.size, reviewedPositions.size)
   assert.deepEqual(checked, { voice: 2719, compound: 884, movement: 67, pair: 199, paper: 12 })
-  assert.equal(count, 13084)
-  assert.equal(visited.size, 65)
+  assert.equal(count, 17421)
+  assert.equal(visited.size, 96)
 })
 
 test('真题反查包与所有场次的教学划分逐条一致，仅包含词形和区间', async () => {
@@ -117,9 +117,9 @@ test('真题反查包与所有场次的教学划分逐条一致，仅包含词�
   }
   const index = await load(resources.teaching)
   assert.deepEqual(index, JSON.parse(JSON.stringify(rebuilt)))
-  assert.equal(index.pages.length, 1440)
+  assert.equal(index.pages.length, 1936)
   assert.equal(teachingHits(index, archive, '单词:湧き出る').length, 4)
-  assert.equal(teachingHits(index, archive, '语法:～ば～ほど').length, 30)
+  assert.equal(teachingHits(index, archive, '语法:～ば～ほど').length, 31)
   assert.ok(teachingHits(index, archive, '词组:身につける').some((h) => h.section === '选项'))
 })
 

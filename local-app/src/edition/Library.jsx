@@ -455,7 +455,7 @@ export function Dictionary({ ctx, initial, Sentence, showPanel }) {
       <h1>知识库</h1>
       <p className="sourceLegend" aria-label="知识库来源说明">
         {fullEdition
-          ? '词条来自原创精读标注，可在 N1、N2 共 ' + passages.length + ' 篇真题中查找用例。'
+          ? '词条来自原创精读标注，可在 N1、N2、N3 共 ' + passages.length + ' 篇真题中查找用例。'
           : personalEdition
             ? '词条和用例来自本版原创精读材料。'
             : index === core ? '词条来自篇内标注和文章原句。' : '词条来自本地词典、篇内标注和文章原句。'}

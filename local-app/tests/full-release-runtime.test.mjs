@@ -113,8 +113,8 @@ test('全量发布运行时保留鉴权并能读取完整前端包', async (t) =
   const bytes = Buffer.from(await data.arrayBuffer())
   assert.equal(createHash('sha256').update(bytes).digest('hex'), archive)
   const { units } = JSON.parse(bytes)
-  assert.equal(units.length, 720)
-  assert.equal(units.reduce((n, unit) => n + unit.questions.length, 0), 1435)
+  assert.equal(units.length, 968)
+  assert.equal(units.reduce((n, unit) => n + unit.questions.length, 0), 1931)
   const hash = lines['N2-2026-07']
   const plain = await fetch(path(hash), { headers: { Cookie: cookie, 'Accept-Encoding': 'gzip;q=0, identity' } })
   assert.equal(plain.headers.get('content-encoding'), null)

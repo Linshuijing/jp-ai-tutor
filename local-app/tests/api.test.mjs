@@ -260,12 +260,12 @@ test("API contract: articles list, demo mode, selection validation, error codes"
     assert.equal(audit.ok, true);
     assert.equal(audit.flaggedPapers, 21);
     assert.deepEqual(audit.flags['N2-2011-12'].referenceQuestions,[55]);
-    assert.equal(audit.reading.totalArticles,720);
-    assert.equal(audit.reading.totalQuestions,1435);
+    assert.equal(audit.reading.totalArticles,968);
+    assert.equal(audit.reading.totalQuestions,1931);
     const local = await (await fetch(base + "/api/edition-jlpt")).json();
     assert.deepEqual(local.audit, audit);
     const byId = new Map(allArticles.filter(a=>a.readingKind).map(a=>[a.id,a]));
-    assert.equal(byId.size,720);
+    assert.equal(byId.size,968);
     for (const u of local.units) {
       const a = byId.get(u.id);
       assert.ok(a && byId.delete(u.id));

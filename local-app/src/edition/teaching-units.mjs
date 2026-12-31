@@ -26,7 +26,7 @@ const connective = (t) => t.detail === '接続助詞' && /^[てで]$/u.test(t.qu
 const piece = ({ start, end, quote }, p) => ({ p, start, end, quote })
 const includes = (a, b) => a.start <= b.start && a.end >= b.end
 const intersects = (a, b) => a.start < b.end && a.end > b.start
-export const teachingVersion = 2
+export const teachingVersion = 3
 
 // Restrict potential-form recovery to explicit pairs. A blanket れる → る
 // rule loses genuine dictionary forms such as 慣れる and their meanings.

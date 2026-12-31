@@ -14,13 +14,13 @@ import { listNotes, readingNote } from '../src/edition/notebook.mjs'
 import { exportBackup, readBackup } from '../src/edition/backup.mjs'
 
 const load = (file) => JSON.parse(readFileSync(new URL('../data/' + file + '.json', import.meta.url)))
-const units = readingUnits(load('n2-reading').articles, load('jlpt-reading').articles)
+const units = readingUnits(load('n2-reading').articles, load('jlpt-reading').articles, load('n3-reading').articles)
 const payload = { units: units.map(editionUnit), audit: auditSummary(load('jlpt-v13-validation')) }
 registerArchive(payload)
 
-test('64 场分篇与题页可逆，表格保留行偏移和单元格，所有原题与答案逐项核对', () => {
+test('95 场分篇与题页可逆，表格保留行偏移和单元格，所有原题与答案逐项核对', () => {
   assert.equal(library.length, 18)
-  assert.equal(passages.length, 720)
+  assert.equal(passages.length, 968)
   let count = 0
   for (const a of units) {
     const b = book(a.id)
@@ -46,9 +46,9 @@ test('64 场分篇与题页可逆，表格保留行偏移和单元格，所有�
     const paper = paperFor(b)
     const result = evaluate(
       paper,
-      a.readingQuestions.map((q) => q.answer - 1),
+      a.readingQuestions.map((q) => q.answer === null ? 0 : q.answer - 1),
     )
-    assert.ok(result.every((r) => r.correct && r.id === null))
+    assert.ok(result.every((r) => r.correct === (a.verificationStatus === 'ungraded' ? null : true) && r.id === null))
     count += result.length
     for (const row of fields(paper)) {
       const mark = markFor(paper, row.field, 0, row.text.length)
@@ -58,7 +58,7 @@ test('64 场分篇与题页可逆，表格保留行偏移和单元格，所有�
       assert.equal(anchor.raw[0].quote, row.text)
     }
   }
-  assert.equal(count, 1435)
+  assert.equal(count, 1931)
 })
 
 test('筛选不混卷，答案分歧明示，变更原题后旧标记不能误跳', () => {
@@ -115,7 +115,7 @@ test('真题表格、题干、选项的答卷与收藏随备份恢复，练习�
 })
 
 test('选卷覆盖全部场次，题号不误搜年份或题文数字，正文、题干和选项可检索', () => {
-  assert.equal(selectPassages().length, 720)
+  assert.equal(selectPassages().length, 968)
   for (const level of ['N1', 'N2']) {
     const rows = selectPassages({ level })
     assert.equal(rows.length, 360)
@@ -182,6 +182,6 @@ test('场次、题数或同场题号冲突时，拒绝用部分载入结果覆�
     assert.throws(() => registerArchive(bad))
     assert.equal(book(id), before[0])
     assert.equal(book(id + '-questions'), before[1])
-    assert.equal(passages.length, 720)
+    assert.equal(passages.length, 968)
   }
 })

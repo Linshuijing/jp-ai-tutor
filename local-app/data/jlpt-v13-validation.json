@@ -397,15 +397,16 @@
   },
   "summary": {
     "exams": {
-      "total": 64,
+      "total": 95,
       "byLevel": {
         "N1": 32,
-        "N2": 32
+        "N2": 32,
+        "N3": 31
       }
     },
     "runtimeReading": {
-      "totalArticles": 720,
-      "totalQuestions": 1435,
+      "totalArticles": 968,
+      "totalQuestions": 1931,
       "byLevel": {
         "N1": {
           "articles": 360,
@@ -414,19 +415,28 @@
         "N2": {
           "articles": 360,
           "questions": 661
+        },
+        "N3": {
+          "articles": 248,
+          "questions": 496
         }
       },
       "kinds": {
-        "短篇": 288,
-        "中篇": 208,
+        "短篇": 412,
+        "中篇": 270,
         "综合理解": 64,
-        "长篇": 38,
-        "信息检索": 64,
+        "长篇": 69,
+        "信息检索": 95,
         "主张理解": 58
       },
-      "withFootnotes": 357,
-      "withUnderlines": 272,
-      "withTables": 59
+      "withFootnotes": 379,
+      "withUnderlines": 305,
+      "withTables": 81
+    },
+    "n3Grading": {
+      "machine-reviewed": 400,
+      "web-supplemented-practice": 80,
+      "ungraded": 16
     },
     "archivedPlaceholders": 26,
     "structuredReading": {
@@ -462,8 +472,8 @@
       "ocrNeedsReview": 26,
       "incompletePlaceholders": 26
     },
-    "crossFileArticleIds": 746,
-    "crossFileQuestionKeys": 1435,
+    "crossFileArticleIds": 994,
+    "crossFileQuestionKeys": 1931,
     "qualityPaperCount": 64,
     "qualityBenchmark": {
       "units": 66,

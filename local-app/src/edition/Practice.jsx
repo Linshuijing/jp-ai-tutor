@@ -10,7 +10,8 @@ import { practiceKey as key, editHistory } from './practice-backup.mjs'
 import { PracticeBackup } from './PracticeBackup.jsx'
 const label = (id) => usage(id).lemma + ' · ' + usage(id).meaningZh
 const papers = library.filter((a) => a.questions?.length)
-const score = (h) => evaluate(h.paper, h.answers).filter((r) => r.correct).length + '/' + h.paper.items.length
+const score = (h) => h.paper.grading === 'ungraded' ? '已交卷 · 不判分'
+  : (h.paper.grading === 'reference' ? '参考结果 ' : '答对 ') + evaluate(h.paper, h.answers).filter((r) => r.correct).length + '/' + h.paper.items.length
 export function readAttempts() {
   try {
     const list = JSON.parse(localStorage.getItem(key) ?? '[]')
@@ -122,6 +123,7 @@ export function Practice({ ctx }) {
         .filter((x) => x.done)
         .map((x) => ({
           type: x.paper.jlpt ? 'jlpt' : x.paper.verified ? 'generated' : 'original',
+          ...(x.paper.grading && { source:x.paper.source, grading:x.paper.grading }),
           elapsedMs: x.end - x.at,
           markedSpans: x.marks?.length ?? 0,
           assisted: !!x.helped,
@@ -142,7 +144,7 @@ export function Practice({ ctx }) {
   if (!h)
     return (
       <div className="practice">
-        <div className="directoryTitle"><h1>阅读练习</h1>{ctx.directory && <button onClick={ctx.directory}>N1 / N2 真题选卷</button>}</div>
+        <div className="directoryTitle"><h1>阅读练习</h1>{ctx.directory && <button onClick={ctx.directory}>N1 / N2 / N3 真题选卷</button>}</div>
         {full && (
           <p role="status">
             已满 40 篇，现有答卷仍可继续。请先在「最近练习」导出备份，再移除一篇以开始新练习。
@@ -357,7 +359,7 @@ export function Practice({ ctx }) {
           ‹ 练习目录
         </button>
         <b>
-          {done ? '答对 ' + score(h) : '已答 ' + count + '/' + paper.items.length}
+          {done ? score(h) : '已答 ' + count + '/' + paper.items.length}
           {' · '}
           {Math.floor(seconds / 60)} 分 {seconds % 60} 秒
         </b>
@@ -442,7 +444,7 @@ export function Practice({ ctx }) {
                 {done && (
                   <strong>
                     {flags.includes(i) ? '旧版题目标记 · ' : ''}
-                    {answers[i] === q.answer ? '正确' : '需复盘'}
+                    {paper.grading === 'ungraded' ? '答案待核 · 不判分' : answers[i] === q.answer ? '正确' : '需复盘'}
                   </strong>
                 )}
               </div>
@@ -484,7 +486,7 @@ export function Practice({ ctx }) {
                   </span>
                   {done && (
                     <small>
-                      {q.answer === j ? '正解 ' : ''}
+                      {q.answer === j ? (paper.grading === 'reference' ? '参考 ' : '正解 ') : ''}
                       {answers[i] === j ? '所选' : ''}
                     </small>
                   )}
