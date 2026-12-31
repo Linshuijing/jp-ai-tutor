@@ -39,7 +39,7 @@ export function alignWord(index, words, unit) {
     if (!labels.has(card)) labels.set(card, '按原形查找')
   }
   const cards = [...labels.keys()]
-  if (unit.movement || unit.paper)
+  if (unit.movement || unit.paper || unit.n3Repair)
     cards.sort((a, b) => Number(heading(b) === lemma) - Number(heading(a) === lemma))
   const rest = words.filter((h) => {
     if (h === same) return false

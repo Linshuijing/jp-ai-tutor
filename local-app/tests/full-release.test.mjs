@@ -66,6 +66,7 @@ test('全量发布逐行核验正文、表格、题干、选项和原创句解�
   })
   let count = 0
   const checked = { voice: 0, compound: 0, movement: 0, pair: 0, paper: 0 }
+  const extras = { voice:0, movement:0, formation:0, pair:0, lexical:0 }
   const seenVersions = new Set()
   for (const page of [...archive.values(), ...library.filter((a) => !a.rows), ...questionPages.filter((a) => !a.parentId.startsWith('n2-'))]) {
     for (const [p, text] of page.snapshot.paragraphs.entries()) {
@@ -80,7 +81,25 @@ test('全量发布逐行核验正文、表格、题干、选项和原创句解�
       for (const [offset, code] of tags) {
         const u = units.find(u => u.start <= offset && u.end > offset)
         assert(u, '批注超出段落')
-        if (code === 'C') {
+        if (page.exam.startsWith('N3-')) {
+          if (code === 'C3') {
+            assert(u.start === offset && u.compoundReviewed && !u.pendingCompound)
+            assert(u.compound || u.suru || u.lemma === '引っ越す')
+            extras.formation++
+          } else if (code === 'L3') {
+            assert(u.start === offset && u.repaired && (u.meaning || u.roles.includes('可能形')))
+            extras.lexical++
+          } else if (code === 'P') {
+            assert(patterns.some(h => h.rangeReviewed && h.start === offset))
+            extras.pair++
+          } else if (code === 'A' || code === 'G') {
+            assert(u.start === offset && u.movement === code && !u.ambiguous)
+            extras.movement++
+          } else {
+            assert.equal(u.voice, code)
+            extras.voice++
+          }
+        } else if (code === 'C') {
           assert(u.start === offset && u.compoundReviewed && !u.pendingCompound)
           checked.compound++
         } else if (code === 'P') {
@@ -102,8 +121,34 @@ test('全量发布逐行核验正文、表格、题干、选项和原创句解�
   }
   assert.equal(seenVersions.size, reviewedPositions.size)
   assert.deepEqual(checked, { voice: 2719, compound: 884, movement: 67, pair: 199, paper: 12 })
+  assert.deepEqual(extras, {voice:408, movement:61, formation:105, pair:78, lexical:96})
   assert.equal(count, 17421)
   assert.equal(visited.size, 96)
+})
+
+test('N3 同形语态、复合动词、注音和原卷疑点仅在指定位置处理', async () => {
+  const { resources } = JSON.parse(await readFile('.qw-pages/full-release-manifest.json','utf8'))
+  registerArchive(await load(resources.archive))
+  const readLine = createLineReader(resources.lines, load)
+  const check = async (name, p, quote, expected) => {
+    const page = archive.get('jlpt-n3-' + name)
+    const {paragraphs, articleVersion} = page.snapshot
+    const {units} = segmentLine(paragraphs[p], await readLine(page, p), articleVersion, p)
+    const hit = units.find(u => u.quote === quote)
+    assert(hit, name + ' · ' + quote)
+    for (const [key, value] of Object.entries(expected)) assert.deepEqual(hit[key],value,name + ' · ' + key)
+    assert.equal(paragraphs[p].slice(hit.start,hit.end),quote)
+  }
+  await check('2010-07-reading-01',1,'払わされる',{lemma:'払う',voice:'S'})
+  await check('2010-07-reading-05',3,'出し合い',{lemma:'出し合う',compound:['出す','合う','出し']})
+  await check('2012-12-reading-07',2,'食べられます',{lemma:'食べる',voice:'K'})
+  await check('2012-12-reading-07-questions',7,'食べられない',{lemma:'食べる',voice:'B'})
+  await check('2012-12-reading-08',12,'買い取れなかった',{lemma:'買い取る',roles:['可能形','否定','过去或完成']})
+  await check('2014-07-reading-08',1,'はいりません',{isolated:true})
+  await check('2018-12-reading-05',2,'腰こし',{lemma:'腰',kana:'こし'})
+  await check('2018-12-reading-05',3,'我慢がまんしよう',{lemma:'我慢する'})
+  await check('2021-07-reading-06',1,'まっていた',{isolated:true})
+  await check('2022-12-reading-07',1,'ぬるめ',{lemma:'ぬるめ',kana:'ぬるめ'})
 })
 
 test('真题反查包与所有场次的教学划分逐条一致，仅包含词形和区间', async () => {

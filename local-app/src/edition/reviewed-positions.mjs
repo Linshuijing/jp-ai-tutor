@@ -4,6 +4,7 @@
 // Lowercase codes identify readings checked against local PDF pages.
 // The code legend for suffixes is in teaching-context.mjs. No sentence text.
 // The local review replay verifies the full set against the pinned input.
+import { n3Positions } from './n3-positions.mjs'
 export const reviewedPositions = new Map([
   ['857af838b890b5cb14e0f94183711ae960509abb23f4a6aced08d5119cfd194a', '0.204.B 1.169.B 1.120.B 1.321.B 0.88.B 0.257.B 0.283.B 1.104.B 1.287.B 0.22.C 1.187.P'],
   ['ad5f0b753c262c548cef7ff05a117bb500976d37bfc930a69146ebed22a86f38', '0.42.K 0.75.B'],
@@ -1107,4 +1108,5 @@ export const reviewedPositions = new Map([
   ['f52ff52f63fd97a44ae1a1a29ca0dcc0227faca65da069911f4eb17fd731984c-q1', '0.0.P'],
   ['0b9506a452acc518162bbb2a847b117176beeca352a95d647899d5d29b1011ae', '1.72.P'],
   ['7d5fcb0ae92fd3e01da2e41de07f006e1d3fca65523b454d5c2c048a8157285a', '0.143.k'],
+  ...n3Positions,
 ])

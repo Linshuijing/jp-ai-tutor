@@ -70,7 +70,7 @@ export async function checkTeaching(page, origin, build) {
       assert.deepEqual(await source.locator('mark').allTextContents(), ['ば','ほど'])
       await first('.notePage button:has-text("在知识库查找")').click()
       await first('.paperExamples .exampleLine').waitFor({ timeout: 48000 })
-      assert.match(await first('.paperExamples').innerText(), /30 处/)
+      assert.match(await first('.paperExamples').innerText(), /31 处/)
       await first('.paperExamples .exampleLine').click()
       await first('.returnExamples').click()
       await first('button:has-text("回到笔记")').click()
@@ -107,6 +107,23 @@ export async function checkTeaching(page, origin, build) {
       assert.match(await first('.myMemo').innerText(), /湧く ＋ 出る/)
       await first('.notePage .source:has(mark)').click()
       await title('湧き出る')
+    }
+    const shared = 'jlpt-n3-2010-07-reading-05'
+    await page.goto(root + shared)
+    await selectText(page, shared, 3, '出し合い', 'し合')
+    await title('出し合い')
+    assert.deepEqual(await panel.locator('.unitParts button').allTextContents(), ['出す ↗','合う ↗'])
+    await capture('n3-word-' + width)
+    if (theme === 'desk') {
+      await panel.locator('.unitActions button').click()
+      const examples = first('.paperExamples')
+      await examples.locator('.exampleLine').first().waitFor({ timeout:48000 })
+      await examples.getByLabel('真题用例 · 全部等级').selectOption('N3')
+      assert.equal(await examples.locator('.exampleLine').count(), 2)
+      await examples.locator('.exampleLine').first().click()
+      await title('出し合い')
+      await first('.returnExamples').click()
+      assert.equal(await first('.paperExamples select').inputValue(),'N3')
     }
     console.log(width, theme, 'whole word, inflection, sentence, paired markers, compound passed')
   }
@@ -148,4 +165,45 @@ export async function checkTeaching(page, origin, build) {
   await title('除きます')
   assert.equal(await first('.unitSteps li').innerText(), '除く')
   console.log('Phrase notebook and table range passed')
+  const n3 = 'jlpt-n3-2012-12-reading-07'
+  for (const [id,p,phrase,role] of [[n3,2,'食べられます','可能'], [n3+'-questions',7,'食べられない','被动']]) {
+    await page.goto(root + id)
+    await selectText(page, id, p, phrase, 'られ')
+    await title(phrase)
+    assert.ok((await panel.locator('.unitRoles').innerText()).includes(role))
+  }
+  const grid = 'jlpt-n3-2011-07-reading-08'
+  await page.goto(root + grid)
+  await selectText(page, grid, 5, '借りられます', 'りられ')
+  await title('借りられます')
+  assert.match(await panel.locator('.unitRoles').innerText(), /可能/)
+  await capture('n3-table')
+  await selectText(page, grid, 15, 'される', 'され')
+  await title('される')
+  assert.match(await panel.locator('.unitRoles').innerText(), /尊敬/)
+  const passage = 'jlpt-n3-2011-12-reading-05'
+  await page.goto(root + passage)
+  await selectText(page,passage,1,'とればとるほど','ほど')
+  await title('とればとるほど')
+  await capture('n3-pair')
+  for (const [width,session,label,answer] of [
+    [390,'2020-12','不判分',null], [1366,'2016-12','参考结果','参考'], [390,'2010-07','答对','正解'],
+  ]) {
+    await page.setViewportSize({width,height:840})
+    const id = 'jlpt-n3-' + session + '-reading-02'
+    await page.goto(root + id)
+    await first('button:has-text("本篇作答")').click()
+    await first('.question').waitFor()
+    assert.equal(await page.locator('.choice small').count(),0)
+    await first('.choice button').click()
+    await page.getByRole('button',{name:'交卷并复盘'}).click()
+    await first('.question strong').waitFor()
+    assert.ok((await first('.practice .between b').innerText()).includes(label))
+    if (answer) assert.ok((await first('.question').innerText()).includes(answer))
+    else assert.doesNotMatch(await first('.question').innerText(),/正解|需复盘|正确|参考答案/)
+    await capture('n3-exam-'+session,first('.practice .between'))
+    await first('button:has-text("精读本题")').click()
+    await first('#para-' + id + '-questions-0 .picked').waitFor()
+  }
+  console.log('N3 cross-grade examples, inflection, table, grammar and all three scoring modes passed')
 }

@@ -14,18 +14,15 @@ import { alignWord, readingTerms } from '../src/edition/reading-terms.mjs'
 import { segmentLine, teachingVersion } from '../src/edition/teaching-units.mjs'
 import { voices } from '../src/edition/teaching-context.mjs'
 import { wholeForms } from '../src/edition/compounds.mjs'
+import { archive, registerArchive } from '../src/edition/jlpt.mjs'
 import { reviewedPositions } from '../src/edition/reviewed-positions.mjs'
 
-const { values } = parseArgs({ options: { source: { type: 'string' } } })
+const { values } = parseArgs({ options: { source: { type: 'string' }, n3: { type: 'boolean' } } })
 const source = resolve(values.source || '.')
 const dir = '.private/teaching-v' + teachingVersion
 const digest = bytes => createHash('sha256').update(bytes).digest('hex')
 const json = file => JSON.parse(readFileSync(file))
-const input = readFileSync(resolve(source, '.private/teaching-v1/pending.jsonl'))
-const inputSha256 = digest(input)
-assert.equal(inputSha256, '36622b09f56e2751f40c0db615b7742ac449b85d61599b59255e6946761cf6ec',
-  '请使用 cd8a617 的原始待核清单，不可用新清单充当分母')
-const rows = input.toString('utf8').trimEnd().split('\n').map(JSON.parse)
+const prefix = values.n3 ? '/n3-review-' : '/review-'
 const audit = json(dir + '/summary.json')
 const { buildId, resources } = json('.qw-pages/full-release-manifest.json')
 assert.equal(audit.buildId, buildId, '请先对当前全量包运行 audit:teaching')
@@ -44,6 +41,27 @@ function pack(hash) {
 const { positions, ...payload } = pack(resources.archive)
 assert.deepEqual(positions, [...reviewedPositions])
 assert.equal(digest(JSON.stringify({ archive: digest(JSON.stringify(payload)), lines: resources.lines })), audit.fingerprint)
+
+// Rebuild the frozen 9f562e4 queue from version-locked ranges, without a
+// second copy of the question texts. The hash also pins the original order.
+function originalN3() {
+  registerArchive(payload)
+  const rows = json('scripts/n3-review-ranges.json').map(([articleId,p,reason,...range]) => {
+    const { exam, snapshot, layout, labels } = archive.get(articleId)
+    assert(exam.startsWith('N3-'))
+    const section = labels ? (p % 5 === 0 ? '题干' : '选项') : layout[p].columns ? '表格' : '正文'
+    const quote = snapshot.paragraphs[p].slice(range[0],range[1])
+    return { exam, articleId, articleVersion:snapshot.articleVersion, section, p,
+      location:labels?.[p] ?? layout[p].label, reason, title:range[2], quote, range }
+  })
+  return Buffer.from(rows.map(row=>JSON.stringify(row)+'\n').join(''))
+}
+const input = values.n3 ? originalN3() : readFileSync(resolve(source, '.private/teaching-v1/pending.jsonl'))
+const inputSha256 = digest(input)
+assert.equal(inputSha256, values.n3 ? '4827f8465b66a712cbd41b4ca93e7aa1ce656287f0c28d58a459b867dde59bdb'
+  : '36622b09f56e2751f40c0db615b7742ac449b85d61599b59255e6946761cf6ec',
+  '请使用冻结待核清单，不可用新清单充当分母')
+const rows = input.toString('utf8').trimEnd().split('\n').map(JSON.parse)
 
 function resolveFlag(x, text, tokens, { units, patterns }) {
   const [start, end, title, markers] = x.range
@@ -151,7 +169,7 @@ for (const x of rows) {
   add(counts, reason)
   add(actions[reason] ??= {}, decision.action)
 }
-assert.deepEqual([rows.length, flags.size, locations.size, groups.size], [6192, 6192, 5591, 3662])
+assert.deepEqual([rows.length, flags.size, locations.size, groups.size], values.n3 ? [746, 746, 733, 437] : [6192, 6192, 5591, 3662])
 const clean = s => String(s).replace(/[\t\r\n]/gu, ' ').replace(/^([=+\-@])/u, "'$1")
 const lines = ['组号\t复核原因\t原形或模式\t原文词形\t标记数\t处理结果、词头及依据（分语境计数）\t首例材料/行/起点/终点（零基）']
 for (const { number, reason, title, quote, count, variants, loc } of groups.values()) {
@@ -160,9 +178,9 @@ for (const { number, reason, title, quote, count, variants, loc } of groups.valu
 }
 const jsonl = results.join('\n') + '\n'
 const table = '\uFEFF' + lines.join('\n') + '\n'
-const summary = { inputSha256, buildId, teachingVersion, flags: flags.size, locations: locations.size,
+const summary = { scope: values.n3 ? 'N3' : 'N1/N2', inputSha256, buildId, teachingVersion, flags: flags.size, locations: locations.size,
   groups: groups.size, counts, actions, residual: audit.review, jsonlSha256: digest(jsonl), tsvSha256: digest(table) }
-writeFileSync(dir + '/review-decisions.jsonl', jsonl)
-writeFileSync(dir + '/review-decisions.tsv', table)
-writeFileSync(dir + '/review-summary.json', JSON.stringify(summary, null, 2) + '\n')
+writeFileSync(dir + prefix + 'decisions.jsonl', jsonl)
+writeFileSync(dir + prefix + 'decisions.tsv', table)
+writeFileSync(dir + prefix + 'summary.json', JSON.stringify(summary, null, 2) + '\n')
 console.log(JSON.stringify(summary, null, 2))

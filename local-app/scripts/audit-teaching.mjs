@@ -49,6 +49,7 @@ const empty = () => ({
 })
 const totals = empty(), sections = {}, exams = {}, levels = {}
 const counts = {}, coverage = {}, pending = [], review = new Map(), records = [], seen = new Set()
+const legacyRows = []
 const paperNotes = []
 const add = (obj, key) => { obj[key] = (obj[key] || 0) + 1 }
 const target = (hit) => [hit.start, hit.end, hit.title, hit.markers?.map((s) => [s.start, s.end])]
@@ -169,6 +170,7 @@ function row(page, p, tokens) {
   records.push(JSON.stringify({ ...loc, digest: digest(text), before: tokens.map((t) => t.end),
     units: units.map((u) => [u.start, u.end, u.lemma, u.pos, u.compound?.slice(0, 2)]),
     patterns: patterns.map((h) => [h.category, ...target(h)]), stats }))
+  if (!exam.startsWith('N3-')) legacyRows.push(records.at(-1))
 }
 
 for (const [exam, hash] of Object.entries(lines)) {
@@ -196,7 +198,14 @@ for (const key of Object.keys(index.entries)) {
   }
 }
 assert.equal(seen.size, 0)
-const summary = { baseline, fingerprint, teachingVersion, buildId: manifest.buildId, teaching,
+assert.equal(legacyRows.length, 13084)
+const legacyRowsSha256 = digest(legacyRows.join('\n') + '\n')
+// Row statistics include dictionary alignment. This comparison is only
+// meaningful with the local 19,928-card dictionary used by the v2 audit.
+if (cards.length === 19928)
+  assert.equal(legacyRowsSha256, '6573015e563b6ac5a2ad5a4f5025a93d5e4ba8b5f4810f94dec82a4628173e73',
+    'N1/N2 划分或命中统计与 946cf4f 的核验结果不一致')
+const summary = { baseline, legacyRowsSha256, fingerprint, teachingVersion, buildId: manifest.buildId, teaching,
   dictionaryCards: cards.length, coreCards: core.length, totals, levels, sections, exams,
   indexKeys: Object.keys(index.entries).length, coverage, review: { counts, occurrences: pending.length, groups: review.size } }
 mkdirSync(out, { recursive: true })

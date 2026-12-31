@@ -21,7 +21,7 @@ function read(name) {
 const raw = read(''), reviewed = read('-verified'), practice = read('-web-practice'), uncertain = read('-review')
 assert.deepEqual([raw.size, reviewed.size, uncertain.size, practice.size], [248, 200, 48, 240])
 const source = {}, articles = []
-let links = 0, paragraphs = 0, questions = 0, restored = 0, changes = 0
+let links = 0, paragraphs = 0, questions = 0, restored = 0, supplemented = 0
 const mdTable = p => p.split('\n').map(r => '| ' + r.split('\t').join(' | ') + ' |').join('\n')
 const sourceQuestion = q => ['**' + q.number + '**　' + q.stem, '', ...q.options.map((o,j) => (j+1) + '. ' + o)].join('\n')
 
@@ -117,7 +117,11 @@ for (const exam of n3Sessions) {
           assert.equal(stem,r.stem)
           assert.deepEqual(options,r.options)
         }
-        if (r.answer !== q.answer) changes++
+        if (r.answer !== q.answer) {
+          assert.equal(status, 'web-supplemented-practice')
+          assert.equal(q.answer, null, '已有答案出现分歧，须单独核对后再导入')
+          supplemented++
+        }
       }
       // Four OCR option numbers are already rendered by the reader. Record their
       // exact prefixes separately. U+2028 preserves visual breaks and UTF-16 length.
@@ -136,10 +140,10 @@ for (const exam of n3Sessions) {
       sources:[{ locator:'阅读整理稿/' + exam + '.md#' + i, license:'user-provided' }] })
   }
 }
-assert.deepEqual([links,paragraphs,questions,restored], [538,994,496,11])
+assert.deepEqual([links,paragraphs,questions,restored,supplemented], [538,994,496,11,21])
 const result = { version:1, count:articles.length, inputs, source, articles }
 const bytes = JSON.stringify(result,null,2) + '\n'
 const target = new URL('../data/n3-reading.json',import.meta.url)
 if (process.argv.includes('--check')) assert.equal(readFileSync(target,'utf8').replaceAll('\r\n','\n'),bytes)
 else writeFileSync(target,bytes)
-console.log({ sha256:sha(bytes), articles:articles.length, links, paragraphs, questions, restored, changes })
+console.log({ sha256:sha(bytes), articles:articles.length, links, paragraphs, questions, restored, supplemented })

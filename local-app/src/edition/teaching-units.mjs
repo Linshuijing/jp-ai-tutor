@@ -1,3 +1,4 @@
+import { reviewedN3Head } from './n3-heads.mjs'
 import { fixed, readerPairs, wholeForms, verbInfo } from './compounds.mjs'
 import { contextFor, paperHead, repairedHead, voiceAt, voices } from './teaching-context.mjs'
 import { readingGloss, possibleBase } from './teaching-lexemes.mjs'
@@ -95,9 +96,12 @@ function tail(tokens, i, head) {
 }
 
 function readUnit(text, tokens, i, tags) {
-  const first = tokens[i], head = headOf(text, tokens, i, tags)
+  const first = tokens[i], code = tags?.get(first.start)
+  const original = headOf(text, tokens, i, tags)
+  const n3 = code === 'L3' || code === 'C3'
+  const head = n3 ? reviewedN3Head(text, tokens, i, original, code === 'C3') : original
   const { start } = first, { lemma, pos, count, adjective, suru } = head
-  const compound = pos === '動詞' ? readerPairs.get(lemma) : null
+  const compound = pos === '動詞' ? head.compound ?? readerPairs.get(lemma) : null
   let j = i + count
   const steps = [lemma], roles = []
   function step(value) {
@@ -121,7 +125,7 @@ function readUnit(text, tokens, i, tags) {
   const end = tokens[j - 1].end, quote = text.slice(start, end)
   const parts = tokens.slice(i, j)
   const voice = parts.map((t) => voiceAt(tags, t)).find(Boolean)
-  if (voice && !head.paper) {
+  if (voice && (n3 || !head.paper)) {
     if (voice === 'K' && roles[0] === '可能形') roles.shift()
     if (voice === 'S' || voice === 'T') {
       const cause = roles.indexOf('使役')
@@ -141,11 +145,11 @@ function readUnit(text, tokens, i, tags) {
     !/^(数|接尾|非自立|特殊)$/u.test(first.detail)
   const ambiguous = !head.movement && quote.startsWith('行っ') && ['行く', '行う'].includes(lemma)
   const isolated = !!head.isolated || !!head.glossOnly || voice === 'E' || voice === 'N'
-  const compoundReviewed = tags?.get(start) === 'C'
+  const compoundReviewed = code === 'C' || code === 'C3'
   const meaning = head.meaning ?? (isolated ? voices[voice] : wholeForms.get(lemma) || readingGloss(lemma, label))
   return {
     start, end, quote, lemma, pos, label, kana, tokens: parts, steps, roles, lexical, ambiguous,
-    movement: head.movement, voice, meaning, isolated, paper: head.paper, repaired: !!head.surface || !!head.complete,
+    movement: head.movement, voice, meaning, isolated, paper: head.paper, n3Repair: n3, repaired: n3 || !!head.surface || !!head.complete,
     compound, verbInfo: compound && verbInfo.get(lemma),
     pendingCompound: !!compound && !fixed.has(lemma) && !compoundReviewed, compoundReviewed,
     suru, boundary: isBoundary(first),
