@@ -172,7 +172,7 @@ export function App() {
   const shared=sharedPage(view)||view==="settings";
   const [articleId, setArticleId] = useState<string>(() => {
     const id = new URLSearchParams(location.search).get("passage") ?? "";
-    return view === "read" && /^jlpt-n[12]-20\d{2}-(07|12)-reading-\d{2}$/.test(id) ? id : sampleId;
+    return view === "read" && /^jlpt-n[123]-20\d{2}-(07|12)-reading-\d{2}$/.test(id) ? id : sampleId;
   });
   const jlptPassage = view === "read" && articleId.startsWith("jlpt-n");
   const is203=jlptPassage ? false : shared?track203:["203","read","exam","analysis","map","quiz"].includes(view);

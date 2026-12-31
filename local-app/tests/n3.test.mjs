@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { basename } from 'node:path'
 import { createHash } from 'node:crypto'
+import { grade, diagnosis } from '../src/jlpt/paper-review.mjs'
 import { editionUnit } from '../shared/jlpt-corpus.mjs'
 import { registerArchive, selectPassages, archive, passages } from '../src/edition/jlpt.mjs'
 import { paperFor, evaluate, practiceStats } from '../src/edition/practice.mjs'
@@ -74,6 +75,32 @@ test('原稿多行选项保留换行位置，正文图表与补入注释可回�
     }
   }
   assert.deepEqual({restored,breaks,tables,questionFields},{restored:11,breaks:8,tables:204,questionFields:2480})
+})
+
+test('旧版计时训练按场次区分机审、补证和冲突，补证与冲突不进错题和复习', () => {
+  let progress = {}
+  let ungraded = 0, reference = 0
+  for (const a of articles) {
+    const { next, total, score } = grade(a, {}, progress, 1000)
+    assert.equal(score, 0)
+    if (a.verificationStatus === 'ungraded') {
+      assert.equal(total, 0)
+      ungraded += a.readingQuestions.length
+      assert.equal(next,progress)
+    } else if (a.verificationStatus === 'web-supplemented-practice') {
+      reference += total
+      assert.equal(next,progress)
+    } else {
+      assert.equal(total, a.readingQuestions.length)
+      progress = next
+    }
+  }
+  assert.deepEqual([ungraded,reference,Object.keys(progress).length],[16,80,400])
+  assert.equal(diagnosis(articles,progress,Infinity).wrong.length,400)
+  const disputed = articles.find(a=>a.exam==='2020-12')
+  const q = disputed.readingQuestions[0]
+  const changed = {...disputed,readingQuestions:[{...q,answer:1}]}
+  assert.deepEqual(grade(changed,{[q.number]:1},progress,1000),{next:progress,score:0,total:0})
 })
 
 test('拒收误判分、普通场次重号和不匹配的来源标签',()=>{

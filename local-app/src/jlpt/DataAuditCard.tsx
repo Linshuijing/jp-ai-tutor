@@ -49,7 +49,7 @@ export function DataAuditCard({exam}: {exam: string}) {
     </div>
     {flag && <p role="note">本场有复核标记，遇到分歧请对照原卷。{flag.referenceQuestions.map(n => "第 " + n + " 题的保留答案与答案表不一致。")}{flag.sources.length > 0 && "有分篇与来源材料存在文字差异。"}</p>}
     {open && <div className="jlpt-audit-detail">
-      <p>N1 {audit.reading.byLevel.N1?.articles ?? 0} 篇 / {audit.reading.byLevel.N1?.questions ?? 0} 题，N2 {audit.reading.byLevel.N2?.articles ?? 0} 篇 / {audit.reading.byLevel.N2?.questions ?? 0} 题。</p>
+      <p>{Object.entries(audit.reading.byLevel).map(([level, n]) => `${level} ${n.articles} 篇 / ${n.questions} 题`).join("，")}。</p>
       <p>{audit.sourceWarnings} 篇与来源材料有差异。{audit.archived} 条旧 OCR 整卷已有分篇，未重复计入。原卷注释和下划线仅描述排版。</p>
       <small>数据校验只说明字段和坐标结构可读，不能替代人工核对原卷。</small>
     </div>}

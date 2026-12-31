@@ -82,7 +82,7 @@ export function registerArchive(payload) {
     const warning = [
       ungraded && '本场题号重复、答案有冲突。保留原题号，可作答和复盘，不判分。',
       grading === 'reference' && '本场采用补证参考答案，仅供练习。',
-      exam === 'N3-2012-07' && questions.some(q => q.number === 38) && '第 38 题的圈号表示场地数量。',
+      exam === 'N3-2012-07' && questions.some(q => q.number === 38) && '第 38 题的参考答案按场地数量理解圈号。',
       flags?.sources.includes(id) && '本篇与来源文字有差异，请对照原卷。',
       ...questions
         .filter((q) => flags?.referenceQuestions.includes(q.number))

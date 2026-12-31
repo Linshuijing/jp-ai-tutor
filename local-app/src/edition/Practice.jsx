@@ -444,7 +444,9 @@ export function Practice({ ctx }) {
                 {done && (
                   <strong>
                     {flags.includes(i) ? '旧版题目标记 · ' : ''}
-                    {paper.grading === 'ungraded' ? '答案待核 · 不判分' : answers[i] === q.answer ? '正确' : '需复盘'}
+                    {paper.grading === 'ungraded' ? '答案待核 · 不判分'
+                      : paper.grading === 'reference' ? (answers[i] === q.answer ? '与参考一致' : '与参考不同')
+                      : answers[i] === q.answer ? '正确' : '需复盘'}
                   </strong>
                 )}
               </div>

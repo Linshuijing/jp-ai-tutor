@@ -10,7 +10,7 @@ export interface ArticleSource {
 export interface QuestionItem {
   number: number; // 203 完型 1..20、阅读 21..40，JLPT 按场次编号
   evidence?: string;
-  answer?: 1 | 2 | 3 | 4;
+  answer?: 1 | 2 | 3 | 4 | null;
   stem: string;
   options: string[]; // 恒 4 项，顺序对应 A/B/C/D
 }

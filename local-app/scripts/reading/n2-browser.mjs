@@ -32,6 +32,36 @@ try {
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(base + "/?view=jlpt");
   await page.locator(".hi-guest").click();
+  if (!process.env.JLPT_PREVIEW) {
+    const filters = page.locator(".jlpt-filters select");
+    await filters.first().selectOption("N3");
+    await page.waitForFunction(() => document.querySelectorAll(".jlpt-filters select")[2]?.options.length === 31);
+    for (const [date, submit, result] of [
+      ["2020-12", "交卷并复盘", "已交卷 · 不判分"],
+      ["2016-12", "交卷并对照参考答案", "参考结果"],
+    ]) {
+      await filters.nth(1).selectOption(date.slice(0,4));
+      await filters.nth(2).selectOption("N3-" + date);
+      await page.locator(".jlpt-units button").nth(1).click();
+      const selector = page.getByLabel("选择 N3 阅读篇目");
+      const id = "jlpt-n3-" + date + "-reading-02";
+      assert.equal(await selector.inputValue(), id);
+      await page.getByRole("button",{ name:"开始作答" }).click();
+      await page.locator(".training-row button").nth(1).click();
+      await page.reload();
+      await page.locator(".training-row [aria-pressed=true]").waitFor();
+      await page.getByRole("button",{ name:submit }).click();
+      await page.locator(".reading-training [role=status]").filter({hasText:result}).waitFor();
+      if (date === "2020-12") {
+        assert.equal(await page.locator(".quiz-note, .training-result").count(),0);
+        await page.getByText(/你的选择 A/).waitFor();
+      } else await page.getByText(/与参考(一致|不同)/).waitFor();
+      await page.getByText("返回选卷",{exact:true}).click();
+      await page.locator(".jlpt-units button").first().waitFor();
+      assert.equal(await filters.nth(2).inputValue(),"N3-" + date);
+    }
+    console.log("N3 timed, reference, ungraded and reload passed");
+  }
   const units = [
     ...JSON.parse(readFileSync("data/n2-reading.json")).articles.filter(
       (a) => a.readingKind,

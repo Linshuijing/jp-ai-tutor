@@ -10,6 +10,8 @@ export function articleStatusTone(article: Pick<Article, "verificationStatus">):
   switch (article.verificationStatus) {
     case "verified":
       return "verified";
+    case "web-supplemented-practice":
+    case "ungraded":
     case "ocr-needs-review":
     case "needs_review":
       return "review";
@@ -21,6 +23,8 @@ export function articleStatusTone(article: Pick<Article, "verificationStatus">):
 }
 
 export function articleStatusLabel(article: Pick<Article, "verificationStatus">): string {
+  if (article.verificationStatus === "web-supplemented-practice") return "补证练习 · 参考答案";
+  if (article.verificationStatus === "ungraded") return "原卷待核 · 不判分";
   switch (articleStatusTone(article)) {
     case "verified":
       return "已校对";
@@ -34,6 +38,8 @@ export function articleStatusLabel(article: Pick<Article, "verificationStatus">)
 }
 
 export function articleStatusNotice(article: Pick<Article, "verificationStatus">): string | null {
+  if (article.verificationStatus === "web-supplemented-practice") return "本场采用补证参考答案，仅供练习，不计入复习记录。";
+  if (article.verificationStatus === "ungraded") return "本场题号重复且答案冲突。可计时作答、标记词句和复盘，不判分。";
   switch (articleStatusTone(article)) {
     case "review":
       return "本文包含 OCR 或转录内容，尚未完成逐字校对。可以先阅读和练习，遇到可疑字句请以原卷为准。";

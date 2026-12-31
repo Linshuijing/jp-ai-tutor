@@ -2,11 +2,12 @@ import { useEffect, useMemo, useState } from "react";
 import type { Article } from "../types";
 import "./exam-picker.css";
 import { ReadingReview } from "./ReadingTraining";
+import { articleStatusLabel } from "./article-status";
 import { DataAuditCard } from "./DataAuditCard";
 
 type Exam = {
   id: string;
-  level: "N1" | "N2";
+  level: "N1" | "N2" | "N3";
   year: number;
   month: number;
   title: string;
@@ -27,8 +28,8 @@ export default function JlptExamPicker({
   const initial = current?.readingKind ? current.exam : "";
 
   const [exams, setExams] = useState<Exam[]>([]);
-  const initialLevel = current?.id.startsWith("jlpt-n1-") ? "N1" : "N2";
-  const [level, setLevel] = useState<"N1" | "N2">(initialLevel);
+  const initialLevel = current?.id.startsWith("jlpt-n1-") ? "N1" : current?.id.startsWith("jlpt-n3-") ? "N3" : "N2";
+  const [level, setLevel] = useState<Exam["level"]>(initialLevel);
   const [year, setYear] = useState(Number(initial.slice(0, 4)) || 2012);
   const [id, setId] = useState(initial ? initialLevel + "-" + initial : "");
   const [error, setError] = useState("");
@@ -90,12 +91,13 @@ export default function JlptExamPicker({
           <select
             value={level}
             onChange={(e) => {
-              setLevel(e.target.value as "N1" | "N2");
+              setLevel(e.target.value as Exam["level"]);
               setYear(e.target.value === "N2" ? 2012 : 0);
             }}
           >
             <option>N2</option>
             <option>N1</option>
+            <option>N3</option>
           </select>
         </label>
         <label>
@@ -131,7 +133,7 @@ export default function JlptExamPicker({
             <h2>{selected.title}</h2>
             <span>
               {selected.level} · {selected.year} 年 {selected.month} 月 ·{" "}
-              {selected.pages || "—"} 页
+              {level === "N3" && passages.length ? articleStatusLabel(passages[0]) : (selected.pages || "—") + " 页"}
             </span>
           </div>
           {passages.length ? (

@@ -122,13 +122,15 @@ function Feedback({
       setBusy(false);
     }
   }
-  const last = latest(loadProgress()[questionId(article, q)]);
+  const reference = article.verificationStatus === "web-supplemented-practice";
+  const last = !reference && latest(loadProgress()[questionId(article, q)]);
   return (
     <div className="training-result">
       <strong>
         {q.number}　
         {!choice
           ? "未作答"
+          : reference ? (choice === q.answer ? "与参考一致" : "与参考不同")
           : choice === q.answer
             ? "正确"
             : "选了 " + "ABCD"[choice - 1] + "，回答错误"}{" "}
@@ -198,7 +200,9 @@ export function ReadingTraining({
   onRunning: (running:boolean) => void;
   locate: (s: Selection) => void;
 }) {
-  const qs = article.readingQuestions!.filter((q) => q.answer);
+  const ungraded = article.verificationStatus === "ungraded";
+  const reference = article.verificationStatus === "web-supplemented-practice";
+  const qs = article.readingQuestions!.filter((q) => ungraded || q.answer);
   const key = sessionKey(article);
   const [session, setSession] = useState<Session | null>(() => load(key));
   const [minutes, setMinutes] = useState(qs.length * 3);
@@ -235,7 +239,7 @@ export function ReadingTraining({
     const before = loadProgress();
     const { next, score, total } = grade(article, s.choices, before, at);
     try {
-      saveProgress(before, next);
+      if (!ungraded && !reference) saveProgress(before, next);
     } catch {
       setError("本次成绩未能保存，请检查存储空间。");
     }
@@ -303,7 +307,9 @@ export function ReadingTraining({
           >
             开始作答
           </button>
-          <small>限时结束自动交卷，未答计错。按篇记录成绩与复习时间。</small>
+          <small>{ungraded ? "本场答案有冲突，交卷仅回看选项和存疑词句，不判分。"
+            : reference ? "仅与补证参考答案比对，不计入复习记录。"
+            : "限时结束自动交卷，未答计错。按篇记录成绩与复习时间。"}</small>
         </>
       )}
       {running && (
@@ -347,7 +353,7 @@ export function ReadingTraining({
             </div>
           ))}
           <button className="primary" onClick={() => finish(session)}>
-            交卷并判分
+            {ungraded ? "交卷并复盘" : reference ? "交卷并对照参考答案" : "交卷并判分"}
           </button>
         </>
       )}
@@ -386,10 +392,13 @@ export function ReadingTraining({
       {session?.result && (
         <>
           <strong role="status">
-            答对 {session.result.score}/{session.result.total} · 用时{" "}
+            {ungraded ? "已交卷 · 不判分" : (reference ? "参考结果 " : "答对 ") + session.result.score + "/" + session.result.total} · 用时{" "}
             {session.result.elapsed} 秒
           </strong>
-          {qs.map((q) => (
+          {ungraded ? qs.map((q) => {
+            const choice = session.choices[q.number];
+            return <p key={q.number}>{q.number}．{choice ? "你的选择 " + "ABCD"[choice - 1] + "　" + q.options[choice - 1] : "未作答"}</p>;
+          }) : qs.map((q) => (
             <Feedback
               key={q.number}
               article={article}
@@ -405,7 +414,7 @@ export function ReadingTraining({
       {session?.result && article.id === "jlpt-n2-2011-12-reading-01" && (
         <small>第 55 题沿用校正版答案 A，配套答案表为 C，两者存在分歧。</small>
       )}
-      {!running && (
+      {!running && !ungraded && (
         <details className="quiz-note">
           <summary>核对参考答案</summary>
           {!session && article.id === "jlpt-n2-2011-12-reading-01" && <small>本题校正版与配套答案表存在分歧。校正版 A，配套答案表 C。</small>}
@@ -414,7 +423,7 @@ export function ReadingTraining({
               {q.number}．{"ABCD"[q.answer! - 1]}　{q.options[q.answer! - 1]}
             </p>
           ))}
-          {article.notes.map((note) => (
+          {article.notes?.map((note) => (
             <p key={note}>{note}</p>
           ))}
         </details>

@@ -2,7 +2,13 @@
 
 export const questionId = (article, q) => article.id + ":" + q.number;
 
+// Only ordinary papers feed timed training, diagnosis and review scheduling.
+function practiceOnly(article) {
+  return article.verificationStatus === "web-supplemented-practice" || article.verificationStatus === "ungraded";
+}
+
 export function grade(article, choices, progress, at) {
+  if (article.verificationStatus === "ungraded") return { next: progress, score: 0, total: 0 };
   let next = progress,
     score = 0,
     total = 0;
@@ -13,6 +19,7 @@ export function grade(article, choices, progress, at) {
     const ok = selected === q.answer;
     score += Number(ok);
     total++;
+    if (practiceOnly(article)) continue;
     next = recordAttempt(
       next,
       questionId(article, q),
@@ -30,6 +37,7 @@ export function diagnosis(articles, progress, now) {
     wrong = [],
     due = [];
   for (const article of articles) {
+    if (practiceOnly(article)) continue;
     for (const q of article.readingQuestions) {
       const last = latest(progress[questionId(article, q)]);
       if (!last || !q.answer) continue;
