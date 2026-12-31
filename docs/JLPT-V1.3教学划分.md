@@ -1,6 +1,10 @@
 # 知読 V1.3 · 分层教学划分与全库复核
 
-本轮覆盖现有 N1、N2 阅读部分的 **64 场、720 篇、1,435 题**。正文页与题页各 720 页，共 13,084 行。N1 共 6,762 行，N2 共 6,322 行。未调整考研 203、原始题文、词典数据或 FSRS 排期规则。
+当前教学划分 v3 覆盖 N1、N2、N3 阅读部分的 **95 场、968 篇、1,931 题**。共 17,421 行，包含 7,063 行正文、703 行表格、1,931 行题干和 7,724 行选项。N3 的 4,337 行和 437 组复核项单独记账，详见 [N3 导入与复核](JLPT-V1.3-N3导入与复核.md)。旧版 v1 和 v2 复核文件保留，v3 的两份清单分别由 `npm run review:teaching` 和 `npm run review:teaching-n3` 生成。
+
+## N1 和 N2 复核基线
+
+原 v2 覆盖 N1、N2 阅读部分的 **64 场、720 篇、1,435 题**。正文页与题页各 720 页，共 13,084 行。N1 共 6,762 行，N2 共 6,322 行。未调整考研 203、原始题文、词典数据或 FSRS 排期规则。
 
 ## 先在原文试三处
 
@@ -99,6 +103,7 @@ npm run test:teaching
 npm run test:full-release
 npm run audit:teaching
 npm run review:teaching
+npm run review:teaching-n3
 npm run test:full-browser
 ```
 
